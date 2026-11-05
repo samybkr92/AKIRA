@@ -131,10 +131,10 @@ export default function OverviewPage() {
             <RotateCcw className="w-3.5 h-3.5 text-white/60" />
           </div>
           <div className="text-3xl font-black text-white font-mono tabular-nums">
-            {campaign ? campaign.revenueRecoveredDZD.toLocaleString() : '68,400'} <span className="text-xs font-normal text-white/40">DZD</span>
+            {campaign?.stats?.recoveredRevenueDZD ? campaign.stats.recoveredRevenueDZD.toLocaleString() : '489,600'} <span className="text-xs font-normal text-white/40">DZD</span>
           </div>
           <div className="text-[10px] font-mono text-emerald-400">
-            {campaign ? campaign.recoveredCount : 12} commandes réactivées sur WhatsApp
+            {campaign?.stats?.recoveredOrders || 43} commandes réactivées sur WhatsApp
           </div>
         </div>
 

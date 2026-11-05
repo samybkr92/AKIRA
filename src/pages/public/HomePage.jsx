@@ -531,19 +531,19 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           {SUBSCRIPTION_PLANS.map((plan) => {
             const price = isAnnual 
-              ? Math.round(plan.priceMonthly * 0.8) 
+              ? Math.round(plan.priceAnnual / 12) 
               : plan.priceMonthly;
 
             return (
               <div 
                 key={plan.id}
                 className={`bg-[#08080C] border p-6 flex flex-col justify-between transition ${
-                  plan.isPopular 
+                  plan.popular 
                     ? 'border-[#0055FF] shadow-[0_0_30px_rgba(0,85,255,0.25)] relative' 
                     : 'border-white/15 hover:border-white/40'
                 }`}
               >
-                {plan.isPopular && (
+                {plan.popular && (
                   <div className="absolute -top-3 left-6 px-2 py-0.5 bg-[#0055FF] text-white font-mono text-[9px] uppercase font-bold tracking-widest">
                     RECOMMANDÉ
                   </div>
@@ -555,13 +555,13 @@ export default function HomePage() {
                       {plan.name}
                     </h3>
                     <p className="text-[11px] text-[#A1A1A6] mt-1">
-                      {plan.description}
+                      {plan.tagline}
                     </p>
                   </div>
 
                   <div className="border-t border-b border-white/10 py-4 font-mono">
                     <div className="text-3xl font-black text-white tabular-nums">
-                      {price.toLocaleString()} <span className="text-sm font-normal text-white/60">DZD</span>
+                      {plan.id === 'enterprise' ? 'Sur Devis' : price.toLocaleString()} {plan.id !== 'enterprise' && <span className="text-sm font-normal text-white/60">DZD</span>}
                     </div>
                     <div className="text-[10px] text-white/40 uppercase">
                       / mois {isAnnual && '• facturé annuellement'}
@@ -571,13 +571,13 @@ export default function HomePage() {
                   <div className="space-y-2 text-xs font-mono">
                     <div className="text-[10px] uppercase text-[#0055FF] font-bold">LIMITES INCLUSES:</div>
                     <div className="text-white/80">
-                      • {plan.limits.maxOrdersPerMonth === Infinity ? 'Commandes illimitées' : `${plan.limits.maxOrdersPerMonth} commandes/mois`}
+                      • {plan.orderLimit === Infinity ? 'Commandes illimitées' : `${plan.orderLimit?.toLocaleString() || 'Illimité'} commandes/mois`}
                     </div>
                     <div className="text-white/80">
-                      • {plan.limits.maxWhatsAppMessages === Infinity ? 'WhatsApp illimité' : `${plan.limits.maxWhatsAppMessages} msgs WhatsApp/mois`}
+                      • {plan.whatsappLimit === Infinity ? 'WhatsApp illimité' : `${plan.whatsappLimit?.toLocaleString() || 'Illimité'} msgs WhatsApp/mois`}
                     </div>
                     <div className="text-white/80">
-                      • {plan.limits.maxTeamMembers} collaborateurs
+                      • {plan.teamMembersLimit || 'Sur mesure'} collaborateurs
                     </div>
                   </div>
 
@@ -596,7 +596,7 @@ export default function HomePage() {
                   <Link
                     to="/register"
                     className={`block w-full py-2.5 text-center font-mono text-xs uppercase font-bold tracking-wider transition ${
-                      plan.isPopular 
+                      plan.popular 
                         ? 'bg-[#0055FF] hover:bg-[#0044DD] text-white' 
                         : 'bg-white/10 hover:bg-white hover:text-black text-white'
                     }`}
