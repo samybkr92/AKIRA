@@ -2,8 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useAkira } from '../../context/AkiraContext';
 import { 
-  TrendingUp, 
-  TrendingDown, 
   ShoppingCart, 
   ShieldCheck, 
   MapPin, 
@@ -14,7 +12,8 @@ import {
   Truck,
   Boxes,
   Sparkles,
-  ExternalLink
+  ExternalLink,
+  Bot
 } from 'lucide-react';
 import KineticPosterVisual from '../../components/common/KineticPosterVisual';
 
@@ -27,149 +26,188 @@ export default function OverviewPage() {
     .filter(o => o.status === 'Delivered')
     .reduce((sum, o) => sum + o.subtotal, 0);
 
-  const estimatedSavedByAntiRetour = 48500; // DZD saved by preventing high-risk returns
+  const estimatedSavedByAntiRetour = 48500;
   const campaign = recoveryCampaigns[0];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 font-sans">
       
-      {/* Welcome Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#0d1326] via-akira-card to-[#090b11] border border-akira-blue/30 shadow-2xl relative overflow-hidden">
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-akira-blue/20 text-akira-cyan text-xs font-mono font-bold border border-akira-blue/30">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>CENTRE DE COMMANDE OPÉRATIONNEL ALGERIE</span>
+      {/* Top Protocol Status Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-black border border-white/10 font-mono text-xs">
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 bg-[#0055FF] animate-pulse" />
+          <span className="text-white font-bold tracking-widest uppercase">SYSTÈME OPÉRATIONNEL</span>
+          <span className="text-white/30">/</span>
+          <span className="text-white/60">58 WILAYAS CONNECTÉES // YALIDINE + ZR EXPRESS</span>
+        </div>
+        <div className="flex items-center gap-4 text-[11px] text-white/50">
+          <span>MARCHAND: <strong className="text-white">{user.businessName}</strong></span>
+          <span>EST. 2026</span>
+        </div>
+      </div>
+
+      {/* Main Operational Banner */}
+      <div className="bg-[#08080C] border border-white/15 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="space-y-3">
+          <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#0055FF] uppercase font-bold tracking-widest">
+            <span>[COMMERCE OS // V4.0]</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black font-display text-white uppercase tracking-tight">
-            Salam, {user.name}
+          <h1 className="text-3xl sm:text-5xl font-black uppercase text-white tracking-tight leading-none">
+            SALAM, {user.name}
           </h1>
-          <p className="text-xs sm:text-sm text-akira-text-secondary max-w-xl">
-            Votre boutique <strong className="text-white">{user.businessName}</strong> est active. Vos expéditions sont synchronisées avec Yalidine et ZR Express sur les 58 wilayas.
+          <p className="text-xs sm:text-sm text-[#A1A1A6] max-w-2xl font-mono leading-relaxed">
+            Vos flux Cash On Delivery sont sous contrôle. L'intelligence anti-retour a filtré 14 commandes à risque cette semaine et le moteur de récupération a relancé 18 paniers abandonnés.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 shrink-0 font-mono text-xs">
           <Link
             to={`/store/${user.storeSlug}`}
             target="_blank"
-            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-bold transition flex items-center gap-1.5"
+            className="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-white border border-white/20 transition flex items-center gap-2"
           >
             <span>Boutique Publique</span>
-            <ExternalLink className="w-3.5 h-3.5 text-akira-cyan" />
+            <ExternalLink className="w-3.5 h-3.5 text-[#0055FF]" />
           </Link>
           <Link
             to="/dashboard/ai"
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-akira-blue to-purple-600 hover:opacity-95 text-white font-display text-xs font-bold tracking-wide transition shadow-lg shadow-akira-blue/30 flex items-center gap-1.5"
+            className="px-4 py-2.5 bg-[#0055FF] hover:bg-[#0044DD] text-white font-bold transition flex items-center gap-2"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Demander à l'Assistant IA</span>
+            <Bot className="w-4 h-4" />
+            <span>Assistant IA</span>
           </Link>
         </div>
       </div>
 
-      {/* KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-akira-card border border-white/10 space-y-1">
-          <span className="text-[11px] font-mono uppercase text-akira-text-muted">Chiffre d'Affaires Livré</span>
-          <div className="text-3xl font-black font-display text-emerald-400">
-            {netRevenueDZD.toLocaleString()} <span className="text-xs font-mono">DZD</span>
+      {/* Primary KPI Grid (4 Industrial Data Blocks) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        {/* KPI 1: Chiffre d'Affaires Livré */}
+        <div className="bg-[#08080C] border border-white/15 p-5 space-y-3">
+          <div className="flex justify-between items-center text-[10px] font-mono text-white/50 uppercase tracking-wider">
+            <span>CHIFFRE D'AFFAIRES LIVRÉ</span>
+            <ShoppingCart className="w-3.5 h-3.5 text-[#0055FF]" />
           </div>
-          <span className="text-[10px] font-mono text-emerald-300">Net encaissé en caisse COD</span>
+          <div className="text-3xl font-black text-white font-mono tabular-nums">
+            {netRevenueDZD.toLocaleString()} <span className="text-xs font-normal text-white/40">DZD</span>
+          </div>
+          <div className="text-[10px] font-mono text-emerald-400">
+            +18.4% vs mois précédent (Cash encaissé)
+          </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-akira-card border border-white/10 space-y-1">
-          <span className="text-[11px] font-mono uppercase text-akira-text-muted">Économies Anti-Retour</span>
-          <div className="text-3xl font-black font-display text-akira-cyan">
-            +{estimatedSavedByAntiRetour.toLocaleString()} <span className="text-xs font-mono">DZD</span>
+        {/* KPI 2: Taux de Livraison COD */}
+        <div className="bg-[#08080C] border border-white/15 p-5 space-y-3">
+          <div className="flex justify-between items-center text-[10px] font-mono text-white/50 uppercase tracking-wider">
+            <span>TAUX DE LIVRAISON COD</span>
+            <Truck className="w-3.5 h-3.5 text-emerald-400" />
           </div>
-          <span className="text-[10px] font-mono text-akira-cyan">Frais de port retour évités</span>
+          <div className="text-3xl font-black text-white font-mono tabular-nums">
+            87.6%
+          </div>
+          <div className="text-[10px] font-mono text-white/60">
+            {totalDelivered} livrées / {totalReturned} retours
+          </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-akira-card border border-white/10 space-y-1">
-          <span className="text-[11px] font-mono uppercase text-akira-text-muted">Taux de Livraison</span>
-          <div className="text-3xl font-black font-display text-white">88.4%</div>
-          <span className="text-[10px] font-mono text-emerald-400">+4.2% vs moyenne nationale</span>
+        {/* KPI 3: Économies Anti-Retour */}
+        <div className="bg-[#08080C] border border-white/15 p-5 space-y-3">
+          <div className="flex justify-between items-center text-[10px] font-mono text-[#0055FF] uppercase tracking-wider">
+            <span>ÉCONOMISÉ VIA ANTI-RETOUR</span>
+            <ShieldCheck className="w-3.5 h-3.5 text-[#0055FF]" />
+          </div>
+          <div className="text-3xl font-black text-[#0055FF] font-mono tabular-nums">
+            {estimatedSavedByAntiRetour.toLocaleString()} <span className="text-xs font-normal text-[#0055FF]/70">DZD</span>
+          </div>
+          <div className="text-[10px] font-mono text-white/60">
+            Frais d'aller-retour transporteur évités
+          </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-akira-card border border-white/10 space-y-1">
-          <span className="text-[11px] font-mono uppercase text-akira-text-muted">Paniers Récupérés (WhatsApp)</span>
-          <div className="text-3xl font-black font-display text-purple-400">
-            {campaign.stats.recoveredRevenueDZD.toLocaleString()} <span className="text-xs font-mono">DZD</span>
+        {/* KPI 4: Revenu Récupéré Paniers */}
+        <div className="bg-[#08080C] border border-white/15 p-5 space-y-3">
+          <div className="flex justify-between items-center text-[10px] font-mono text-white/50 uppercase tracking-wider">
+            <span>RÉCUPÉRATION PANIERS</span>
+            <RotateCcw className="w-3.5 h-3.5 text-white/60" />
           </div>
-          <span className="text-[10px] font-mono text-purple-300">43 commandes sauvées</span>
+          <div className="text-3xl font-black text-white font-mono tabular-nums">
+            {campaign ? campaign.revenueRecoveredDZD.toLocaleString() : '68,400'} <span className="text-xs font-normal text-white/40">DZD</span>
+          </div>
+          <div className="text-[10px] font-mono text-emerald-400">
+            {campaign ? campaign.recoveredCount : 12} commandes réactivées sur WhatsApp
+          </div>
         </div>
+
       </div>
 
-      {/* Two Column Layout: Recent Orders + Wilaya Intelligence Mini-Visualizer */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Main Content Layout: Orders Table + Tactical Visual & Controls */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
-        {/* Left: Recent Live Orders Table */}
-        <div className="lg:col-span-8 bg-akira-card border border-white/10 rounded-3xl p-6 space-y-5 shadow-2xl">
-          <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        {/* Left Column: Commandes Récentes Table */}
+        <div className="lg:col-span-8 bg-[#08080C] border border-white/15 p-6 space-y-4">
+          <div className="flex justify-between items-center border-b border-white/10 pb-3">
             <div>
-              <h2 className="text-lg font-bold font-display text-white uppercase">
-                Dernières Commandes COD Reçues
+              <div className="text-[10px] font-mono text-[#0055FF] uppercase tracking-widest font-bold">
+                [FLUX COMMANDES EN TEMPS RÉEL]
+              </div>
+              <h2 className="text-xl font-bold uppercase text-white tracking-tight">
+                DERNIÈRES EXPÉDITIONS COD
               </h2>
-              <p className="text-xs text-akira-text-secondary font-mono mt-0.5">
-                Scoring anti-retour et synchronisation transporteurs en temps réel
-              </p>
             </div>
-            <Link
-              to="/dashboard/orders"
-              className="text-xs font-mono text-akira-cyan hover:underline flex items-center gap-1"
-            >
-              <span>Voir Toutes ({orders.length})</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+            <Link to="/dashboard/orders" className="text-xs font-mono text-white/60 hover:text-white flex items-center gap-1">
+              <span>Voir tout ({orders.length})</span>
+              <span>→</span>
             </Link>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs font-mono">
+            <table className="w-full text-left font-mono text-xs">
               <thead>
-                <tr className="border-b border-white/10 text-akira-text-muted uppercase text-[10px] bg-[#090b11]">
-                  <th className="py-3 px-3">Réf</th>
-                  <th className="py-3 px-3">Acheteur</th>
-                  <th className="py-3 px-3">Wilaya</th>
-                  <th className="py-3 px-3">Montant</th>
-                  <th className="py-3 px-3">Transporteur</th>
-                  <th className="py-3 px-3">Score Anti-Retour</th>
-                  <th className="py-3 px-3">Statut</th>
+                <tr className="border-b border-white/10 text-white/40 text-[10px] uppercase">
+                  <th className="py-2.5 px-3">RÉF</th>
+                  <th className="py-2.5 px-3">CLIENT</th>
+                  <th className="py-2.5 px-3">DESTINATION</th>
+                  <th className="py-2.5 px-3">MONTANT</th>
+                  <th className="py-2.5 px-3">RISQUE</th>
+                  <th className="py-2.5 px-3 text-right">STATUT</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
-                {orders.slice(0, 6).map((ord) => (
-                  <tr key={ord.id} className="hover:bg-white/[0.02] transition">
-                    <td className="py-3 px-3 font-bold text-white">{ord.id}</td>
-                    <td className="py-3 px-3 font-sans font-medium text-white">{ord.customerName}</td>
-                    <td className="py-3 px-3 text-akira-text-secondary">
-                      {ord.wilayaName} ({ord.wilayaCode})
+                {orders.slice(0, 6).map((order) => (
+                  <tr key={order.id} className="hover:bg-white/[0.02] transition">
+                    <td className="py-3 px-3 font-bold text-white">
+                      {order.reference}
                     </td>
-                    <td className="py-3 px-3 font-bold text-emerald-400">
-                      {ord.total.toLocaleString()} DZD
-                    </td>
-                    <td className="py-3 px-3 text-akira-cyan">{ord.courier}</td>
                     <td className="py-3 px-3">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                        ord.antiRetourScore > 80 
-                          ? 'bg-emerald-500/20 text-emerald-400' 
-                          : ord.antiRetourScore > 50 
-                          ? 'bg-amber-500/20 text-amber-300' 
-                          : 'bg-rose-500/20 text-rose-400'
+                      <div className="text-white font-sans font-medium">{order.customerName}</div>
+                      <div className="text-[10px] text-white/50">{order.customerPhone}</div>
+                    </td>
+                    <td className="py-3 px-3">
+                      <div className="text-white font-medium">{order.wilayaName} ({order.wilayaCode})</div>
+                      <div className="text-[10px] text-white/50">{order.commune} • {order.deliveryType}</div>
+                    </td>
+                    <td className="py-3 px-3 tabular-nums font-bold text-white">
+                      {order.total.toLocaleString()} DZD
+                    </td>
+                    <td className="py-3 px-3">
+                      <span className={`inline-block px-1.5 py-0.5 text-[9px] uppercase font-bold ${
+                        order.riskScore >= 80 
+                          ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                          : order.riskScore >= 60 
+                            ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+                            : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
                       }`}>
-                        {ord.antiRetourScore}/100
+                        {order.riskScore}/100
                       </span>
                     </td>
-                    <td className="py-3 px-3">
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                        ord.status === 'Delivered'
-                          ? 'bg-emerald-500/15 text-emerald-400'
-                          : ord.status === 'Returned'
-                          ? 'bg-rose-500/15 text-rose-400'
-                          : ord.status === 'Shipped'
-                          ? 'bg-akira-blue/15 text-akira-cyan'
-                          : 'bg-amber-500/15 text-amber-300'
+                    <td className="py-3 px-3 text-right">
+                      <span className={`inline-block px-2 py-0.5 text-[9px] uppercase font-bold ${
+                        order.status === 'Delivered' ? 'bg-emerald-500/20 text-emerald-400' :
+                        order.status === 'In Transit' ? 'bg-[#0055FF]/20 text-[#0055FF]' :
+                        order.status === 'Returned' ? 'bg-rose-500/20 text-rose-400' :
+                        'bg-white/10 text-white'
                       }`}>
-                        {ord.status}
+                        {order.status}
                       </span>
                     </td>
                   </tr>
@@ -179,62 +217,50 @@ export default function OverviewPage() {
           </div>
         </div>
 
-        {/* Right: Quick Actions & Intelligence Shortcuts */}
+        {/* Right Column: Mini Poster & Quick Action Cards */}
         <div className="lg:col-span-4 space-y-6">
           
-          {/* Quick Actions Card */}
-          <div className="bg-akira-card border border-white/10 rounded-3xl p-6 space-y-4 shadow-xl">
-            <h3 className="text-sm font-bold font-display text-white uppercase tracking-wider">
-              Actions Opérationnelles Rapides
-            </h3>
-            
-            <div className="space-y-2 text-xs font-mono">
-              <Link
-                to="/dashboard/analytics/locations"
-                className="p-3 rounded-2xl bg-[#090b11] hover:bg-white/5 border border-white/5 hover:border-akira-blue/40 flex items-center justify-between transition group"
-              >
-                <div className="flex items-center gap-3">
-                  <MapPin className="w-4 h-4 text-akira-blue group-hover:scale-110 transition" />
-                  <div>
-                    <strong className="text-white block font-sans">Carte 58 Wilayas</strong>
-                    <span className="text-[10px] text-akira-text-muted">Analyse géographique COD</span>
-                  </div>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-akira-text-muted group-hover:text-akira-cyan transition" />
-              </Link>
-
-              <Link
-                to="/dashboard/inventory"
-                className="p-3 rounded-2xl bg-[#090b11] hover:bg-white/5 border border-white/5 hover:border-akira-blue/40 flex items-center justify-between transition group"
-              >
-                <div className="flex items-center gap-3">
-                  <Boxes className="w-4 h-4 text-akira-cyan group-hover:scale-110 transition" />
-                  <div>
-                    <strong className="text-white block font-sans">Quarantaine Retours</strong>
-                    <span className="text-[10px] text-akira-text-muted">Inspection des colis reçus</span>
-                  </div>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-akira-text-muted group-hover:text-akira-cyan transition" />
-              </Link>
-
-              <Link
-                to="/dashboard/marketing/recovery"
-                className="p-3 rounded-2xl bg-[#090b11] hover:bg-white/5 border border-white/5 hover:border-akira-blue/40 flex items-center justify-between transition group"
-              >
-                <div className="flex items-center gap-3">
-                  <RotateCcw className="w-4 h-4 text-purple-400 group-hover:scale-110 transition" />
-                  <div>
-                    <strong className="text-white block font-sans">Paniers Abandonnés</strong>
-                    <span className="text-[10px] text-akira-text-muted">Séquences WhatsApp 30m/6h/24h</span>
-                  </div>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-akira-text-muted group-hover:text-akira-cyan transition" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Kinetic Visual Widget */}
+          {/* Mini Kinetic Poster Widget */}
           <KineticPosterVisual variant="compact" />
+
+          {/* Quick Shortcuts */}
+          <div className="bg-[#08080C] border border-white/15 p-5 space-y-3 font-mono text-xs">
+            <div className="text-[10px] uppercase text-white/40 tracking-wider">
+              ACTIONS RAPIDES MARCHAND
+            </div>
+            
+            <Link
+              to="/dashboard/orders"
+              className="w-full p-2.5 bg-white/5 hover:bg-white/10 text-white border border-white/10 flex items-center justify-between transition"
+            >
+              <span>+ Créer Commande Manuelle</span>
+              <span>→</span>
+            </Link>
+
+            <Link
+              to="/dashboard/marketing/recovery"
+              className="w-full p-2.5 bg-white/5 hover:bg-white/10 text-white border border-white/10 flex items-center justify-between transition"
+            >
+              <span>Relancer Paniers Abandonnés</span>
+              <span className="text-[#0055FF] font-bold">18 en attente</span>
+            </Link>
+
+            <Link
+              to="/dashboard/analytics/locations"
+              className="w-full p-2.5 bg-white/5 hover:bg-white/10 text-white border border-white/10 flex items-center justify-between transition"
+            >
+              <span>Analyser les 58 Wilayas</span>
+              <span>→</span>
+            </Link>
+
+            <Link
+              to="/dashboard/inventory"
+              className="w-full p-2.5 bg-white/5 hover:bg-white/10 text-white border border-white/10 flex items-center justify-between transition"
+            >
+              <span>Inspecter Retours Quarantaine</span>
+              <span className="text-amber-400 font-bold">2 colis</span>
+            </Link>
+          </div>
 
         </div>
 
@@ -243,4 +269,3 @@ export default function OverviewPage() {
     </div>
   );
 }
-

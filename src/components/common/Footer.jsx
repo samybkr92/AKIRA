@@ -1,89 +1,128 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldAlert, ArrowUpRight } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#030305] border-t border-white/10 text-[#A1A1A6] pt-16 pb-12 font-mono text-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
-        {/* Top Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
-          
-          <div className="lg:col-span-2 space-y-4">
-            <Link to="/" className="inline-block select-none">
-              <span className="font-display font-black text-3xl tracking-[-0.07em] lowercase text-white">
-                akira<span className="text-[#0044FF]">.</span>
-              </span>
-            </Link>
-            <p className="text-xs text-[#6E6E73] max-w-sm leading-relaxed font-sans">
-              La plateforme d'intelligence commerciale conçue pour l'Algérie. Réduisez vos retours de colis, automatisez vos flux COD sur 58 wilayas et rentabilisez chaque commande avec l'IA.
-            </p>
-            <div className="flex flex-wrap gap-2 text-[10px] uppercase pt-2">
-              <span className="px-2 py-1 rounded bg-black border border-white/10 text-white">58 Wilayas</span>
-              <span className="px-2 py-1 rounded bg-[#0044FF]/20 text-[#00D2FF] border border-[#0044FF]/40">Chargily Pay DZD</span>
-              <span className="px-2 py-1 rounded bg-black border border-white/10 text-white">Yalidine + ZR Express</span>
+    <footer className="w-full bg-black border-t-2 border-white/20 text-[#A1A1A6] font-sans">
+      
+      {/* Top Banner: Monumental lowercase akira. mark in Swiss editorial banner */}
+      <div className="border-b border-white/10 px-4 sm:px-8 py-10 bg-[#070709]">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <div className="text-[10px] font-mono tracking-[0.3em] uppercase text-[#0055FF] mb-2 font-bold">
+              // ALGERIA E-COMMERCE INTELLIGENCE INFRASTRUCTURE
+            </div>
+            <div className="text-6xl sm:text-7xl md:text-8xl font-black italic tracking-[-0.08em] lowercase leading-none text-white transform -skew-x-6">
+              akira<span className="text-[#0055FF]">.</span>
             </div>
           </div>
-
-          <div className="space-y-3">
-            <span className="text-white font-bold uppercase tracking-wider block text-[11px]">Moteurs V4</span>
-            <ul className="space-y-2 text-[#6E6E73]">
-              <li><Link to="/features" className="hover:text-white transition">Anti-Retour Intelligence</Link></li>
-              <li><Link to="/dashboard/marketing/recovery" className="hover:text-white transition">Paniers Abandonnés</Link></li>
-              <li><Link to="/dashboard/analytics/locations" className="hover:text-white transition">Wilaya Intelligence 58</Link></li>
-              <li><Link to="/dashboard/inventory" className="hover:text-white transition">Quarantaine Retours</Link></li>
-              <li><Link to="/dashboard/ai" className="hover:text-white transition">Assistant IA Marchand</Link></li>
-              <li><Link to="/pricing" className="hover:text-white transition">Passerelle Chargily Pay</Link></li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <span className="text-white font-bold uppercase tracking-wider block text-[11px]">Ressources</span>
-            <ul className="space-y-2 text-[#6E6E73]">
-              <li><Link to="/about" className="hover:text-white transition">À Propos</Link></li>
-              <li><Link to="/blog" className="hover:text-white transition">Guides E-Commerce</Link></li>
-              <li><Link to="/faq" className="hover:text-white transition">Foire Aux Questions</Link></li>
-              <li><Link to="/contact" className="hover:text-white transition">Support Algiers</Link></li>
-              <li><Link to="/store/dzair-tech" className="hover:text-[#0044FF] transition flex items-center gap-1"><span>Boutique Démo</span><ArrowUpRight className="w-3 h-3" /></Link></li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <span className="text-white font-bold uppercase tracking-wider block text-[11px]">Juridique (Algérie)</span>
-            <ul className="space-y-2 text-[#6E6E73]">
-              <li><Link to="/terms" className="hover:text-white transition">Conditions Générales</Link></li>
-              <li><Link to="/privacy" className="hover:text-white transition">Politique de Confidentialité</Link></li>
-              <li><Link to="/cookies" className="hover:text-white transition">Gestion des Cookies</Link></li>
-              <li><Link to="/acceptable-use" className="hover:text-white transition">Usage Acceptable</Link></li>
-              <li><Link to="/refund-policy" className="hover:text-white transition">Abonnements & Remboursements</Link></li>
-            </ul>
-          </div>
-
-        </div>
-
-        {/* Section 25.8 Mandatory Legal Warning Banner */}
-        <div className="p-4 rounded-2xl bg-black border border-amber-500/30 flex items-start gap-3 text-[11px] text-amber-200/80 leading-relaxed">
-          <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-          <div>
-            <strong className="text-amber-300 uppercase block font-bold">AVERTISSEMENT JURIDIQUE PRÉALABLE AU COMMERCE :</strong>
-            Les documents juridiques, mentions de conformité loi 18-05/18-07 et modèles de consentement WhatsApp constituent une trame opérationnelle devant impérativement être validée par un avocat habilité en Algérie avant le lancement commercial effectif.
+          <div className="font-mono text-[10px] text-white/60 space-y-1 max-w-sm">
+            <p className="text-white font-bold uppercase tracking-wider">
+              YOUR ORDERS. OUR INTELLIGENCE.
+            </p>
+            <p>
+              Plateforme d'optimisation COD pour le marché algérien. Détection des faux numéros, relance automatique WhatsApp et dispatch Yalidine & ZR Express.
+            </p>
           </div>
         </div>
+      </div>
 
-        {/* Bottom Credits in Editorial Poster Style */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-[#6E6E73] border-t border-white/5 uppercase tracking-widest">
-          <div>
-            © {new Date().getFullYear()} AKIRA TECHNOLOGIES INC. • ALGIERS, ALGERIA.
+      {/* Main Column Grid */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-2 md:grid-cols-5 gap-8 text-xs font-mono">
+        
+        {/* Col 1: Plateforme */}
+        <div className="space-y-4">
+          <div className="text-white font-bold uppercase tracking-widest text-[11px] border-b border-white/10 pb-2">
+            [01] PRODUIT
           </div>
-          <div className="flex items-center gap-3">
-            <span className="text-white">COMMERCE OS V4.0</span>
-            <span>•</span>
-            <span className="text-[#0044FF]">DESIGN INSPIRED BY OP-ART MODERNISM</span>
+          <ul className="space-y-2 text-[#8E8E93]">
+            <li><Link to="/features" className="hover:text-white transition">Anti-Retour Scoring</Link></li>
+            <li><Link to="/features" className="hover:text-white transition">Smart COD Checkout</Link></li>
+            <li><Link to="/dashboard/marketing/recovery" className="hover:text-white transition">Paniers Abandonnés</Link></li>
+            <li><Link to="/dashboard/analytics/locations" className="hover:text-white transition">Wilaya Intelligence 58</Link></li>
+            <li><Link to="/dashboard/inventory" className="hover:text-white transition">Smart Inventaire</Link></li>
+            <li><Link to="/dashboard/ai" className="hover:text-white transition">Assistant IA Marchand</Link></li>
+          </ul>
+        </div>
+
+        {/* Col 2: Transporteurs */}
+        <div className="space-y-4">
+          <div className="text-white font-bold uppercase tracking-widest text-[11px] border-b border-white/10 pb-2">
+            [02] LOGISTIQUE
+          </div>
+          <ul className="space-y-2 text-[#8E8E93]">
+            <li><span className="text-white">Yalidine Express API</span></li>
+            <li><span className="text-white">ZR Express Connect</span></li>
+            <li><span>Maystro Delivery</span></li>
+            <li><span>Procolis Hub</span></li>
+            <li><span>Bordereaux Thermiques</span></li>
+            <li><span>Rapprochement Retours</span></li>
+          </ul>
+        </div>
+
+        {/* Col 3: Ressources */}
+        <div className="space-y-4">
+          <div className="text-white font-bold uppercase tracking-widest text-[11px] border-b border-white/10 pb-2">
+            [03] RESSOURCES
+          </div>
+          <ul className="space-y-2 text-[#8E8E93]">
+            <li><Link to="/blog" className="hover:text-white transition">Guides E-commerce DZ</Link></li>
+            <li><Link to="/pricing" className="hover:text-white transition">Grille Tarifaire DZD</Link></li>
+            <li><Link to="/faq" className="hover:text-white transition">Foire Aux Questions</Link></li>
+            <li><Link to="/about" className="hover:text-white transition">Manifeste & Équipe</Link></li>
+            <li><Link to="/contact" className="hover:text-white transition">Support Technique</Link></li>
+            <li><Link to="/store/dzair-tech" className="hover:text-white transition">Boutique Exemple</Link></li>
+          </ul>
+        </div>
+
+        {/* Col 4: Légal */}
+        <div className="space-y-4">
+          <div className="text-white font-bold uppercase tracking-widest text-[11px] border-b border-white/10 pb-2">
+            [04] JURIDIQUE
+          </div>
+          <ul className="space-y-2 text-[#8E8E93]">
+            <li><Link to="/terms" className="hover:text-white transition">Conditions Générales</Link></li>
+            <li><Link to="/privacy" className="hover:text-white transition">Politique de Confidentialité</Link></li>
+            <li><Link to="/refund" className="hover:text-white transition">Abonnements & Remboursements</Link></li>
+            <li><Link to="/cookies" className="hover:text-white transition">Gestion des Cookies</Link></li>
+            <li><Link to="/acceptable-use" className="hover:text-white transition">Usage Acceptable</Link></li>
+            <li><span className="text-amber-400/80 text-[10px]">Avis juridique requis avant prod</span></li>
+          </ul>
+        </div>
+
+        {/* Col 5: Hub Algérie */}
+        <div className="col-span-2 md:col-span-1 space-y-4">
+          <div className="text-white font-bold uppercase tracking-widest text-[11px] border-b border-white/10 pb-2">
+            [05] INFRASTRUCTURE
+          </div>
+          <div className="p-3 bg-[#0B0B0F] border border-white/10 space-y-2 text-[10px]">
+            <div className="flex items-center justify-between text-white">
+              <span>SERVEURS CLOUD</span>
+              <span className="text-emerald-400">EN LIGNE</span>
+            </div>
+            <div className="text-[#8E8E93]">
+              Données hébergées en conformité. Passerelle Chargily Pay intégrée (CIB / Edahabia).
+            </div>
+            <div className="text-[#0055FF] font-bold">
+              58 WILAYAS COUVERTES
+            </div>
           </div>
         </div>
 
       </div>
+
+      {/* Bottom Legal Notice & Trademark */}
+      <div className="border-t border-white/10 py-6 px-4 sm:px-8 bg-[#030305] text-[10px] font-mono text-[#6E6E73]">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            © {new Date().getFullYear()} AKIRA TECHNOLOGIES S.A.R.L. TOUS DROITS RÉSERVÉS.
+          </div>
+          <div className="text-center md:text-right text-[9px] text-[#8E8E93]">
+            Plateforme commerciale SaaS pour le commerce électronique et la logistique en Algérie.
+          </div>
+        </div>
+      </div>
+
     </footer>
   );
 }

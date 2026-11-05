@@ -7,7 +7,8 @@ import {
   X, 
   ArrowRight, 
   CreditCard, 
-  Building2
+  Building2,
+  ShieldCheck
 } from 'lucide-react';
 
 export default function PricingPage() {
@@ -46,34 +47,34 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="bg-[#050507] text-[#F5F5F7] min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 font-mono">
+    <div className="bg-[#050507] text-[#F5F5F7] min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 font-sans">
       
       {/* Header */}
-      <div className="max-w-3xl space-y-4">
-        <span className="text-[11px] uppercase tracking-widest text-[#0044FF] font-bold">
-          01 / TARIFICATION TRANSPARENTE EN DINARS ALGÉRIENS
-        </span>
-        <h1 className="text-4xl sm:text-6xl font-black font-display text-white uppercase tracking-tight">
-          Abonnements & Forfaits AKIRA V4
+      <div className="max-w-3xl space-y-4 font-mono">
+        <div className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-[#0055FF] font-bold">
+          <span>// TARIFICATION 100% DINARS ALGÉRIENS (DZD)</span>
+        </div>
+        <h1 className="text-4xl sm:text-7xl font-black uppercase tracking-tight text-white leading-none">
+          ABONNEMENTS AKIRA V4<span className="text-[#0055FF]">.</span>
         </h1>
         <p className="text-sm font-sans text-[#A1A1A6] max-w-xl leading-relaxed">
-          Paiement sécurisé par carte Edahabia (BaridiMob) et CIB via Chargily Pay. 14 jours d'essai sans engagement.
+          Paiement sécurisé par carte Edahabia (BaridiMob) et CIB via la passerelle officielle Chargily Pay. Facturation fiscale conforme.
         </p>
 
         {/* Annual Toggle */}
-        <div className="inline-flex items-center gap-3 p-1 rounded-full bg-black border border-white/15 text-xs mt-4">
+        <div className="inline-flex items-center gap-2 p-1 bg-black border border-white/20 text-xs mt-4">
           <button
             onClick={() => setIsAnnual(false)}
-            className={`px-5 py-2 rounded-full font-bold uppercase transition ${
-              !isAnnual ? 'bg-[#0044FF] text-white' : 'text-[#6E6E73] hover:text-white'
+            className={`px-5 py-2 font-mono text-xs uppercase tracking-wider font-bold transition ${
+              !isAnnual ? 'bg-[#0055FF] text-white' : 'text-white/50 hover:text-white'
             }`}
           >
             Facturation Mensuelle
           </button>
           <button
             onClick={() => setIsAnnual(true)}
-            className={`px-5 py-2 rounded-full font-bold uppercase transition ${
-              isAnnual ? 'bg-[#0044FF] text-white' : 'text-[#6E6E73] hover:text-white'
+            className={`px-5 py-2 font-mono text-xs uppercase tracking-wider font-bold transition ${
+              isAnnual ? 'bg-[#0055FF] text-white' : 'text-white/50 hover:text-white'
             }`}
           >
             Facturation Annuelle (-20%)
@@ -82,7 +83,7 @@ export default function PricingPage() {
       </div>
 
       {/* Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 font-mono">
         {SUBSCRIPTION_PLANS.map((plan) => {
           const isCurrent = user?.planId === plan.id;
           const displayPrice = isAnnual ? Math.round(plan.priceAnnual / 12) : plan.priceMonthly;
@@ -90,44 +91,50 @@ export default function PricingPage() {
           return (
             <div
               key={plan.id}
-              className={`p-8 rounded-3xl flex flex-col justify-between transition-all ${
+              className={`p-6 border flex flex-col justify-between transition-all ${
                 plan.popular
-                  ? 'bg-[#0A0A10] border-2 border-[#0044FF] shadow-[0_0_35px_-5px_rgba(0,68,255,0.4)]'
-                  : 'bg-[#08080C] border border-white/10'
+                  ? 'bg-[#0A0A10] border-[#0055FF] shadow-[0_0_30px_rgba(0,85,255,0.25)] relative'
+                  : 'bg-[#08080C] border-white/15 hover:border-white/40'
               }`}
             >
+              {plan.popular && (
+                <div className="absolute -top-3 left-6 px-2 py-0.5 bg-[#0055FF] text-white text-[9px] uppercase font-bold tracking-widest">
+                  POPULAIRE
+                </div>
+              )}
+
               <div className="space-y-5">
                 <div>
-                  <h3 className="text-2xl font-black font-display text-white uppercase">{plan.name}</h3>
+                  <h3 className="text-2xl font-black uppercase text-white tracking-wider">{plan.name}</h3>
                   <p className="text-xs text-[#A1A1A6] font-sans mt-1 min-h-[32px] leading-relaxed">{plan.tagline}</p>
                 </div>
 
-                <div>
-                  <div className="text-3xl sm:text-4xl font-black font-display text-white">
+                <div className="border-t border-b border-white/10 py-3">
+                  <div className="text-3xl sm:text-4xl font-black text-white tabular-nums">
                     {plan.id === 'enterprise' ? 'Sur Devis' : displayPrice.toLocaleString()}
-                    {plan.id !== 'enterprise' && <span className="text-xs text-[#6E6E73]"> DZD/m</span>}
+                    {plan.id !== 'enterprise' && <span className="text-xs font-normal text-white/50"> DZD/m</span>}
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-black border border-white/10 space-y-1.5 text-xs">
+                <div className="p-3 bg-black border border-white/10 space-y-1.5 text-xs">
                   <div className="flex justify-between">
-                    <span className="text-[#6E6E73]">Commandes :</span>
+                    <span className="text-white/50">Commandes :</span>
                     <strong className="text-white">{plan.orderLimit} / m</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6E6E73]">WhatsApp :</span>
-                    <strong className="text-[#0044FF]">{plan.whatsappLimit} / m</strong>
+                    <span className="text-white/50">WhatsApp :</span>
+                    <strong className="text-[#0055FF]">{plan.whatsappLimit} / m</strong>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6E6E73]">Dépassement :</span>
-                    <span className="text-[#00D2FF]">+{plan.overage?.orderPerUnit} DZD</span>
+                    <span className="text-white/50">Dépassement :</span>
+                    <span className="text-emerald-400">+{plan.overage?.orderPerUnit} DZD</span>
                   </div>
                 </div>
 
                 <ul className="space-y-2 text-xs font-sans text-[#A1A1A6] pt-2">
                   {plan.features.map((feat, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0044FF] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0055FF] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -136,19 +143,19 @@ export default function PricingPage() {
 
               <div className="pt-6">
                 {isCurrent ? (
-                  <div className="w-full py-3 rounded-xl bg-white/10 text-center text-xs font-bold uppercase tracking-wider text-white">
-                    Forfait Actuel ({user.billingCycle})
+                  <div className="w-full py-3 bg-white/10 text-center text-xs font-bold uppercase tracking-wider text-white border border-white/20">
+                    FORFAIT ACTUEL ({user.billingCycle})
                   </div>
                 ) : (
                   <button
                     onClick={() => handleSelectPlan(plan)}
-                    className={`w-full py-3.5 rounded-xl text-center text-xs font-display font-black uppercase tracking-wider transition ${
+                    className={`w-full py-3 text-center text-xs uppercase font-bold tracking-widest transition ${
                       plan.popular
-                        ? 'bg-[#0044FF] text-white hover:bg-[#0038D1]'
-                        : 'bg-white/10 text-white hover:bg-white/20'
+                        ? 'bg-[#0055FF] text-white hover:bg-[#0044DD]'
+                        : 'bg-white/10 text-white hover:bg-white hover:text-black'
                     }`}
                   >
-                    {plan.id === 'enterprise' ? 'Contacter l’Équipe' : `Passer au ${plan.name}`}
+                    {plan.id === 'enterprise' ? 'CONTACTER' : `CHOISIR ${plan.name}`}
                   </button>
                 )}
               </div>
@@ -159,70 +166,88 @@ export default function PricingPage() {
 
       {/* Simulated Chargily Pay Checkout Modal */}
       {chargilyModalOpen && selectedPlanForUpgrade && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div className="bg-[#09090D] border-2 border-[#0044FF]/40 rounded-3xl max-w-md w-full p-8 space-y-6 shadow-2xl relative font-mono text-xs">
-            <button 
-              onClick={() => setChargilyModalOpen(false)} 
-              className="absolute top-5 right-5 text-[#6E6E73] hover:text-white"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0044FF]/20 border border-[#0044FF]/40 flex items-center justify-center text-[#00D2FF]">
-                <CreditCard className="w-5 h-5" />
+        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
+          <div className="bg-[#09090D] border-2 border-[#0055FF] max-w-md w-full p-6 space-y-6 font-mono text-xs">
+            <div className="flex justify-between items-center border-b border-white/10 pb-3">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <span className="text-white font-bold uppercase">PASSERELLE CHARGILY PAY // ALGERIE</span>
               </div>
-              <div>
-                <h3 className="text-base font-bold font-display text-white">Chargily Pay V2</h3>
-                <p className="text-[10px] text-[#6E6E73]">Passerelle Officielle Algérie (Edahabia / CIB)</p>
-              </div>
+              <button onClick={() => setChargilyModalOpen(false)} className="text-white/50 hover:text-white">
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
             {paymentSuccess ? (
               <div className="py-8 text-center space-y-3">
-                <CheckCircle2 className="w-14 h-14 text-emerald-400 mx-auto animate-bounce" />
-                <h4 className="text-lg font-bold font-display text-white">Paiement Validé avec Succès !</h4>
-                <p className="text-xs text-[#A1A1A6]">
-                  Transaction certifiée. Vos nouveaux quotas sont immédiatement appliqués.
-                </p>
+                <ShieldCheck className="w-12 h-12 text-emerald-400 mx-auto" />
+                <div className="text-lg font-bold text-white uppercase">PAIEMENT CONFIRMÉ</div>
+                <div className="text-white/60">
+                  Votre abonnement au forfait {selectedPlanForUpgrade.name} a été activé avec succès.
+                </div>
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-black border border-white/10 space-y-2">
-                  <div className="flex justify-between">
-                    <span className="text-[#6E6E73]">Forfait Sélectionné :</span>
-                    <strong className="text-white">{selectedPlanForUpgrade.name} ({isAnnual ? 'Annuel' : 'Mensuel'})</strong>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-[#6E6E73]">Total à Régler :</span>
-                    <strong className="text-emerald-400 font-bold">
-                      {(isAnnual ? selectedPlanForUpgrade.priceAnnual : selectedPlanForUpgrade.priceMonthly).toLocaleString()} DZD
-                    </strong>
+                <div className="p-3 bg-black border border-white/10 space-y-1">
+                  <div className="text-white/50 text-[10px] uppercase">RÉSUMÉ DE LA SOUSCRIPTION</div>
+                  <div className="text-base font-bold text-white uppercase">{selectedPlanForUpgrade.name} — {isAnnual ? 'Annuel' : 'Mensuel'}</div>
+                  <div className="text-[#0055FF] font-bold text-lg">
+                    {(isAnnual ? selectedPlanForUpgrade.priceAnnual : selectedPlanForUpgrade.priceMonthly).toLocaleString()} DZD
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <span className="block text-[11px] text-[#A1A1A6]">Choisir la carte de débit :</span>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3 rounded-xl bg-black border border-[#0044FF] text-center cursor-pointer">
-                      <strong className="block text-amber-300">Carte Edahabia</strong>
-                      <span className="text-[9px] text-[#6E6E73]">Algérie Poste</span>
-                    </div>
-                    <div className="p-3 rounded-xl bg-black border border-white/10 text-center cursor-pointer hover:border-white/30">
-                      <strong className="block text-blue-300">Carte CIB</strong>
-                      <span className="text-[9px] text-[#6E6E73]">Banques Algérie</span>
-                    </div>
+                  <div className="text-[10px] text-white/50 uppercase">SÉLECTIONNEZ VOTRE MODE DE PAIEMENT</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button className="p-3 bg-white/5 border-2 border-[#0055FF] text-left hover:bg-white/10 transition">
+                      <div className="font-bold text-white">CARTE EDAHABIA</div>
+                      <div className="text-[9px] text-white/50">Algérie Poste / BaridiMob</div>
+                    </button>
+                    <button className="p-3 bg-white/5 border border-white/20 text-left hover:bg-white/10 transition">
+                      <div className="font-bold text-white">CARTE CIB</div>
+                      <div className="text-[9px] text-white/50">Toutes banques algériennes</div>
+                    </button>
                   </div>
                 </div>
 
-                <button
-                  onClick={handleConfirmChargilyPayment}
-                  className="w-full py-4 rounded-xl bg-[#0044FF] hover:bg-[#0038D1] text-white font-display font-black text-xs uppercase tracking-wider shadow-lg transition"
-                >
-                  Confirmer le Règlement en Dinars (DZD)
-                </button>
+                <div className="pt-2">
+                  <button
+                    onClick={handleConfirmChargilyPayment}
+                    className="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-black font-bold uppercase tracking-widest transition"
+                  >
+                    CONFIRMER ET PAYER EN DZD →
+                  </button>
+                </div>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Enterprise Contact Modal */}
+      {enterpriseModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
+          <div className="bg-[#09090D] border border-white/20 max-w-md w-full p-6 space-y-4 font-mono text-xs">
+            <div className="flex justify-between items-center border-b border-white/10 pb-3">
+              <span className="font-bold text-white uppercase">OFFRE ENTERPRISE // VOLUMES ÉLEVÉS</span>
+              <button onClick={() => setEnterpriseModalOpen(false)}>
+                <X className="w-4 h-4 text-white/50" />
+              </button>
+            </div>
+            <p className="text-white/70 font-sans leading-relaxed">
+              Pour les marchands expédiant plus de 5,000 colis par mois ou nécessitant un accord SLA dédié et une intégration API sur mesure.
+            </p>
+            <div className="space-y-2">
+              <input type="text" placeholder="Nom de l'entreprise" className="w-full p-2.5 bg-black border border-white/20 text-white outline-none" />
+              <input type="tel" placeholder="Numéro de contact (Algérie)" className="w-full p-2.5 bg-black border border-white/20 text-white outline-none" />
+              <input type="email" placeholder="Email professionnel" className="w-full p-2.5 bg-black border border-white/20 text-white outline-none" />
+            </div>
+            <button
+              onClick={() => setEnterpriseModalOpen(false)}
+              className="w-full py-3 bg-[#0055FF] text-white font-bold uppercase tracking-widest"
+            >
+              ENVOYER LA DEMANDE
+            </button>
           </div>
         </div>
       )}

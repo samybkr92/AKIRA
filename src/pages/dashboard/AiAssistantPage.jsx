@@ -6,8 +6,7 @@ import {
   ShieldCheck, 
   CheckCircle2, 
   Zap, 
-  Cpu, 
-  Download 
+  Cpu 
 } from 'lucide-react';
 
 export default function AiAssistantPage() {
@@ -40,38 +39,47 @@ export default function AiAssistantPage() {
   };
 
   return (
-    <div className="space-y-6 font-mono">
+    <div className="space-y-6 font-mono text-xs">
       
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-[#0044FF] text-white text-[10px] uppercase font-bold">
-              FEATURE FIVE • ASSISTANT IA
+            <span className="px-2 py-0.5 bg-[#0055FF] text-white text-[9px] uppercase font-bold tracking-wider">
+              FEATURE FIVE // ASSISTANT IA MARCHAND
             </span>
-            <span className="text-xs text-[#6E6E73]">/dashboard/ai</span>
+            <span className="text-white/40 text-[10px]">/dashboard/ai</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black font-display text-white uppercase tracking-tight mt-1">
-            AKIRA AI Business Analyst
+          <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-white mt-1">
+            AKIRA AI BUSINESS ANALYST
           </h1>
           <p className="text-xs text-[#A1A1A6] font-sans mt-0.5">
-            Analyste autonome connecté aux commandes, retours, inventaires et comptes Yalidine/ZR Express.
+            Analyste autonome multi-tenant connecté aux commandes, retours, inventaires et comptes Yalidine/ZR Express.
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <div className="px-3 py-1.5 rounded-full bg-[#0A0A0E] border border-white/10 text-[#A1A1A6]">
-            <span>Consommation : </span>
-            <strong className="text-[#00D2FF]">{usage.aiRequestsUsed} / {currentPlan.aiRequestsLimit}</strong>
+          <div className="px-3 py-1.5 bg-black border border-white/15 text-white/70">
+            <span>Requêtes IA : </span>
+            <strong className="text-[#0055FF] tabular-nums">{usage.aiRequestsUsed} / {currentPlan.aiRequestsLimit}</strong>
           </div>
         </div>
       </div>
 
       {/* Main Terminal Container */}
-      <div className="bg-[#09090D] border border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col h-[620px] shadow-2xl">
+      <div className="bg-[#08080C] border border-white/15 p-5 flex flex-col h-[600px]">
         
+        {/* Terminal Title Bar */}
+        <div className="flex justify-between items-center border-b border-white/10 pb-3 mb-4 text-[10px] text-white/40">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 bg-emerald-400" />
+            <span className="text-white font-bold uppercase">AKIRA-CORE-ANALYST // SESSION ISOLÉE</span>
+          </div>
+          <div>CONFIDENTIALITÉ MARCHAND CONFORME</div>
+        </div>
+
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto space-y-6 pr-2">
+        <div className="flex-1 overflow-y-auto space-y-4 pr-2">
           {aiChat.map((msg) => {
             const isUser = msg.sender === 'user';
             return (
@@ -80,15 +88,15 @@ export default function AiAssistantPage() {
                 className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
               >
                 {!isUser && (
-                  <div className="w-8 h-8 rounded-xl bg-[#0044FF] flex items-center justify-center text-white shrink-0 font-bold">
+                  <div className="w-7 h-7 bg-[#0055FF] flex items-center justify-center text-white shrink-0 font-bold text-xs">
                     A
                   </div>
                 )}
 
-                <div className={`max-w-2xl rounded-2xl p-5 text-xs space-y-3 ${
+                <div className={`max-w-2xl p-4 text-xs space-y-3 ${
                   isUser 
-                    ? 'bg-[#0044FF] text-white font-sans' 
-                    : 'bg-black border border-white/10 text-[#F5F5F7]'
+                    ? 'bg-[#0055FF] text-white font-sans' 
+                    : 'bg-black border border-white/15 text-[#F5F5F7]'
                 }`}>
                   <p className="leading-relaxed whitespace-pre-line font-sans text-xs">
                     {msg.text}
@@ -97,11 +105,11 @@ export default function AiAssistantPage() {
                   {/* Fact Classification (Section 30 Requirement) */}
                   {msg.verifiedFacts && msg.verifiedFacts.length > 0 && (
                     <div className="pt-2 border-t border-white/10 space-y-1">
-                      <span className="text-[10px] uppercase text-[#00D2FF] font-bold block">
+                      <span className="text-[10px] uppercase text-[#0055FF] font-bold block">
                         [FAITS VÉRIFIÉS EN BASE MARCHAND] :
                       </span>
                       {msg.verifiedFacts.map((fact, idx) => (
-                        <div key={idx} className="p-2 rounded-lg bg-[#0E0E14] border border-white/5 text-[#A1A1A6] text-[11px]">
+                        <div key={idx} className="p-2 bg-[#0E0E14] border border-white/5 text-[#A1A1A6] text-[11px]">
                           • {fact}
                         </div>
                       ))}
@@ -115,20 +123,20 @@ export default function AiAssistantPage() {
                         [RECOMMANDATIONS OPÉRATIONNELLES] :
                       </span>
                       {msg.recommendations.map((rec, idx) => (
-                        <div key={idx} className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[11px]">
+                        <div key={idx} className="p-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[11px]">
                           💡 {rec}
                         </div>
                       ))}
                     </div>
                   )}
 
-                  <div className="text-[9px] text-[#6E6E73] text-right">
+                  <div className="text-[9px] text-white/40 text-right">
                     {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </div>
                 </div>
 
                 {isUser && (
-                  <div className="w-8 h-8 rounded-xl bg-white/10 text-white flex items-center justify-center shrink-0 font-bold text-xs">
+                  <div className="w-7 h-7 bg-white/10 text-white flex items-center justify-center shrink-0 font-bold text-xs border border-white/20">
                     M
                   </div>
                 )}
@@ -137,8 +145,8 @@ export default function AiAssistantPage() {
           })}
 
           {loading && (
-            <div className="flex gap-2 items-center text-xs text-[#00D2FF] animate-pulse">
-              <span className="w-2 h-2 rounded-full bg-[#0044FF]" />
+            <div className="flex gap-2 items-center text-xs text-[#0055FF]">
+              <span className="w-1.5 h-1.5 bg-[#0055FF] animate-ping" />
               <span>Interrogation de la base de données de la boutique en cours...</span>
             </div>
           )}
@@ -147,13 +155,13 @@ export default function AiAssistantPage() {
         </div>
 
         {/* Suggested Queries */}
-        <div className="pt-4 border-t border-white/10">
+        <div className="pt-3 border-t border-white/10">
           <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
             {suggestedQuestions.map((q, i) => (
               <button
                 key={i}
                 onClick={() => handleSend(q)}
-                className="px-3 py-1.5 rounded-full bg-black hover:bg-white/10 border border-white/10 text-[#A1A1A6] hover:text-white text-[11px] whitespace-nowrap transition"
+                className="px-2.5 py-1 bg-black hover:bg-white hover:text-black border border-white/15 text-white/70 text-[10px] whitespace-nowrap transition"
               >
                 {q}
               </button>
@@ -164,21 +172,22 @@ export default function AiAssistantPage() {
         {/* Input */}
         <form
           onSubmit={(e) => { e.preventDefault(); handleSend(); }}
-          className="pt-3 flex items-center gap-2"
+          className="pt-2 flex items-center gap-2"
         >
           <input
             type="text"
             value={inputPrompt}
             onChange={(e) => setInputPrompt(e.target.value)}
             placeholder="Posez une question sur vos commandes, wilayas, retours ou stocks..."
-            className="flex-1 px-4 py-3 rounded-full bg-black border border-white/15 text-white text-xs focus:outline-none focus:border-[#0044FF] transition"
+            className="flex-1 px-3 py-2.5 bg-black border border-white/15 text-white text-xs outline-none focus:border-[#0055FF] transition"
           />
           <button
             type="submit"
             disabled={!inputPrompt.trim() || loading}
-            className="p-3 rounded-full bg-[#0044FF] hover:bg-[#0038D1] text-white disabled:opacity-40 transition"
+            className="px-5 py-2.5 bg-[#0055FF] hover:bg-[#0044DD] text-white font-bold uppercase tracking-wider disabled:opacity-40 transition flex items-center gap-1.5"
           >
-            <Send className="w-4 h-4" />
+            <span>ENVOYER</span>
+            <Send className="w-3.5 h-3.5" />
           </button>
         </form>
 

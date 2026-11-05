@@ -92,19 +92,19 @@ export default function WilayaIntelligencePage() {
   };
 
   return (
-    <div className="space-y-8 font-mono">
+    <div className="space-y-6 font-mono text-xs">
       
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-[#0044FF] text-white text-[10px] uppercase font-bold">
-              FEATURE TWO • 58 WILAYAS
+            <span className="px-2 py-0.5 bg-[#0055FF] text-white text-[9px] uppercase font-bold tracking-wider">
+              FEATURE TWO // 58 WILAYAS
             </span>
-            <span className="text-xs text-[#6E6E73]">/dashboard/analytics/locations</span>
+            <span className="text-white/40 text-[10px]">/dashboard/analytics/locations</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black font-display text-white uppercase tracking-tight mt-1">
-            Wilaya Intelligence Engine
+          <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-white mt-1">
+            WILAYA INTELLIGENCE ENGINE
           </h1>
           <p className="text-xs text-[#A1A1A6] font-sans mt-0.5">
             Analytique géographique exhaustive des 58 wilayas d'Algérie et comparatif transporteurs Yalidine vs ZR Express.
@@ -113,17 +113,17 @@ export default function WilayaIntelligencePage() {
 
         <button
           onClick={handleExportCSV}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-black hover:bg-[#121218] border border-white/20 text-xs text-white uppercase tracking-wider font-bold transition shrink-0"
+          className="flex items-center gap-2 px-4 py-2 bg-black hover:bg-white hover:text-black border border-white/20 text-white uppercase tracking-wider font-bold transition shrink-0"
         >
-          <Download className="w-3.5 h-3.5 text-[#0044FF]" />
-          <span>Exporter CSV (58 Wilayas)</span>
+          <Download className="w-3.5 h-3.5 text-[#0055FF]" />
+          <span>EXPORTER CSV (58 WILAYAS)</span>
         </button>
       </div>
 
       {/* Metric Switcher Toolbar */}
-      <div className="bg-[#09090D] border border-white/10 rounded-2xl p-2.5 flex flex-wrap items-center gap-1.5 text-xs">
-        <span className="text-[#6E6E73] px-2 uppercase text-[10px] font-bold">
-          Métrique :
+      <div className="bg-[#09090D] border border-white/10 p-2 flex flex-wrap items-center gap-1">
+        <span className="text-white/40 px-2 uppercase text-[10px] font-bold">
+          MÉTRIQUE :
         </span>
         {[
           { id: 'totalOrders', label: 'Commandes' },
@@ -137,9 +137,9 @@ export default function WilayaIntelligencePage() {
           <button
             key={m.id}
             onClick={() => setActiveMetric(m.id)}
-            className={`px-3 py-1.5 rounded-xl uppercase text-[11px] font-bold transition ${
+            className={`px-3 py-1 uppercase text-[10px] font-bold transition ${
               activeMetric === m.id
-                ? 'bg-[#0044FF] text-white shadow-[0_0_15px_-3px_rgba(0,68,255,0.6)]'
+                ? 'bg-[#0055FF] text-white'
                 : 'text-[#A1A1A6] hover:text-white hover:bg-white/5'
             }`}
           >
@@ -149,24 +149,24 @@ export default function WilayaIntelligencePage() {
       </div>
 
       {/* Map & Detail View */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Interactive Map */}
-        <div className="lg:col-span-7 bg-[#09090D] border border-white/10 rounded-3xl p-6 space-y-4">
+        <div className="lg:col-span-7 bg-[#09090D] border border-white/10 p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div>
               <h2 className="text-xs uppercase font-bold text-white tracking-wider">
-                Cartographie 58 Wilayas
+                CARTOGRAPHIE NATIONALE // 58 WILAYAS
               </h2>
-              <span className="text-[10px] text-[#6E6E73]">Cliquez sur un nœud pour charger les détails</span>
+              <span className="text-[10px] text-white/50">Cliquez sur un nœud pour charger les détails</span>
             </div>
-            <div className="flex items-center gap-2 text-[10px] text-[#6E6E73]">
-              <span className="w-2 h-2 rounded-full bg-[#0044FF]" />
+            <div className="flex items-center gap-2 text-[10px] text-white/50">
+              <span className="w-2 h-2 bg-[#0055FF]" />
               <span>Volume Élevé</span>
             </div>
           </div>
 
-          <div className="relative w-full h-[460px] bg-black rounded-2xl border border-white/5 flex items-center justify-center p-2">
+          <div className="relative w-full h-[460px] bg-black border border-white/5 flex items-center justify-center p-2">
             <svg viewBox="0 0 700 920" className="w-full h-full max-h-[440px]">
               {/* Country outline */}
               <path
@@ -184,9 +184,9 @@ export default function WilayaIntelligencePage() {
                 
                 let fillColor = "#161B26";
                 if (activeMetric === 'deliveryRate') {
-                  fillColor = data.successRate > 90 ? "#00D2FF" : data.successRate > 80 ? "#0044FF" : "#E11D48";
+                  fillColor = data.successRate > 90 ? "#00D2FF" : data.successRate > 80 ? "#0055FF" : "#E11D48";
                 } else {
-                  fillColor = data.totalOrders > 200 ? "#00D2FF" : data.totalOrders > 100 ? "#0044FF" : "#1B1E2B";
+                  fillColor = data.totalOrders > 200 ? "#00D2FF" : data.totalOrders > 100 ? "#0055FF" : "#1B1E2B";
                 }
 
                 return (
@@ -209,7 +209,7 @@ export default function WilayaIntelligencePage() {
                     <circle
                       r={size}
                       fill={fillColor}
-                      stroke={isSelected ? "#ffffff" : "#0044FF"}
+                      stroke={isSelected ? "#ffffff" : "#0055FF"}
                       strokeWidth={isSelected ? "2.5" : "1"}
                       className="transition-all duration-200 group-hover:scale-125"
                     />
@@ -232,66 +232,66 @@ export default function WilayaIntelligencePage() {
         </div>
 
         {/* Selected Wilaya Detail */}
-        <div className="lg:col-span-5 space-y-6">
-          <div className="bg-[#09090D] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="lg:col-span-5 space-y-4">
+          <div className="bg-[#09090D] border border-white/10 p-5 space-y-5">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
                 <div className="flex items-baseline gap-2">
-                  <h3 className="text-2xl font-black font-display text-white">{selectedWilaya.name}</h3>
-                  <span className="text-base text-[#00D2FF] font-serif">{selectedWilaya.ar}</span>
+                  <h3 className="text-2xl font-black uppercase text-white">{selectedWilaya.name}</h3>
+                  <span className="text-base text-[#0055FF]">{selectedWilaya.ar}</span>
                 </div>
-                <span className="text-xs text-[#6E6E73]">Wilaya {selectedWilaya.code} • Zone {selectedWilaya.zone}</span>
+                <span className="text-xs text-white/50">Wilaya {selectedWilaya.code} • Zone {selectedWilaya.zone}</span>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#0044FF] text-white font-bold text-xs">
+              <span className="px-2 py-1 bg-[#0055FF] text-white font-bold text-xs">
                 {selectedWilaya.successRate}% Livré
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-2xl bg-black border border-white/5 space-y-1">
-                <span className="text-[#6E6E73] text-[10px] uppercase">Commandes</span>
-                <div className="text-xl font-bold text-white">{selectedWilaya.totalOrders}</div>
+              <div className="p-3 bg-black border border-white/10 space-y-1">
+                <span className="text-white/40 text-[10px] uppercase">Commandes</span>
+                <div className="text-xl font-bold text-white tabular-nums">{selectedWilaya.totalOrders}</div>
                 <span className="text-[10px] text-emerald-400">{selectedWilaya.delivered} livrés / {selectedWilaya.returned} retours</span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-black border border-white/5 space-y-1">
-                <span className="text-[#6E6E73] text-[10px] uppercase">Revenu Net Encaissé</span>
-                <div className="text-xl font-bold text-emerald-400">{selectedWilaya.netRevenue.toLocaleString()} DZD</div>
-                <span className="text-[10px] text-[#6E6E73]">Hors retours</span>
+              <div className="p-3 bg-black border border-white/10 space-y-1">
+                <span className="text-white/40 text-[10px] uppercase">Revenu Net Encaissé</span>
+                <div className="text-xl font-bold text-emerald-400 tabular-nums">{selectedWilaya.netRevenue.toLocaleString()} DZD</div>
+                <span className="text-[10px] text-white/40">Hors retours</span>
               </div>
             </div>
 
             {/* Courier Breakdown */}
-            <div className="p-4 rounded-2xl bg-black border border-white/5 space-y-2">
-              <span className="text-[10px] uppercase text-[#6E6E73] font-bold block">
+            <div className="p-3 bg-black border border-white/10 space-y-2">
+              <span className="text-[10px] uppercase text-white/50 font-bold block">
                 COMPARAISON TRANSPORTEURS SUR {selectedWilaya.name}
               </span>
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <div className="p-2.5 rounded-xl bg-[#09090D] border border-white/5">
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <div className="p-2 bg-[#09090D] border border-white/10">
                   <div className="flex justify-between items-center text-white font-bold">
                     <span>Yalidine</span>
-                    <span className="text-[#00D2FF]">{selectedWilaya.yalidineSuccessRate}%</span>
+                    <span className="text-[#0055FF]">{selectedWilaya.yalidineSuccessRate}%</span>
                   </div>
-                  <span className="text-[10px] text-[#6E6E73]">{selectedWilaya.yalidineOrders} colis</span>
+                  <span className="text-[10px] text-white/50">{selectedWilaya.yalidineOrders} colis</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-[#09090D] border border-white/5">
+                <div className="p-2 bg-[#09090D] border border-white/10">
                   <div className="flex justify-between items-center text-white font-bold">
                     <span>ZR Express</span>
                     <span className="text-emerald-400">{selectedWilaya.zrSuccessRate}%</span>
                   </div>
-                  <span className="text-[10px] text-[#6E6E73]">{selectedWilaya.zrOrders} colis</span>
+                  <span className="text-[10px] text-white/50">{selectedWilaya.zrOrders} colis</span>
                 </div>
               </div>
             </div>
 
             {/* Commune Analysis */}
             <div className="space-y-2">
-              <span className="text-[10px] uppercase text-[#6E6E73] font-bold block">
+              <span className="text-[10px] uppercase text-white/50 font-bold block">
                 Détail par Commune
               </span>
-              <div className="space-y-1.5 max-h-40 overflow-y-auto">
+              <div className="space-y-1 max-h-40 overflow-y-auto">
                 {communesForSelected.map((c, i) => (
-                  <div key={i} className="flex justify-between items-center p-2 rounded-xl bg-black border border-white/5 text-xs">
+                  <div key={i} className="flex justify-between items-center p-2 bg-black border border-white/5 text-xs">
                     <span className="text-white font-sans">{c.name}</span>
                     <span className="font-bold text-emerald-400">{c.deliveryRate}%</span>
                   </div>
@@ -305,27 +305,27 @@ export default function WilayaIntelligencePage() {
       </div>
 
       {/* Ranked Table */}
-      <div className="bg-[#09090D] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+      <div className="bg-[#09090D] border border-white/10 p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <h3 className="text-base font-bold font-display text-white uppercase">
-            Classement Exhaustif des 58 Wilayas
+          <h3 className="text-base font-bold uppercase text-white">
+            CLASSEMENT EXHAUSTIF DES 58 WILAYAS
           </h3>
 
           <div className="flex items-center gap-3">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#6E6E73] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filtrer wilaya..."
-                className="pl-8 pr-3 py-1.5 rounded-xl bg-black border border-white/10 text-white text-xs focus:outline-none focus:border-[#0044FF]"
+                className="pl-8 pr-3 py-1.5 bg-black border border-white/15 text-white text-xs outline-none focus:border-[#0055FF]"
               />
             </div>
             <select
               value={zoneFilter}
               onChange={(e) => setZoneFilter(e.target.value)}
-              className="px-3 py-1.5 rounded-xl bg-black border border-white/10 text-white text-xs focus:outline-none focus:border-[#0044FF]"
+              className="px-3 py-1.5 bg-black border border-white/15 text-white text-xs outline-none focus:border-[#0055FF]"
             >
               <option value="all">Toutes les Zones</option>
               <option value="Capital">Grand Alger</option>
@@ -341,15 +341,15 @@ export default function WilayaIntelligencePage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-mono">
             <thead>
-              <tr className="border-b border-white/10 text-[#6E6E73] uppercase text-[10px] bg-black">
-                <th className="py-3 px-4">Rang</th>
-                <th className="py-3 px-4">Code</th>
-                <th className="py-3 px-4">Wilaya</th>
-                <th className="py-3 px-4">Zone</th>
-                <th className="py-3 px-4">Commandes</th>
-                <th className="py-3 px-4">Taux Succès</th>
-                <th className="py-3 px-4">Frais Stop-Desk</th>
-                <th className="py-3 px-4 text-right">Revenu Net</th>
+              <tr className="border-b border-white/10 text-white/40 uppercase text-[10px] bg-black">
+                <th className="py-2.5 px-3">Rang</th>
+                <th className="py-2.5 px-3">Code</th>
+                <th className="py-2.5 px-3">Wilaya</th>
+                <th className="py-2.5 px-3">Zone</th>
+                <th className="py-2.5 px-3">Commandes</th>
+                <th className="py-2.5 px-3">Taux Succès</th>
+                <th className="py-2.5 px-3">Frais Stop-Desk</th>
+                <th className="py-2.5 px-3 text-right">Revenu Net</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
@@ -358,17 +358,17 @@ export default function WilayaIntelligencePage() {
                   key={w.code}
                   onClick={() => setSelectedWilayaCode(w.code)}
                   className={`cursor-pointer transition ${
-                    selectedWilayaCode === w.code ? 'bg-[#0044FF]/20 text-white' : 'hover:bg-white/[0.02]'
+                    selectedWilayaCode === w.code ? 'bg-[#0055FF]/20 text-white' : 'hover:bg-white/[0.02]'
                   }`}
                 >
-                  <td className="py-3 px-4 text-[#6E6E73]">#{idx + 1}</td>
-                  <td className="py-3 px-4 text-[#00D2FF] font-bold">{w.code}</td>
-                  <td className="py-3 px-4 text-white font-sans font-medium">{w.name} ({w.ar})</td>
-                  <td className="py-3 px-4 text-[#A1A1A6]">{w.zone}</td>
-                  <td className="py-3 px-4 text-white font-bold">{w.totalOrders}</td>
-                  <td className="py-3 px-4 font-bold text-emerald-400">{w.successRate}%</td>
-                  <td className="py-3 px-4 text-[#A1A1A6]">{w.stopDeskCost} DZD</td>
-                  <td className="py-3 px-4 text-right font-bold text-white">{w.netRevenue.toLocaleString()} DZD</td>
+                  <td className="py-2 px-3 text-white/40">#{idx + 1}</td>
+                  <td className="py-2 px-3 text-[#0055FF] font-bold">{w.code}</td>
+                  <td className="py-2 px-3 text-white font-sans font-medium">{w.name} ({w.ar})</td>
+                  <td className="py-2 px-3 text-white/70">{w.zone}</td>
+                  <td className="py-2 px-3 text-white font-bold tabular-nums">{w.totalOrders}</td>
+                  <td className="py-2 px-3 font-bold text-emerald-400 tabular-nums">{w.successRate}%</td>
+                  <td className="py-2 px-3 text-white/70 tabular-nums">{w.stopDeskCost} DZD</td>
+                  <td className="py-2 px-3 text-right font-bold text-white tabular-nums">{w.netRevenue.toLocaleString()} DZD</td>
                 </tr>
               ))}
             </tbody>
