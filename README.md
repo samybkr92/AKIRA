@@ -77,3 +77,4 @@ npm run build
 ## License
 
 Proprietary © 2026 AKIRA Technologies S.A.R.L. All rights reserved.
+
