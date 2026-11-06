@@ -16,11 +16,7 @@ import {
 } from 'lucide-react';
 
 export default function AntiRetourPage() {
-  const { orders } = useAkira();
-  const [blacklist, setBlacklist] = useState([
-    { phone: "0779998811", reason: "Refus répétitif après 4 présentations à domicile", addedAt: "2026-10-14" },
-    { phone: "0551002233", reason: "Numéro injoignable systématique / faux nom", addedAt: "2026-10-22" },
-  ]);
+  const { orders, blacklist, addBlacklistPhone, removeBlacklistPhone } = useAkira();
 
   const [newBlacklistPhone, setNewBlacklistPhone] = useState('');
   const [newBlacklistReason, setNewBlacklistReason] = useState('');
@@ -28,16 +24,13 @@ export default function AntiRetourPage() {
   const handleAddBlacklist = (e) => {
     e.preventDefault();
     if (!newBlacklistPhone) return;
-    setBlacklist(prev => [
-      { phone: newBlacklistPhone, reason: newBlacklistReason || 'Signalement marchand', addedAt: new Date().toISOString().slice(0, 10) },
-      ...prev
-    ]);
+    addBlacklistPhone(newBlacklistPhone, newBlacklistReason || 'Signalement marchand');
     setNewBlacklistPhone('');
     setNewBlacklistReason('');
   };
 
-  const handleRemoveBlacklist = (phoneToRemove) => {
-    setBlacklist(prev => prev.filter(b => b.phone !== phoneToRemove));
+  const handleRemoveBlacklist = (entry) => {
+    removeBlacklistPhone(entry.id);
   };
 
   return (
@@ -215,9 +208,9 @@ export default function AntiRetourPage() {
                   <span className="text-[11px] text-[#ded2be]/80 block mt-0.5">{b.reason}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-[#a69580] font-mono">{b.addedAt}</span>
+                  <span className="text-[10px] text-[#a69580] font-mono">{b.date || b.addedAt}</span>
                   <button 
-                    onClick={() => handleRemoveBlacklist(b.phone)}
+                    onClick={() => handleRemoveBlacklist(b)}
                     className="text-rose-400/70 hover:text-rose-400 p-1 cursor-pointer"
                     title="Supprimer de la liste noire"
                   >

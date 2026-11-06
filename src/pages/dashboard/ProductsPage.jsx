@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useAkira } from '../../context/AkiraContext';
-import { Package, Plus, Search, Tag, DollarSign, Boxes, ArrowRight, CheckCircle2, Sparkles, X } from 'lucide-react';
+import { Package, Plus, Search, Tag, DollarSign, Boxes, ArrowRight, CheckCircle2, Sparkles, X, Trash2 } from 'lucide-react';
 
 export default function ProductsPage() {
-  const { products, setProducts } = useAkira();
+  const { products, addProduct, deleteProduct } = useAkira();
   const [search, setSearch] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newProd, setNewProd] = useState({
@@ -25,21 +25,16 @@ export default function ProductsPage() {
   const handleAddProduct = (e) => {
     e.preventDefault();
     if (!newProd.name || !newProd.sku) return;
-    const item = {
-      id: `prod-${Date.now()}`,
+    addProduct({
       name: newProd.name,
       sku: newProd.sku.toUpperCase(),
       category: newProd.category,
       price: Number(newProd.price),
       costPrice: Number(newProd.costPrice),
       availableStock: Number(newProd.availableStock),
-      reservedStock: 0,
       minThreshold: Number(newProd.minThreshold),
       description: newProd.description || 'Produit ajouté manuellement au catalogue marchand.'
-    };
-    if (setProducts) {
-      setProducts(prev => [item, ...prev]);
-    }
+    });
     setIsModalOpen(false);
     setNewProd({
       name: '',
@@ -115,9 +110,22 @@ export default function ProductsPage() {
                     {prod.name}
                   </h3>
                 </div>
-                <span className="px-3 py-1 rounded-full text-xs bg-[#18130e] border border-[#e6b98d]/15 text-[#ded2be] font-medium">
-                  {prod.category}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="px-3 py-1 rounded-full text-xs bg-[#18130e] border border-[#e6b98d]/15 text-[#ded2be] font-medium">
+                    {prod.category}
+                  </span>
+                  <button
+                    onClick={() => {
+                      if (window.confirm(`Supprimer ${prod.name} du catalogue ?`)) {
+                        deleteProduct(prod.id);
+                      }
+                    }}
+                    title="Supprimer ce produit"
+                    className="p-1.5 rounded-lg text-[#a69580] hover:text-rose-400 hover:bg-rose-500/10 transition"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
 
               <p className="text-xs text-[#ded2be]/80 line-clamp-2 leading-relaxed">

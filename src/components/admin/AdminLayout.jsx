@@ -12,15 +12,17 @@ import {
   Bot, 
   Lock, 
   History, 
-  SlidersHorizontal,
-  ChevronRight,
-  LogOut,
-  Store,
-  Sparkles
+  SlidersHorizontal, 
+  ChevronRight, 
+  LogOut, 
+  Store, 
+  Sparkles,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 export default function AdminLayout() {
-  const { isAdmin, setIsAdmin } = useAkira();
+  const { isAdmin, setIsAdmin, theme, toggleTheme, language, setLanguage } = useAkira();
 
   const adminNav = [
     { label: "Vue d'Ensemble & BI", path: "/admin", icon: LayoutDashboard },
@@ -47,6 +49,43 @@ export default function AdminLayout() {
         </div>
 
         <div className="flex items-center gap-3">
+          {/* Language Switcher */}
+          <div className="hidden sm:flex items-center gap-1 bg-[#18130e] border border-[rgba(230,185,141,0.15)] rounded-full p-1 text-xs">
+            <button
+              onClick={() => setLanguage('fr')}
+              className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition ${
+                language === 'fr' ? 'bg-[#804d2a] text-[#fbf7f0]' : 'text-[#a69580] hover:text-[#fbf7f0]'
+              }`}
+            >
+              FR
+            </button>
+            <button
+              onClick={() => setLanguage('ar')}
+              className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition ${
+                language === 'ar' ? 'bg-[#804d2a] text-[#fbf7f0]' : 'text-[#a69580] hover:text-[#fbf7f0]'
+              }`}
+            >
+              عربي
+            </button>
+            <button
+              onClick={() => setLanguage('en')}
+              className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition ${
+                language === 'en' ? 'bg-[#804d2a] text-[#fbf7f0]' : 'text-[#a69580] hover:text-[#fbf7f0]'
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
+          {/* Theme Toggle */}
+          <button
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Mode Clair' : 'Mode Sombre'}
+            className="w-8 h-8 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] flex items-center justify-center text-[#c8864e] transition cursor-pointer"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
           <Link
             to="/dashboard"
             className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] text-xs font-medium transition cursor-pointer"

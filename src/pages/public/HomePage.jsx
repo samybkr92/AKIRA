@@ -16,8 +16,10 @@ import {
 import { ALGERIA_WILAYAS } from '../../data/algeriaWilayas';
 import HalftoneWaveBackground from '../../components/common/HalftoneWaveBackground';
 import { AkiraMark } from '../../components/common/AkiraLogo';
+import { useAkira } from '../../context/AkiraContext';
 
 export default function HomePage() {
+  const { theme, t } = useAkira();
   const [testPhone, setTestPhone] = useState('0550123489');
   const [testWilaya, setTestWilaya] = useState('16');
   const [testDeliveryType, setTestDeliveryType] = useState('Home');
@@ -72,8 +74,8 @@ export default function HomePage() {
     <div className="akira-home">
       {/* Hero Section with Interactive Halftone Wave Background */}
       <HalftoneWaveBackground
-        bgColor="#0a0806"
-        dotColor="245, 239, 230"
+        bgColor={theme === 'light' ? '#fcf9f2' : '#0a0806'}
+        dotColor={theme === 'light' ? '128, 77, 42' : '245, 239, 230'}
         accentColor="176, 111, 59"
         gap={16}
         speed={1.0}
@@ -84,32 +86,32 @@ export default function HomePage() {
           <div className="hero-copy">
             <div className="hero-pill-badge">
               <i />
-              <span>COMMERCE INTELLIGENCE FOR ALGERIA • 58 WILAYAS</span>
+              <span>{t('hero.badge', 'COMMERCE INTELLIGENCE FOR ALGERIA • 58 WILAYAS')}</span>
             </div>
 
             <h1 className="hero-dark-title">
-              Make every<br />
-              <span className="hero-brown">order count.</span>
+              {t('hero.title_part1', 'Make every')}<br />
+              <span className="hero-brown">{t('hero.title_part2', 'order count.')}</span>
             </h1>
 
             <p className="hero-lede">
-              The automated Cash-on-Delivery operating system for Algerian merchants. Eliminate failed parcels with real-time phone scoring, automated WhatsApp recovery, and multi-carrier routing in one calm platform.
+              {t('hero.subtitle', 'The automated Cash-on-Delivery operating system for Algerian merchants. Eliminate failed parcels with real-time phone scoring, automated WhatsApp recovery, and multi-carrier routing in one calm platform.')}
             </p>
 
             <div className="hero-actions">
               <Link to="/register" className="brown-button">
-                Build your workspace <ArrowUpRight size={17} />
+                {t('hero.cta_primary', 'Build your workspace')} <ArrowUpRight size={17} />
               </Link>
               <Link to="/store/dzair-tech" className="outline-glass-button">
-                See live store demo →
+                {t('hero.cta_secondary', 'See live store demo →')}
               </Link>
             </div>
 
             <div className="hero-dark-trust">
-              <span><Check size={14} /> 14-day free trial</span>
-              <span><Check size={14} /> No card required</span>
-              <span><Check size={14} /> 58 wilayas calibrated</span>
-              <span><Check size={14} /> Yalidine &amp; ZR Express direct API</span>
+              <span><Check size={14} /> {t('hero.trust_trial', '14-day free trial')}</span>
+              <span><Check size={14} /> {t('hero.trust_nocard', 'No card required')}</span>
+              <span><Check size={14} /> {t('hero.trust_wilayas', '58 wilayas calibrated')}</span>
+              <span><Check size={14} /> {t('hero.trust_couriers', 'Yalidine & ZR Express direct API')}</span>
             </div>
           </div>
 
@@ -470,8 +472,8 @@ export default function HomePage() {
       {/* Bottom CTA with Halftone Wave Topography */}
       <section style={{ margin: 0 }}>
         <HalftoneWaveBackground
-          bgColor="#0a0806"
-          dotColor="245, 239, 230"
+          bgColor={theme === 'light' ? '#fcf9f2' : '#0a0806'}
+          dotColor={theme === 'light' ? '128, 77, 42' : '245, 239, 230'}
           accentColor="176, 111, 59"
           minRadius={1}
           maxRadius={4.4}

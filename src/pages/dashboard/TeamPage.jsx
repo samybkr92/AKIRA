@@ -3,27 +3,19 @@ import { useAkira } from '../../context/AkiraContext';
 import { Users, UserPlus, Shield, CheckCircle2, Sparkles, X } from 'lucide-react';
 
 export default function TeamPage() {
-  const { user, currentPlan } = useAkira();
-  const [members, setMembers] = useState([
-    { id: "tm-1", name: user.name, email: user.email, role: "Propriétaire (Owner)", status: "Actif" },
-    { id: "tm-2", name: "Yacine Rahmani", email: "yacine@dzairtech.dz", role: "Gestionnaire Logistique", status: "Actif" }
-  ]);
+  const { user, currentPlan, teamMembers, inviteTeamMember } = useAkira();
   const [modalOpen, setModalOpen] = useState(false);
   const [newMember, setNewMember] = useState({ name: '', email: '', role: 'Opérateur Confirmation COD' });
 
   const handleAddMember = (e) => {
     e.preventDefault();
     if (!newMember.name || !newMember.email) return;
-    setMembers(prev => [
-      ...prev,
-      {
-        id: `tm-${Date.now()}`,
-        name: newMember.name,
-        email: newMember.email,
-        role: newMember.role,
-        status: "Actif"
-      }
-    ]);
+    inviteTeamMember({
+      name: newMember.name,
+      email: newMember.email,
+      role: newMember.role,
+      permissions: newMember.role.includes('Logistique') ? 'Expéditions & Stocks' : 'Commandes & WhatsApp'
+    });
     setModalOpen(false);
     setNewMember({ name: '', email: '', role: 'Opérateur Confirmation COD' });
   };
@@ -52,7 +44,7 @@ export default function TeamPage() {
         
         <div className="flex items-center gap-3">
           <span className="px-4 py-2 rounded-full bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-xs text-[#ded2be]">
-            <strong className="text-[#c8864e] font-mono">{members.length}</strong> / {currentPlan.teamMembersLimit} membres inclus
+            <strong className="text-[#c8864e] font-mono">{teamMembers.length}</strong> / {currentPlan.teamMembersLimit} membres inclus
           </span>
           <button
             onClick={() => setModalOpen(true)}
@@ -76,7 +68,7 @@ export default function TeamPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[rgba(230,185,141,0.06)]">
-              {members.map(m => (
+              {teamMembers.map(m => (
                 <tr key={m.id} className="hover:bg-[#18130e]/40 transition-colors">
                   <td className="py-3.5 px-5 font-semibold text-[#fbf7f0]">{m.name}</td>
                   <td className="py-3.5 px-5 text-[#ded2be] font-mono text-[11px]">{m.email}</td>

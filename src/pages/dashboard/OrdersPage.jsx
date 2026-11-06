@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 
 export default function OrdersPage() {
-  const { orders, processReturnInspection } = useAkira();
+  const { orders, processReturnInspection, updateOrderStatus } = useAkira();
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedOrderModal, setSelectedOrderModal] = useState(null);
@@ -230,6 +230,32 @@ export default function OrdersPage() {
               <div className="flex justify-between items-center pt-2 text-sm font-bold border-t border-[#e6b98d]/10">
                 <span>Total à Encaisser (COD)</span>
                 <span className="font-mono text-base text-[#c8864e]">{(selectedOrderModal.total || selectedOrderModal.totalAmountDZD || 0).toLocaleString()} DZD</span>
+              </div>
+
+              {/* Status Update Controls */}
+              <div className="space-y-2 pt-2 border-t border-[#e6b98d]/10">
+                <div className="text-[#a69580] uppercase text-[10px] font-bold">Changer le Statut Opérationnel</div>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { key: 'Pending', label: 'En Attente', color: 'bg-amber-500/15 text-amber-400 border-amber-500/30' },
+                    { key: 'Shipped', label: 'Expédiée', color: 'bg-[#804d2a]/20 text-[#e6b98d] border-[#804d2a]/40' },
+                    { key: 'Delivered', label: 'Livrée & Encaissée', color: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' },
+                    { key: 'Returned', label: 'Retournée (RTS)', color: 'bg-rose-500/15 text-rose-400 border-rose-500/30' }
+                  ].map(st => (
+                    <button
+                      key={st.key}
+                      onClick={() => {
+                        updateOrderStatus(selectedOrderModal.id, st.key);
+                        setSelectedOrderModal(prev => ({ ...prev, status: st.key }));
+                      }}
+                      className={`p-2 rounded-xl text-xs font-semibold border transition text-center ${
+                        selectedOrderModal.status === st.key ? `${st.color} ring-1 ring-white/20` : 'bg-white/[0.03] text-[#ded2be] border-white/[0.08] hover:bg-white/[0.08]'
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 

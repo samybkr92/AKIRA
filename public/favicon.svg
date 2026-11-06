@@ -1,8 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#08090d" rx="20"/>
-  <rect x="18" y="22" width="64" height="14" rx="7" fill="#0055ff"/>
-  <rect x="18" y="43" width="64" height="14" rx="7" fill="#0055ff" opacity="0.8"/>
-  <rect x="18" y="64" width="64" height="14" rx="7" fill="#0055ff" opacity="0.6"/>
-  <circle cx="75" cy="29" r="4" fill="#00d2ff"/>
+  <defs>
+    <linearGradient id="akiraFaviconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#c8864e"/>
+      <stop offset="100%" stopColor="#804d2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" fill="#0a0806" rx="24" stroke="rgba(200,134,78,0.3)" stroke-width="2"/>
+  <!-- Stylized kinetic 'a.' glyph -->
+  <path d="M50 22 C34 22 22 34 22 50 C22 66 34 78 50 78 C60 78 69 73 74 64 L65 58 C62 63 56 67 50 67 C41 67 33 60 33 50 C33 40 41 33 50 33 C58 33 64 38 67 45 L77 40 C72 30 62 22 50 22 Z" fill="url(#akiraFaviconGrad)"/>
+  <rect x="52" y="38" width="26" height="39" rx="6" fill="url(#akiraFaviconGrad)"/>
+  <circle cx="78" cy="74" r="5" fill="#fbf7f0"/>
 </svg>
-

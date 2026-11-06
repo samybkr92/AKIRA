@@ -2,22 +2,21 @@ import React from 'react';
 
 /**
  * AkiraMark
- * Bespoke architectural geometric brand mark.
- * Features a precision angled delta 'A' emblem with forward-propelling logistics vectors,
- * crafted in warm copper bronze with micro-apertures.
+ * Iconic geometric kinetic mark:
+ * Concentric precision optical arc & logistics arrow in roasted coffee & golden crema.
  */
 export function AkiraMark({
   size = 28,
   className = '',
   accent = '#804d2a',
   accentLight = '#c8864e',
-  bg = '#140d09'
+  bg = '#140f0b'
 }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 32 32"
+      viewBox="0 0 36 36"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={`akira-mark-icon ${className}`}
@@ -30,65 +29,61 @@ export function AkiraMark({
           <stop offset="100%" stopColor={accent} />
         </linearGradient>
         <linearGradient id="akiraBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#221610" />
-          <stop offset="100%" stopColor="#0d0906" />
+          <stop offset="0%" stopColor="#221811" />
+          <stop offset="100%" stopColor="#100b08" />
         </linearGradient>
       </defs>
 
-      {/* Rounded geometric housing */}
+      {/* Rounded squircle housing */}
       <rect
         x="1.5"
         y="1.5"
-        width="29"
-        height="29"
-        rx="7.5"
+        width="33"
+        height="33"
+        rx="9"
         fill="url(#akiraBgGrad)"
         stroke="url(#akiraBrownGrad)"
         strokeWidth="1.25"
       />
 
-      {/* Geometric Delta 'A' Left Wing */}
+      {/* Kinetic Optical Slices / 'a' geometric glyph */}
       <path
-        d="M16 6.5L8.5 24H12.5L16 15.5L19.5 24H23.5L16 6.5Z"
+        d="M18 9 C13 9 9 13 9 18 C9 23 13 27 18 27 C21.5 27 24.5 25 26 22 L22.5 20 C21.5 22 19.8 23.5 18 23.5 C14.9 23.5 12.5 21 12.5 18 C12.5 15 14.9 12.5 18 12.5 C20.8 12.5 23 14.5 23.5 17 L27 17 C26.5 12.5 22.8 9 18 9 Z"
         fill="url(#akiraBrownGrad)"
       />
 
-      {/* Dynamic kinetic forward vector chevron */}
-      <path
-        d="M16 11.5L20.5 21.5H16.5L14.5 17L16 11.5Z"
-        fill="#fbf9f4"
-      />
-
-      {/* Bottom bridge accent */}
+      {/* Modernist Vertical Column Stem */}
       <rect
-        x="12"
-        y="21.5"
-        width="8"
-        height="2"
-        rx="1"
+        x="21"
+        y="15"
+        width="6"
+        height="12"
+        rx="2.5"
         fill="url(#akiraBrownGrad)"
       />
 
-      {/* Precision telemetry dot */}
-      <circle cx="16" cy="9" r="1.1" fill="#140d07" />
+      {/* Golden Crema Accent Node */}
+      <circle cx="24" cy="12" r="2.2" fill="#e6b98d" />
     </svg>
   );
 }
 
 /**
  * AkiraLogo
- * Master brand lockup pairing AkiraMark with bespoke Syne typographic wordmark.
+ * Master brand lockup pairing AkiraMark with the slanted bold modern wordmark:
+ * "akira." in custom Syne/Cabinet Grotesk styling.
  */
 export default function AkiraLogo({
   size = 28,
   showText = true,
   className = '',
   textClassName = '',
-  wordmark = 'akira'
+  wordmark = 'akira',
+  tag = ''
 }) {
   return (
     <span
-      className={`akira-brand-lockup ${className}`}
+      className={`akira-brand-lockup group ${className}`}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -98,30 +93,36 @@ export default function AkiraLogo({
       }}
     >
       <AkiraMark size={size} />
+
       {showText && (
-        <span
-          className={`akira-wordmark ${textClassName}`}
-          style={{
-            fontFamily: "'Syne', 'Cabinet Grotesk', sans-serif",
-            fontWeight: 800,
-            fontSize: size * 0.78,
-            letterSpacing: '-0.04em',
-            lineHeight: 1,
-            color: 'inherit',
-            display: 'inline-flex',
-            alignItems: 'baseline'
-          }}
-        >
-          {wordmark}
+        <span className="inline-flex items-center gap-1.5">
           <span
+            className={`akira-wordmark font-black italic lowercase tracking-tight ${textClassName}`}
             style={{
-              color: 'var(--brown, #804d2a)',
-              marginLeft: 1,
-              fontWeight: 900
+              fontFamily: "'Syne', 'Cabinet Grotesk', sans-serif",
+              fontSize: size * 0.82,
+              lineHeight: 1,
+              color: 'inherit',
+              letterSpacing: '-0.05em'
             }}
           >
-            .
+            {wordmark}
+            <span
+              style={{
+                color: 'var(--brown-light, #c8864e)',
+                marginLeft: 1.5,
+                fontWeight: 900
+              }}
+            >
+              .
+            </span>
           </span>
+
+          {tag && (
+            <span className="px-1.5 py-0.5 rounded text-[9px] font-bold font-mono uppercase bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 tracking-wider">
+              {tag}
+            </span>
+          )}
         </span>
       )}
     </span>

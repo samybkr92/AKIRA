@@ -29,73 +29,66 @@ import {
   Lock,
   Key,
   ExternalLink,
-  ChevronRight,
   Sparkles
 } from 'lucide-react';
 
 export default function Sidebar({ isOpen, onClose }) {
-  const { user, currentPlan } = useAkira();
+  const { user, currentPlan, t } = useAkira();
 
   const navigationSections = [
     {
-      title: "Overview",
+      title: t('menu.overview', 'Overview'),
       items: [
-        { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard }
+        { label: t('menu.overview', 'Dashboard'), path: '/dashboard', icon: LayoutDashboard }
       ]
     },
     {
-      title: "Commerce",
+      title: t('menu.products', 'Commerce'),
       items: [
-        { label: "Commandes COD", path: "/dashboard/orders", icon: ShoppingCart },
-        { label: "Catalogue SKUs", path: "/dashboard/products", icon: Package },
-        { label: "Inventaire & Stock", path: "/dashboard/inventory", icon: Boxes },
-        { label: "Base Acheteurs", path: "/dashboard/customers", icon: Users },
-        { label: "Boutique en Ligne", path: "/dashboard/storefront", icon: Store }
+        { label: t('menu.orders', 'Commandes COD'), path: '/dashboard/orders', icon: ShoppingCart },
+        { label: t('menu.products', 'Catalogue SKUs'), path: '/dashboard/products', icon: Package },
+        { label: t('menu.inventory', 'Inventaire & Stock'), path: '/dashboard/inventory', icon: Boxes },
+        { label: t('menu.customers', 'Base Acheteurs'), path: '/dashboard/customers', icon: Users },
+        { label: t('menu.storefront', 'Boutique en Ligne'), path: '/dashboard/storefront', icon: Store }
       ]
     },
     {
-      title: "Intelligence",
+      title: t('menu.antiretour', 'Intelligence'),
       items: [
-        { label: "Anti-Retour Scoring", path: "/dashboard/antiretour", icon: ShieldCheck, badge: "AI" },
-        { label: "Assistant IA Marchand", path: "/dashboard/ai", icon: Bot },
-        { label: "Wilaya Intelligence 58", path: "/dashboard/analytics/locations", icon: MapPin },
-        { label: "Analytics Global", path: "/dashboard/analytics/global", icon: BarChart3 }
+        { label: t('menu.antiretour', 'Anti-Retour Scoring'), path: '/dashboard/antiretour', icon: ShieldCheck, badge: "AI" },
+        { label: t('menu.ai', 'Assistant IA Marchand'), path: '/dashboard/ai', icon: Bot },
+        { label: t('menu.wilayas', 'Wilaya Intelligence 58'), path: '/dashboard/analytics/locations', icon: MapPin }
       ]
     },
     {
-      title: "Automation",
+      title: t('menu.whatsapp', 'Automation'),
       items: [
-        { label: "WhatsApp COD", path: "/dashboard/whatsapp", icon: MessageSquare },
-        { label: "Paniers Abandonnés", path: "/dashboard/marketing/recovery", icon: RotateCcw, badge: "Smart" },
-        { label: "Campagnes Promo", path: "/dashboard/campaigns", icon: Megaphone }
+        { label: t('menu.whatsapp', 'WhatsApp COD'), path: '/dashboard/whatsapp', icon: MessageSquare },
+        { label: t('menu.recovery', 'Paniers Abandonnés'), path: '/dashboard/marketing/recovery', icon: RotateCcw, badge: "Smart" },
+        { label: t('menu.campaigns', 'Campagnes Promo'), path: '/dashboard/campaigns', icon: Megaphone }
       ]
     },
     {
-      title: "Logistique",
+      title: t('menu.shipments', 'Logistique'),
       items: [
-        { label: "Expéditions en Transit", path: "/dashboard/shipments", icon: Truck },
-        { label: "Yalidine & ZR Express", path: "/dashboard/couriers", icon: Building },
-        { label: "Bordereaux d'Envoi", path: "/dashboard/labels", icon: Tag },
-        { label: "Suivi des Colis", path: "/dashboard/tracking", icon: Search }
+        { label: t('menu.shipments', 'Expéditions en Transit'), path: '/dashboard/shipments', icon: Truck },
+        { label: t('menu.couriers', 'Yalidine & ZR Express'), path: '/dashboard/couriers', icon: Building },
+        { label: t('menu.labels', "Bordereaux d'Envoi"), path: '/dashboard/labels', icon: Tag },
+        { label: t('menu.tracking', 'Suivi des Colis'), path: '/dashboard/tracking', icon: Search }
       ]
     },
     {
-      title: "Finances & Équipe",
+      title: t('menu.finance', 'Finances & Équipe'),
       items: [
-        { label: "Rapports Financiers", path: "/dashboard/finance", icon: DollarSign },
-        { label: "Facturation & Chargily", path: "/dashboard/billing", icon: CreditCard },
-        { label: "Mon Forfait SaaS", path: "/dashboard/subscription", icon: Sparkles },
-        { label: "Équipe & Collaborateurs", path: "/dashboard/team", icon: UserCheck }
+        { label: t('menu.finance', 'Rapports Financiers'), path: '/dashboard/finance', icon: DollarSign },
+        { label: t('menu.billing', 'Facturation & Chargily'), path: '/dashboard/billing', icon: CreditCard },
+        { label: t('menu.team', 'Équipe & Collaborateurs'), path: '/dashboard/team', icon: UserCheck }
       ]
     },
     {
-      title: "Configuration",
+      title: t('menu.settings', 'Configuration'),
       items: [
-        { label: "Paramètres Boutique", path: "/dashboard/settings/store", icon: Settings },
-        { label: "Intégrations & APIs", path: "/dashboard/settings/integrations", icon: Plug },
-        { label: "Notifications", path: "/dashboard/settings/notifications", icon: Bell },
-        { label: "Sécurité & Accès", path: "/dashboard/settings/security", icon: Lock },
-        { label: "Clés d'API", path: "/dashboard/settings/api-keys", icon: Key }
+        { label: t('menu.settings', 'Paramètres Boutique'), path: '/dashboard/settings', icon: Settings }
       ]
     }
   ];
@@ -109,24 +102,24 @@ export default function Sidebar({ isOpen, onClose }) {
         />
       )}
 
-      <aside className={`fixed top-0 bottom-0 left-0 z-40 w-72 bg-[#0e0a07]/95 backdrop-blur-2xl border-r border-[#e6b98d]/10 flex flex-col font-sans transition-transform duration-300 lg:translate-x-0 ${
+      <aside className={`fixed top-0 bottom-0 start-0 z-40 w-72 bg-[#0e0a07]/95 backdrop-blur-2xl border-e border-[rgba(230,185,141,0.12)] flex flex-col font-sans transition-transform duration-300 lg:translate-x-0 ${
         isOpen ? 'translate-x-0' : '-translate-x-full'
       }`}>
         
         {/* Brand Header */}
-        <div className="h-20 px-6 border-b border-[#e6b98d]/10 flex items-center justify-between">
+        <div className="h-20 px-6 border-b border-[rgba(230,185,141,0.12)] flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 select-none group">
-            <AkiraLogo size={28} />
+            <AkiraLogo size={28} tag="PRO" />
           </Link>
 
-          <span className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider rounded-full bg-[#804d2a]/20 text-[#e6b98d] border border-[#804d2a]/40">
+          <span className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/40">
             {currentPlan.name}
           </span>
         </div>
 
         {/* Store Identifier Pill Card */}
-        <div className="p-4 border-b border-[#e6b98d]/08">
-          <div className="p-3 bg-[#18120c] hover:bg-[#221810] border border-[#e6b98d]/10 hover:border-[#804d2a]/40 rounded-2xl flex items-center justify-between transition-colors">
+        <div className="p-4 border-b border-[rgba(230,185,141,0.1)]">
+          <div className="p-3 bg-[#18120c] hover:bg-[#221810] border border-[rgba(230,185,141,0.12)] hover:border-[#804d2a]/40 rounded-2xl flex items-center justify-between transition-colors">
             <div className="truncate mr-2">
               <div className="text-xs font-bold text-[#fbf7f0] truncate font-sans">{user.businessName}</div>
               <div className="text-[11px] text-[#ded2be]/60 truncate flex items-center gap-1 mt-0.5">
@@ -173,7 +166,7 @@ export default function Sidebar({ isOpen, onClose }) {
                         <span className="truncate">{item.label}</span>
                       </div>
                       {item.badge && (
-                        <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-[#241a12] text-[#e6b98d] border border-[#804d2a]/30">
+                        <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-[#241a12] text-[#c8864e] border border-[#804d2a]/30">
                           {item.badge}
                         </span>
                       )}
@@ -186,7 +179,7 @@ export default function Sidebar({ isOpen, onClose }) {
         </div>
 
         {/* Bottom System Status */}
-        <div className="p-4 border-t border-[#e6b98d]/10 bg-[#0a0705] flex items-center justify-between text-xs text-[#ded2be]/60">
+        <div className="p-4 border-t border-[rgba(230,185,141,0.12)] bg-[#0a0705] flex items-center justify-between text-xs text-[#ded2be]/60">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="font-semibold text-[#fbf7f0]/80">COD 58 Wilayas</span>

@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { TRANSLATIONS } from '../data/translations';
 import { 
   SUBSCRIPTION_PLANS, 
   INITIAL_PRODUCTS, 
@@ -14,6 +15,50 @@ import { ALGERIA_WILAYAS, SAMPLE_COMMUNES } from '../data/algeriaWilayas';
 const AkiraContext = createContext(null);
 
 export function AkiraProvider({ children }) {
+  // Theme state ('dark' | 'light')
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('akira_theme') || 'dark';
+  });
+
+  // Language state ('fr' | 'ar' | 'en')
+  const [language, setLanguageState] = useState(() => {
+    return localStorage.getItem('akira_lang') || 'fr';
+  });
+
+  // Apply theme & language to DOM document
+  useEffect(() => {
+    localStorage.setItem('akira_theme', theme);
+    const root = document.documentElement;
+    root.setAttribute('data-theme', theme);
+    if (theme === 'light') {
+      root.classList.remove('dark');
+      root.classList.add('light');
+    } else {
+      root.classList.remove('light');
+      root.classList.add('dark');
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    localStorage.setItem('akira_lang', language);
+    const root = document.documentElement;
+    root.setAttribute('lang', language);
+    root.setAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
+  }, [language]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  };
+
+  const setLanguage = (lang) => {
+    setLanguageState(lang);
+  };
+
+  const t = (key, fallback = '') => {
+    const langDict = TRANSLATIONS[language] || TRANSLATIONS.fr;
+    return langDict[key] || TRANSLATIONS.fr[key] || fallback || key;
+  };
+
   // 1. Current Merchant Authentication & Store
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('akira_user');
@@ -136,6 +181,26 @@ export function AkiraProvider({ children }) {
     { id: "notif-3", title: "Panier Récupéré !", message: "Sarah Mebarki a finalisé sa commande après relance WhatsApp (+18,900 DZD).", type: "success", time: "Il y a 2h", read: true },
   ]);
 
+  // 11. Anti-Retour Blacklist
+  const [blacklist, setBlacklist] = useState(() => {
+    const saved = localStorage.getItem('akira_blacklist');
+    return saved ? JSON.parse(saved) : [
+      { id: "bl-01", phone: "0550123456", reason: "Refus systématique à la livraison (3 retours)", date: "2026-11-02", riskLevel: "CRITIQUE" },
+      { id: "bl-02", phone: "0770987654", reason: "Numéro injoignable après 6 tentatives livreur", date: "2026-10-28", riskLevel: "ÉLEVÉ" },
+      { id: "bl-03", phone: "0661234567", reason: "Adresses fictives répétées sur wilaya 31", date: "2026-10-15", riskLevel: "CRITIQUE" }
+    ];
+  });
+
+  // 12. Team Members
+  const [teamMembers, setTeamMembers] = useState(() => {
+    const saved = localStorage.getItem('akira_team_members');
+    return saved ? JSON.parse(saved) : [
+      { id: "tm-01", name: "Mohamed Amine", email: "amine@dzairtech.dz", role: "Propriétaire", permissions: "Accès Total", status: "Actif" },
+      { id: "tm-02", name: "Yacine Rahmani", email: "yacine@dzairtech.dz", role: "Responsable Logistique", permissions: "Expéditions & Stocks", status: "Actif" },
+      { id: "tm-03", name: "Khadidja Belhadj", email: "khadidja@dzairtech.dz", role: "Opératrice WhatsApp & Confirmation", permissions: "Commandes & WhatsApp", status: "Actif" }
+    ];
+  });
+
   // Sync to local storage
   useEffect(() => {
     localStorage.setItem('akira_user', JSON.stringify(user));
@@ -151,7 +216,9 @@ export function AkiraProvider({ children }) {
     localStorage.setItem('akira_ai_chat', JSON.stringify(aiChat));
     localStorage.setItem('akira_onboarding', JSON.stringify(onboardingSteps));
     localStorage.setItem('akira_stock_history', JSON.stringify(stockHistory));
-  }, [user, isAdmin, products, orders, abandonedCheckouts, recoveryCampaigns, suppliers, purchaseOrders, invoices, usage, aiChat, onboardingSteps, stockHistory]);
+    localStorage.setItem('akira_blacklist', JSON.stringify(blacklist));
+    localStorage.setItem('akira_team_members', JSON.stringify(teamMembers));
+  }, [user, isAdmin, products, orders, abandonedCheckouts, recoveryCampaigns, suppliers, purchaseOrders, invoices, usage, aiChat, onboardingSteps, stockHistory, blacklist, teamMembers]);
 
   // Centralized Entitlement Engine
   const currentPlan = SUBSCRIPTION_PLANS.find(p => p.id === user.planId) || SUBSCRIPTION_PLANS[1];
@@ -673,8 +740,92 @@ Le Sérum Anti-Taches risque une rupture totale d'ici 48h au rythme de vente act
     return aiMsg;
   };
 
+  // Add Product Helper
+  const addProduct = (productData) => {
+    const newId = `prod-${String(products.length + 1).padStart(3, '0')}`;
+    const newSku = productData.sku || `DZ-SKU-${Math.floor(100 + Math.random() * 900)}`;
+    const newProd = {
+      id: newId,
+      sku: newSku,
+      name: productData.name || "Nouveau Produit",
+      category: productData.category || "Général",
+      description: productData.description || "",
+      price: Number(productData.price) || 5000,
+      costPrice: Number(productData.costPrice) || 3000,
+      availableStock: Number(productData.availableStock) || 50,
+      reservedStock: 0,
+      incomingStock: 0,
+      minThreshold: Number(productData.minThreshold) || 10,
+      soldQuantity: 0,
+      returnedQuantity: 0,
+      damagedQuantity: 0,
+      status: "Actif"
+    };
+    setProducts(prev => [newProd, ...prev]);
+    addNotification("Produit Ajouté", `${newProd.name} (${newProd.sku}) a été ajouté au catalogue.`, "success");
+    return newProd;
+  };
+
+  // Delete Product Helper
+  const deleteProduct = (productId) => {
+    setProducts(prev => prev.filter(p => p.id !== productId));
+    addNotification("Produit Supprimé", "La référence a été retirée du catalogue.", "info");
+  };
+
+  // Update Order Status Helper
+  const updateOrderStatus = (orderId, newStatus) => {
+    setOrders(prev => prev.map(o => {
+      if (o.id === orderId) {
+        return { ...o, status: newStatus };
+      }
+      return o;
+    }));
+    addNotification("Statut Mis à Jour", `La commande ${orderId} est maintenant ${newStatus}.`, "info");
+  };
+
+  // Blacklist Management
+  const addBlacklistPhone = (phone, reason = "Commandes frauduleuses répétées") => {
+    const cleanPhone = phone.replace(/\s/g, '');
+    if (!cleanPhone) return;
+    const newEntry = {
+      id: `bl-${Date.now()}`,
+      phone: cleanPhone,
+      reason,
+      date: new Date().toISOString().slice(0, 10),
+      riskLevel: "CRITIQUE"
+    };
+    setBlacklist(prev => [newEntry, ...prev.filter(b => b.phone !== cleanPhone)]);
+    addNotification("Numéro Bloqué", `${cleanPhone} a été ajouté à la liste noire anti-retour.`, "warning");
+  };
+
+  const removeBlacklistPhone = (id) => {
+    setBlacklist(prev => prev.filter(b => b.id !== id));
+    addNotification("Numéro Débloqué", "Le numéro a été retiré de la liste noire.", "info");
+  };
+
+  // Team Management
+  const inviteTeamMember = (memberData) => {
+    const newMember = {
+      id: `tm-${Date.now()}`,
+      name: memberData.name || "Nouveau Membre",
+      email: memberData.email,
+      role: memberData.role || "Opérateur",
+      permissions: memberData.permissions || "Commandes & WhatsApp",
+      status: "Actif"
+    };
+    setTeamMembers(prev => [...prev, newMember]);
+    addNotification("Invitation Envoyée", `Invitation transmise à ${newMember.email}.`, "success");
+    return newMember;
+  };
+
   return (
     <AkiraContext.Provider value={{
+      theme,
+      setTheme,
+      toggleTheme,
+      language,
+      setLanguage,
+      t,
       user,
       setUser,
       isAdmin,
@@ -683,8 +834,11 @@ Le Sérum Anti-Taches risque une rupture totale d'ici 48h au rythme de vente act
       hasEntitlement,
       products,
       setProducts,
+      addProduct,
+      deleteProduct,
       orders,
       setOrders,
+      updateOrderStatus,
       abandonedCheckouts,
       recoveryCampaigns,
       suppliers,
@@ -696,6 +850,11 @@ Le Sérum Anti-Taches risque une rupture totale d'ici 48h au rythme de vente act
       stockHistory,
       notifications,
       addNotification,
+      blacklist,
+      addBlacklistPhone,
+      removeBlacklistPhone,
+      teamMembers,
+      inviteTeamMember,
       reserveStock,
       releaseReservation,
       processReturnInspection,
