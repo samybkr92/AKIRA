@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { useAkira } from '../../context/AkiraContext';
+import AkiraLogo from '../common/AkiraLogo';
 import { 
   LayoutDashboard,
   ShoppingCart,
@@ -112,16 +113,14 @@ export default function Sidebar({ isOpen, onClose }) {
         
         {/* Brand Header */}
         <div className="h-16 px-4 border-b border-white/10 flex items-center justify-between bg-black">
-          <Link to="/" className="flex items-baseline gap-2 select-none group">
-            <span className="text-2xl font-black italic tracking-[-0.08em] lowercase text-white transform -skew-x-6 group-hover:text-[#0055FF] transition">
-              akira<span className="text-[#0055FF]">.</span>
-            </span>
-            <span className="text-[9px] uppercase tracking-widest text-white/40">
+          <Link to="/" className="flex items-center gap-2.5 select-none group">
+            <AkiraLogo size={24} />
+            <span className="text-[9px] uppercase tracking-widest text-white/40 font-mono">
               V4.0
             </span>
           </Link>
 
-          <span className="px-2 py-0.5 text-[9px] uppercase bg-[#0055FF] text-white font-bold tracking-wider">
+          <span className="px-2 py-0.5 text-[9px] uppercase bg-[#c47c3e] text-white font-bold tracking-wider rounded">
             {currentPlan.name}
           </span>
         </div>

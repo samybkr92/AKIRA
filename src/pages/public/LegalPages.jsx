@@ -2,13 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, ArrowUpRight } from 'lucide-react';
 
-function SignalMark({ size = 18 }) {
-  return (
-    <span className="signal-mark" style={{ width: size, height: size }} aria-hidden="true">
-      <span /><span /><span />
-    </span>
-  );
-}
 
 export function LegalLayout({ title, subtitle, lastUpdated = "4 Novembre 2026", children }) {
   return (

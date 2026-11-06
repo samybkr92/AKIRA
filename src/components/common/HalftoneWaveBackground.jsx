@@ -9,7 +9,7 @@ export default function HalftoneWaveBackground({
   className = '',
   bgColor = '#060709',
   dotColor = '255, 255, 255',
-  accentColor = '216, 255, 0', // electric lime
+  accentColor = '196, 124, 62', // copper brown
   gap = 16,
   minRadius = 1.1,
   maxRadius = 5.8,

@@ -1,14 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Check, ArrowUpRight, MessageCircle, Clock, ShieldCheck } from 'lucide-react';
-
-function SignalMark({ size = 18 }) {
-  return (
-    <span className="signal-mark" style={{ width: size, height: size }} aria-hidden="true">
-      <span /><span /><span />
-    </span>
-  );
-}
+import { Mail, Phone, MapPin, Check, ArrowUpRight, Clock, ShieldCheck } from 'lucide-react';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -48,8 +39,8 @@ export default function ContactPage() {
         <div className="contact-form-card">
           {submitted ? (
             <div style={{ textAlign: 'center', padding: '40px 10px' }}>
-              <div style={{ width: 60, height: 60, borderRadius: '50%', background: 'var(--lime)', border: '2px solid var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
-                <Check size={32} style={{ color: 'var(--ink)' }} />
+              <div style={{ width: 60, height: 60, borderRadius: '50%', background: 'var(--brown)', border: '2px solid var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', color: '#fff' }}>
+                <Check size={32} />
               </div>
               <h2>Message received</h2>
               <p style={{ maxWidth: 360, margin: '10px auto 24px' }}>
@@ -131,7 +122,7 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <button type="submit" className="lime-button full-button" style={{ marginTop: 12 }}>
+                <button type="submit" className="brown-button full-button" style={{ marginTop: 12 }}>
                   Submit inquiry <ArrowUpRight size={17} />
                 </button>
               </div>
@@ -182,7 +173,7 @@ export default function ContactPage() {
           </div>
 
           <div className="contact-info-pill" style={{ background: 'var(--forest)', color: 'var(--paper-light)', borderColor: 'var(--forest)' }}>
-            <div className="contact-info-icon" style={{ background: 'var(--lime)', color: 'var(--ink)' }}>
+            <div className="contact-info-icon" style={{ background: 'var(--brown)', color: '#fff' }}>
               <ShieldCheck size={20} />
             </div>
             <div>

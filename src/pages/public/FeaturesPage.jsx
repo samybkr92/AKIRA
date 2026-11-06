@@ -14,13 +14,7 @@ import {
   Sparkles
 } from 'lucide-react';
 
-function SignalMark({ size = 18 }) {
-  return (
-    <span className="signal-mark" style={{ width: size, height: size }} aria-hidden="true">
-      <span /><span /><span />
-    </span>
-  );
-}
+import { AkiraMark } from '../../components/common/AkiraLogo';
 
 export default function FeaturesPage() {
   const [activeTab, setActiveTab] = useState('antiretour');
@@ -221,7 +215,7 @@ export default function FeaturesPage() {
             ))}
           </ul>
 
-          <Link to={currentFeature.ctaLink} className="lime-button">
+          <Link to={currentFeature.ctaLink} className="brown-button">
             {currentFeature.ctaText} <ArrowUpRight size={16} />
           </Link>
         </div>
@@ -280,14 +274,14 @@ export default function FeaturesPage() {
       {/* Bottom CTA */}
       <section className="cta-section" style={{ borderRadius: 28, marginTop: 40 }}>
         <div>
-          <SignalMark size={28} />
-          <span className="section-kicker">Get started today</span>
+          <AkiraMark size={28} />
+          <span className="section-kicker" style={{ marginTop: 14 }}>Get started today</span>
           <h2>
             Make your commerce<br />
             <em>calm and profitable.</em>
           </h2>
         </div>
-        <Link to="/register" className="lime-button">
+        <Link to="/register" className="brown-button">
           Build your workspace <ArrowUpRight size={17} />
         </Link>
       </section>

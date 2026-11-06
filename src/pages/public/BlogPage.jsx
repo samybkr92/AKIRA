@@ -1,15 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BLOG_POSTS } from '../../data/mockData';
-import { Search, ArrowUpRight, Clock, Calendar } from 'lucide-react';
-
-function SignalMark({ size = 18 }) {
-  return (
-    <span className="signal-mark" style={{ width: size, height: size }} aria-hidden="true">
-      <span /><span /><span />
-    </span>
-  );
-}
+import { Search, ArrowUpRight } from 'lucide-react';
+import { AkiraMark } from '../../components/common/AkiraLogo';
 
 export default function BlogPage() {
   const [selectedTag, setSelectedTag] = useState('All');
@@ -99,14 +92,14 @@ export default function BlogPage() {
       {/* Bottom CTA */}
       <section className="cta-section" style={{ borderRadius: 28, marginTop: 60 }}>
         <div>
-          <SignalMark size={28} />
-          <span className="section-kicker">Stay informed</span>
+          <AkiraMark size={28} />
+          <span className="section-kicker" style={{ marginTop: 14 }}>Stay informed</span>
           <h2>
             Scale your store with<br />
             <em>better operating data.</em>
           </h2>
         </div>
-        <Link to="/register" className="lime-button">
+        <Link to="/register" className="brown-button">
           Get started for free <ArrowUpRight size={17} />
         </Link>
       </section>

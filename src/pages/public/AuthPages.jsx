@@ -2,14 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAkira } from '../../context/AkiraContext';
 import { ArrowUpRight, Check, ShieldCheck } from 'lucide-react';
-
-function SignalMark({ size = 22 }) {
-  return (
-    <span className="signal-mark" style={{ width: size, height: size }} aria-hidden="true">
-      <span /><span /><span />
-    </span>
-  );
-}
+import { AkiraMark } from '../../components/common/AkiraLogo';
 
 export function LoginPage() {
   const [email, setEmail] = useState('amine@dzairtech.dz');
@@ -68,7 +61,7 @@ export function LoginPage() {
     <div className="auth-shell">
       <div className="auth-box">
         <div className="auth-header">
-          <SignalMark size={28} />
+          <AkiraMark size={28} />
           <h1>Welcome back.</h1>
           <p>Sign in to your Akira merchant workspace.</p>
         </div>
@@ -103,7 +96,7 @@ export function LoginPage() {
             />
           </div>
 
-          <button type="submit" className="lime-button auth-submit-btn">
+          <button type="submit" className="brown-button auth-submit-btn">
             Sign In <ArrowUpRight size={16} />
           </button>
         </form>
@@ -160,7 +153,7 @@ export function RegisterPage() {
     <div className="auth-shell">
       <div className="auth-box">
         <div className="auth-header">
-          <SignalMark size={28} />
+          <AkiraMark size={28} />
           <h1>Build your workspace.</h1>
           <p>14-day full access trial • No payment card required.</p>
         </div>
@@ -224,14 +217,14 @@ export function RegisterPage() {
             />
           </div>
 
-          <button type="submit" className="lime-button auth-submit-btn">
+          <button type="submit" className="brown-button auth-submit-btn">
             Launch Workspace <ArrowUpRight size={16} />
           </button>
         </form>
 
         <div style={{ marginTop: 20, display: 'flex', gap: 14, justifyContent: 'center', fontSize: 11, color: '#77786c' }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Check size={13} style={{ color: '#849b00' }} /> 58 wilayas ready</span>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Check size={13} style={{ color: '#849b00' }} /> DZD billing</span>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Check size={13} style={{ color: 'var(--brown)' }} /> 58 wilayas ready</span>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Check size={13} style={{ color: 'var(--brown)' }} /> DZD billing</span>
         </div>
 
         <div className="auth-footer-link">
@@ -255,14 +248,14 @@ export function ForgotPasswordPage() {
     <div className="auth-shell">
       <div className="auth-box">
         <div className="auth-header">
-          <SignalMark size={28} />
+          <AkiraMark size={28} />
           <h1>Reset password.</h1>
           <p>We will send a secure recovery link to your email.</p>
         </div>
 
         {sent ? (
           <div style={{ textAlign: 'center', padding: '24px 0' }}>
-            <div style={{ width: 50, height: 50, borderRadius: '50%', background: 'var(--lime)', border: '2px solid var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+            <div style={{ width: 50, height: 50, borderRadius: '50%', background: 'var(--brown)', border: '2px solid var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', color: '#fff' }}>
               <Check size={26} style={{ color: 'var(--ink)' }} />
             </div>
             <h3 style={{ fontFamily: 'Manrope', fontSize: 20, margin: '0 0 8px' }}>Reset instructions sent</h3>
@@ -286,7 +279,7 @@ export function ForgotPasswordPage() {
                 placeholder="name@store.dz"
               />
             </div>
-            <button type="submit" className="lime-button auth-submit-btn">
+            <button type="submit" className="brown-button auth-submit-btn">
               Send Reset Link <ArrowUpRight size={16} />
             </button>
           </form>
@@ -315,14 +308,14 @@ export function ResetPasswordPage() {
     <div className="auth-shell">
       <div className="auth-box">
         <div className="auth-header">
-          <SignalMark size={28} />
+          <AkiraMark size={28} />
           <h1>Choose new password.</h1>
           <p>Enter your new password below.</p>
         </div>
 
         {done ? (
           <div style={{ textAlign: 'center', padding: '20px 0' }}>
-            <Check size={36} style={{ color: '#849b00', margin: '0 auto 12px', display: 'block' }} />
+            <Check size={36} style={{ color: 'var(--brown)', margin: '0 auto 12px', display: 'block' }} />
             <h3 style={{ fontFamily: 'Manrope', fontSize: 20 }}>Password updated</h3>
             <p style={{ fontSize: 13, color: '#68695e' }}>Redirecting you to the sign-in page...</p>
           </div>
@@ -339,7 +332,7 @@ export function ResetPasswordPage() {
                 placeholder="Minimum 8 characters"
               />
             </div>
-            <button type="submit" className="lime-button auth-submit-btn">
+            <button type="submit" className="brown-button auth-submit-btn">
               Update Password <ArrowUpRight size={16} />
             </button>
           </form>

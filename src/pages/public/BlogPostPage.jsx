@@ -1,15 +1,8 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { BLOG_POSTS } from '../../data/mockData';
-import { ArrowLeft, Clock, Calendar, User, Download, ArrowUpRight } from 'lucide-react';
-
-function SignalMark({ size = 18 }) {
-  return (
-    <span className="signal-mark" style={{ width: size, height: size }} aria-hidden="true">
-      <span /><span /><span />
-    </span>
-  );
-}
+import { ArrowLeft, Clock, Calendar, Download, ArrowUpRight } from 'lucide-react';
+import { AkiraMark } from '../../components/common/AkiraLogo';
 
 export default function BlogPostPage() {
   const { slug } = useParams();
@@ -29,38 +22,33 @@ export default function BlogPostPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'sitemap.xml';
+    a.download = `sitemap-${post.slug}.xml`;
     a.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
     <div className="page-shell">
-      <div style={{ maxWidth: 840, margin: '0 auto' }}>
-        {/* Top bar */}
+      <div style={{ maxWidth: 860, margin: '0 auto' }}>
+        {/* Navigation & Controls */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 36 }}>
           <Link
             to="/blog"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              fontSize: 13,
-              fontWeight: 700,
-              color: 'var(--ink)'
-            }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 700, color: 'var(--ink)' }}
           >
-            <ArrowLeft size={16} /> All guides & resources
+            <ArrowLeft size={16} /> Back to all guides
           </Link>
 
           <button
             onClick={handleDownloadSitemap}
             style={{
-              background: 'rgba(16,20,12,0.06)',
+              background: 'transparent',
               border: '1px solid var(--line)',
               borderRadius: 999,
               padding: '6px 14px',
               fontSize: 11,
               fontWeight: 700,
+              color: 'var(--muted)',
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
@@ -74,7 +62,7 @@ export default function BlogPostPage() {
         {/* Article Header */}
         <header style={{ marginBottom: 36 }}>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#727367', marginBottom: 16 }}>
-            <span style={{ background: 'var(--lime)', color: 'var(--ink)', padding: '4px 10px', borderRadius: 999, border: '1px solid var(--ink)' }}>
+            <span style={{ background: 'var(--brown)', color: '#fff', padding: '4px 10px', borderRadius: 999 }}>
               {post.category}
             </span>
             <span>•</span>
@@ -125,13 +113,13 @@ export default function BlogPostPage() {
         {/* Author / CTA Banner */}
         <section className="location-banner">
           <div>
-            <span className="section-kicker" style={{ color: 'var(--lime)' }}>Written by Akira Research</span>
+            <span className="section-kicker" style={{ color: 'var(--brown)' }}>Written by Akira Research</span>
             <h2>Ready to put these insights into practice?</h2>
             <p>
               Test your orders against Akira’s risk engine and connect your Yalidine or ZR Express account in minutes.
             </p>
           </div>
-          <Link to="/register" className="lime-button" style={{ flexShrink: 0 }}>
+          <Link to="/register" className="brown-button" style={{ flexShrink: 0 }}>
             Start your trial <ArrowUpRight size={17} />
           </Link>
         </section>

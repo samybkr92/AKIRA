@@ -2,13 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Search, ArrowUpRight } from 'lucide-react';
 
-function SignalMark({ size = 18 }) {
-  return (
-    <span className="signal-mark" style={{ width: size, height: size }} aria-hidden="true">
-      <span /><span /><span />
-    </span>
-  );
-}
+import { AkiraMark } from '../../components/common/AkiraLogo';
 
 export default function FaqPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -154,13 +148,13 @@ export default function FaqPage() {
       {/* Footnote Card */}
       <section className="location-banner" style={{ marginTop: 60 }}>
         <div>
-          <span className="section-kicker" style={{ color: 'var(--lime)' }}>Need more guidance?</span>
+          <span className="section-kicker" style={{ color: 'var(--brown)' }}>Need more guidance?</span>
           <h2>Have a question not listed here?</h2>
           <p>
             Our merchant operations specialists are available by phone, WhatsApp, and email to guide your team through any setup scenario.
           </p>
         </div>
-        <Link to="/contact" className="lime-button" style={{ flexShrink: 0 }}>
+        <Link to="/contact" className="brown-button" style={{ flexShrink: 0 }}>
           Contact support <ArrowUpRight size={17} />
         </Link>
       </section>

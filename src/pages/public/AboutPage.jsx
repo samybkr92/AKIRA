@@ -1,14 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Target, Shield, HeartHandshake, ArrowUpRight, MapPin, Check } from 'lucide-react';
-
-function SignalMark({ size = 18 }) {
-  return (
-    <span className="signal-mark" style={{ width: size, height: size }} aria-hidden="true">
-      <span /><span /><span />
-    </span>
-  );
-}
+import { Target, Shield, HeartHandshake, ArrowUpRight, Check } from 'lucide-react';
+import { AkiraMark } from '../../components/common/AkiraLogo';
 
 export default function AboutPage() {
   const values = [
@@ -65,7 +58,7 @@ export default function AboutPage() {
           <div className="dashboard-card" style={{ background: 'var(--forest)', color: 'var(--paper-light)' }}>
             <div className="dashboard-head">
               <div>
-                <span className="muted-label" style={{ color: 'var(--lime)' }}>Our Pledge</span>
+                <span className="muted-label" style={{ color: 'var(--brown)' }}>Our Pledge</span>
                 <h3 style={{ color: 'var(--paper-light)' }}>The Akira Standard</h3>
               </div>
               <span className="date-pill" style={{ borderColor: 'rgba(244,241,233,0.2)', color: 'var(--paper-light)' }}>Algiers, DZ</span>
@@ -73,26 +66,26 @@ export default function AboutPage() {
 
             <div style={{ marginTop: 32, display: 'grid', gap: 16 }}>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                <Check size={18} style={{ color: 'var(--lime)' }} />
+                <Check size={18} style={{ color: 'var(--brown)' }} />
                 <span style={{ fontSize: 14 }}>Real carrier synchronization with Yalidine and ZR Express</span>
               </div>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                <Check size={18} style={{ color: 'var(--lime)' }} />
+                <Check size={18} style={{ color: 'var(--brown)' }} />
                 <span style={{ fontSize: 14 }}>Transparent DZD billing via Chargily Pay with no surprise fees</span>
               </div>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                <Check size={18} style={{ color: 'var(--lime)' }} />
+                <Check size={18} style={{ color: 'var(--brown)' }} />
                 <span style={{ fontSize: 14 }}>Native support for all 58 Wilayas from day one</span>
               </div>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                <Check size={18} style={{ color: 'var(--lime)' }} />
+                <Check size={18} style={{ color: 'var(--brown)' }} />
                 <span style={{ fontSize: 14 }}>Fast, dedicated customer support based locally in Algiers</span>
               </div>
             </div>
 
             <div style={{ marginTop: 40, paddingTop: 20, borderTop: '1px solid rgba(244,241,233,0.15)', display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'rgba(244,241,233,0.6)' }}>
               <span>ENGINEERED IN ALGIERS</span>
-              <span style={{ color: 'var(--lime)', fontWeight: 700 }}>VERIFIED OPERATIONAL</span>
+              <span style={{ color: 'var(--brown)', fontWeight: 700 }}>VERIFIED OPERATIONAL</span>
             </div>
           </div>
         </div>
@@ -124,13 +117,13 @@ export default function AboutPage() {
       {/* Location Banner */}
       <section className="location-banner">
         <div>
-          <span className="section-kicker" style={{ color: 'var(--lime)' }}>Headquarters</span>
+          <span className="section-kicker" style={{ color: 'var(--brown)' }}>Headquarters</span>
           <h2>Operating from Sidi Yahia, Algiers.</h2>
           <p>
             Our engineering, logistics, and merchant success teams are stationed in Hydra, Algiers, working closely with local couriers and merchant partners every day.
           </p>
         </div>
-        <Link to="/contact" className="lime-button" style={{ flexShrink: 0 }}>
+        <Link to="/contact" className="brown-button" style={{ flexShrink: 0 }}>
           Get in touch <ArrowUpRight size={17} />
         </Link>
       </section>
@@ -138,14 +131,14 @@ export default function AboutPage() {
       {/* Bottom CTA */}
       <section className="cta-section" style={{ borderRadius: 28, marginTop: 40 }}>
         <div>
-          <SignalMark size={28} />
-          <span className="section-kicker">Ready when you are</span>
+          <AkiraMark size={28} />
+          <span className="section-kicker" style={{ marginTop: 14 }}>Ready when you are</span>
           <h2>
             Join the new standard of<br />
             <em>Algerian digital retail.</em>
           </h2>
         </div>
-        <Link to="/register" className="lime-button">
+        <Link to="/register" className="brown-button">
           Start your workspace <ArrowUpRight size={17} />
         </Link>
       </section>
