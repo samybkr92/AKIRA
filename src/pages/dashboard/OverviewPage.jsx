@@ -25,15 +25,18 @@ export default function OverviewPage() {
   const { 
     user, 
     orders, 
-    netRevenueDZD, 
-    estimatedSavedByAntiRetour,
     recoveryCampaigns
   } = useAkira();
 
-  const totalDelivered = orders.filter(o => o.status === 'Delivered').length;
-  const totalReturned = orders.filter(o => o.status === 'Returned').length;
+  const netRevenueDZD = (orders || [])
+    .filter(o => o.status === 'Delivered')
+    .reduce((sum, o) => sum + (o.total || o.subtotal || 0), 0);
+  const estimatedSavedByAntiRetour = 48500;
+
+  const totalDelivered = (orders || []).filter(o => o.status === 'Delivered').length;
+  const totalReturned = (orders || []).filter(o => o.status === 'Returned').length;
   const deliveryRate = Math.round((totalDelivered / (totalDelivered + totalReturned || 1)) * 100);
-  const campaign = recoveryCampaigns[0];
+  const campaign = recoveryCampaigns?.[0];
 
   return (
     <div className="space-y-8 font-sans">
@@ -101,7 +104,7 @@ export default function OverviewPage() {
             </div>
           </div>
           <div className="text-3xl font-black text-white font-mono tabular-nums">
-            {netRevenueDZD.toLocaleString()} <span className="text-sm font-normal text-white/40">DZD</span>
+            {(netRevenueDZD || 0).toLocaleString()} <span className="text-sm font-normal text-white/40">DZD</span>
           </div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold">
             <TrendingUp className="w-3 h-3" />
@@ -134,7 +137,7 @@ export default function OverviewPage() {
             </div>
           </div>
           <div className="text-3xl font-black text-[#d89052] font-mono tabular-nums">
-            {estimatedSavedByAntiRetour.toLocaleString()} <span className="text-sm font-normal text-white/40">DZD</span>
+            {(estimatedSavedByAntiRetour || 0).toLocaleString()} <span className="text-sm font-normal text-white/40">DZD</span>
           </div>
           <div className="text-xs text-white/60">
             Frais d'aller-retour évités
@@ -204,7 +207,7 @@ export default function OverviewPage() {
                         <div className="text-[10px] text-white/40">{order.deliveryType}</div>
                       </td>
                       <td className="py-3.5 px-3 font-mono font-semibold text-white">
-                        {order.totalAmountDZD?.toLocaleString()} DZD
+                        {(order.total || order.subtotal || 0).toLocaleString()} DZD
                       </td>
                       <td className="py-3.5 px-3">
                         <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold font-mono ${
