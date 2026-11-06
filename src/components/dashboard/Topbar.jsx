@@ -6,7 +6,11 @@ import {
   Bell, 
   Store, 
   X, 
-  ArrowUpRight 
+  ArrowUpRight,
+  ShieldCheck,
+  CheckCircle2,
+  Clock,
+  Sparkles
 } from 'lucide-react';
 
 export default function Topbar({ onToggleSidebar }) {
@@ -16,91 +20,98 @@ export default function Topbar({ onToggleSidebar }) {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-[#050507]/95 border-b border-white/10 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between font-mono text-xs">
+    <header className="sticky top-0 z-30 h-20 bg-[#06070a]/85 border-b border-white/[0.08] backdrop-blur-xl px-5 sm:px-8 flex items-center justify-between font-sans">
       
       {/* Left: Mobile Trigger & Context */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
         <button
           onClick={onToggleSidebar}
-          className="lg:hidden p-2 text-white/60 hover:text-white border border-white/15"
+          className="lg:hidden p-2 rounded-xl text-white/70 hover:text-white bg-white/[0.04] border border-white/10"
+          aria-label="Ouvrir le menu"
         >
-          <Menu className="w-4 h-4" />
+          <Menu className="w-5 h-5" />
         </button>
 
-        <div className="hidden sm:flex items-center gap-2">
-          <span className="w-1.5 h-1.5 bg-[#c47c3e] animate-pulse" />
-          <span className="text-white font-bold">{user.businessName}</span>
-          <span className="text-white/30">/</span>
-          <span className="text-[#c47c3e] font-bold uppercase">{currentPlan.name} V4.0</span>
+        <div className="hidden sm:flex items-center gap-3">
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs">
+            <span className="w-2 h-2 rounded-full bg-[#c47c3e] animate-pulse" />
+            <span className="text-white font-semibold">{user.businessName}</span>
+            <span className="text-white/30">•</span>
+            <span className="text-[#d89052] font-bold uppercase tracking-wider text-[11px]">{currentPlan.name}</span>
+          </div>
         </div>
       </div>
 
       {/* Right: Metrics & Actions */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 sm:gap-4">
         
-        {/* Usage Telemetry Bar */}
-        <div className="hidden md:flex items-center gap-3 px-3 py-1 bg-black border border-white/15 text-[10px]">
-          <div>
-            <span className="text-white/40">CDES : </span>
-            <span className="text-white font-bold tabular-nums">{usage.ordersUsed}</span>
-            <span className="text-white/40">/{currentPlan.orderLimit}</span>
+        {/* Usage Telemetry Pill */}
+        <div className="hidden md:flex items-center gap-4 px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs text-white/70">
+          <div className="flex items-center gap-1.5">
+            <span className="text-white/40 uppercase text-[10px] font-bold tracking-wider">Commandes</span>
+            <span className="text-white font-semibold font-mono">{usage.ordersUsed}</span>
+            <span className="text-white/30 font-mono">/{currentPlan.orderLimit}</span>
           </div>
           <span className="text-white/20">|</span>
-          <div>
-            <span className="text-white/40">WA : </span>
-            <span className="text-[#c47c3e] font-bold tabular-nums">{usage.whatsappUsed}</span>
-            <span className="text-white/40">/{currentPlan.whatsappLimit}</span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-white/40 uppercase text-[10px] font-bold tracking-wider">WhatsApp</span>
+            <span className="text-[#d89052] font-bold font-mono">{usage.whatsappUsed}</span>
+            <span className="text-white/30 font-mono">/{currentPlan.whatsappLimit}</span>
           </div>
         </div>
 
-        {/* Storefront Link */}
+        {/* Storefront Link Pill */}
         <Link
           to={`/store/${user.storeSlug}`}
           target="_blank"
-          className="flex items-center gap-1.5 px-3 py-1 bg-white/5 hover:bg-white/10 text-white border border-white/15 transition text-[11px]"
+          className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/10 transition text-xs font-semibold shadow-sm"
         >
-          <Store className="w-3.5 h-3.5 text-[#c47c3e]" />
+          <Store className="w-3.5 h-3.5 text-[#d89052]" />
           <span className="hidden sm:inline">Storefront</span>
-          <ArrowUpRight className="w-3 h-3 text-white/40" />
+          <ArrowUpRight className="w-3.5 h-3.5 text-white/40" />
         </Link>
 
-        {/* Admin Toggle */}
+        {/* Admin Switcher Pill */}
         <button
           onClick={() => setIsAdmin(!isAdmin)}
-          className={`px-2 py-1 text-[10px] font-bold border transition ${
+          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
             isAdmin 
-              ? 'bg-amber-400 text-black border-amber-400' 
-              : 'text-white/60 hover:text-white border-white/15'
+              ? 'bg-[#c47c3e] text-white border-[#c47c3e] shadow-md shadow-[#c47c3e]/30' 
+              : 'text-white/60 hover:text-white bg-white/[0.04] border-white/10'
           }`}
         >
-          {isAdmin ? '[ADMIN ON]' : '[ADMIN]'}
+          {isAdmin ? 'Admin Actif' : 'Mode Admin'}
         </button>
 
-        {/* Notifications */}
+        {/* Notifications Button */}
         <div className="relative">
           <button
             onClick={() => setNotifDropdownOpen(!notifDropdownOpen)}
-            className="p-1.5 text-white/60 hover:text-white border border-white/15 relative"
+            className="p-2.5 rounded-full text-white/70 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 relative transition"
+            aria-label="Notifications"
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#c47c3e]" />
+              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#c47c3e] ring-2 ring-[#06070a]" />
             )}
           </button>
 
           {notifDropdownOpen && (
-            <div className="absolute right-0 mt-2 w-80 bg-black border border-white/20 shadow-2xl p-3 space-y-2 z-50">
-              <div className="flex justify-between items-center border-b border-white/10 pb-2 text-[10px] text-white/50 uppercase">
-                <span>NOTIFICATIONS COD</span>
-                <button onClick={() => setNotifDropdownOpen(false)}>
-                  <X className="w-3.5 h-3.5" />
+            <div className="absolute right-0 mt-3 w-84 sm:w-96 bg-[#0c0f16] border border-white/10 rounded-2xl shadow-2xl p-4 space-y-3 z-50 backdrop-blur-2xl">
+              <div className="flex justify-between items-center border-b border-white/[0.08] pb-3 text-xs">
+                <span className="font-bold text-white uppercase tracking-wider text-[11px]">Notifications Activité</span>
+                <button onClick={() => setNotifDropdownOpen(false)} className="text-white/50 hover:text-white">
+                  <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className="space-y-1.5 max-h-60 overflow-y-auto">
-                {notifications.slice(0, 4).map((n) => (
-                  <div key={n.id} className="p-2 bg-white/5 border border-white/10 text-[10px] space-y-1">
-                    <div className="text-white font-bold">{n.title}</div>
-                    <div className="text-white/60 text-[9px]">{n.message}</div>
+              <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+                {notifications.slice(0, 5).map((n) => (
+                  <div key={n.id} className="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] transition text-xs space-y-1">
+                    <div className="flex justify-between text-white/50 text-[10px]">
+                      <span className="font-semibold text-white/80">{n.title}</span>
+                      <span>{n.time}</span>
+                    </div>
+                    <p className="text-white/70 text-xs leading-relaxed">{n.message}</p>
                   </div>
                 ))}
               </div>
@@ -109,7 +120,6 @@ export default function Topbar({ onToggleSidebar }) {
         </div>
 
       </div>
-
     </header>
   );
 }

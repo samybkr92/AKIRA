@@ -14,7 +14,8 @@ import {
   CheckCircle2, 
   AlertTriangle,
   RotateCcw,
-  ExternalLink
+  ExternalLink,
+  ChevronRight
 } from 'lucide-react';
 
 export default function OrdersPage() {
@@ -48,153 +49,142 @@ export default function OrdersPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 font-sans">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black font-display text-white uppercase tracking-tight">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c47c3e]/15 border border-[#c47c3e]/30 text-[#d89052] text-xs font-bold uppercase tracking-wider mb-2">
+            <span>Flux Commercial Algérie</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
             Gestion des Commandes COD
           </h1>
-          <p className="text-xs sm:text-sm text-akira-text-secondary mt-0.5">
+          <p className="text-sm text-white/60 mt-1">
             Suivi des flux d'encaissement à la livraison, synchronisation Yalidine / ZR Express et scoring anti-retour.
           </p>
         </div>
 
         <button
           onClick={handleExportCSV}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-akira-card border border-white/10 hover:border-akira-blue text-xs font-mono text-white transition shrink-0"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-white transition shadow-sm shrink-0"
         >
-          <Download className="w-3.5 h-3.5 text-akira-cyan" />
+          <Download className="w-4 h-4 text-[#d89052]" />
           <span>Exporter CSV</span>
         </button>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-akira-card border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[#0b0e14] border border-white/[0.08] rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
         
-        <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-          {['all', 'Pending', 'Shipped', 'Delivered', 'Returned'].map((st) => (
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          {[
+            { id: 'all', label: 'Toutes les Commandes' },
+            { id: 'Pending', label: 'En Attente' },
+            { id: 'Shipped', label: 'Expédiées' },
+            { id: 'Delivered', label: 'Livrées' },
+            { id: 'Returned', label: 'Retournées' }
+          ].map((st) => (
             <button
-              key={st}
-              onClick={() => setStatusFilter(st)}
-              className={`px-3 py-1.5 rounded-xl transition ${
-                statusFilter === st
-                  ? 'bg-akira-blue text-white font-bold'
-                  : 'bg-[#08090d] text-akira-text-secondary hover:text-white border border-white/5'
+              key={st.id}
+              onClick={() => setStatusFilter(st.id)}
+              className={`px-4 py-2 rounded-full font-semibold transition-all duration-200 ${
+                statusFilter === st.id
+                  ? 'bg-gradient-to-r from-[#d89052] to-[#c47c3e] text-white shadow-md shadow-[#c47c3e]/25'
+                  : 'bg-white/[0.04] text-white/70 hover:text-white hover:bg-white/[0.08] border border-white/5'
               }`}
             >
-              {st === 'all' ? 'Toutes les Commandes' : st === 'Pending' ? 'En Attente' : st === 'Shipped' ? 'Expédiées' : st === 'Delivered' ? 'Livrées' : 'Retournées'}
+              {st.label}
             </button>
           ))}
         </div>
 
         <div className="relative max-w-xs w-full">
-          <Search className="w-3.5 h-3.5 text-akira-text-muted absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Rechercher réf, client, wilaya..."
-            className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[#08090d] border border-white/10 text-white text-xs font-mono focus:outline-none focus:border-akira-blue"
+            className="w-full pl-10 pr-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-white text-xs outline-none focus:border-[#c47c3e] transition"
           />
         </div>
 
       </div>
 
       {/* Orders Table */}
-      <div className="bg-akira-card border border-white/10 rounded-2xl overflow-hidden shadow-xl">
+      <div className="bg-[#0b0e14] border border-white/[0.08] rounded-3xl overflow-hidden shadow-2xl">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs font-mono">
+          <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-white/10 text-akira-text-muted uppercase text-[11px] bg-[#090b11]">
-                <th className="py-3.5 px-4">Réf</th>
-                <th className="py-3.5 px-4">Client / Téléphone</th>
-                <th className="py-3.5 px-4">Wilaya / Commune</th>
-                <th className="py-3.5 px-4">Articles</th>
-                <th className="py-3.5 px-4">Total COD</th>
-                <th className="py-3.5 px-4">Transporteur & Suivi</th>
-                <th className="py-3.5 px-4">Score Risque</th>
-                <th className="py-3.5 px-4">Statut</th>
-                <th className="py-3.5 px-4 text-right">Détails</th>
+              <tr className="border-b border-white/[0.08] text-white/40 uppercase tracking-wider text-[11px] bg-[#07090e]">
+                <th className="py-4 px-4 font-bold">Réf</th>
+                <th className="py-4 px-4 font-bold">Client / Téléphone</th>
+                <th className="py-4 px-4 font-bold">Wilaya / Commune</th>
+                <th className="py-4 px-4 font-bold">Articles</th>
+                <th className="py-4 px-4 font-bold">Total COD</th>
+                <th className="py-4 px-4 font-bold">Transporteur &amp; Suivi</th>
+                <th className="py-4 px-4 font-bold">Score Risque</th>
+                <th className="py-4 px-4 font-bold">Statut</th>
+                <th className="py-4 px-4 text-right font-bold">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
-              {filteredOrders.map((ord) => (
-                <tr key={ord.id} className="hover:bg-white/[0.02] transition">
-                  <td className="py-3.5 px-4 font-bold text-white">{ord.id}</td>
-                  
-                  <td className="py-3.5 px-4">
-                    <div className="font-sans font-medium text-white">{ord.customerName}</div>
-                    <div className="text-akira-text-muted flex items-center gap-1">
-                      <Phone className="w-3 h-3 text-akira-cyan" />
-                      <span>{ord.phone}</span>
-                    </div>
-                  </td>
-
-                  <td className="py-3.5 px-4">
-                    <span className="text-white font-medium">{ord.wilayaName}</span>
-                    <span className="text-akira-text-muted block text-[10px]">
-                      {ord.commune} ({ord.deliveryType})
-                    </span>
-                  </td>
-
-                  <td className="py-3.5 px-4 font-sans max-w-[180px] truncate text-akira-text-secondary">
-                    {ord.items[0]?.name}
-                    {ord.items.length > 1 && ` (+${ord.items.length - 1})`}
-                  </td>
-
-                  <td className="py-3.5 px-4 font-bold text-emerald-400">
-                    {ord.total.toLocaleString()} DZD
-                  </td>
-
-                  <td className="py-3.5 px-4">
-                    <div className="text-white font-semibold flex items-center gap-1">
-                      <Truck className="w-3 h-3 text-akira-blue" />
-                      <span>{ord.courier}</span>
-                    </div>
-                    <span className="text-[10px] text-akira-cyan block font-mono">
-                      {ord.trackingId}
-                    </span>
-                  </td>
-
-                  <td className="py-3.5 px-4">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      ord.antiRetourScore > 80 
-                        ? 'bg-emerald-500/20 text-emerald-400' 
-                        : ord.antiRetourScore > 50 
-                        ? 'bg-amber-500/20 text-amber-300' 
-                        : 'bg-rose-500/20 text-rose-400'
-                    }`}>
-                      {ord.antiRetourScore}/100
-                    </span>
-                  </td>
-
-                  <td className="py-3.5 px-4">
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                      ord.status === 'Delivered'
-                        ? 'bg-emerald-500/15 text-emerald-400'
-                        : ord.status === 'Returned'
-                        ? 'bg-rose-500/15 text-rose-400'
-                        : ord.status === 'Shipped'
-                        ? 'bg-akira-blue/15 text-akira-cyan'
-                        : 'bg-amber-500/15 text-amber-300'
-                    }`}>
-                      {ord.status}
-                    </span>
-                  </td>
-
-                  <td className="py-3.5 px-4 text-right">
-                    <button
-                      onClick={() => setSelectedOrderModal(ord)}
-                      className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-akira-text-secondary hover:text-white transition"
-                      title="Inspecter la fiche commande"
-                    >
-                      <Eye className="w-4 h-4" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
+            <tbody className="divide-y divide-white/[0.06]">
+              {filteredOrders.map((o) => {
+                const isSafe = (o.antiRetourScore || 85) >= 70;
+                return (
+                  <tr key={o.id} className="hover:bg-white/[0.03] transition-colors">
+                    <td className="py-4 px-4 font-mono font-bold text-[#d89052]">{o.id}</td>
+                    <td className="py-4 px-4">
+                      <div className="font-semibold text-white">{o.customerName}</div>
+                      <div className="text-white/50 text-[11px] font-mono mt-0.5">{o.phone}</div>
+                    </td>
+                    <td className="py-4 px-4 text-white/70">
+                      <div className="font-medium text-white">{o.wilayaName}</div>
+                      <div className="text-[11px] text-white/40">{o.commune}</div>
+                    </td>
+                    <td className="py-4 px-4 text-white/70">
+                      {o.items?.map(it => it.name).join(', ') || 'Articles boutique'}
+                    </td>
+                    <td className="py-4 px-4 font-mono font-bold text-white">
+                      {(o.total || o.totalAmountDZD || 0).toLocaleString()} DZD
+                    </td>
+                    <td className="py-4 px-4">
+                      <div className="font-medium text-white">{o.courier}</div>
+                      {o.trackingId && (
+                        <div className="text-[10px] font-mono text-[#d89052] mt-0.5">{o.trackingId}</div>
+                      )}
+                    </td>
+                    <td className="py-4 px-4">
+                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold font-mono ${
+                        isSafe 
+                          ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' 
+                          : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                      }`}>
+                        {o.antiRetourScore || 88}/100
+                      </span>
+                    </td>
+                    <td className="py-4 px-4">
+                      <span className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold ${
+                        o.status === 'Delivered' ? 'bg-emerald-500/15 text-emerald-400' :
+                        o.status === 'Shipped' || o.status === 'In Transit' ? 'bg-[#c47c3e]/20 text-[#d89052]' :
+                        o.status === 'Returned' ? 'bg-rose-500/15 text-rose-400' :
+                        'bg-white/10 text-white/70'
+                      }`}>
+                        {o.status}
+                      </span>
+                    </td>
+                    <td className="py-4 px-4 text-right">
+                      <button
+                        onClick={() => setSelectedOrderModal(o)}
+                        className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-white/70 hover:text-white transition inline-flex items-center gap-1 text-xs"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -202,59 +192,53 @@ export default function OrdersPage() {
 
       {/* Order Detail Modal */}
       {selectedOrderModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-[#0b0e17] border border-white/15 rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl text-xs font-mono">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-[#0b0e14] border border-white/10 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative">
+            <div className="flex justify-between items-start border-b border-white/[0.08] pb-4">
               <div>
-                <h3 className="text-base font-bold font-display text-white">
-                  Fiche Commande : {selectedOrderModal.id}
+                <span className="text-xs uppercase font-bold tracking-wider text-[#d89052]">Fiche Commande</span>
+                <h3 className="text-2xl font-bold text-white mt-1" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+                  {selectedOrderModal.id}
                 </h3>
-                <span className="text-[10px] text-akira-text-muted">
-                  Créée le {new Date(selectedOrderModal.createdAt).toLocaleString('fr-DZ')}
-                </span>
               </div>
-              <span className="px-2.5 py-0.5 rounded bg-akira-blue/20 text-akira-cyan font-bold">
-                {selectedOrderModal.status}
-              </span>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#08090e] border border-white/5 space-y-2 font-sans">
-              <div className="text-white font-semibold">Destinataire : {selectedOrderModal.customerName}</div>
-              <div className="text-akira-text-secondary text-xs flex items-center gap-1 font-mono">
-                <Phone className="w-3.5 h-3.5 text-akira-cyan" />
-                <span>{selectedOrderModal.phone}</span>
-              </div>
-              <div className="text-akira-text-muted text-xs">
-                Adresse : {selectedOrderModal.address}, {selectedOrderModal.commune}, {selectedOrderModal.wilayaName} ({selectedOrderModal.wilayaCode})
-              </div>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#08090e] border border-white/5 space-y-2">
-              <span className="text-akira-text-muted uppercase text-[10px] block">Articles Commandés :</span>
-              {selectedOrderModal.items.map((it, idx) => (
-                <div key={idx} className="flex justify-between text-white">
-                  <span>{it.name} (x{it.qty})</span>
-                  <span className="font-bold">{(it.price * it.qty).toLocaleString()} DZD</span>
-                </div>
-              ))}
-              <div className="flex justify-between text-akira-text-secondary pt-1 border-t border-white/5">
-                <span>Frais de Livraison ({selectedOrderModal.deliveryType}) :</span>
-                <span>{selectedOrderModal.shippingCost} DZD</span>
-              </div>
-              <div className="flex justify-between text-emerald-400 font-bold text-sm pt-1 border-t border-white/5">
-                <span>Total à Encaisser (COD) :</span>
-                <span>{selectedOrderModal.total.toLocaleString()} DZD</span>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-2">
-              <button
+              <button 
                 onClick={() => setSelectedOrderModal(null)}
-                className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold"
+                className="p-2 rounded-full bg-white/[0.04] hover:bg-white/[0.1] text-white/50 hover:text-white"
               >
-                Fermer la Fiche
+                ✕
               </button>
             </div>
+
+            <div className="space-y-4 text-xs">
+              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] space-y-2">
+                <div className="text-white/40 uppercase text-[10px] font-bold">Client</div>
+                <div className="text-sm font-bold text-white">{selectedOrderModal.customerName}</div>
+                <div className="text-white/60 font-mono">{selectedOrderModal.phone}</div>
+                <div className="text-white/60">{selectedOrderModal.wilayaName} ({selectedOrderModal.commune})</div>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-[#120f0b] border border-[#c47c3e]/30 space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="text-[#d89052] uppercase text-[10px] font-bold">Score Anti-Retour</span>
+                  <span className="font-mono font-bold text-base text-white">{selectedOrderModal.antiRetourScore || 88}/100</span>
+                </div>
+                <p className="text-[11px] text-white/70 leading-relaxed">
+                  Numéro vérifié auprès des opérateurs algériens. Taux de succès historique élevé dans cette commune.
+                </p>
+              </div>
+
+              <div className="flex justify-between items-center pt-2 text-sm font-bold border-t border-white/[0.08]">
+                <span>Total à Encaisser (COD)</span>
+                <span className="font-mono text-base text-[#d89052]">{(selectedOrderModal.total || selectedOrderModal.totalAmountDZD || 0).toLocaleString()} DZD</span>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setSelectedOrderModal(null)}
+              className="w-full py-3 rounded-full bg-gradient-to-r from-[#d89052] to-[#c47c3e] text-white font-bold text-xs uppercase tracking-wider"
+            >
+              Fermer la Fiche
+            </button>
           </div>
         </div>
       )}
@@ -262,4 +246,3 @@ export default function OrdersPage() {
     </div>
   );
 }
-

@@ -8,24 +8,23 @@ export default function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#07080b] flex">
+    <div className="min-h-screen bg-[#06070a] text-[#f5f6f8] flex font-sans">
       {/* Merchant Sidebar */}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Main Dashboard Area */}
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
+      <div className="flex-1 flex flex-col min-w-0 lg:pl-72">
         {/* Topbar */}
         <Topbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
 
-        {/* Guided Merchant Onboarding Banner (Section 33) */}
+        {/* Guided Merchant Onboarding Banner */}
         <OnboardingBar />
 
         {/* Page Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <main className="flex-1 p-5 sm:p-8 lg:p-10 max-w-7xl w-full mx-auto space-y-8">
           <Outlet />
         </main>
       </div>
     </div>
   );
 }
-

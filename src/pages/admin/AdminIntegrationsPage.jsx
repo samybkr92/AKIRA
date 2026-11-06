@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plug, CheckCircle2, AlertTriangle, RefreshCw, Zap, Server } from 'lucide-react';
+import { Plug, CheckCircle2, AlertTriangle, RefreshCw, Zap, Server, Sparkles } from 'lucide-react';
 
 export default function AdminIntegrationsPage() {
   const [webhooks, setWebhooks] = useState([
@@ -10,70 +10,88 @@ export default function AdminIntegrationsPage() {
   ]);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 font-sans">
       <div>
-        <h1 className="text-3xl font-black font-display text-white uppercase tracking-tight">
+        <div className="flex items-center gap-2">
+          <span className="px-3 py-1 rounded-full bg-[#c47c3e]/15 text-[#e8a46e] border border-[#c47c3e]/30 text-xs font-semibold flex items-center gap-1.5">
+            <Plug className="w-3.5 h-3.5" />
+            Connecteurs & Infrastructure
+          </span>
+          <span className="text-xs text-white/40">APIs Partenaires</span>
+        </div>
+        <h1 
+          className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-2"
+          style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
+        >
           Supervision des Connecteurs & Webhooks Plateforme
         </h1>
-        <p className="text-xs sm:text-sm text-akira-text-secondary mt-0.5">
-          Santé des APIs tierces (Yalidine, ZR Express, Chargily, Meta WhatsApp) et files de réessais.
+        <p className="text-xs sm:text-sm text-white/60 mt-1">
+          Santé des APIs tierces (Yalidine Express, ZR Express, Chargily Pay, Meta WhatsApp Cloud) et files de réessais.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 font-mono text-xs">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {[
           { name: "Yalidine Express API", uptime: "99.8%", status: "Opérationnel", ping: "42ms" },
           { name: "ZR Express API", uptime: "99.4%", status: "Opérationnel", ping: "58ms" },
           { name: "Chargily Pay V2", uptime: "100.0%", status: "Opérationnel", ping: "31ms" },
           { name: "Meta WhatsApp Cloud", uptime: "99.9%", status: "Opérationnel", ping: "64ms" },
         ].map((c, i) => (
-          <div key={i} className="p-5 rounded-2xl bg-akira-card border border-white/10 space-y-2">
+          <div key={i} className="p-6 rounded-3xl bg-[#0b0e14] border border-white/[0.08] shadow-xl space-y-3 relative overflow-hidden group hover:border-[#c47c3e]/30 transition-all duration-300">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-white">{c.name}</span>
+              <span className="font-semibold text-white text-xs">{c.name}</span>
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             </div>
-            <div className="text-lg font-black text-emerald-400">{c.uptime}</div>
-            <div className="text-[10px] text-akira-text-muted flex justify-between">
-              <span>Statut : {c.status}</span>
-              <span>Latence : {c.ping}</span>
+            <div className="text-2xl font-black text-emerald-400 font-mono tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+              {c.uptime}
+            </div>
+            <div className="text-xs text-white/50 flex justify-between border-t border-white/[0.06] pt-2">
+              <span>{c.status}</span>
+              <span className="font-mono text-[#e8a46e]">{c.ping}</span>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="bg-akira-card border border-white/10 rounded-2xl overflow-hidden shadow-xl">
-        <div className="p-4 border-b border-white/10 flex items-center justify-between">
-          <h3 className="text-sm font-bold font-display text-white uppercase">
+      <div className="bg-[#0b0e14] border border-white/[0.08] rounded-3xl overflow-hidden shadow-xl">
+        <div className="p-5 border-b border-white/[0.06] flex items-center justify-between">
+          <h3 
+            className="text-base font-bold text-white tracking-tight"
+            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
+          >
             Flux Webhooks Temps Réel
           </h3>
-          <span className="text-xs font-mono text-emerald-400 font-bold">File d'attente : 0 en souffrance</span>
+          <span className="text-xs text-emerald-400 font-semibold bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+            File d'attente : 0 en souffrance
+          </span>
         </div>
-        <table className="w-full text-left text-xs font-mono">
-          <thead>
-            <tr className="border-b border-white/10 text-akira-text-muted uppercase text-[11px] bg-[#090b11]">
-              <th className="py-3 px-4">ID</th>
-              <th className="py-3 px-4">Source</th>
-              <th className="py-3 px-4">Événement</th>
-              <th className="py-3 px-4">Cible</th>
-              <th className="py-3 px-4">Réponse HTTP</th>
-              <th className="py-3 px-4">Horodatage</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-white/5">
-            {webhooks.map(w => (
-              <tr key={w.id} className="hover:bg-white/[0.02]">
-                <td className="py-3 px-4 font-bold text-white">{w.id}</td>
-                <td className="py-3 px-4 text-akira-cyan font-bold">{w.source}</td>
-                <td className="py-3 px-4 text-white">{w.event}</td>
-                <td className="py-3 px-4 text-akira-text-secondary">{w.target}</td>
-                <td className="py-3 px-4 text-emerald-400 font-bold">{w.status}</td>
-                <td className="py-3 px-4 text-akira-text-muted">{w.time}</td>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-white/[0.08] text-white/50 text-xs font-semibold uppercase tracking-wider bg-white/[0.01]">
+                <th className="py-3.5 px-5">ID Message</th>
+                <th className="py-3.5 px-5">Source</th>
+                <th className="py-3.5 px-5">Événement</th>
+                <th className="py-3.5 px-5">Entité Cible</th>
+                <th className="py-3.5 px-5">Réponse HTTP</th>
+                <th className="py-3.5 px-5">Horodatage</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-white/[0.04]">
+              {webhooks.map(w => (
+                <tr key={w.id} className="hover:bg-white/[0.02] transition-colors">
+                  <td className="py-3.5 px-5 font-mono text-white/60 font-semibold">{w.id}</td>
+                  <td className="py-3.5 px-5 text-[#e8a46e] font-semibold">{w.source}</td>
+                  <td className="py-3.5 px-5 text-white font-mono">{w.event}</td>
+                  <td className="py-3.5 px-5 text-white/70 font-mono">{w.target}</td>
+                  <td className="py-3.5 px-5 font-mono font-bold text-emerald-400">{w.status}</td>
+                  <td className="py-3.5 px-5 text-white/40 font-mono">{w.time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
 }
-

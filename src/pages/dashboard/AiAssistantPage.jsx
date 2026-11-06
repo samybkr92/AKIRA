@@ -6,7 +6,9 @@ import {
   ShieldCheck, 
   CheckCircle2, 
   Zap, 
-  Cpu 
+  Cpu,
+  Sparkles,
+  Lightbulb
 } from 'lucide-react';
 
 export default function AiAssistantPage() {
@@ -39,77 +41,84 @@ export default function AiAssistantPage() {
   };
 
   return (
-    <div className="space-y-6 font-mono text-xs">
-      
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+    <div className="space-y-8 font-sans">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 bg-[#c47c3e] text-white text-[9px] uppercase font-bold tracking-wider">
-              FEATURE FIVE // ASSISTANT IA MARCHAND
+            <span className="px-3 py-1 rounded-full bg-[#c47c3e]/15 text-[#e8a46e] border border-[#c47c3e]/30 text-xs font-semibold flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" />
+              Intelligence Artificielle
             </span>
-            <span className="text-white/40 text-[10px]">/dashboard/ai</span>
+            <span className="text-xs text-white/40">Analyse Multi-Sources 58 Wilayas</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-white mt-1">
-            AKIRA AI BUSINESS ANALYST
+          <h1 
+            className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-2"
+            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
+          >
+            Assistant IA & Diagnostic Décisionnel
           </h1>
-          <p className="text-xs text-[#A1A1A6] font-sans mt-0.5">
-            Analyste autonome multi-tenant connecté aux commandes, retours, inventaires et comptes Yalidine/ZR Express.
+          <p className="text-xs sm:text-sm text-white/60 mt-1">
+            Analyste autonome connecté en continu à vos commandes, retours, stocks et flux transporteurs.
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <div className="px-3 py-1.5 bg-black border border-white/15 text-white/70">
+          <div className="px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-white/70">
             <span>Requêtes IA : </span>
-            <strong className="text-[#c47c3e] tabular-nums">{usage.aiRequestsUsed} / {currentPlan.aiRequestsLimit}</strong>
+            <strong className="text-[#e8a46e] font-mono tabular-nums">{usage.aiRequestsUsed} / {currentPlan.aiRequestsLimit}</strong>
           </div>
         </div>
       </div>
 
-      {/* Main Terminal Container */}
-      <div className="bg-[#08080C] border border-white/15 p-5 flex flex-col h-[600px]">
+      {/* Main Terminal / Chat Container */}
+      <div className="bg-[#0b0e14] border border-white/[0.08] rounded-3xl p-6 sm:p-8 flex flex-col h-[650px] shadow-xl relative overflow-hidden">
         
-        {/* Terminal Title Bar */}
-        <div className="flex justify-between items-center border-b border-white/10 pb-3 mb-4 text-[10px] text-white/40">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-emerald-400" />
-            <span className="text-white font-bold uppercase">AKIRA-CORE-ANALYST // SESSION ISOLÉE</span>
+        {/* Chat Title Bar */}
+        <div className="flex justify-between items-center border-b border-white/[0.06] pb-4 mb-4 text-xs text-white/40">
+          <div className="flex items-center gap-2.5">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-white font-semibold">Session d'Analyse Sécurisée</span>
           </div>
-          <div>CONFIDENTIALITÉ MARCHAND CONFORME</div>
+          <div className="flex items-center gap-1.5 text-xs text-white/50">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Données Isolées & Chiffrées</span>
+          </div>
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto space-y-4 pr-2">
+        <div className="flex-1 overflow-y-auto space-y-5 pr-2 scrollbar-thin">
           {aiChat.map((msg) => {
             const isUser = msg.sender === 'user';
             return (
               <div
                 key={msg.id}
-                className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
+                className={`flex gap-3.5 ${isUser ? 'justify-end' : 'justify-start'}`}
               >
                 {!isUser && (
-                  <div className="w-7 h-7 bg-[#c47c3e] flex items-center justify-center text-white shrink-0 font-bold text-xs">
-                    A
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#d89052] to-[#c47c3e] flex items-center justify-center text-white shrink-0 font-bold text-xs shadow-md shadow-[#c47c3e]/20">
+                    <Bot className="w-4 h-4" />
                   </div>
                 )}
 
-                <div className={`max-w-2xl p-4 text-xs space-y-3 ${
+                <div className={`max-w-2xl p-5 text-xs space-y-3.5 rounded-2xl ${
                   isUser 
-                    ? 'bg-[#c47c3e] text-white font-sans' 
-                    : 'bg-black border border-white/15 text-[#F5F5F7]'
+                    ? 'bg-gradient-to-r from-[#d89052] to-[#c47c3e] text-white shadow-lg shadow-[#c47c3e]/20' 
+                    : 'bg-white/[0.03] border border-white/[0.06] text-white/90'
                 }`}>
-                  <p className="leading-relaxed whitespace-pre-line font-sans text-xs">
+                  <p className="leading-relaxed whitespace-pre-line text-xs sm:text-sm">
                     {msg.text}
                   </p>
 
-                  {/* Fact Classification (Section 30 Requirement) */}
+                  {/* Fact Classification */}
                   {msg.verifiedFacts && msg.verifiedFacts.length > 0 && (
-                    <div className="pt-2 border-t border-white/10 space-y-1">
-                      <span className="text-[10px] uppercase text-[#c47c3e] font-bold block">
-                        [FAITS VÉRIFIÉS EN BASE MARCHAND] :
+                    <div className="pt-3 border-t border-white/10 space-y-1.5">
+                      <span className="text-xs font-semibold text-[#e8a46e] flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        Faits Vérifiés en Base Marchand
                       </span>
                       {msg.verifiedFacts.map((fact, idx) => (
-                        <div key={idx} className="p-2 bg-[#0E0E14] border border-white/5 text-[#A1A1A6] text-[11px]">
+                        <div key={idx} className="p-2.5 rounded-xl bg-black/40 border border-white/[0.04] text-white/70 text-xs">
                           • {fact}
                         </div>
                       ))}
@@ -118,25 +127,26 @@ export default function AiAssistantPage() {
 
                   {/* Operational Recommendations */}
                   {msg.recommendations && msg.recommendations.length > 0 && (
-                    <div className="pt-2 border-t border-white/10 space-y-1">
-                      <span className="text-[10px] uppercase text-emerald-400 font-bold block">
-                        [RECOMMANDATIONS OPÉRATIONNELLES] :
+                    <div className="pt-3 border-t border-white/10 space-y-1.5">
+                      <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
+                        <Lightbulb className="w-3.5 h-3.5" />
+                        Recommandations Opérationnelles
                       </span>
                       {msg.recommendations.map((rec, idx) => (
-                        <div key={idx} className="p-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[11px]">
+                        <div key={idx} className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-medium">
                           💡 {rec}
                         </div>
                       ))}
                     </div>
                   )}
 
-                  <div className="text-[9px] text-white/40 text-right">
+                  <div className={`text-[10px] ${isUser ? 'text-white/70' : 'text-white/40'} text-right font-mono`}>
                     {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </div>
                 </div>
 
                 {isUser && (
-                  <div className="w-7 h-7 bg-white/10 text-white flex items-center justify-center shrink-0 font-bold text-xs border border-white/20">
+                  <div className="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center shrink-0 font-bold text-xs border border-white/20">
                     M
                   </div>
                 )}
@@ -145,9 +155,9 @@ export default function AiAssistantPage() {
           })}
 
           {loading && (
-            <div className="flex gap-2 items-center text-xs text-[#c47c3e]">
-              <span className="w-1.5 h-1.5 bg-[#c47c3e] animate-ping" />
-              <span>Interrogation de la base de données de la boutique en cours...</span>
+            <div className="flex gap-2.5 items-center text-xs text-[#e8a46e] p-3 rounded-xl bg-white/[0.02]">
+              <span className="w-2 h-2 rounded-full bg-[#d89052] animate-ping" />
+              <span>Interrogation de la base de données et calcul du diagnostic en cours...</span>
             </div>
           )}
 
@@ -155,13 +165,13 @@ export default function AiAssistantPage() {
         </div>
 
         {/* Suggested Queries */}
-        <div className="pt-3 border-t border-white/10">
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+        <div className="pt-3 border-t border-white/[0.06]">
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
             {suggestedQuestions.map((q, i) => (
               <button
                 key={i}
                 onClick={() => handleSend(q)}
-                className="px-2.5 py-1 bg-black hover:bg-white hover:text-black border border-white/15 text-white/70 text-[10px] whitespace-nowrap transition"
+                className="px-3.5 py-1.5 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] text-white/70 hover:text-white text-xs whitespace-nowrap transition"
               >
                 {q}
               </button>
@@ -169,24 +179,24 @@ export default function AiAssistantPage() {
           </div>
         </div>
 
-        {/* Input */}
+        {/* Input Bar */}
         <form
           onSubmit={(e) => { e.preventDefault(); handleSend(); }}
-          className="pt-2 flex items-center gap-2"
+          className="pt-3 flex items-center gap-3"
         >
           <input
             type="text"
             value={inputPrompt}
             onChange={(e) => setInputPrompt(e.target.value)}
-            placeholder="Posez une question sur vos commandes, wilayas, retours ou stocks..."
-            className="flex-1 px-3 py-2.5 bg-black border border-white/15 text-white text-xs outline-none focus:border-[#c47c3e] transition"
+            placeholder="Posez une question sur vos livraisons, retours, marges ou stocks..."
+            className="flex-1 px-5 py-3 rounded-full bg-white/[0.04] border border-white/10 text-white text-xs placeholder-white/30 outline-none focus:border-[#c47c3e] transition"
           />
           <button
             type="submit"
             disabled={!inputPrompt.trim() || loading}
-            className="px-5 py-2.5 bg-[#c47c3e] hover:bg-[#d89052] text-white font-bold uppercase tracking-wider disabled:opacity-40 transition flex items-center gap-1.5"
+            className="px-6 py-3 rounded-full bg-gradient-to-r from-[#d89052] to-[#c47c3e] hover:from-[#e8a46e] hover:to-[#d89052] text-white font-semibold text-xs disabled:opacity-40 shadow-lg shadow-[#c47c3e]/20 transition-all duration-200 flex items-center gap-2"
           >
-            <span>ENVOYER</span>
+            <span>Envoyer</span>
             <Send className="w-3.5 h-3.5" />
           </button>
         </form>

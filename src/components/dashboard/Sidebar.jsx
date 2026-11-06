@@ -28,7 +28,9 @@ import {
   Bell,
   Lock,
   Key,
-  ExternalLink
+  ExternalLink,
+  ChevronRight,
+  Sparkles
 } from 'lucide-react';
 
 export default function Sidebar({ isOpen, onClose }) {
@@ -36,40 +38,40 @@ export default function Sidebar({ isOpen, onClose }) {
 
   const navigationSections = [
     {
-      title: "OVERVIEW",
+      title: "Overview",
       items: [
         { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard }
       ]
     },
     {
-      title: "COMMERCE",
+      title: "Commerce",
       items: [
         { label: "Commandes COD", path: "/dashboard/orders", icon: ShoppingCart },
         { label: "Catalogue SKUs", path: "/dashboard/products", icon: Package },
-        { label: "Inventaire & Quarantaine", path: "/dashboard/inventory", icon: Boxes, badge: "F3" },
+        { label: "Inventaire & Stock", path: "/dashboard/inventory", icon: Boxes },
         { label: "Base Acheteurs", path: "/dashboard/customers", icon: Users },
-        { label: "Storefront Boutique", path: "/dashboard/storefront", icon: Store }
+        { label: "Boutique en Ligne", path: "/dashboard/storefront", icon: Store }
       ]
     },
     {
-      title: "INTELLIGENCE",
+      title: "Intelligence",
       items: [
-        { label: "Anti-Retour Scoring", path: "/dashboard/antiretour", icon: ShieldCheck },
-        { label: "Assistant IA Marchand", path: "/dashboard/ai", icon: Bot, badge: "F5" },
-        { label: "Wilaya Intelligence 58", path: "/dashboard/analytics/locations", icon: MapPin, badge: "F2" },
-        { label: "Analytics Global", path: "/dashboard/analytics", icon: BarChart3 }
+        { label: "Anti-Retour Scoring", path: "/dashboard/antiretour", icon: ShieldCheck, badge: "AI" },
+        { label: "Assistant IA Marchand", path: "/dashboard/ai", icon: Bot },
+        { label: "Wilaya Intelligence 58", path: "/dashboard/analytics/locations", icon: MapPin },
+        { label: "Analytics Global", path: "/dashboard/analytics/global", icon: BarChart3 }
       ]
     },
     {
-      title: "AUTOMATION",
+      title: "Automation",
       items: [
         { label: "WhatsApp COD", path: "/dashboard/whatsapp", icon: MessageSquare },
-        { label: "Paniers Abandonnés", path: "/dashboard/marketing/recovery", icon: RotateCcw, badge: "F1" },
-        { label: "Campagnes", path: "/dashboard/campaigns", icon: Megaphone }
+        { label: "Paniers Abandonnés", path: "/dashboard/marketing/recovery", icon: RotateCcw, badge: "Smart" },
+        { label: "Campagnes Promo", path: "/dashboard/campaigns", icon: Megaphone }
       ]
     },
     {
-      title: "LOGISTICS",
+      title: "Logistique",
       items: [
         { label: "Expéditions en Transit", path: "/dashboard/shipments", icon: Truck },
         { label: "Yalidine & ZR Express", path: "/dashboard/couriers", icon: Building },
@@ -78,16 +80,16 @@ export default function Sidebar({ isOpen, onClose }) {
       ]
     },
     {
-      title: "BUSINESS",
+      title: "Finances & Équipe",
       items: [
         { label: "Rapports Financiers", path: "/dashboard/finance", icon: DollarSign },
-        { label: "Facturation & Chargily", path: "/dashboard/billing", icon: CreditCard, badge: "F4" },
-        { label: "Mon Forfait SaaS", path: "/dashboard/subscription", icon: ShieldCheck },
+        { label: "Facturation & Chargily", path: "/dashboard/billing", icon: CreditCard },
+        { label: "Mon Forfait SaaS", path: "/dashboard/subscription", icon: Sparkles },
         { label: "Équipe & Collaborateurs", path: "/dashboard/team", icon: UserCheck }
       ]
     },
     {
-      title: "SETTINGS",
+      title: "Configuration",
       items: [
         { label: "Paramètres Boutique", path: "/dashboard/settings/store", icon: Settings },
         { label: "Intégrations & APIs", path: "/dashboard/settings/integrations", icon: Plug },
@@ -103,41 +105,39 @@ export default function Sidebar({ isOpen, onClose }) {
       {isOpen && (
         <div 
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/80 lg:hidden backdrop-blur-sm"
+          className="fixed inset-0 z-40 bg-black/80 lg:hidden backdrop-blur-md transition-opacity"
         />
       )}
 
-      <aside className={`fixed top-0 bottom-0 left-0 z-40 w-64 bg-[#070709] border-r border-white/10 flex flex-col font-mono text-xs transition-transform duration-200 lg:translate-x-0 ${
+      <aside className={`fixed top-0 bottom-0 left-0 z-40 w-72 bg-[#090b10]/95 backdrop-blur-2xl border-r border-white/[0.08] flex flex-col font-sans transition-transform duration-300 lg:translate-x-0 ${
         isOpen ? 'translate-x-0' : '-translate-x-full'
       }`}>
         
         {/* Brand Header */}
-        <div className="h-16 px-4 border-b border-white/10 flex items-center justify-between bg-black">
-          <Link to="/" className="flex items-center gap-2.5 select-none group">
-            <AkiraLogo size={24} />
-            <span className="text-[9px] uppercase tracking-widest text-white/40 font-mono">
-              V4.0
-            </span>
+        <div className="h-20 px-6 border-b border-white/[0.08] flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-3 select-none group">
+            <AkiraLogo size={28} />
           </Link>
 
-          <span className="px-2 py-0.5 text-[9px] uppercase bg-[#c47c3e] text-white font-bold tracking-wider rounded">
+          <span className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider rounded-full bg-[#c47c3e]/15 text-[#d89052] border border-[#c47c3e]/30">
             {currentPlan.name}
           </span>
         </div>
 
-        {/* Store Identifier */}
-        <div className="p-3 border-b border-white/10 bg-[#0A0A0E]">
-          <div className="p-2 bg-black border border-white/10 flex items-center justify-between">
-            <div className="truncate">
-              <div className="text-xs font-bold text-white font-sans truncate">{user.businessName}</div>
-              <div className="text-[9px] text-white/50 truncate">
+        {/* Store Identifier Pill Card */}
+        <div className="p-4 border-b border-white/[0.06]">
+          <div className="p-3 bg-white/[0.03] hover:bg-white/[0.05] border border-white/[0.08] rounded-2xl flex items-center justify-between transition-colors">
+            <div className="truncate mr-2">
+              <div className="text-xs font-bold text-white truncate font-sans">{user.businessName}</div>
+              <div className="text-[11px] text-white/50 truncate flex items-center gap-1 mt-0.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
                 store/{user.storeSlug}
               </div>
             </div>
             <Link 
               to={`/store/${user.storeSlug}`} 
               target="_blank"
-              className="p-1 text-white/40 hover:text-[#c47c3e] transition"
+              className="p-2 rounded-xl bg-white/[0.05] text-white/60 hover:text-white hover:bg-[#c47c3e] transition"
               title="Ouvrir le storefront client"
             >
               <ExternalLink className="w-3.5 h-3.5" />
@@ -146,13 +146,13 @@ export default function Sidebar({ isOpen, onClose }) {
         </div>
 
         {/* Navigation Items */}
-        <div className="flex-1 overflow-y-auto px-2 py-3 space-y-5">
+        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6 scrollbar-thin">
           {navigationSections.map((sec, idx) => (
-            <div key={idx} className="space-y-1">
-              <div className="px-2 text-[9px] tracking-[0.2em] text-white/35 uppercase font-bold">
-                [{sec.title}]
+            <div key={idx} className="space-y-1.5">
+              <div className="px-3 text-[11px] font-bold tracking-wider text-white/40 uppercase">
+                {sec.title}
               </div>
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 {sec.items.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -162,18 +162,18 @@ export default function Sidebar({ isOpen, onClose }) {
                       end={item.path === '/dashboard'}
                       onClick={() => { if (window.innerWidth < 1024) onClose(); }}
                       className={({ isActive }) => `
-                        flex items-center justify-between px-2.5 py-1.5 text-xs transition-colors
+                        flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all duration-200
                         ${isActive 
-                          ? 'bg-[#c47c3e] text-white font-bold' 
-                          : 'text-[#8E8E93] hover:text-white hover:bg-white/5'}
+                          ? 'bg-gradient-to-r from-[#d89052] to-[#c47c3e] text-white font-semibold shadow-md shadow-[#c47c3e]/25' 
+                          : 'text-[#9aa0ac] hover:text-white hover:bg-white/[0.06]'}
                       `}
                     >
-                      <div className="flex items-center gap-2 truncate">
-                        <Icon className="w-3.5 h-3.5 shrink-0" />
+                      <div className="flex items-center gap-2.5 truncate">
+                        <Icon className="w-4 h-4 shrink-0" />
                         <span className="truncate">{item.label}</span>
                       </div>
                       {item.badge && (
-                        <span className="px-1 py-0.2 text-[8px] font-bold uppercase bg-black text-[#00D2FF] border border-white/20">
+                        <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-white/10 text-white border border-white/10">
                           {item.badge}
                         </span>
                       )}
@@ -185,10 +185,13 @@ export default function Sidebar({ isOpen, onClose }) {
           ))}
         </div>
 
-        {/* Bottom System Receipt */}
-        <div className="p-3 border-t border-white/10 bg-black text-[9px] text-white/40 flex items-center justify-between">
-          <span>COD ENGINE: 58W</span>
-          <span className="text-emerald-400 font-bold">OPERATIONAL</span>
+        {/* Bottom System Status */}
+        <div className="p-4 border-t border-white/[0.08] bg-[#07080c] flex items-center justify-between text-xs text-white/50">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="font-semibold text-white/80">COD 58 Wilayas</span>
+          </div>
+          <span className="text-[11px] font-semibold text-emerald-400">Actif</span>
         </div>
 
       </aside>
