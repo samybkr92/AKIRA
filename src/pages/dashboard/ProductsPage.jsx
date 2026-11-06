@@ -1,53 +1,95 @@
 import React, { useState } from 'react';
 import { useAkira } from '../../context/AkiraContext';
-import { Package, Plus, Search, Tag, DollarSign, Boxes, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { Package, Plus, Search, Tag, DollarSign, Boxes, ArrowRight, CheckCircle2, Sparkles, X } from 'lucide-react';
 
 export default function ProductsPage() {
-  const { products } = useAkira();
+  const { products, setProducts } = useAkira();
   const [search, setSearch] = useState('');
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [newProd, setNewProd] = useState({
+    name: '',
+    sku: '',
+    category: 'High-Tech',
+    price: 4500,
+    costPrice: 2400,
+    availableStock: 50,
+    minThreshold: 10,
+    description: ''
+  });
 
   const filtered = products.filter(p => 
     p.name.toLowerCase().includes(search.toLowerCase()) || 
     p.sku.toLowerCase().includes(search.toLowerCase())
   );
 
+  const handleAddProduct = (e) => {
+    e.preventDefault();
+    if (!newProd.name || !newProd.sku) return;
+    const item = {
+      id: `prod-${Date.now()}`,
+      name: newProd.name,
+      sku: newProd.sku.toUpperCase(),
+      category: newProd.category,
+      price: Number(newProd.price),
+      costPrice: Number(newProd.costPrice),
+      availableStock: Number(newProd.availableStock),
+      reservedStock: 0,
+      minThreshold: Number(newProd.minThreshold),
+      description: newProd.description || 'Produit ajouté manuellement au catalogue marchand.'
+    };
+    if (setProducts) {
+      setProducts(prev => [item, ...prev]);
+    }
+    setIsModalOpen(false);
+    setNewProd({
+      name: '',
+      sku: '',
+      category: 'High-Tech',
+      price: 4500,
+      costPrice: 2400,
+      availableStock: 50,
+      minThreshold: 10,
+      description: ''
+    });
+  };
+
   return (
     <div className="space-y-8 font-sans">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#c47c3e]/15 text-[#e8a46e] border border-[#c47c3e]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/35 text-xs font-semibold flex items-center gap-1.5">
               <Package className="w-3.5 h-3.5" />
               Catalogue Produits COD
             </span>
-            <span className="text-xs text-white/40">{products.length} Références</span>
+            <span className="text-xs text-[#a69580]">{products.length} Références</span>
           </div>
           <h1 
-            className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-2"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
+            className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
+            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Catalogue Produits & Fiches SKUs
           </h1>
-          <p className="text-xs sm:text-sm text-white/60 mt-1">
+          <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
             Gestion des articles, prix de vente COD, calcul de marge brute et seuils de réapprovisionnement.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[#a69580] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Rechercher SKU..."
-              className="pl-9 pr-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-white text-xs placeholder-white/30 outline-none focus:border-[#c47c3e] transition"
+              className="pl-9 pr-4 py-2 rounded-full bg-[#18130e] border border-[#e6b98d]/15 text-[#fbf7f0] text-xs placeholder-[#a69580]/60 outline-none focus:border-[#804d2a] transition"
             />
           </div>
 
           <button 
-            onClick={() => alert("Formulaire de création de nouveau produit prêt pour l'onboarding marchand.")}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#d89052] to-[#c47c3e] hover:from-[#e8a46e] hover:to-[#d89052] text-white text-xs font-semibold shadow-lg shadow-[#c47c3e]/20 transition-all duration-200 shrink-0"
+            onClick={() => setIsModalOpen(true)}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition-all duration-200 shrink-0 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Ajouter un Produit</span>
@@ -57,48 +99,48 @@ export default function ProductsPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.map((prod) => {
-          const margin = (((prod.price - prod.costPrice) / prod.price) * 100).toFixed(1);
+          const margin = (((prod.price - prod.costPrice) / (prod.price || 1)) * 100).toFixed(1);
           return (
             <div 
               key={prod.id} 
-              className="bg-[#0b0e14] border border-white/[0.08] rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl relative overflow-hidden group hover:border-[#c47c3e]/30 transition-all duration-300"
+              className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300"
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <span className="text-xs font-mono text-[#e8a46e] font-bold bg-[#c47c3e]/10 px-2.5 py-0.5 rounded-full border border-[#c47c3e]/20">{prod.sku}</span>
+                  <span className="text-xs font-mono text-[#c8864e] font-bold bg-[#804d2a]/15 px-2.5 py-0.5 rounded-full border border-[#804d2a]/25">{prod.sku}</span>
                   <h3 
-                    className="text-lg font-bold text-white tracking-tight mt-2"
-                    style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
+                    className="text-lg font-bold text-[#fbf7f0] tracking-tight mt-2"
+                    style={{ fontFamily: 'Syne, sans-serif' }}
                   >
                     {prod.name}
                   </h3>
                 </div>
-                <span className="px-3 py-1 rounded-full text-xs bg-white/[0.04] border border-white/10 text-white/60 font-medium">
+                <span className="px-3 py-1 rounded-full text-xs bg-[#18130e] border border-[#e6b98d]/15 text-[#ded2be] font-medium">
                   {prod.category}
                 </span>
               </div>
 
-              <p className="text-xs text-white/60 line-clamp-2 leading-relaxed">
+              <p className="text-xs text-[#ded2be]/80 line-clamp-2 leading-relaxed">
                 {prod.description}
               </p>
 
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] grid grid-cols-2 gap-3 text-xs">
+              <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] grid grid-cols-2 gap-3 text-xs">
                 <div>
-                  <span className="text-white/40 block text-[11px]">Prix Public COD :</span>
-                  <div className="text-sm font-bold text-emerald-400 font-mono mt-0.5">{prod.price.toLocaleString()} DZD</div>
+                  <span className="text-[#a69580] block text-[11px]">Prix Public COD :</span>
+                  <div className="text-sm font-bold text-[#c8864e] font-mono mt-0.5">{(prod.price || 0).toLocaleString()} DZD</div>
                 </div>
                 <div>
-                  <span className="text-white/40 block text-[11px]">Coût d'Achat :</span>
-                  <div className="text-sm font-bold text-white font-mono mt-0.5">{prod.costPrice.toLocaleString()} DZD</div>
+                  <span className="text-[#a69580] block text-[11px]">Coût d'Achat :</span>
+                  <div className="text-sm font-bold text-[#ded2be] font-mono mt-0.5">{(prod.costPrice || 0).toLocaleString()} DZD</div>
                 </div>
                 <div>
-                  <span className="text-white/40 block text-[11px]">Stock Vendable :</span>
-                  <div className={`font-mono font-bold mt-0.5 ${prod.availableStock <= prod.minThreshold ? 'text-rose-400' : 'text-[#e8a46e]'}`}>
+                  <span className="text-[#a69580] block text-[11px]">Stock Vendable :</span>
+                  <div className={`font-mono font-bold mt-0.5 ${prod.availableStock <= prod.minThreshold ? 'text-rose-400' : 'text-[#c8864e]'}`}>
                     {prod.availableStock} pièces
                   </div>
                 </div>
                 <div>
-                  <span className="text-white/40 block text-[11px]">Marge Brute :</span>
+                  <span className="text-[#a69580] block text-[11px]">Marge Brute :</span>
                   <div className="text-sm font-bold text-emerald-400 font-mono mt-0.5">+{margin}%</div>
                 </div>
               </div>
@@ -106,6 +148,129 @@ export default function ProductsPage() {
           );
         })}
       </div>
+
+      {/* Add Product Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.2)] rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative">
+            <button 
+              onClick={() => setIsModalOpen(false)}
+              className="absolute top-5 right-5 text-[#a69580] hover:text-[#fbf7f0] cursor-pointer"
+            >
+              <X size={20} />
+            </button>
+            <div>
+              <span className="text-xs text-[#c8864e] font-bold uppercase tracking-wider">Catalogue Marchand</span>
+              <h2 className="text-xl font-bold text-[#fbf7f0] mt-1" style={{ fontFamily: 'Syne, sans-serif' }}>
+                Créer un Nouveau Produit
+              </h2>
+            </div>
+
+            <form onSubmit={handleAddProduct} className="space-y-4 text-xs">
+              <div>
+                <label className="block text-[#ded2be] mb-1 font-semibold">Nom du Produit</label>
+                <input 
+                  type="text" 
+                  required
+                  value={newProd.name}
+                  onChange={(e) => setNewProd({...newProd, name: e.target.value})}
+                  placeholder="Ex: Écouteurs Sans Fil Pro DZ"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[#ded2be] mb-1 font-semibold">Code SKU</label>
+                  <input 
+                    type="text" 
+                    required
+                    value={newProd.sku}
+                    onChange={(e) => setNewProd({...newProd, sku: e.target.value})}
+                    placeholder="DZ-TECH-09"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[#ded2be] mb-1 font-semibold">Catégorie</label>
+                  <select 
+                    value={newProd.category}
+                    onChange={(e) => setNewProd({...newProd, category: e.target.value})}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                  >
+                    <option value="High-Tech">High-Tech</option>
+                    <option value="Beauté & Soins">Beauté & Soins</option>
+                    <option value="Maison & Cuisine">Maison & Cuisine</option>
+                    <option value="Mode & Accessoires">Mode & Accessoires</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[#ded2be] mb-1 font-semibold">Prix Public COD (DZD)</label>
+                  <input 
+                    type="number" 
+                    required
+                    value={newProd.price}
+                    onChange={(e) => setNewProd({...newProd, price: e.target.value})}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[#ded2be] mb-1 font-semibold">Coût d'Achat (DZD)</label>
+                  <input 
+                    type="number" 
+                    required
+                    value={newProd.costPrice}
+                    onChange={(e) => setNewProd({...newProd, costPrice: e.target.value})}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[#ded2be] mb-1 font-semibold">Stock Initial</label>
+                  <input 
+                    type="number" 
+                    required
+                    value={newProd.availableStock}
+                    onChange={(e) => setNewProd({...newProd, availableStock: e.target.value})}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[#ded2be] mb-1 font-semibold">Seuil d'Alerte</label>
+                  <input 
+                    type="number" 
+                    required
+                    value={newProd.minThreshold}
+                    onChange={(e) => setNewProd({...newProd, minThreshold: e.target.value})}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-2 flex justify-end gap-3">
+                <button 
+                  type="button" 
+                  onClick={() => setIsModalOpen(false)}
+                  className="px-4 py-2.5 rounded-full border border-[#e6b98d]/20 text-[#ded2be] hover:bg-white/5"
+                >
+                  Annuler
+                </button>
+                <button 
+                  type="submit" 
+                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] text-[#fbf7f0] font-semibold hover:from-[#b06f3b] hover:to-[#804d2a] shadow-lg shadow-[#804d2a]/30"
+                >
+                  Enregistrer Produit
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

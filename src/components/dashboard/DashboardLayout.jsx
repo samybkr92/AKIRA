@@ -8,7 +8,7 @@ export default function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#06070a] text-[#f5f6f8] flex font-sans">
+    <div className="min-h-screen bg-[#0a0806] text-[#fbf7f0] flex font-sans selection:bg-[#804d2a] selection:text-[#fbf7f0]">
       {/* Merchant Sidebar */}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 

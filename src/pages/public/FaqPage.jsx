@@ -90,7 +90,7 @@ export default function FaqPage() {
 
         {/* Search Input */}
         <div style={{ maxWidth: 460, margin: '28px auto 0', position: 'relative' }}>
-          <Search size={16} style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: '#77786c' }} />
+          <Search size={16} style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: '#a69580' }} />
           <input
             type="text"
             value={searchTerm}
@@ -100,8 +100,9 @@ export default function FaqPage() {
               width: '100%',
               padding: '13px 16px 13px 44px',
               borderRadius: 999,
-              border: '1px solid var(--line)',
-              background: 'white',
+              border: '1px solid rgba(230, 185, 141, 0.2)',
+              background: '#140f0b',
+              color: '#fbf7f0',
               fontSize: 14,
               outline: 'none',
               boxSizing: 'border-box'
@@ -124,7 +125,7 @@ export default function FaqPage() {
       </nav>
 
       {/* Accordion List */}
-      <section style={{ maxWidth: 840, margin: '0 auto', background: '#f7f5ee', border: '1px solid var(--line)', borderRadius: 24, padding: '10px 32px' }}>
+      <section style={{ maxWidth: 840, margin: '0 auto', background: '#140f0b', border: '1px solid rgba(230, 185, 141, 0.15)', borderRadius: 24, padding: '10px 32px' }}>
         {filteredItems.length === 0 ? (
           <div style={{ padding: '40px 0', textAlign: 'center', color: 'var(--muted)' }}>
             No questions matching your query.

@@ -55,37 +55,37 @@ export default function AboutPage() {
             </Link>
           </div>
 
-          <div className="dashboard-card" style={{ background: 'var(--forest)', color: 'var(--paper-light)' }}>
+          <div className="dashboard-card" style={{ background: '#140f0b', color: '#fbf7f0', border: '1px solid rgba(230, 185, 141, 0.15)' }}>
             <div className="dashboard-head">
               <div>
-                <span className="muted-label" style={{ color: 'var(--brown)' }}>Our Pledge</span>
-                <h3 style={{ color: 'var(--paper-light)' }}>The Akira Standard</h3>
+                <span className="muted-label" style={{ color: 'var(--brown-light)' }}>Our Pledge</span>
+                <h3 style={{ color: '#fbf7f0' }}>The Akira Standard</h3>
               </div>
-              <span className="date-pill" style={{ borderColor: 'rgba(244,241,233,0.2)', color: 'var(--paper-light)' }}>Algiers, DZ</span>
+              <span className="date-pill" style={{ borderColor: 'rgba(230, 185, 141, 0.25)', color: '#ded2be' }}>Algiers, DZ</span>
             </div>
 
             <div style={{ marginTop: 32, display: 'grid', gap: 16 }}>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                <Check size={18} style={{ color: 'var(--brown)' }} />
-                <span style={{ fontSize: 14 }}>Real carrier synchronization with Yalidine and ZR Express</span>
+                <Check size={18} style={{ color: 'var(--brown-light)' }} />
+                <span style={{ fontSize: 14, color: '#ded2be' }}>Real carrier synchronization with Yalidine and ZR Express</span>
               </div>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                <Check size={18} style={{ color: 'var(--brown)' }} />
-                <span style={{ fontSize: 14 }}>Transparent DZD billing via Chargily Pay with no surprise fees</span>
+                <Check size={18} style={{ color: 'var(--brown-light)' }} />
+                <span style={{ fontSize: 14, color: '#ded2be' }}>Transparent DZD billing via Chargily Pay with no surprise fees</span>
               </div>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                <Check size={18} style={{ color: 'var(--brown)' }} />
-                <span style={{ fontSize: 14 }}>Native support for all 58 Wilayas from day one</span>
+                <Check size={18} style={{ color: 'var(--brown-light)' }} />
+                <span style={{ fontSize: 14, color: '#ded2be' }}>Native support for all 58 Wilayas from day one</span>
               </div>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                <Check size={18} style={{ color: 'var(--brown)' }} />
-                <span style={{ fontSize: 14 }}>Fast, dedicated customer support based locally in Algiers</span>
+                <Check size={18} style={{ color: 'var(--brown-light)' }} />
+                <span style={{ fontSize: 14, color: '#ded2be' }}>Fast, dedicated customer support based locally in Algiers</span>
               </div>
             </div>
 
-            <div style={{ marginTop: 40, paddingTop: 20, borderTop: '1px solid rgba(244,241,233,0.15)', display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'rgba(244,241,233,0.6)' }}>
+            <div style={{ marginTop: 40, paddingTop: 20, borderTop: '1px solid rgba(230, 185, 141, 0.15)', display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#a69580' }}>
               <span>ENGINEERED IN ALGIERS</span>
-              <span style={{ color: 'var(--brown)', fontWeight: 700 }}>VERIFIED OPERATIONAL</span>
+              <span style={{ color: 'var(--brown-light)', fontWeight: 700 }}>VERIFIED OPERATIONAL</span>
             </div>
           </div>
         </div>

@@ -7,9 +7,9 @@ import React, { useEffect, useRef } from 'react';
  */
 export default function HalftoneWaveBackground({
   className = '',
-  bgColor = '#060709',
-  dotColor = '255, 255, 255',
-  accentColor = '196, 124, 62', // copper brown
+  bgColor = '#0a0806',
+  dotColor = '245, 239, 230',
+  accentColor = '176, 111, 59', // roasted coffee caramel
   gap = 16,
   minRadius = 1.1,
   maxRadius = 5.8,

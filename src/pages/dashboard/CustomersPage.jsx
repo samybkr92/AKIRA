@@ -27,40 +27,40 @@ export default function CustomersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#c47c3e]/15 text-[#e8a46e] border border-[#c47c3e]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5" />
               Base Acheteurs Nationaux
             </span>
-            <span className="text-xs text-white/40">Indices de Fiabilité</span>
+            <span className="text-xs text-[#a69580]">Indices de Fiabilité</span>
           </div>
           <h1 
-            className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-2"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
+            className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
+            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Répertoire des Acheteurs & Scores de Confiance
           </h1>
-          <p className="text-xs sm:text-sm text-white/60 mt-1">
+          <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
             Historique consolidé des achats, taux de réception effective et profil de solvabilité COD.
           </p>
         </div>
 
         <div className="relative max-w-xs w-full">
-          <Search className="w-3.5 h-3.5 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-[#a69580] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher nom, téléphone..."
-            className="w-full pl-9 pr-4 py-2.5 rounded-full bg-white/[0.04] border border-white/10 text-white text-xs placeholder-white/30 outline-none focus:border-[#c47c3e] transition"
+            className="w-full pl-9 pr-4 py-2.5 rounded-full bg-[#18130e] border border-[#e6b98d]/15 text-[#fbf7f0] text-xs placeholder-[#a69580]/60 outline-none focus:border-[#804d2a] transition"
           />
         </div>
       </div>
 
-      <div className="bg-[#0b0e14] border border-white/[0.08] rounded-3xl overflow-hidden shadow-xl">
+      <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-white/[0.08] text-white/50 text-xs font-semibold uppercase tracking-wider bg-white/[0.01]">
+              <tr className="border-b border-[rgba(230,185,141,0.1)] text-[#a69580] text-xs font-semibold uppercase tracking-wider bg-[#18130e]/60">
                 <th className="py-3.5 px-5">Client</th>
                 <th className="py-3.5 px-5">Téléphone</th>
                 <th className="py-3.5 px-5">Wilaya</th>
@@ -70,29 +70,29 @@ export default function CustomersPage() {
                 <th className="py-3.5 px-5">Statut Profil</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-[rgba(230,185,141,0.06)]">
               {filtered.map((c, i) => (
-                <tr key={i} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-3.5 px-5 font-semibold text-white">{c.name}</td>
-                  <td className="py-3.5 px-5 font-mono text-[#e8a46e]">{c.phone}</td>
-                  <td className="py-3.5 px-5 text-white/70">{c.wilaya}</td>
-                  <td className="py-3.5 px-5 font-mono font-bold text-white">{c.ordersCount}</td>
-                  <td className="py-3.5 px-5 font-mono font-bold text-emerald-400 tabular-nums">{c.totalSpent.toLocaleString()} DZD</td>
+                <tr key={i} className="hover:bg-[#18130e]/40 transition-colors">
+                  <td className="py-3.5 px-5 font-semibold text-[#fbf7f0]">{c.name}</td>
+                  <td className="py-3.5 px-5 font-mono text-[#c8864e]">{c.phone}</td>
+                  <td className="py-3.5 px-5 text-[#ded2be]">{c.wilaya}</td>
+                  <td className="py-3.5 px-5 font-mono font-bold text-[#fbf7f0]">{c.ordersCount}</td>
+                  <td className="py-3.5 px-5 font-mono font-bold text-emerald-400 tabular-nums">{(c.totalSpent || 0).toLocaleString()} DZD</td>
                   <td className="py-3.5 px-5">
                     <span className={`px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 ${
                       c.trustScore > 80 
                         ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-400' 
                         : c.trustScore > 50 
-                        ? 'bg-amber-500/15 border border-amber-500/30 text-amber-300' 
+                        ? 'bg-[#804d2a]/20 border border-[#804d2a]/35 text-[#c8864e]' 
                         : 'bg-rose-500/15 border border-rose-500/30 text-rose-400'
                     }`}>
                       <span className={`w-1.5 h-1.5 rounded-full ${
-                        c.trustScore > 80 ? 'bg-emerald-400' : c.trustScore > 50 ? 'bg-amber-400' : 'bg-rose-400'
+                        c.trustScore > 80 ? 'bg-emerald-400' : c.trustScore > 50 ? 'bg-[#c8864e]' : 'bg-rose-400'
                       }`} />
                       {c.trustScore} / 100
                     </span>
                   </td>
-                  <td className="py-3.5 px-5 text-white/50">{c.status}</td>
+                  <td className="py-3.5 px-5 text-[#a69580]">{c.status}</td>
                 </tr>
               ))}
             </tbody>

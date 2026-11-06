@@ -27,16 +27,16 @@ export function LegalLayout({ title, subtitle, lastUpdated = "4 Novembre 2026", 
         </div>
 
         {/* Legal links footer */}
-        <div style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid var(--line)', display: 'flex', flexWrap: 'wrap', gap: 18, fontSize: 12, color: '#77786c' }}>
-          <Link to="/terms" style={{ color: 'var(--ink)', fontWeight: 700 }}>Terms of Service</Link>
+        <div style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid rgba(230, 185, 141, 0.15)', display: 'flex', flexWrap: 'wrap', gap: 18, fontSize: 12, color: '#a69580' }}>
+          <Link to="/terms" style={{ color: '#fbf7f0', fontWeight: 700 }}>Terms of Service</Link>
           <span>•</span>
-          <Link to="/privacy" style={{ color: 'var(--ink)', fontWeight: 700 }}>Privacy Policy</Link>
+          <Link to="/privacy" style={{ color: '#fbf7f0', fontWeight: 700 }}>Privacy Policy</Link>
           <span>•</span>
-          <Link to="/cookies" style={{ color: 'var(--ink)', fontWeight: 700 }}>Cookie Policy</Link>
+          <Link to="/cookies" style={{ color: '#fbf7f0', fontWeight: 700 }}>Cookie Policy</Link>
           <span>•</span>
-          <Link to="/acceptable-use" style={{ color: 'var(--ink)', fontWeight: 700 }}>Acceptable Use</Link>
+          <Link to="/acceptable-use" style={{ color: '#fbf7f0', fontWeight: 700 }}>Acceptable Use</Link>
           <span>•</span>
-          <Link to="/refund-policy" style={{ color: 'var(--ink)', fontWeight: 700 }}>Subscriptions &amp; Refunds</Link>
+          <Link to="/refund-policy" style={{ color: '#fbf7f0', fontWeight: 700 }}>Subscriptions &amp; Refunds</Link>
         </div>
       </div>
     </div>

@@ -172,13 +172,13 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="contact-info-pill" style={{ background: 'var(--forest)', color: 'var(--paper-light)', borderColor: 'var(--forest)' }}>
+          <div className="contact-info-pill" style={{ background: '#140f0b', color: '#fbf7f0', borderColor: 'rgba(230, 185, 141, 0.2)' }}>
             <div className="contact-info-icon" style={{ background: 'var(--brown)', color: '#fff' }}>
               <ShieldCheck size={20} />
             </div>
             <div>
-              <strong style={{ color: 'var(--paper-light)' }}>Direct DZD Billing & Security</strong>
-              <p style={{ color: 'rgba(244,241,233,0.7)' }}>
+              <strong style={{ color: '#fbf7f0' }}>Direct DZD Billing & Security</strong>
+              <p style={{ color: '#ded2be' }}>
                 Commercial invoicing with official Algerian fiscal numbers (NIF, NIS, RC) available upon request.
               </p>
             </div>

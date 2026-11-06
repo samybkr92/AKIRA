@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useSearchParams, useNavigate, useParams, Link } from 'react-router-dom';
 import { useAkira } from '../../context/AkiraContext';
 import { ALGERIA_WILAYAS } from '../../data/algeriaWilayas';
@@ -27,9 +27,9 @@ export default function StorefrontCheckout() {
   const subtotal = product ? product.price * quantity : 5000;
   const total = subtotal + shippingCost;
 
-  // Track contact provided event on blur for Feature 1 (Abandoned Order Recovery)
+  // Track contact provided event on blur for Abandoned Order Recovery
   const handlePhoneBlur = () => {
-    if (phone && phone.length >= 9 && consentWhatsApp) {
+    if (phone && phone.length >= 9 && consentWhatsApp && product) {
       recordCheckoutEvent('contact_provided', {
         name: customerName,
         phone: phone,
@@ -42,15 +42,17 @@ export default function StorefrontCheckout() {
   };
 
   const handleSimulateAbandon = () => {
-    recordCheckoutEvent('contact_provided', {
-      name: customerName,
-      phone: phone,
-      wilayaCode: wilayaCode,
-      commune: commune,
-      items: [{ productId: product.id, name: product.name, qty: quantity, price: product.price }],
-      cartValue: subtotal,
-    });
-    alert("Événement Panier Abandonné émis ! Consultez le Dashboard Marchand sous /dashboard/marketing/recovery pour voir la séquence de relance active.");
+    if (product) {
+      recordCheckoutEvent('contact_provided', {
+        name: customerName,
+        phone: phone,
+        wilayaCode: wilayaCode,
+        commune: commune,
+        items: [{ productId: product.id, name: product.name, qty: quantity, price: product.price }],
+        cartValue: subtotal,
+      });
+    }
+    alert("Événement Panier Abandonné enregistré ! Vous pouvez maintenant vérifier la relance dans le Tableau de bord > Paniers Abandonnés.");
     navigate('/dashboard/marketing/recovery');
   };
 
@@ -71,13 +73,24 @@ export default function StorefrontCheckout() {
     navigate(`/store/${storeSlug || 'dzair-tech'}/order-success/${newOrder.id}`);
   };
 
+  if (!product) {
+    return (
+      <div className="text-center py-16 space-y-4">
+        <p className="text-[#ded2be]">Aucun produit sélectionné ou catalogue en cours de synchronisation.</p>
+        <Link to={`/store/${storeSlug || 'dzair-tech'}`} className="px-5 py-2.5 rounded-xl bg-[#804d2a] text-[#fbf7f0] text-xs font-bold">
+          Retour à la boutique
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-4xl mx-auto space-y-8 font-sans">
       
       <div className="flex items-center justify-between">
         <Link
           to={`/store/${storeSlug || 'dzair-tech'}`}
-          className="text-xs text-white/50 hover:text-white flex items-center gap-1.5 transition"
+          className="text-xs text-[#a69580] hover:text-[#fbf7f0] flex items-center gap-1.5 transition"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Continuer mes achats</span>
@@ -91,9 +104,9 @@ export default function StorefrontCheckout() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         {/* Left: Rapid Algerian COD Checkout Form */}
-        <form onSubmit={handleSubmitOrder} className="lg:col-span-7 bg-[#0b0e14] border border-white/[0.08] rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
+        <form onSubmit={handleSubmitOrder} className="lg:col-span-7 bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
           <h2 
-            className="text-xl font-bold text-white tracking-tight"
+            className="text-xl font-bold text-[#fbf7f0] tracking-tight"
             style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             Formulaire de Livraison COD
@@ -101,19 +114,19 @@ export default function StorefrontCheckout() {
 
           <div className="space-y-4 text-xs">
             <div>
-              <label className="block text-white/60 mb-1.5 font-medium">Nom et Prénom *</label>
+              <label className="block text-[#ded2be] mb-1.5 font-medium">Nom et Prénom *</label>
               <input
                 type="text"
                 required
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Ex. Mohamed Amine Benali"
-                className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-xs outline-none focus:border-[#c47c3e] transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] placeholder-[#a69580] text-xs outline-none focus:border-[#c8864e] transition"
               />
             </div>
 
             <div>
-              <label className="block text-white/60 mb-1.5 font-medium">
+              <label className="block text-[#ded2be] mb-1.5 font-medium">
                 Numéro de Téléphone Mobile (Algérie) *
               </label>
               <input
@@ -123,23 +136,23 @@ export default function StorefrontCheckout() {
                 onBlur={handlePhoneBlur}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="0550 12 34 89 ou 0770..."
-                className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white font-mono text-xs outline-none focus:border-[#c47c3e] transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#c8864e] transition"
               />
-              <span className="text-[11px] text-white/40 mt-1 block">
+              <span className="text-[11px] text-[#a69580] mt-1 block">
                 Le livreur vous appellera avant de se présenter à votre adresse.
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-white/60 mb-1.5 font-medium">Wilaya de Destination *</label>
+                <label className="block text-[#ded2be] mb-1.5 font-medium">Wilaya de Destination *</label>
                 <select
                   value={wilayaCode}
                   onChange={(e) => setWilayaCode(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#07080c] border border-white/10 text-white text-xs outline-none focus:border-[#c47c3e] transition"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#c8864e] transition cursor-pointer"
                 >
                   {ALGERIA_WILAYAS.map((w) => (
-                    <option key={w.code} value={w.code} className="bg-[#0b0e15]">
+                    <option key={w.code} value={w.code} className="bg-[#18130e] text-[#fbf7f0]">
                       {w.code} - {w.name} ({w.ar})
                     </option>
                   ))}
@@ -147,76 +160,76 @@ export default function StorefrontCheckout() {
               </div>
 
               <div>
-                <label className="block text-white/60 mb-1.5 font-medium">Commune / Ville *</label>
+                <label className="block text-[#ded2be] mb-1.5 font-medium">Commune / Ville *</label>
                 <input
                   type="text"
                   required
                   value={commune}
                   onChange={(e) => setCommune(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-xs outline-none focus:border-[#c47c3e] transition"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#c8864e] transition"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-white/60 mb-1.5 font-medium">Mode de Livraison</label>
+              <label className="block text-[#ded2be] mb-1.5 font-medium">Mode de Livraison</label>
               <div className="grid grid-cols-2 gap-3">
                 <div
                   onClick={() => setDeliveryType('Home')}
                   className={`p-3.5 rounded-2xl border cursor-pointer transition-all duration-200 ${
                     deliveryType === 'Home'
-                      ? 'bg-[#c47c3e]/15 border-[#c47c3e] text-white shadow-md shadow-[#c47c3e]/15'
-                      : 'bg-white/[0.02] border-white/[0.06] text-white/60 hover:border-white/20'
+                      ? 'bg-[#804d2a]/20 border-[#c8864e] text-[#fbf7f0] shadow-md shadow-[#804d2a]/20'
+                      : 'bg-[#18130e] border-[rgba(230,185,141,0.1)] text-[#ded2be] hover:border-[#c8864e]/40'
                   }`}
                 >
-                  <strong className="block text-xs font-semibold text-white">À Domicile</strong>
-                  <span className="text-xs text-[#e8a46e] font-mono mt-0.5 block">+{selectedWilaya.homeCost} DZD</span>
+                  <strong className="block text-xs font-semibold text-[#fbf7f0]">À Domicile</strong>
+                  <span className="text-xs text-[#c8864e] font-mono mt-0.5 block">+{(selectedWilaya.homeCost || 0).toLocaleString()} DZD</span>
                 </div>
 
                 <div
                   onClick={() => setDeliveryType('Stop-Desk')}
                   className={`p-3.5 rounded-2xl border cursor-pointer transition-all duration-200 ${
                     deliveryType === 'Stop-Desk'
-                      ? 'bg-[#c47c3e]/15 border-[#c47c3e] text-white shadow-md shadow-[#c47c3e]/15'
-                      : 'bg-white/[0.02] border-white/[0.06] text-white/60 hover:border-white/20'
+                      ? 'bg-[#804d2a]/20 border-[#c8864e] text-[#fbf7f0] shadow-md shadow-[#804d2a]/20'
+                      : 'bg-[#18130e] border-[rgba(230,185,141,0.1)] text-[#ded2be] hover:border-[#c8864e]/40'
                   }`}
                 >
-                  <strong className="block text-xs font-semibold text-white">Stop-Desk (Agence)</strong>
-                  <span className="text-xs text-[#e8a46e] font-mono mt-0.5 block">+{selectedWilaya.stopDeskCost} DZD</span>
+                  <strong className="block text-xs font-semibold text-[#fbf7f0]">Stop-Desk (Agence)</strong>
+                  <span className="text-xs text-[#c8864e] font-mono mt-0.5 block">+{(selectedWilaya.stopDeskCost || 0).toLocaleString()} DZD</span>
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-white/60 mb-1.5 font-medium">Adresse Détaillée</label>
+              <label className="block text-[#ded2be] mb-1.5 font-medium">Adresse Détaillée</label>
               <input
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Rue, quartier, numéro de bâtiment..."
-                className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-xs outline-none focus:border-[#c47c3e] transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] placeholder-[#a69580] text-xs outline-none focus:border-[#c8864e] transition"
               />
             </div>
 
             {/* WhatsApp Consent Checkbox */}
-            <div className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+            <div className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)]">
               <input
                 type="checkbox"
                 id="consentWhatsApp"
                 checked={consentWhatsApp}
                 onChange={(e) => setConsentWhatsApp(e.target.checked)}
-                className="mt-0.5 rounded text-[#c47c3e] focus:ring-0"
+                className="mt-0.5 rounded text-[#c8864e] focus:ring-0 accent-[#c8864e]"
               />
-              <label htmlFor="consentWhatsApp" className="text-xs text-white/70 leading-snug cursor-pointer">
-                J'accepte de recevoir la confirmation et le lien de suivi de mon colis par <strong className="text-white">WhatsApp</strong>.
+              <label htmlFor="consentWhatsApp" className="text-xs text-[#ded2be] leading-snug cursor-pointer">
+                J'accepte de recevoir la confirmation et le lien de suivi de mon colis par <strong className="text-[#fbf7f0]">WhatsApp</strong>.
               </label>
             </div>
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#d89052] to-[#c47c3e] hover:from-[#e8a46e] hover:to-[#d89052] text-white font-bold text-xs tracking-wide shadow-lg shadow-[#c47c3e]/25 transition-all duration-200 active:scale-98"
+              className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#c8864e] hover:brightness-110 text-[#fbf7f0] font-bold text-xs tracking-wide shadow-lg shadow-[#804d2a]/25 transition-all duration-200 active:scale-98"
             >
-              Confirmer la Commande ({total.toLocaleString()} DZD)
+              Confirmer la Commande ({(total || 0).toLocaleString()} DZD)
             </button>
 
             {/* Evaluation Helper: Simulate Abandoned Cart */}
@@ -224,7 +237,7 @@ export default function StorefrontCheckout() {
               <button
                 type="button"
                 onClick={handleSimulateAbandon}
-                className="text-xs text-[#e8a46e] hover:underline"
+                className="text-xs text-[#c8864e] hover:underline"
               >
                 [Tester l'Abandon de Panier & Relance WhatsApp]
               </button>
@@ -233,41 +246,41 @@ export default function StorefrontCheckout() {
         </form>
 
         {/* Right: Order Summary Card */}
-        <div className="lg:col-span-5 bg-[#0b0e14] border border-white/[0.08] rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
+        <div className="lg:col-span-5 bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
           <h3 
-            className="text-base font-bold text-white tracking-tight border-b border-white/[0.06] pb-3"
+            className="text-base font-bold text-[#fbf7f0] tracking-tight border-b border-[rgba(230,185,141,0.1)] pb-3"
             style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             Récapitulatif de Commande
           </h3>
 
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] space-y-3">
+            <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] space-y-3">
               <div className="flex justify-between items-start">
                 <div>
-                  <h4 className="text-sm font-semibold text-white">{product.name}</h4>
-                  <span className="text-xs font-mono text-[#e8a46e]">SKU : {product.sku}</span>
+                  <h4 className="text-sm font-semibold text-[#fbf7f0]">{product.name}</h4>
+                  <span className="text-xs font-mono text-[#c8864e]">SKU : {product.sku}</span>
                 </div>
-                <span className="font-bold font-mono text-emerald-400 text-sm">
-                  {product.price.toLocaleString()} DZD
+                <span className="font-bold font-mono text-[#fbf7f0] text-sm">
+                  {(product.price || 0).toLocaleString()} DZD
                 </span>
               </div>
 
-              <div className="flex items-center justify-between text-xs border-t border-white/[0.06] pt-2.5">
-                <span className="text-white/50">Quantité :</span>
+              <div className="flex items-center justify-between text-xs border-t border-[rgba(230,185,141,0.1)] pt-2.5">
+                <span className="text-[#a69580]">Quantité :</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold"
+                    className="w-6 h-6 rounded-lg bg-[#140f0b] hover:bg-[#804d2a]/30 border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] flex items-center justify-center font-bold"
                   >
                     -
                   </button>
-                  <span className="text-white font-mono font-bold px-2">{quantity}</span>
+                  <span className="text-[#fbf7f0] font-mono font-bold px-2">{quantity}</span>
                   <button
                     type="button"
                     onClick={() => setQuantity(quantity + 1)}
-                    className="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold"
+                    className="w-6 h-6 rounded-lg bg-[#140f0b] hover:bg-[#804d2a]/30 border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] flex items-center justify-center font-bold"
                   >
                     +
                   </button>
@@ -276,27 +289,27 @@ export default function StorefrontCheckout() {
             </div>
 
             <div className="space-y-2 text-xs pt-1">
-              <div className="flex justify-between text-white/60">
+              <div className="flex justify-between text-[#ded2be]">
                 <span>Sous-total Articles :</span>
-                <span className="text-white font-mono font-semibold">{subtotal.toLocaleString()} DZD</span>
+                <span className="text-[#fbf7f0] font-mono font-semibold">{(subtotal || 0).toLocaleString()} DZD</span>
               </div>
-              <div className="flex justify-between text-white/60">
+              <div className="flex justify-between text-[#ded2be]">
                 <span>Frais d'Expédition ({selectedWilaya.name}) :</span>
-                <span className="text-white font-mono font-semibold">{shippingCost} DZD</span>
+                <span className="text-[#fbf7f0] font-mono font-semibold">{(shippingCost || 0).toLocaleString()} DZD</span>
               </div>
-              <div className="border-t border-white/[0.06] pt-3 flex justify-between font-bold text-emerald-400 text-base">
-                <span>TOTAL À PAYER À LA LIVRAISON :</span>
-                <span className="font-mono">{total.toLocaleString()} DZD</span>
+              <div className="border-t border-[rgba(230,185,141,0.1)] pt-3 flex justify-between font-bold text-[#fbf7f0] text-base">
+                <span className="text-[#c8864e]">TOTAL À PAYER À LA LIVRAISON :</span>
+                <span className="font-mono text-[#e6b98d]">{(total || 0).toLocaleString()} DZD</span>
               </div>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#c47c3e]/10 border border-[#c47c3e]/20 text-xs text-[#e8a46e] space-y-1">
+          <div className="p-4 rounded-2xl bg-[#804d2a]/15 border border-[#804d2a]/30 text-xs text-[#c8864e] space-y-1">
             <div className="flex items-center gap-1.5 font-semibold">
               <Truck className="w-4 h-4" />
               <span>Délai de Livraison Estimé :</span>
             </div>
-            <p className="text-[11px] text-white/60">
+            <p className="text-[11px] text-[#ded2be]">
               24h à 48h ouvrées sur {selectedWilaya.name} via {deliveryType === 'Stop-Desk' ? 'ZR Express' : 'Yalidine Express'}.
             </p>
           </div>

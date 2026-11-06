@@ -34,7 +34,7 @@ export default function BlogPostPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 36 }}>
           <Link
             to="/blog"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 700, color: 'var(--ink)' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 700, color: '#fbf7f0' }}
           >
             <ArrowLeft size={16} /> Back to all guides
           </Link>
@@ -42,13 +42,13 @@ export default function BlogPostPage() {
           <button
             onClick={handleDownloadSitemap}
             style={{
-              background: 'transparent',
-              border: '1px solid var(--line)',
+              background: '#140f0b',
+              border: '1px solid rgba(230, 185, 141, 0.2)',
               borderRadius: 999,
               padding: '6px 14px',
               fontSize: 11,
               fontWeight: 700,
-              color: 'var(--muted)',
+              color: '#ded2be',
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
@@ -61,7 +61,7 @@ export default function BlogPostPage() {
 
         {/* Article Header */}
         <header style={{ marginBottom: 36 }}>
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#727367', marginBottom: 16 }}>
+          <div style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#a69580', marginBottom: 16 }}>
             <span style={{ background: 'var(--brown)', color: '#fff', padding: '4px 10px', borderRadius: 999 }}>
               {post.category}
             </span>
@@ -71,11 +71,11 @@ export default function BlogPostPage() {
             <span>{post.readTime}</span>
           </div>
 
-          <h1 style={{ fontFamily: 'Manrope', fontSize: 'clamp(36px, 4.5vw, 56px)', lineHeight: 1.05, letterSpacing: '-0.07em', margin: '0 0 16px' }}>
+          <h1 style={{ fontFamily: 'Syne, sans-serif', fontSize: 'clamp(36px, 4.5vw, 56px)', lineHeight: 1.05, letterSpacing: '-0.04em', margin: '0 0 16px', color: '#fbf7f0' }}>
             {post.title}
           </h1>
 
-          <p style={{ fontSize: 18, lineHeight: 1.5, color: '#525349', margin: 0 }}>
+          <p style={{ fontSize: 18, lineHeight: 1.5, color: '#ded2be', margin: 0 }}>
             {post.excerpt}
           </p>
         </header>

@@ -109,27 +109,27 @@ export default function Sidebar({ isOpen, onClose }) {
         />
       )}
 
-      <aside className={`fixed top-0 bottom-0 left-0 z-40 w-72 bg-[#090b10]/95 backdrop-blur-2xl border-r border-white/[0.08] flex flex-col font-sans transition-transform duration-300 lg:translate-x-0 ${
+      <aside className={`fixed top-0 bottom-0 left-0 z-40 w-72 bg-[#0e0a07]/95 backdrop-blur-2xl border-r border-[#e6b98d]/10 flex flex-col font-sans transition-transform duration-300 lg:translate-x-0 ${
         isOpen ? 'translate-x-0' : '-translate-x-full'
       }`}>
         
         {/* Brand Header */}
-        <div className="h-20 px-6 border-b border-white/[0.08] flex items-center justify-between">
+        <div className="h-20 px-6 border-b border-[#e6b98d]/10 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 select-none group">
             <AkiraLogo size={28} />
           </Link>
 
-          <span className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider rounded-full bg-[#c47c3e]/15 text-[#d89052] border border-[#c47c3e]/30">
+          <span className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-wider rounded-full bg-[#804d2a]/20 text-[#e6b98d] border border-[#804d2a]/40">
             {currentPlan.name}
           </span>
         </div>
 
         {/* Store Identifier Pill Card */}
-        <div className="p-4 border-b border-white/[0.06]">
-          <div className="p-3 bg-white/[0.03] hover:bg-white/[0.05] border border-white/[0.08] rounded-2xl flex items-center justify-between transition-colors">
+        <div className="p-4 border-b border-[#e6b98d]/08">
+          <div className="p-3 bg-[#18120c] hover:bg-[#221810] border border-[#e6b98d]/10 hover:border-[#804d2a]/40 rounded-2xl flex items-center justify-between transition-colors">
             <div className="truncate mr-2">
-              <div className="text-xs font-bold text-white truncate font-sans">{user.businessName}</div>
-              <div className="text-[11px] text-white/50 truncate flex items-center gap-1 mt-0.5">
+              <div className="text-xs font-bold text-[#fbf7f0] truncate font-sans">{user.businessName}</div>
+              <div className="text-[11px] text-[#ded2be]/60 truncate flex items-center gap-1 mt-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
                 store/{user.storeSlug}
               </div>
@@ -137,7 +137,7 @@ export default function Sidebar({ isOpen, onClose }) {
             <Link 
               to={`/store/${user.storeSlug}`} 
               target="_blank"
-              className="p-2 rounded-xl bg-white/[0.05] text-white/60 hover:text-white hover:bg-[#c47c3e] transition"
+              className="p-2 rounded-xl bg-white/[0.04] text-[#ded2be]/70 hover:text-[#fbf7f0] hover:bg-[#804d2a] transition"
               title="Ouvrir le storefront client"
             >
               <ExternalLink className="w-3.5 h-3.5" />
@@ -149,7 +149,7 @@ export default function Sidebar({ isOpen, onClose }) {
         <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6 scrollbar-thin">
           {navigationSections.map((sec, idx) => (
             <div key={idx} className="space-y-1.5">
-              <div className="px-3 text-[11px] font-bold tracking-wider text-white/40 uppercase">
+              <div className="px-3 text-[11px] font-bold tracking-wider text-[#a69580] uppercase">
                 {sec.title}
               </div>
               <div className="space-y-1">
@@ -164,8 +164,8 @@ export default function Sidebar({ isOpen, onClose }) {
                       className={({ isActive }) => `
                         flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all duration-200
                         ${isActive 
-                          ? 'bg-gradient-to-r from-[#d89052] to-[#c47c3e] text-white font-semibold shadow-md shadow-[#c47c3e]/25' 
-                          : 'text-[#9aa0ac] hover:text-white hover:bg-white/[0.06]'}
+                          ? 'bg-gradient-to-r from-[#804d2a] to-[#b06f3b] text-[#fbf7f0] font-semibold shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/30' 
+                          : 'text-[#ded2be]/70 hover:text-[#fbf7f0] hover:bg-[#201710]/70'}
                       `}
                     >
                       <div className="flex items-center gap-2.5 truncate">
@@ -173,7 +173,7 @@ export default function Sidebar({ isOpen, onClose }) {
                         <span className="truncate">{item.label}</span>
                       </div>
                       {item.badge && (
-                        <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-white/10 text-white border border-white/10">
+                        <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-[#241a12] text-[#e6b98d] border border-[#804d2a]/30">
                           {item.badge}
                         </span>
                       )}
@@ -186,10 +186,10 @@ export default function Sidebar({ isOpen, onClose }) {
         </div>
 
         {/* Bottom System Status */}
-        <div className="p-4 border-t border-white/[0.08] bg-[#07080c] flex items-center justify-between text-xs text-white/50">
+        <div className="p-4 border-t border-[#e6b98d]/10 bg-[#0a0705] flex items-center justify-between text-xs text-[#ded2be]/60">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-semibold text-white/80">COD 58 Wilayas</span>
+            <span className="font-semibold text-[#fbf7f0]/80">COD 58 Wilayas</span>
           </div>
           <span className="text-[11px] font-semibold text-emerald-400">Actif</span>
         </div>

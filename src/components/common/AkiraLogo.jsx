@@ -9,9 +9,9 @@ import React from 'react';
 export function AkiraMark({
   size = 28,
   className = '',
-  accent = '#c47c3e',
-  accentLight = '#d89052',
-  bg = '#140d07'
+  accent = '#804d2a',
+  accentLight = '#c8864e',
+  bg = '#140d09'
 }) {
   return (
     <svg
@@ -30,8 +30,8 @@ export function AkiraMark({
           <stop offset="100%" stopColor={accent} />
         </linearGradient>
         <linearGradient id="akiraBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1e1309" />
-          <stop offset="100%" stopColor="#0f0905" />
+          <stop offset="0%" stopColor="#221610" />
+          <stop offset="100%" stopColor="#0d0906" />
         </linearGradient>
       </defs>
 
@@ -115,7 +115,7 @@ export default function AkiraLogo({
           {wordmark}
           <span
             style={{
-              color: 'var(--brown, #c47c3e)',
+              color: 'var(--brown, #804d2a)',
               marginLeft: 1,
               fontWeight: 900
             }}

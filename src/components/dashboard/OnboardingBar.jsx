@@ -20,9 +20,9 @@ export default function OnboardingBar() {
   const progressPercent = Math.round((completedCount / steps.length) * 100);
 
   return (
-    <div className="bg-[#080a0f] border-b border-white/[0.08] px-5 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-4 font-sans text-xs">
+    <div className="bg-[#0e0a07] border-b border-[#e6b98d]/10 px-5 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-4 font-sans text-xs">
       <div className="flex items-center gap-4 flex-wrap">
-        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#c47c3e]/15 border border-[#c47c3e]/30 text-[#d89052] font-bold text-[11px] uppercase tracking-wider">
+        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#804d2a]/20 border border-[#804d2a]/40 text-[#e6b98d] font-bold text-[11px] uppercase tracking-wider">
           <Sparkles className="w-3 h-3" />
           <span>Onboarding: {completedCount}/{steps.length} ({progressPercent}%)</span>
         </div>
@@ -33,8 +33,8 @@ export default function OnboardingBar() {
               key={st.key}
               className={`px-3 py-1 rounded-full text-xs font-medium transition ${
                 st.done 
-                  ? 'text-white bg-white/[0.06] border border-white/10' 
-                  : 'text-white/40 bg-transparent'
+                  ? 'text-[#fbf7f0] bg-[#18120c] border border-[#e6b98d]/14' 
+                  : 'text-[#a69580] bg-transparent'
               }`}
             >
               {st.label}
@@ -46,7 +46,7 @@ export default function OnboardingBar() {
       <Link
         to="/store/dzair-tech"
         target="_blank"
-        className="text-xs font-semibold text-[#d89052] hover:text-white flex items-center gap-1 transition"
+        className="text-xs font-semibold text-[#c8864e] hover:text-[#fbf7f0] flex items-center gap-1 transition"
       >
         <span>Tester le Tunnel Client</span>
         <ChevronRight className="w-3.5 h-3.5" />

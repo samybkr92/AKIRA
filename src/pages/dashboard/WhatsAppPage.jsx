@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { useAkira } from '../../context/AkiraContext';
-import { MessageSquare, CheckCircle2, Send, Clock, Phone, Globe, ShieldCheck, Sparkles } from 'lucide-react';
+import { MessageSquare, CheckCircle2, Send, Clock, Phone, Globe, ShieldCheck, Sparkles, Check } from 'lucide-react';
 
 export default function WhatsAppPage() {
   const { usage, currentPlan, addNotification } = useAkira();
   const [testNumber, setTestNumber] = useState('0550123489');
-  const [testLanguage, setTestLanguage] = useState('fr');
+  const [sentToast, setSentToast] = useState(false);
 
   const templates = [
     {
@@ -30,8 +30,11 @@ export default function WhatsAppPage() {
 
   const handleSendTestMessage = (e) => {
     e.preventDefault();
-    addNotification('Test WhatsApp Envoyé', `Message de test délivré avec succès au ${testNumber}.`, 'success');
-    alert(`Message WhatsApp de test transmis avec succès au numéro ${testNumber} via Meta Cloud API V4.`);
+    if (addNotification) {
+      addNotification('Test WhatsApp Envoyé', `Message de test délivré avec succès au ${testNumber}.`, 'success');
+    }
+    setSentToast(true);
+    setTimeout(() => setSentToast(false), 3500);
   };
 
   return (
@@ -40,30 +43,30 @@ export default function WhatsAppPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#c47c3e]/15 text-[#e8a46e] border border-[#c47c3e]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
               <MessageSquare className="w-3.5 h-3.5" />
               Meta Cloud API Certifiée
             </span>
-            <span className="text-xs text-white/40">Délivrabilité 99.4%</span>
+            <span className="text-xs text-[#a69580]">Délivrabilité 99.4%</span>
           </div>
           <h1 
-            className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-2"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
+            className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
+            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             WhatsApp Business Automation
           </h1>
-          <p className="text-xs sm:text-sm text-white/60 mt-1">
-            Validation interactive bilingue (Français & Darija) pour sécuriser l'intention d'achat réelle avant expédition.
+          <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
+            Validation interactive bilingue (Français &amp; Darija) pour sécuriser l'intention d'achat réelle avant expédition.
           </p>
         </div>
       </div>
 
       {/* Quota Banner */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-[#0b0e14] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+      <div className="p-6 sm:p-8 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
         <div className="space-y-1.5">
-          <span className="text-xs text-white/50 font-medium">Consommation Mensuelle WhatsApp</span>
-          <div className="text-2xl sm:text-3xl font-black text-white tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
-            {usage.whatsappUsed} <span className="text-lg text-white/40 font-normal">/ {currentPlan.whatsappLimit.toLocaleString()} messages</span>
+          <span className="text-xs text-[#a69580] font-medium">Consommation Mensuelle WhatsApp</span>
+          <div className="text-2xl sm:text-3xl font-black text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+            {usage.whatsappUsed} <span className="text-lg text-[#a69580] font-normal">/ {currentPlan.whatsappLimit.toLocaleString()} messages</span>
           </div>
           <p className="text-xs text-emerald-400 font-medium">
             Routage haute priorité vérifié sur Mobilis, Djezzy et Ooredoo.
@@ -80,24 +83,24 @@ export default function WhatsAppPage() {
         {templates.map((tpl) => (
           <div 
             key={tpl.id} 
-            className="p-6 rounded-3xl bg-[#0b0e14] border border-white/[0.08] flex flex-col justify-between space-y-4 shadow-xl relative overflow-hidden group hover:border-[#c47c3e]/30 transition-all duration-300"
+            className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] flex flex-col justify-between space-y-4 shadow-xl relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[#e8a46e] font-mono font-bold bg-[#c47c3e]/10 px-2.5 py-0.5 rounded-full border border-[#c47c3e]/20">{tpl.id}</span>
-                <span className="text-white/40">{tpl.lang}</span>
+                <span className="text-[#c8864e] font-mono font-bold bg-[#804d2a]/15 px-2.5 py-0.5 rounded-full border border-[#804d2a]/25">{tpl.id}</span>
+                <span className="text-[#a69580]">{tpl.lang}</span>
               </div>
               <h3 
-                className="text-base font-bold text-white tracking-tight"
-                style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
+                className="text-base font-bold text-[#fbf7f0] tracking-tight"
+                style={{ fontFamily: 'Syne, sans-serif' }}
               >
                 {tpl.name}
               </h3>
-              <p className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-xs text-white/70 leading-relaxed">
+              <p className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] text-xs text-[#ded2be] leading-relaxed">
                 "{tpl.text}"
               </p>
             </div>
-            <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-emerald-400 font-medium">
+            <div className="pt-3 border-t border-[rgba(230,185,141,0.1)] flex items-center justify-between text-xs text-emerald-400 font-medium">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4" />
                 Template Officiel Approuvé Meta
@@ -108,27 +111,35 @@ export default function WhatsAppPage() {
       </div>
 
       {/* Simulator Test Sandbox */}
-      <div className="bg-[#0b0e14] border border-white/[0.08] rounded-3xl p-6 sm:p-8 space-y-5 max-w-xl shadow-xl">
+      <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-5 max-w-xl shadow-xl">
         <h3 
-          className="text-lg font-bold text-white tracking-tight"
-          style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
+          className="text-lg font-bold text-[#fbf7f0] tracking-tight"
+          style={{ fontFamily: 'Syne, sans-serif' }}
         >
           Tester un Envoi en Direct
         </h3>
+
+        {sentToast && (
+          <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2">
+            <Check size={16} />
+            <span>Message WhatsApp délivré avec succès au {testNumber} via passerelle certifiée.</span>
+          </div>
+        )}
+
         <form onSubmit={handleSendTestMessage} className="space-y-4 text-xs">
           <div>
-            <label className="block text-white/60 font-medium mb-1.5">Numéro de Téléphone Client (Algérie)</label>
+            <label className="block text-[#ded2be] font-medium mb-1.5">Numéro de Téléphone Client (Algérie)</label>
             <input
               type="text"
               required
               value={testNumber}
               onChange={(e) => setTestNumber(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white font-mono text-xs outline-none focus:border-[#c47c3e] transition"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#804d2a] transition"
             />
           </div>
           <button
             type="submit"
-            className="w-full py-3 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold shadow-lg shadow-emerald-500/20 transition-all duration-200 flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] font-semibold shadow-lg shadow-[#804d2a]/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
           >
             <Send className="w-4 h-4" />
             <span>Envoyer Message de Test WhatsApp</span>
