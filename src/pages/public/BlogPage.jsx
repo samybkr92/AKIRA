@@ -1,7 +1,15 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BLOG_POSTS } from '../../data/mockData';
-import { BookOpen, Calendar, Clock, ArrowRight, Tag, Search } from 'lucide-react';
+import { Search, ArrowUpRight, Clock, Calendar } from 'lucide-react';
+
+function SignalMark({ size = 18 }) {
+  return (
+    <span className="signal-mark" style={{ width: size, height: size }} aria-hidden="true">
+      <span /><span /><span />
+    </span>
+  );
+}
 
 export default function BlogPage() {
   const [selectedTag, setSelectedTag] = useState('All');
@@ -17,94 +25,91 @@ export default function BlogPage() {
   });
 
   return (
-    <div className="bg-[#07080b] min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
-      
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="text-xs font-mono uppercase tracking-widest text-akira-cyan font-bold">
-          Centre de Ressources & Éducation
-        </span>
-        <h1 className="text-4xl sm:text-6xl font-black font-display text-white uppercase tracking-tight">
-          Guides & Analyses E-Commerce Algérie
+    <div className="page-shell">
+      {/* Intro */}
+      <section className="page-intro">
+        <div className="page-kicker">
+          <i /> Resources & Field Guides
+        </div>
+        <h1>
+          Insights for ambitious<br />
+          <em>Algerian merchants.</em>
         </h1>
-        <p className="text-akira-text-secondary text-base sm:text-lg">
-          Études de terrain, stratégies anti-retour, comparatifs de transporteurs et bonnes pratiques pour rentabiliser vos ventes en Cash On Delivery.
+        <p>
+          Practical guides, anti-retour frameworks, courier benchmarks, and tactical playbooks for running profitable cash-on-delivery operations.
         </p>
 
-        {/* Search */}
-        <div className="relative max-w-md mx-auto pt-2">
-          <Search className="w-4 h-4 text-akira-text-muted absolute left-4 top-1/2 -translate-y-1/2" />
+        {/* Search Input */}
+        <div style={{ maxWidth: 460, margin: '28px auto 0', position: 'relative' }}>
+          <Search size={16} style={{ position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', color: '#77786c' }} />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Rechercher un guide ou mot-clé..."
-            className="w-full pl-11 pr-4 py-3 rounded-xl bg-akira-card border border-white/10 text-white text-xs font-mono focus:outline-none focus:border-akira-blue"
+            placeholder="Search guides by topic..."
+            style={{
+              width: '100%',
+              padding: '13px 16px 13px 44px',
+              borderRadius: 999,
+              border: '1px solid var(--line)',
+              background: 'white',
+              fontSize: 14,
+              outline: 'none',
+              boxSizing: 'border-box'
+            }}
           />
         </div>
-      </div>
+      </section>
 
-      {/* Filter tags */}
-      <div className="flex items-center justify-center gap-2">
+      {/* Tag Filters */}
+      <nav className="feature-nav-grid" aria-label="Article categories">
         {tags.map((t) => (
           <button
             key={t}
             onClick={() => setSelectedTag(t)}
-            className={`px-4 py-2 rounded-xl text-xs font-mono transition ${
-              selectedTag === t
-                ? 'bg-akira-blue text-white font-semibold shadow'
-                : 'bg-akira-card border border-white/10 text-akira-text-secondary hover:text-white'
-            }`}
+            className={`feature-nav-btn ${selectedTag === t ? 'active' : ''}`}
           >
             {t}
           </button>
         ))}
-      </div>
+      </nav>
 
-      {/* Post Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* Blog Cards Grid */}
+      <section className="blog-grid">
         {filteredPosts.map((post) => (
-          <article
-            key={post.id}
-            className="rounded-3xl bg-akira-card border border-white/10 hover:border-akira-blue/50 transition-all overflow-hidden flex flex-col justify-between group"
-          >
-            <div className="p-7 space-y-4">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="px-3 py-1 rounded-full bg-akira-blue/15 text-akira-cyan border border-akira-blue/30">
-                  {post.category}
-                </span>
-                <span className="text-akira-text-muted flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{post.readTime}</span>
-                </span>
+          <Link key={post.id} to={`/blog/${post.slug}`} className="blog-card">
+            <div>
+              <div className="blog-card-meta">
+                <span className="blog-card-tag">{post.category}</span>
+                <span>{post.readTime}</span>
               </div>
-
-              <h2 className="text-xl font-bold font-display text-white group-hover:text-akira-blue transition leading-snug">
-                <Link to={`/blog/${post.slug}`}>
-                  {post.title}
-                </Link>
-              </h2>
-
-              <p className="text-xs text-akira-text-secondary leading-relaxed line-clamp-3">
-                {post.excerpt}
-              </p>
+              <h3>{post.title}</h3>
+              <p>{post.excerpt}</p>
             </div>
-
-            <div className="p-7 pt-0 border-t border-white/5 flex items-center justify-between text-xs font-mono">
-              <span className="text-akira-text-muted">{post.date}</span>
-              <Link
-                to={`/blog/${post.slug}`}
-                className="text-akira-cyan hover:underline flex items-center gap-1 font-semibold"
-              >
-                <span>Lire le guide</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
-              </Link>
+            <div className="blog-card-foot">
+              <span>{post.date}</span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontWeight: 700 }}>
+                Read article <ArrowUpRight size={14} />
+              </span>
             </div>
-          </article>
+          </Link>
         ))}
-      </div>
+      </section>
 
+      {/* Bottom CTA */}
+      <section className="cta-section" style={{ borderRadius: 28, marginTop: 60 }}>
+        <div>
+          <SignalMark size={28} />
+          <span className="section-kicker">Stay informed</span>
+          <h2>
+            Scale your store with<br />
+            <em>better operating data.</em>
+          </h2>
+        </div>
+        <Link to="/register" className="lime-button">
+          Get started for free <ArrowUpRight size={17} />
+        </Link>
+      </section>
     </div>
   );
 }
-

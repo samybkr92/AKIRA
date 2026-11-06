@@ -8,11 +8,19 @@ import {
   Bot, 
   Truck, 
   BarChart3, 
-  CheckCircle2, 
-  ArrowRight,
+  Check, 
+  ArrowUpRight,
   Zap,
-  RotateCcw
+  Sparkles
 } from 'lucide-react';
+
+function SignalMark({ size = 18 }) {
+  return (
+    <span className="signal-mark" style={{ width: size, height: size }} aria-hidden="true">
+      <span /><span /><span />
+    </span>
+  );
+}
 
 export default function FeaturesPage() {
   const [activeTab, setActiveTab] = useState('antiretour');
@@ -22,237 +30,267 @@ export default function FeaturesPage() {
       id: 'antiretour',
       icon: ShieldCheck,
       title: 'Anti-Retour Intelligence',
-      badge: 'CŒUR DE LA PLATEFORME',
-      tagline: 'Éliminez les commandes fantômes avant de payer les frais de transport',
-      description: 'En Algérie, chaque colis refusé coûte entre 800 et 1 400 DZD au commerçant. AKIRA analyse instantanément l’indicatif, le préfixe opérateur (Mobilis, Djezzy, Ooredoo), la cohérence wilaya/commune et l’historique pour assigner un score de confiance de 0 à 100.',
+      badge: 'Core Engine',
+      tagline: 'Eliminate phantom orders before paying shipping fees.',
+      description: 'In Algeria, every rejected parcel costs between 800 and 1,400 DZD in return delivery fees. Akira analyzes operator prefixes (Mobilis, Djezzy, Ooredoo), postal matching across 58 wilayas, and buyer intent to calculate an instant 0–100 confidence score.',
       points: [
-        'Détection algorithmique des faux numéros et numéros incomplets',
-        'Vérification croisée avec la base mutualisée des adresses à risque',
-        'Confirmation WhatsApp bilingue obligatoire sur les scores < 70',
-        'Recommandation automatique du Stop-Desk pour les wilayas sensibles',
-        'Tableau de bord préventif des économies réalisées en DZD'
+        'Algorithmic validation of incomplete and fake Algerian mobile numbers',
+        'Cross-referencing with nationwide high-risk delivery patterns',
+        'Mandatory WhatsApp bilingual confirmation for low-confidence orders',
+        'Automatic Stop-Desk recommendation for high-friction wilayas',
+        'Live tracking of net money saved in DZD before dispatch'
       ],
-      ctaLink: '/dashboard/antiretour',
-      ctaText: 'Explorer le Moteur Anti-Retour'
+      metricNumber: '94%',
+      metricLabel: 'Average Delivery Rate',
+      metricNote: 'Based on verified merchant cohorts',
+      ctaLink: '/dashboard',
+      ctaText: 'Explore in Dashboard'
     },
     {
       id: 'checkout',
       icon: Zap,
       title: 'Smart COD Checkout',
-      badge: 'CONVERSION & ERGONOMIE',
-      tagline: 'Le formulaire de commande le plus rapide et fluide d’Algérie',
-      description: 'Conçu sur-mesure pour les acheteurs algériens sur mobile : saisie ultra-rapide en 3 champs, liste déroulante des 58 wilayas officielles avec calcul instantané des tarifs Stop-Desk vs Domicile, et option prépaiement Chargily Pay (Edahabia/CIB).',
+      badge: 'High Conversion',
+      tagline: 'The fastest, cleanest 1-page checkout for Algerian mobile shoppers.',
+      description: 'Tailored specifically for local buyers on 3G and 4G networks: 3-step streamlined input, official 58-wilaya dropdown with real-time Stop-Desk vs Home shipping fee calculation, and integrated Chargily Pay for Edahabia and CIB card prepayments.',
       points: [
-        'Formulaire 1-page optimisé pour les connexions 3G/4G lentes',
-        'Sélecteur automatique des 58 Wilayas et communes associées',
-        'Affichage clair des frais de port selon le mode Stop-Desk / Domicile',
-        'Option de prépaiement BaridiMob & CIB avec incitation financière',
-        'Capture discrète et légale du contact pour la relance des paniers'
+        'Ultra-light 1-page form designed for slow mobile connections',
+        'Official 58 Wilaya selector with dynamic commune auto-population',
+        'Transparent shipping costs per delivery mode (Stop-Desk vs Home)',
+        'Built-in BaridiMob / Edahabia / CIB card prepayment incentive',
+        'Compliant abandoned checkout capture for automated recovery'
       ],
+      metricNumber: '< 20s',
+      metricLabel: 'Average Checkout Time',
+      metricNote: 'Mobile optimized experience',
       ctaLink: '/store/dzair-tech',
-      ctaText: 'Tester le Formulaire Checkout'
+      ctaText: 'Test Live Checkout'
     },
     {
       id: 'whatsapp',
       icon: MessageSquare,
       title: 'WhatsApp Automation',
-      badge: 'FIDÉLISATION & CONFIRMATION',
-      tagline: 'Automatisez la confirmation et le suivi en Darija et Français',
-      description: 'Envoyez des messages interactifs avec boutons de confirmation en 1 clic. Réduisez le temps passé par vos télé-opérateurs de 80% tout en garantissant un contact traçable avant chaque expédition.',
+      badge: 'Retention & Speed',
+      tagline: 'Automate order confirmations in Darija and French.',
+      description: 'Send interactive WhatsApp messages with 1-click confirmation buttons. Free your phone operators from routine verification calls while keeping a verifiable audit trail for every single order before packing.',
       points: [
-        'Templates interactifs approuvés avec boutons [Confirmer] / [Annuler]',
-        'Support natif des variables dynamiques en Darija algérienne',
-        'Notification automatique du numéro de suivi Yalidine / ZR Express',
-        'Détection des réponses client et synchronisation avec le statut de commande',
-        'Respect strict des quotas d’envoi et des consentements légaux'
+        'Interactive button templates: [Confirmer] & [Annuler]',
+        'Native dynamic message variables in Algerian Darija & French',
+        'Automatic tracking number dispatch for Yalidine & ZR Express',
+        'Two-way reply syncing with real-time order status updates',
+        'Strict WhatsApp business quota and opt-out compliance'
       ],
-      ctaLink: '/dashboard/whatsapp',
-      ctaText: 'Configurer les Automatisations WhatsApp'
+      metricNumber: '82%',
+      metricLabel: 'Confirmation Rate',
+      metricNote: 'Within 30 minutes of checkout',
+      ctaLink: '/dashboard/marketing/recovery',
+      ctaText: 'Open WhatsApp Recovery'
     },
     {
       id: 'logistics',
       icon: Truck,
       title: 'Logistics Automation',
-      badge: 'YALIDINE & ZR EXPRESS',
-      tagline: 'Génération de bordereaux en masse et suivi multi-transporteurs',
-      description: 'Connectez directement vos comptes professionnels Yalidine, ZR Express, Maystro ou Procolis. Émettez vos bordereaux au format PDF A4 ou thermique 100x150mm en 1 clic et suivez les étapes de transit.',
+      badge: 'Courier Integrations',
+      tagline: 'Mass thermal waybill generation & multi-courier dispatch.',
+      description: 'Connect your merchant accounts with Yalidine Express, ZR Express, Maystro, and Procolis. Generate official 100x150mm thermal labels in 1 click and automatically sync parcel statuses from pickup to final cash collection.',
       points: [
-        'Impression groupée d’étiquettes d’expédition avec code-barres officiel',
-        'Attribution intelligente du transporteur selon la wilaya la plus rentable',
-        'Remontée automatique des statuts : Expédié, En agence, Livré, Retourné',
-        'Gestion des ramassages quotidiens (Pick-up requests)',
-        'Rapprochement automatique des encaissements COD perçus par le transporteur'
+        'Bulk label printing in thermal 100x150mm and PDF A4 formats',
+        'Intelligent courier selection based on historical wilaya delivery speed',
+        'Real-time status tracking: Dispatched, At Hub, Delivered, Returned',
+        'Automated daily pickup scheduling with courier partners',
+        'Direct cash-on-delivery reconciliation against courier remittances'
       ],
-      ctaLink: '/dashboard/couriers',
-      ctaText: 'Voir les Intégrations Transporteurs'
+      metricNumber: '1-Click',
+      metricLabel: 'Bordereau Generation',
+      metricNote: 'Official carrier barcodes',
+      ctaLink: '/dashboard',
+      ctaText: 'View Courier Integration'
     },
     {
       id: 'analytics',
       icon: BarChart3,
-      title: 'Wilaya & Regional Analytics',
-      badge: '58 WILAYAS INTÉGRÉES',
-      tagline: 'Sachez exactement où votre boutique gagne et perd de l’argent',
-      description: 'Visualisez vos ventes sur la carte interactive de l’Algérie. Identifiez les wilayas à fort volume et comparez les taux d’échec et les coûts de livraison réels pour ajuster vos budgets publicitaires Meta et TikTok.',
+      title: 'Wilaya & Regional Intelligence',
+      badge: '58 Wilayas',
+      tagline: 'See exactly where your store is making and losing money.',
+      description: 'Explore delivery performance across all 58 wilayas on an interactive map. Compare home vs stop-desk delivery success, isolate high-return zones, and fine-tune your TikTok and Meta ad spend by geographic profitability.',
       points: [
-        'Carte thermique dynamique des 58 Wilayas avec métriques commutables',
-        'Zoom approfondi sur les communes principales (Alger, Oran, Constantine, etc.)',
-        'Comparateur direct des performances réelles Yalidine vs ZR Express',
-        'Calcul du chiffre d’affaires net après déduction des frais de retour',
-        'Export CSV exhaustif pour vos bilans comptables'
+        'Interactive 58 Wilaya map with switchable metrics (orders, returns, margin)',
+        'Commune-level drill down for high-volume urban centers',
+        'Direct performance benchmarking: Yalidine vs ZR Express by zone',
+        'Net profit calculation after factoring in courier and return fees',
+        'Instant CSV export for finance and accounting reconciliations'
       ],
+      metricNumber: '58',
+      metricLabel: 'Supported Wilayas',
+      metricNote: 'Including Southern territories',
       ctaLink: '/dashboard/analytics/locations',
-      ctaText: 'Explorer la Carte Wilaya Intelligence'
-    },
-    {
-      id: 'ai',
-      icon: Bot,
-      title: 'AI Merchant Assistant',
-      badge: 'INTELLIGENCE OPÉRATIONNELLE',
-      tagline: 'Votre directeur e-commerce virtuel disponible 24h/24',
-      description: 'Posez n’importe quelle question en langage naturel sur vos ventes, vos transporteurs ou vos stocks. L’IA consulte vos données privées en toute sécurité et formule des réponses claires distinguant faits vérifiés et recommandations.',
-      points: [
-        'Analyse instantanée : "Combien de commandes livrées à Oran ce mois-ci ?"',
-        'Diagnostic transporteur : "Quel livreur est le plus fiable sur Sétif ?"',
-        'Conseil de réapprovisionnement basé sur la vélocité des ventes',
-        'Calcul précis du coût total des colis retournés',
-        'Cloisonnement strict : aucune fuite de données vers d’autres boutiques'
-      ],
-      ctaLink: '/dashboard/ai',
-      ctaText: 'Discuter avec l’Assistant IA'
+      ctaText: 'Open Wilaya Analytics'
     },
     {
       id: 'inventory',
       icon: Boxes,
-      title: 'Smart Inventory & Quarantaine',
-      badge: 'CONTRÔLE DES STOCKS',
-      tagline: 'Ne remettez plus jamais un retour en vente sans vérification',
-      description: 'Système complet de gestion de stock avec réservation automatique à la commande et protocole d’inspection des retours. Prévenez les ruptures et suivez la marge brute réelle de chaque référence.',
+      title: 'Smart Inventory Intelligence',
+      badge: 'Stock Protection',
+      tagline: 'Prevent stockouts and inspect returned parcels safely.',
+      description: 'Track available, reserved, incoming, and damaged inventory in real time. Incoming returns are placed in quarantine inspection rather than blindly returned to sellable stock, protecting your customer promise.',
       points: [
-        'Réservation immédiate du stock dès la validation de commande',
-        'Flux de quarantaine : inspection obligatoire des colis retournés',
-        'Prévisions intelligentes de rupture avec alertes paramétrables',
-        'Gestion des bons de commande fournisseurs et des réceptions',
-        'Calcul automatique de la valorisation de stock et de la marge unitaire'
+        'Real-time reservation upon checkout and immediate release on cancellation',
+        'Quarantine return inspection workflow before restock',
+        'Configurable low stock warning thresholds with alert notifications',
+        'Demand forecasting based on historical sales and order velocity',
+        'Supplier purchase order logging with unit cost tracking'
       ],
+      metricNumber: '100%',
+      metricLabel: 'Stock Accuracy',
+      metricNote: 'Quarantine verification',
       ctaLink: '/dashboard/inventory',
-      ctaText: 'Gérer l’Inventaire Intelligent'
+      ctaText: 'Open Inventory Manager'
+    },
+    {
+      id: 'assistant',
+      icon: Bot,
+      title: 'AI Merchant Assistant',
+      badge: 'Operational Copilot',
+      tagline: 'Ask questions about your data in French, Darija, or English.',
+      description: 'Your 24/7 commerce copilot. Ask Akira about daily cash flow, which wilayas are driving returns this week, or which SKUs need immediate restocking—all backed by your live operational data.',
+      points: [
+        'Context-aware responses grounded in your actual orders and metrics',
+        'Natural language queries in Darija, French, and English',
+        'Automated weekly operational summaries and bottleneck alerts',
+        'Fast actions: drafting WhatsApp recovery campaigns directly from chat',
+        'Role-scoped security respecting merchant team permissions'
+      ],
+      metricNumber: '24/7',
+      metricLabel: 'Operational Assistant',
+      metricNote: 'Powered by Akira Engine',
+      ctaLink: '/dashboard',
+      ctaText: 'Launch Merchant Assistant'
     }
   ];
 
   const currentFeature = features.find(f => f.id === activeTab) || features[0];
 
   return (
-    <div className="bg-[#050507] text-[#F5F5F7] min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 font-sans">
-      
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-4 font-mono">
-        <span className="text-[10px] uppercase tracking-[0.25em] text-[#0055FF] font-bold">
-          // ARCHITECTURE SUITE COMPLÈTE V4.0
-        </span>
-        <h1 className="text-4xl sm:text-7xl font-black uppercase tracking-tight text-white leading-none">
-          7 PILIERS OPÉRATIONNELS<span className="text-[#0055FF]">.</span>
+    <div className="page-shell">
+      {/* Intro */}
+      <section className="page-intro">
+        <div className="page-kicker">
+          <i /> Akira Product Architecture
+        </div>
+        <h1>
+          Engineered for the realities of<br />
+          <em>Algerian commerce.</em>
         </h1>
-        <p className="text-white/60 text-sm font-sans max-w-xl mx-auto">
-          Tous les modules sont synchronisés en temps réel pour neutraliser le risque de livraison et maximiser la marge nette.
+        <p>
+          Every module in Akira is built around a single priority: protecting your cash-on-delivery margins and turning operational friction into measurable momentum.
         </p>
-      </div>
+      </section>
 
-      {/* Feature Selector Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-1.5 p-2 bg-[#09090D] border border-white/15 max-w-5xl mx-auto font-mono text-xs">
-        {features.map((f) => {
-          const Icon = f.icon;
-          const isSelected = activeTab === f.id;
+      {/* Feature Tab Selector */}
+      <nav className="feature-nav-grid" aria-label="Product features">
+        {features.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeTab === item.id;
           return (
             <button
-              key={f.id}
-              onClick={() => setActiveTab(f.id)}
-              className={`flex items-center gap-2 px-3 py-2 uppercase text-[11px] font-bold tracking-wider transition ${
-                isSelected
-                  ? 'bg-[#0055FF] text-white'
-                  : 'text-white/60 hover:text-white hover:bg-white/5'
-              }`}
+              key={item.id}
+              onClick={() => setActiveTab(item.id)}
+              className={`feature-nav-btn ${isActive ? 'active' : ''}`}
             >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{f.title}</span>
+              <Icon size={14} />
+              <span>{item.title}</span>
             </button>
           );
         })}
-      </div>
+      </nav>
 
-      {/* Active Feature Deep Dive Card */}
-      <div className="bg-[#08080C] border border-white/15 p-8 sm:p-12 relative overflow-hidden font-mono">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      {/* Featured Hero Card */}
+      <section className="feature-hero-card">
+        <div className="feature-hero-copy">
+          <span className="feature-badge">{currentFeature.badge}</span>
+          <h2>{currentFeature.title}</h2>
+          <p className="feature-tagline">{currentFeature.tagline}</p>
+          <p className="feature-desc">{currentFeature.description}</p>
           
-          <div className="lg:col-span-7 space-y-6">
-            <div className="flex items-center gap-3">
-              <span className="px-2 py-0.5 bg-[#0055FF] text-white text-[9px] uppercase font-bold tracking-wider">
-                {currentFeature.badge}
-              </span>
-              <span className="text-[10px] text-white/40 uppercase">
-                MODULE V4 CERTIFIÉ
-              </span>
-            </div>
+          <ul className="feature-points">
+            {currentFeature.points.map((point) => (
+              <li key={point}>
+                <Check size={16} />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
 
-            <h2 className="text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
-              {currentFeature.title}
-            </h2>
-
-            <p className="text-base font-bold text-white/90">
-              {currentFeature.tagline}
-            </p>
-
-            <p className="text-xs text-white/70 font-sans leading-relaxed">
-              {currentFeature.description}
-            </p>
-
-            <div className="space-y-2 pt-2">
-              <span className="text-[10px] uppercase tracking-wider text-white/40 block">
-                FONCTIONNALITÉS CLÉS INCLUSES :
-              </span>
-              <ul className="space-y-2">
-                {currentFeature.points.map((pt, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs text-white/90">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0055FF] shrink-0 mt-0.5" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="pt-4 flex flex-wrap items-center gap-3">
-              <Link
-                to={currentFeature.ctaLink}
-                className="px-6 py-3 bg-[#0055FF] hover:bg-[#0044DD] text-white font-bold text-xs uppercase tracking-widest transition flex items-center gap-2"
-              >
-                <span>{currentFeature.ctaText}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <Link
-                to="/register"
-                className="px-5 py-3 bg-white/10 hover:bg-white hover:text-black text-white text-xs uppercase tracking-widest transition"
-              >
-                TESTER EN DÉMO
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 flex flex-col items-center justify-center p-8 bg-black border border-white/10 text-center space-y-4">
-            <div className="w-16 h-16 bg-[#0055FF] flex items-center justify-center text-white mb-2">
-              <currentFeature.icon className="w-8 h-8" />
-            </div>
-
-            <div className="space-y-1">
-              <span className="text-[10px] uppercase text-white/40">IMPACT OPÉRATIONNEL</span>
-              <div className="text-4xl font-black text-white">100% INTÉGRÉ</div>
-              <p className="text-xs text-white/60 font-sans max-w-xs mx-auto">
-                Données synchronisées en temps réel avec vos modules de facturation Chargily, gestion de stock et transporteurs.
-              </p>
-            </div>
-          </div>
-
+          <Link to={currentFeature.ctaLink} className="lime-button">
+            {currentFeature.ctaText} <ArrowUpRight size={16} />
+          </Link>
         </div>
-      </div>
 
+        <div className="feature-visual-panel">
+          <div className="feature-visual-header">
+            <span>LIVE METRIC</span>
+            <span>ALGERIA COD ENGINE</span>
+          </div>
+          <div className="feature-visual-metric">
+            <strong>{currentFeature.metricNumber}</strong>
+            <span>{currentFeature.metricLabel}</span>
+          </div>
+          <div className="feature-visual-footer">
+            <span>{currentFeature.metricNote}</span>
+            <span>V4.0 VERIFIED</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Complete Product Grid */}
+      <section className="section-pad" style={{ paddingTop: 40, paddingBottom: 60 }}>
+        <div className="section-heading">
+          <span className="section-kicker">All 7 Modules</span>
+          <h2>Complete operational coverage.</h2>
+        </div>
+
+        <div className="feature-cards-grid">
+          {features.map((feat) => {
+            const Icon = feat.icon;
+            return (
+              <article key={feat.id} className="feature-card-item">
+                <div>
+                  <div className="feature-card-icon">
+                    <Icon size={20} />
+                  </div>
+                  <h3>{feat.title}</h3>
+                  <p>{feat.tagline}</p>
+                </div>
+                <button
+                  onClick={() => {
+                    setActiveTab(feat.id);
+                    window.scrollTo({ top: 280, behavior: 'smooth' });
+                  }}
+                  className="card-link"
+                  style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer' }}
+                >
+                  View full details <ArrowUpRight size={14} />
+                </button>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="cta-section" style={{ borderRadius: 28, marginTop: 40 }}>
+        <div>
+          <SignalMark size={28} />
+          <span className="section-kicker">Get started today</span>
+          <h2>
+            Make your commerce<br />
+            <em>calm and profitable.</em>
+          </h2>
+        </div>
+        <Link to="/register" className="lime-button">
+          Build your workspace <ArrowUpRight size={17} />
+        </Link>
+      </section>
     </div>
   );
 }

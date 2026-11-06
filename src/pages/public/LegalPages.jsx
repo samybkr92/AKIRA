@@ -1,53 +1,51 @@
 import React from 'react';
-import { useLocation, Link } from 'react-router-dom';
-import { ShieldAlert, AlertTriangle, FileText, CheckCircle2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AlertTriangle, ArrowUpRight } from 'lucide-react';
+
+function SignalMark({ size = 18 }) {
+  return (
+    <span className="signal-mark" style={{ width: size, height: size }} aria-hidden="true">
+      <span /><span /><span />
+    </span>
+  );
+}
 
 export function LegalLayout({ title, subtitle, lastUpdated = "4 Novembre 2026", children }) {
   return (
-    <div className="bg-[#07080b] min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-10">
-      
-      {/* Mandatory Legal Warning Banner (Section 25.8) */}
-      <div className="p-5 rounded-2xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-200 text-xs sm:text-sm font-mono space-y-2 shadow-xl">
-        <div className="flex items-center gap-2 font-bold text-amber-300 uppercase tracking-wider">
-          <AlertTriangle className="w-5 h-5 shrink-0" />
-          <span>AVERTISSEMENT JURIDIQUE PRÉALABLE AU DÉPLOIEMENT COMMERCIAL</span>
+    <div className="page-shell">
+      <section className="page-intro" style={{ marginBottom: 36 }}>
+        <div className="page-kicker">
+          <i /> Contractual Framework • Algeria
         </div>
-        <p className="leading-relaxed">
-          Le document ci-dessous constitue une architecture juridique et contractuelle type rédigée selon les normes du commerce électronique et du Cash On Delivery en Algérie. <strong>Conformément aux exigences impératives de la spécification AKIRA V4.0, ce texte doit obligatoirement faire l'objet d'une révision et d'une validation par un cabinet d'avocats agréé près la Cour d'Alger avant tout lancement commercial à grande échelle.</strong>
-        </p>
-      </div>
+        <h1>{title}</h1>
+        <p>{subtitle} • Last revised: {lastUpdated}</p>
+      </section>
 
-      {/* Header */}
-      <header className="space-y-3 border-b border-white/10 pb-6">
-        <div className="text-xs font-mono uppercase tracking-widest text-akira-cyan">
-          Cadre Contractuel AKIRA V4.0 • République Algérienne Démocratique et Populaire
+      <div className="legal-shell">
+        {/* Legal Warning Notice */}
+        <div className="legal-warning-box">
+          <strong>Mandatory Notice Prior to Commercial Launch</strong>
+          This document represents standard contractual SaaS &amp; COD commerce architecture for Algeria. In accordance with the Akira commercial specification, all terms must be formally reviewed and approved by a qualified attorney registered with the Algiers Bar prior to mass commercial roll-out.
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black font-display text-white">
-          {title}
-        </h1>
-        <p className="text-sm text-akira-text-secondary">
-          {subtitle} • Dernière révision : {lastUpdated}
-        </p>
-      </header>
 
-      {/* Content */}
-      <div className="text-akira-text-primary text-sm leading-relaxed space-y-8 font-sans">
-        {children}
+        {/* Content */}
+        <div className="legal-doc-content">
+          {children}
+        </div>
+
+        {/* Legal links footer */}
+        <div style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid var(--line)', display: 'flex', flexWrap: 'wrap', gap: 18, fontSize: 12, color: '#77786c' }}>
+          <Link to="/terms" style={{ color: 'var(--ink)', fontWeight: 700 }}>Terms of Service</Link>
+          <span>•</span>
+          <Link to="/privacy" style={{ color: 'var(--ink)', fontWeight: 700 }}>Privacy Policy</Link>
+          <span>•</span>
+          <Link to="/cookies" style={{ color: 'var(--ink)', fontWeight: 700 }}>Cookie Policy</Link>
+          <span>•</span>
+          <Link to="/acceptable-use" style={{ color: 'var(--ink)', fontWeight: 700 }}>Acceptable Use</Link>
+          <span>•</span>
+          <Link to="/refund-policy" style={{ color: 'var(--ink)', fontWeight: 700 }}>Subscriptions &amp; Refunds</Link>
+        </div>
       </div>
-
-      {/* Legal navigation links */}
-      <footer className="border-t border-white/10 pt-8 flex flex-wrap gap-4 text-xs font-mono text-akira-text-muted">
-        <Link to="/terms" className="hover:text-akira-cyan">Conditions Générales</Link>
-        <span>•</span>
-        <Link to="/privacy" className="hover:text-akira-cyan">Politique de Confidentialité</Link>
-        <span>•</span>
-        <Link to="/cookies" className="hover:text-akira-cyan">Cookies</Link>
-        <span>•</span>
-        <Link to="/acceptable-use" className="hover:text-akira-cyan">Usage Acceptable</Link>
-        <span>•</span>
-        <Link to="/refund-policy" className="hover:text-akira-cyan">Abonnements & Remboursements</Link>
-      </footer>
-
     </div>
   );
 }
@@ -55,149 +53,118 @@ export function LegalLayout({ title, subtitle, lastUpdated = "4 Novembre 2026", 
 export function TermsPage() {
   return (
     <LegalLayout 
-      title="Conditions Générales d'Utilisation et de Vente (CGU/CGV)"
-      subtitle="Modalités régissant l'accès à la plateforme SaaS AKIRA par les commerçants"
+      title="Terms of Service"
+      subtitle="Operating terms governing merchant access to the Akira SaaS platform"
     >
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">1. Objet et Identification de l'Éditeur</h2>
-        <p>
-          Les présentes Conditions Générales régissent l'ensemble des relations contractuelles entre la société AKIRA TECHNOLOGIES ALGERIA (ci-après « AKIRA ») et toute personne physique ou morale enregistrée en qualité de Marchand (ci-après « l'Utilisateur » ou « le Marchand ») sur la plateforme d'intelligence commerciale AKIRA accessible à l'adresse akira-dz.com.
-        </p>
-      </section>
+      <h2>1. Purpose and Scope</h2>
+      <p>
+        These Terms govern the subscription and operational use of the Akira software-as-a-service (SaaS) platform, developed to optimize Cash On Delivery (COD) e-commerce in Algeria through risk analysis, courier integration, and automated customer recovery.
+      </p>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">2. Nature du Service SaaS et Modèle Multi-Tenant</h2>
-        <p>
-          AKIRA fournit une suite logicielle en mode Software as a Service (SaaS) comprenant des outils de gestion des commandes COD (Cash On Delivery), d'évaluation prédictive du risque de non-livraison (Moteur Anti-Retour), de connexion aux transporteurs (Yalidine, ZR Express) et d'automatisation des communications WhatsApp avec les acheteurs finaux.
-        </p>
-        <p>
-          AKIRA n'est en aucun cas le vendeur des marchandises commercialisées par le Marchand et n'agit pas en qualité de transporteur physique. Le contrat de vente lie exclusivement le Marchand et son client final.
-        </p>
-      </section>
+      <h2>2. Merchant Obligations and Consent</h2>
+      <p>
+        Merchants using Akira agree to conduct business in accordance with Algerian law (Law 18-05 on Electronic Commerce). Merchants warrant that all customer communication, including WhatsApp recovery reminders, is dispatched strictly with appropriate customer consent and opt-out capabilities.
+      </p>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">3. Responsabilité du Marchand et Conformité Algérienne</h2>
-        <p>
-          Le Marchand déclare être titulaire d'un Registre de Commerce (RC) ou d'une carte d'auto-entrepreneur valide en Algérie, et se conformer strictement à la loi n° 18-05 relative au commerce électronique. Il s'interdit d'utiliser la plateforme pour commercialiser des produits illicites, contrefaits ou non autorisés à la circulation sur le territoire national.
-        </p>
-      </section>
+      <h2>3. Courier Integrations (Yalidine, ZR Express)</h2>
+      <p>
+        Akira facilitates automated waybill generation and API dispatch through merchant-provided API credentials for licensed courier services (e.g. Yalidine Express, ZR Express). Akira acts as a software intermediary and does not directly assume the physical transportation of goods.
+      </p>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">4. Exactitude des Données et Moteur Anti-Retour</h2>
-        <p>
-          Les scores anti-retour et recommandations de wilayas générés par AKIRA sont des aides algorithmiques à la décision basées sur des données statistiques. AKIRA ne garantit pas à 100% l'acceptation physique de chaque colis par l'acheteur final et ne peut être tenue responsable des frais de retour facturés par les transporteurs tiers.
-        </p>
-      </section>
+      <h2>4. Subscriptions, DZD Billing &amp; Fair Usage</h2>
+      <p>
+        Platform subscriptions are billed in Algerian Dinars (DZD) through authorized payment providers (Chargily Pay V2). Each plan specifies a monthly order allowance. Overage fees apply transparently if monthly order thresholds are exceeded.
+      </p>
     </LegalLayout>
   );
 }
 
 export function PrivacyPage() {
   return (
-    <LegalLayout
-      title="Politique de Confidentialité et Protection des Données"
-      subtitle="Conformité avec la loi algérienne 18-07 relative à la protection des données personnelles"
+    <LegalLayout 
+      title="Privacy Policy"
+      subtitle="How Akira protects and handles merchant and end-buyer data"
     >
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">1. Principes Généraux de Traitement</h2>
-        <p>
-          AKIRA accorde une priorité absolue à la confidentialité des données commerciales de ses marchands. En vertu de la loi algérienne n° 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, les informations collectées lors de l'inscription et de l'exploitation de la boutique sont strictement confidentielles.
-        </p>
-      </section>
+      <h2>1. Commitment to Data Sovereignty</h2>
+      <p>
+        Akira operates on strict workspace isolation principles. Under no circumstances does Akira sell, rent, or monetize merchant customer lists, telephone records, or operational performance metrics.
+      </p>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">2. Données des Clients Finaux au Checkout</h2>
-        <p>
-          Lorsqu'un acheteur passe commande ou entame un formulaire de checkout sur une boutique propulsée par AKIRA, les données suivantes peuvent être collectées : Nom, Prénom, Numéro de Téléphone mobile (Ooredoo, Mobilis, Djezzy), Wilaya, Commune, Adresse physique de livraison.
-        </p>
-        <p>
-          Ces données sont collectées exclusivement pour l'exécution du contrat de livraison et, sous réserve d'un consentement explicite (case à cocher), pour la relance des paniers abandonnés via WhatsApp.
-        </p>
-      </section>
+      <h2>2. Customer Contact and Recovery Data</h2>
+      <p>
+        Buyer phone numbers and addresses collected through Akira storefront checkouts are processed exclusively to fulfill the merchant's commercial transaction, score delivery feasibility, and dispatch automated WhatsApp delivery updates.
+      </p>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">3. Cloisonnement Multi-Tenant et Modèles IA</h2>
-        <p>
-          L'Assistant IA d'AKIRA fonctionne sur un modèle cloisonné. Les données d'une boutique (chiffre d'affaires, panier moyen, marges produits, coordonnées clients) ne sont jamais utilisées pour entraîner des modèles publics ni partagées avec des boutiques concurrentes.
-        </p>
-      </section>
+      <h2>3. Security Architecture</h2>
+      <p>
+        All communications are secured via TLS encryption. Sensitive credentials, including courier API keys and webhook secrets, are stored in encrypted vaults and never exposed to client-side code.
+      </p>
     </LegalLayout>
   );
 }
+
+export const PrivacyPolicyPage = PrivacyPage;
 
 export function CookiesPage() {
   return (
-    <LegalLayout
-      title="Politique de Gestion des Cookies & Traceurs"
-      subtitle="Utilisation des témoins de connexion et sessions applicatives"
+    <LegalLayout 
+      title="Cookie Policy"
+      subtitle="Information on essential and operational cookies utilized across Akira"
     >
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">1. Cookies Techniques Essentiels</h2>
-        <p>
-          AKIRA utilise des cookies strictement nécessaires au fonctionnement sécurisé de la session marchande (jetons d'authentification, statut du panier, maintien de la connexion au dashboard).
-        </p>
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">2. Mesure d'Audience et Événements Storefront</h2>
-        <p>
-          Des traceurs anonymisés mesurent les étapes de conversion (visite produit, ajout au panier, checkout commencé) afin d'alimenter les statistiques du marchand. Aucun profilage publicitaire tiers n'est revendu.
-        </p>
-      </section>
+      <h2>1. What Cookies We Use</h2>
+      <p>
+        Akira uses strictly necessary session tokens and authentication cookies required to keep merchants logged in and to preserve abandoned checkout state for recovery purposes.
+      </p>
+
+      <h2>2. Analytics Cookies</h2>
+      <p>
+        Anonymized aggregate performance cookies help optimize platform load times across Algerian mobile carriers (Mobilis, Djezzy, Ooredoo). No third-party ad retargeting cookies are loaded on merchant stores.
+      </p>
     </LegalLayout>
   );
 }
 
+export const CookiePolicyPage = CookiesPage;
+
 export function AcceptableUsePage() {
   return (
-    <LegalLayout
-      title="Politique d'Usage Acceptable de la Plateforme"
-      subtitle="Règles déontologiques et restrictions d'utilisation des services de messagerie et d'IA"
+    <LegalLayout 
+      title="Acceptable Use Policy"
+      subtitle="Permitted commercial uses and strict behavioral prohibitions"
     >
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">1. Usages Interdits</h2>
-        <p>Il est strictement prohibé d'utiliser AKIRA pour :</p>
-        <ul className="list-disc pl-5 space-y-1 text-akira-text-secondary">
-          <li>Diffuser des spams ou sollicitations non sollicitées via le module WhatsApp.</li>
-          <li>Commercialiser des médicaments sous prescription sans agrément pharmaceutique officiel.</li>
-          <li>Tenter de contourner les quotas de requêtes IA ou de surcharger les serveurs par scraping automatisé.</li>
-          <li>Usurper l'identité d'un transporteur officiel ou d'un organisme bancaire (BaridiMob, SATIM).</li>
-        </ul>
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">2. Suspension de Compte</h2>
-        <p>
-          Tout manquement grave donne lieu à la suspension immédiate du compte marchand après enregistrement dans les journaux d'audit administratif de la plateforme.
-        </p>
-      </section>
+      <h2>1. Permitted Commerce</h2>
+      <p>
+        Akira is dedicated to lawful digital commerce within the 58 Wilayas of Algeria. Merchants must possess the required commercial registry (Registre du Commerce - CNRC) and fiscal identifiers where mandated by Algerian commercial legislation.
+      </p>
+
+      <h2>2. Prohibited Products and Services</h2>
+      <p>
+        The platform may not be used to sell prohibited substances, counterfeit merchandise, unlicensed pharmaceuticals, or any goods whose distribution violates Algerian public order and customs regulations.
+      </p>
     </LegalLayout>
   );
 }
 
 export function RefundPolicyPage() {
   return (
-    <LegalLayout
-      title="Politique d'Abonnement, Résiliation et Remboursement"
-      subtitle="Conditions applicables aux souscriptions Starter, Pro, Business et Enterprise"
+    <LegalLayout 
+      title="Subscription & Refund Policy"
+      subtitle="Terms regarding plan billing, cancellations, and fee reconciliations"
     >
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">1. Période d'Essai Gratuit de 14 Jours</h2>
-        <p>
-          Chaque nouvel utilisateur bénéficie d'une période d'évaluation gratuite de 14 jours lui permettant de tester sans frais les capacités d'AKIRA. Aucun débit n'est effectué durant cette période.
-        </p>
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">2. Modalités de Résiliation</h2>
-        <p>
-          Les abonnements mensuels ou annuels peuvent être résiliés à tout moment directement depuis la rubrique Facturation du Dashboard marchand. La résiliation prend effet au terme de la période mensuelle ou annuelle en cours d'exécution.
-        </p>
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold font-display text-white">3. Remboursements</h2>
-        <p>
-          En raison de la mise à disposition immédiate des quotas de serveurs et des passerelles d'API (WhatsApp, Chargily, IA), les forfaits consommés ne font pas l'objet de remboursement rétroactif, sauf en cas d'interruption prolongée du service imputable exclusivement à AKIRA.
-        </p>
-      </section>
+      <h2>1. 14-Day Free Evaluation Period</h2>
+      <p>
+        Every new merchant is entitled to a 14-day free trial with full feature access to test courier connections, anti-retour scoring, and storefront checkouts before any billing takes effect.
+      </p>
+
+      <h2>2. Subscription Cancellations</h2>
+      <p>
+        Merchants may cancel their monthly or annual subscription at any time directly through the Billing dashboard. Access remains active through the end of the current paid billing cycle.
+      </p>
+
+      <h2>3. DZD Invoicing</h2>
+      <p>
+        Official invoices in DZD compliant with Algerian tax standards are generated automatically for every processed payment and remain downloadable from the merchant dashboard.
+      </p>
     </LegalLayout>
   );
 }
-

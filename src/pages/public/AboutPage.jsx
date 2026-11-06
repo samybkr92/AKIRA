@@ -1,93 +1,154 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import KineticPosterVisual from '../../components/common/KineticPosterVisual';
-import { MapPin, Target, Shield, HeartHandshake, ArrowRight, Award } from 'lucide-react';
+import { Target, Shield, HeartHandshake, ArrowUpRight, MapPin, Check } from 'lucide-react';
 
-export default function AboutPage() {
+function SignalMark({ size = 18 }) {
   return (
-    <div className="bg-[#07080b] min-h-screen py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-20">
-      
-      {/* Hero section */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-akira-card border border-akira-blue/30 text-xs font-mono text-akira-cyan">
-            <span>NOTRE MISSION NATIONALE</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl font-black font-display text-white uppercase tracking-tight leading-tight">
-            Construire l'Infrastructure Numérique du Commerce Algérien
-          </h1>
-
-          <p className="text-lg text-akira-text-secondary leading-relaxed">
-            AKIRA est née d'un constat opérationnel sans appel : le modèle Cash On Delivery (COD) fait vivre des milliers d'entrepreneurs en Algérie, mais le taux de retour moyen de 25% à 35% détruit silencieusement leur rentabilité.
-          </p>
-
-          <p className="text-sm text-akira-text-muted leading-relaxed">
-            Nous avons conçu une plateforme d'intelligence appliquée aux 58 wilayas, combinant validation prédictive des commandes, intégration directe des transporteurs leaders (Yalidine, ZR Express) et relance automatisée WhatsApp pour transformer chaque colis expédié en encaissement certain.
-          </p>
-        </div>
-
-        <div className="lg:col-span-5">
-          <KineticPosterVisual variant="full" />
-        </div>
-      </div>
-
-      {/* Core Values */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="p-8 rounded-3xl bg-akira-card border border-white/10 space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-akira-blue/10 border border-akira-blue/30 flex items-center justify-center text-akira-blue">
-            <Target className="w-6 h-6" />
-          </div>
-          <h3 className="text-2xl font-bold font-display text-white">Précision Algorithmique</h3>
-          <p className="text-sm text-akira-text-secondary leading-relaxed">
-            Pas d'estimations approximatives. Nos scores anti-retour et nos recommandations de transporteurs s'appuient sur l'analyse factuelle de plus de 150 000 expéditions réelles à travers les 58 wilayas.
-          </p>
-        </div>
-
-        <div className="p-8 rounded-3xl bg-akira-card border border-white/10 space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-akira-blue/10 border border-akira-blue/30 flex items-center justify-center text-akira-cyan">
-            <Shield className="w-6 h-6" />
-          </div>
-          <h3 className="text-2xl font-bold font-display text-white">Souveraineté des Données</h3>
-          <p className="text-sm text-akira-text-secondary leading-relaxed">
-            Chaque marchand bénéficie d'une étanchéité complète de ses listes de clients, marges et coordonnées. Les données ne sont jamais revendues ni agrégées sans consentement explicite.
-          </p>
-        </div>
-
-        <div className="p-8 rounded-3xl bg-akira-card border border-white/10 space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-akira-blue/10 border border-akira-blue/30 flex items-center justify-center text-emerald-400">
-            <HeartHandshake className="w-6 h-6" />
-          </div>
-          <h3 className="text-2xl font-bold font-display text-white">Ancrage Écosystème Local</h3>
-          <p className="text-sm text-akira-text-secondary leading-relaxed">
-            Conception pensée pour les réalités du terrain : dialecte Darija, spécificités des agences Stop-Desk, cartes BaridiMob Edahabia et support basé à Alger.
-          </p>
-        </div>
-      </div>
-
-      {/* Presence in Algeria */}
-      <div className="p-8 sm:p-12 rounded-3xl bg-[#0a0d16] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-8">
-        <div className="space-y-3">
-          <span className="text-xs font-mono uppercase tracking-widest text-akira-cyan font-semibold">
-            Présence Opérationnelle
-          </span>
-          <h2 className="text-3xl font-black font-display text-white uppercase">
-            Centre Technique et Équipe à Alger
-          </h2>
-          <p className="text-sm text-akira-text-secondary max-w-xl leading-relaxed">
-            Notre équipe d'ingénieurs et d'analystes logistiques accompagne quotidiennement les commerçants de toutes tailles, d'Alger à Tamanrasset, pour maximiser leur efficacité opérationnelle.
-          </p>
-        </div>
-
-        <Link
-          to="/contact"
-          className="px-8 py-4 rounded-xl bg-akira-blue hover:bg-akira-blue-light text-white font-display font-bold text-sm tracking-wide transition shrink-0"
-        >
-          Nous Contacter
-        </Link>
-      </div>
-
-    </div>
+    <span className="signal-mark" style={{ width: size, height: size }} aria-hidden="true">
+      <span /><span /><span />
+    </span>
   );
 }
 
+export default function AboutPage() {
+  const values = [
+    {
+      icon: Target,
+      title: 'Algorithmic Precision',
+      description: 'No guesswork or vague percentages. Akira risk scoring and carrier recommendations are rooted in empirical delivery signals across all 58 wilayas.'
+    },
+    {
+      icon: Shield,
+      title: 'Data Sovereignty',
+      description: 'Every merchant workspace is strictly isolated. Your customer lists, margins, and courier records belong exclusively to you—never resold, never shared.'
+    },
+    {
+      icon: HeartHandshake,
+      title: 'Built for Algerian Reality',
+      description: 'Designed from day one for Stop-Desk pickup habits, Darija language confirmation, Edahabia and CIB card prepayments, and direct courier APIs.'
+    }
+  ];
+
+  return (
+    <div className="page-shell">
+      {/* Intro */}
+      <section className="page-intro">
+        <div className="page-kicker">
+          <i /> Company & Mission
+        </div>
+        <h1>
+          Building the infrastructure for<br />
+          <em>serious Algerian commerce.</em>
+        </h1>
+        <p>
+          Cash-on-delivery is the backbone of Algerian retail, but 25% to 35% return rates have quietly drained merchant profits for years. Akira exists to bring clarity, automation, and confidence to every order.
+        </p>
+      </section>
+
+      {/* Hero Narrative Split */}
+      <section className="section-pad" style={{ paddingTop: 20, paddingBottom: 60 }}>
+        <div className="split-section">
+          <div className="section-copy">
+            <span className="section-kicker">Our Story</span>
+            <h2>Born from real merchant struggles.</h2>
+            <p>
+              We watched talented merchants in Algiers, Oran, Constantine, and Sétif spend tens of thousands of dinars on TikTok and Meta ads, only to lose their margins to fake phone numbers, uncontactable buyers, and delayed courier reconciliations.
+            </p>
+            <p>
+              Akira replaces disconnected spreadsheets and chaotic call logs with an integrated operating system. One place to verify buyers, dispatch couriers, recover lost checkouts, and forecast inventory.
+            </p>
+            <Link to="/features" className="dark-button">
+              Explore the product <ArrowUpRight size={17} />
+            </Link>
+          </div>
+
+          <div className="dashboard-card" style={{ background: 'var(--forest)', color: 'var(--paper-light)' }}>
+            <div className="dashboard-head">
+              <div>
+                <span className="muted-label" style={{ color: 'var(--lime)' }}>Our Pledge</span>
+                <h3 style={{ color: 'var(--paper-light)' }}>The Akira Standard</h3>
+              </div>
+              <span className="date-pill" style={{ borderColor: 'rgba(244,241,233,0.2)', color: 'var(--paper-light)' }}>Algiers, DZ</span>
+            </div>
+
+            <div style={{ marginTop: 32, display: 'grid', gap: 16 }}>
+              <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+                <Check size={18} style={{ color: 'var(--lime)' }} />
+                <span style={{ fontSize: 14 }}>Real carrier synchronization with Yalidine and ZR Express</span>
+              </div>
+              <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+                <Check size={18} style={{ color: 'var(--lime)' }} />
+                <span style={{ fontSize: 14 }}>Transparent DZD billing via Chargily Pay with no surprise fees</span>
+              </div>
+              <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+                <Check size={18} style={{ color: 'var(--lime)' }} />
+                <span style={{ fontSize: 14 }}>Native support for all 58 Wilayas from day one</span>
+              </div>
+              <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+                <Check size={18} style={{ color: 'var(--lime)' }} />
+                <span style={{ fontSize: 14 }}>Fast, dedicated customer support based locally in Algiers</span>
+              </div>
+            </div>
+
+            <div style={{ marginTop: 40, paddingTop: 20, borderTop: '1px solid rgba(244,241,233,0.15)', display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'rgba(244,241,233,0.6)' }}>
+              <span>ENGINEERED IN ALGIERS</span>
+              <span style={{ color: 'var(--lime)', fontWeight: 700 }}>VERIFIED OPERATIONAL</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Values Grid */}
+      <section className="section-pad" style={{ paddingTop: 40, paddingBottom: 60 }}>
+        <div className="section-heading">
+          <span className="section-kicker">Core Principles</span>
+          <h2>What guides every line of code.</h2>
+        </div>
+
+        <div className="values-grid">
+          {values.map((v) => {
+            const Icon = v.icon;
+            return (
+              <article key={v.title} className="value-card">
+                <div className="value-icon">
+                  <Icon size={22} />
+                </div>
+                <h3>{v.title}</h3>
+                <p>{v.description}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Location Banner */}
+      <section className="location-banner">
+        <div>
+          <span className="section-kicker" style={{ color: 'var(--lime)' }}>Headquarters</span>
+          <h2>Operating from Sidi Yahia, Algiers.</h2>
+          <p>
+            Our engineering, logistics, and merchant success teams are stationed in Hydra, Algiers, working closely with local couriers and merchant partners every day.
+          </p>
+        </div>
+        <Link to="/contact" className="lime-button" style={{ flexShrink: 0 }}>
+          Get in touch <ArrowUpRight size={17} />
+        </Link>
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="cta-section" style={{ borderRadius: 28, marginTop: 40 }}>
+        <div>
+          <SignalMark size={28} />
+          <span className="section-kicker">Ready when you are</span>
+          <h2>
+            Join the new standard of<br />
+            <em>Algerian digital retail.</em>
+          </h2>
+        </div>
+        <Link to="/register" className="lime-button">
+          Start your workspace <ArrowUpRight size={17} />
+        </Link>
+      </section>
+    </div>
+  );
+}
