@@ -32,7 +32,7 @@ export default function BillingSubscriptionPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 bg-[#0055FF] text-white text-[9px] uppercase font-bold tracking-wider">
+            <span className="px-2 py-0.5 bg-[#c47c3e] text-white text-[9px] uppercase font-bold tracking-wider">
               FEATURE FOUR // FACTURATION CHARGILY
             </span>
             <span className="text-white/40 text-[10px]">/dashboard/billing</span>
@@ -47,7 +47,7 @@ export default function BillingSubscriptionPage() {
 
         <button
           onClick={() => setUpgradeModalOpen(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-[#0055FF] hover:bg-[#0044DD] text-white text-xs uppercase font-bold tracking-wider transition"
+          className="flex items-center gap-2 px-4 py-2 bg-[#c47c3e] hover:bg-[#d89052] text-white text-xs uppercase font-bold tracking-wider transition"
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>CHANGER DE FORFAIT</span>
@@ -55,11 +55,11 @@ export default function BillingSubscriptionPage() {
       </div>
 
       {/* Current Active Plan Banner */}
-      <div className="bg-[#08080C] border-2 border-[#0055FF] p-6 space-y-4">
+      <div className="bg-[#08080C] border-2 border-[#c47c3e] p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <span className="text-[10px] uppercase tracking-widest text-[#0055FF] font-bold">
+              <span className="text-[10px] uppercase tracking-widest text-[#c47c3e] font-bold">
                 [FORFAIT ACTIF]
               </span>
               {user.isTrialActive && (
@@ -125,7 +125,7 @@ export default function BillingSubscriptionPage() {
             </div>
             <div className="w-full h-2 bg-black border border-white/10 overflow-hidden">
               <div 
-                className={`h-full transition-all duration-300 ${ordersPct > 90 ? 'bg-rose-500' : 'bg-[#0055FF]'}`}
+                className={`h-full transition-all duration-300 ${ordersPct > 90 ? 'bg-rose-500' : 'bg-[#c47c3e]'}`}
                 style={{ width: `${ordersPct}%` }}
               />
             </div>
@@ -138,13 +138,13 @@ export default function BillingSubscriptionPage() {
                 <span>Messages WhatsApp Délivrés</span>
                 <span className="text-[10px] text-white/40">(Dépassement : +{currentPlan.overage?.whatsappPerUnit} DZD / msg)</span>
               </span>
-              <span className="font-bold text-[#0055FF] tabular-nums">
+              <span className="font-bold text-[#c47c3e] tabular-nums">
                 {usage.whatsappUsed} / {currentPlan.whatsappLimit.toLocaleString()} messages ({whatsappPct}%)
               </span>
             </div>
             <div className="w-full h-2 bg-black border border-white/10 overflow-hidden">
               <div 
-                className="h-full bg-[#0055FF] transition-all duration-300"
+                className="h-full bg-[#c47c3e] transition-all duration-300"
                 style={{ width: `${whatsappPct}%` }}
               />
             </div>
@@ -182,7 +182,7 @@ export default function BillingSubscriptionPage() {
               Toutes les transactions vérifiées côté serveur avec identifiant fiscal unique.
             </p>
           </div>
-          <CreditCard className="w-4 h-4 text-[#0055FF]" />
+          <CreditCard className="w-4 h-4 text-[#c47c3e]" />
         </div>
 
         <div className="overflow-x-auto">
@@ -204,7 +204,7 @@ export default function BillingSubscriptionPage() {
                 <tr key={inv.id} className="hover:bg-white/[0.02] transition">
                   <td className="py-2.5 px-3 font-bold text-white">{inv.id}</td>
                   <td className="py-2.5 px-3 text-white/70">{inv.date}</td>
-                  <td className="py-2.5 px-3 text-[#0055FF]">{inv.plan}</td>
+                  <td className="py-2.5 px-3 text-[#c47c3e]">{inv.plan}</td>
                   <td className="py-2.5 px-3 font-bold text-emerald-400 tabular-nums">
                     {inv.amountDZD.toLocaleString()} DZD
                   </td>
@@ -220,7 +220,7 @@ export default function BillingSubscriptionPage() {
                       onClick={() => setInvoiceModal(inv)}
                       className="px-2 py-0.5 bg-white/5 hover:bg-white hover:text-black text-white text-[10px] transition border border-white/10 flex items-center gap-1 ml-auto uppercase"
                     >
-                      <Download className="w-3 h-3 text-[#0055FF]" />
+                      <Download className="w-3 h-3 text-[#c47c3e]" />
                       <span>Reçu</span>
                     </button>
                   </td>
@@ -237,12 +237,12 @@ export default function BillingSubscriptionPage() {
           <div className="bg-[#09090D] border border-white/20 max-w-lg w-full p-6 space-y-4 relative text-xs font-mono">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
-                <span className="font-black italic text-2xl text-white">akira<span className="text-[#0055FF]">.</span></span>
+                <span className="font-black italic text-2xl text-white">akira<span className="text-[#c47c3e]">.</span></span>
                 <span className="text-[10px] text-white/40 block">AKIRA TECHNOLOGIES ALGERIA SPA</span>
               </div>
               <div className="text-right">
                 <span className="font-bold text-white text-xs uppercase">FACTURE OFFICIELLE</span>
-                <span className="text-[#0055FF] block">{invoiceModal.id}</span>
+                <span className="text-[#c47c3e] block">{invoiceModal.id}</span>
               </div>
             </div>
 
@@ -285,7 +285,7 @@ export default function BillingSubscriptionPage() {
               </button>
               <button
                 onClick={() => { window.print(); }}
-                className="px-4 py-2 bg-[#0055FF] text-white font-bold flex items-center gap-1.5 uppercase hover:bg-[#0044DD] transition"
+                className="px-4 py-2 bg-[#c47c3e] text-white font-bold flex items-center gap-1.5 uppercase hover:bg-[#d89052] transition"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Imprimer la Quittance</span>
@@ -310,7 +310,7 @@ export default function BillingSubscriptionPage() {
                   onClick={() => setTargetPlanId(pl.id)}
                   className={`p-3 border cursor-pointer transition flex items-center justify-between ${
                     targetPlanId === pl.id
-                      ? 'bg-[#0055FF]/20 border-[#0055FF] text-white'
+                      ? 'bg-[#c47c3e]/20 border-[#c47c3e] text-white'
                       : 'bg-black border-white/10 text-white/60 hover:border-white/30'
                   }`}
                 >
@@ -339,7 +339,7 @@ export default function BillingSubscriptionPage() {
               </button>
               <button
                 onClick={handleUpgradeSubmit}
-                className="w-1/2 py-2.5 bg-[#0055FF] text-white font-bold uppercase hover:bg-[#0044DD] transition"
+                className="w-1/2 py-2.5 bg-[#c47c3e] text-white font-bold uppercase hover:bg-[#d89052] transition"
               >
                 Confirmer via Chargily Pay
               </button>

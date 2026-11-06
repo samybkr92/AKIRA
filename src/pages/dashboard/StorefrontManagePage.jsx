@@ -50,7 +50,7 @@ export default function StorefrontManagePage() {
                 <label className="block text-akira-text-secondary mb-1">Couleur Principale</label>
                 <div className="flex items-center gap-2">
                   <span className="w-6 h-6 rounded-lg bg-akira-blue border border-white/20" />
-                  <span className="text-white">#0055FF (Bleu AKIRA)</span>
+                  <span className="text-white">#c47c3e (Cuivre AKIRA)</span>
                 </div>
               </div>
               <div>

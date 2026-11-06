@@ -101,7 +101,7 @@ export default function InventoryPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 bg-[#0055FF] text-white text-[9px] uppercase font-bold tracking-wider">
+            <span className="px-2 py-0.5 bg-[#c47c3e] text-white text-[9px] uppercase font-bold tracking-wider">
               FEATURE THREE // INVENTAIRE & QUARANTAINE
             </span>
             <span className="text-white/40 text-[10px]">/dashboard/inventory</span>
@@ -117,7 +117,7 @@ export default function InventoryPage() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setPoModalOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0055FF] hover:bg-[#0044DD] text-white text-xs uppercase font-bold tracking-wider transition"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-[#c47c3e] hover:bg-[#d89052] text-white text-xs uppercase font-bold tracking-wider transition"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>NOUVEAU BON DE COMMANDE (PO)</span>
@@ -127,7 +127,7 @@ export default function InventoryPage() {
             onClick={handleExportCSV}
             className="flex items-center gap-1.5 px-3 py-2 bg-black hover:bg-white hover:text-black border border-white/20 text-xs text-white transition uppercase"
           >
-            <Download className="w-3.5 h-3.5 text-[#0055FF]" />
+            <Download className="w-3.5 h-3.5 text-[#c47c3e]" />
             <span>EXPORT CSV</span>
           </button>
         </div>
@@ -166,7 +166,7 @@ export default function InventoryPage() {
 
         <div className="p-4 bg-[#08080C] border border-white/10 space-y-1">
           <span className="text-[10px] uppercase text-white/40">Stock Réservé (En Cours)</span>
-          <div className="text-2xl font-black text-[#0055FF] tabular-nums">{totalReservedUnits}</div>
+          <div className="text-2xl font-black text-[#c47c3e] tabular-nums">{totalReservedUnits}</div>
           <span className="text-[9px] text-white/50">Bloqué sur commandes COD</span>
         </div>
 
@@ -182,8 +182,8 @@ export default function InventoryPage() {
           <span className="text-[9px] text-rose-300">Inspection requise</span>
         </div>
 
-        <div className="p-4 bg-[#08080C] border border-[#0055FF] space-y-1">
-          <span className="text-[10px] uppercase text-[#0055FF] font-bold">Valorisation au Coût</span>
+        <div className="p-4 bg-[#08080C] border border-[#c47c3e] space-y-1">
+          <span className="text-[10px] uppercase text-[#c47c3e] font-bold">Valorisation au Coût</span>
           <div className="text-2xl font-black text-emerald-400 tabular-nums">
             {totalValuationDZD.toLocaleString()} <span className="text-xs">DZD</span>
           </div>
@@ -205,7 +205,7 @@ export default function InventoryPage() {
             onClick={() => setActiveTab(tab.id)}
             className={`pb-3 font-bold uppercase transition shrink-0 flex items-center gap-1.5 ${
               activeTab === tab.id
-                ? 'text-white border-b-2 border-[#0055FF]'
+                ? 'text-white border-b-2 border-[#c47c3e]'
                 : 'text-white/40 hover:text-white'
             }`}
           >
@@ -226,7 +226,7 @@ export default function InventoryPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Rechercher produit ou SKU..."
-                className="w-full pl-8 pr-3 py-1.5 bg-black border border-white/15 text-white text-xs outline-none focus:border-[#0055FF]"
+                className="w-full pl-8 pr-3 py-1.5 bg-black border border-white/15 text-white text-xs outline-none focus:border-[#c47c3e]"
               />
             </div>
             <span className="text-[10px] text-white/40">
@@ -260,7 +260,7 @@ export default function InventoryPage() {
 
                     return (
                       <tr key={p.id} className="hover:bg-white/[0.02] transition">
-                        <td className="py-2.5 px-3 font-bold text-[#0055FF]">{p.sku}</td>
+                        <td className="py-2.5 px-3 font-bold text-[#c47c3e]">{p.sku}</td>
                         <td className="py-2.5 px-3 font-sans font-medium text-white max-w-[200px] truncate">
                           {p.name}
                         </td>
@@ -339,7 +339,7 @@ export default function InventoryPage() {
                         Client : <strong className="text-white">{ord.customerName}</strong> ({ord.wilayaName}) • Motif : <span className="text-rose-300">{ord.returnReason}</span>
                       </div>
 
-                      <div className="text-xs text-[#0055FF]">
+                      <div className="text-xs text-[#c47c3e]">
                         Article : {item?.name} (Qté : {item?.qty || 1})
                       </div>
                     </div>
@@ -372,7 +372,7 @@ export default function InventoryPage() {
       {/* TAB 3: INVENTORY FORECASTING */}
       {activeTab === 'forecasting' && (
         <div className="space-y-4">
-          <div className="p-3 bg-[#0055FF]/10 border border-[#0055FF]/30 text-xs text-[#0055FF] font-mono">
+          <div className="p-3 bg-[#c47c3e]/10 border border-[#c47c3e]/30 text-xs text-[#c47c3e] font-mono">
             ℹ️ <strong>Moteur Prédictif Distinct des Faits :</strong> Estimations calculées sur la vélocité des ventes des 30 derniers jours et les délais fournisseurs.
           </div>
 
@@ -388,7 +388,7 @@ export default function InventoryPage() {
                   <div className="flex items-start justify-between">
                     <div>
                       <h4 className="text-sm font-bold uppercase text-white">{p.name}</h4>
-                      <span className="text-xs text-[#0055FF]">{p.sku}</span>
+                      <span className="text-xs text-[#c47c3e]">{p.sku}</span>
                     </div>
                     <span className={`px-2 py-0.5 text-[10px] font-bold uppercase ${
                       daysRemaining <= 5 ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40' : 'bg-emerald-500/20 text-emerald-400'
@@ -408,7 +408,7 @@ export default function InventoryPage() {
                     </div>
                     <div>
                       <span className="text-white/40 text-[9px] uppercase">Réappro</span>
-                      <div className="font-bold text-[#0055FF] tabular-nums">+{recommendedReorder} u</div>
+                      <div className="font-bold text-[#c47c3e] tabular-nums">+{recommendedReorder} u</div>
                     </div>
                   </div>
 
@@ -433,7 +433,7 @@ export default function InventoryPage() {
               </h3>
               <button
                 onClick={() => setPoModalOpen(true)}
-                className="px-2.5 py-1 bg-[#0055FF] text-white text-[10px] uppercase font-bold"
+                className="px-2.5 py-1 bg-[#c47c3e] text-white text-[10px] uppercase font-bold"
               >
                 + Émettre un Bon de Commande
               </button>
@@ -455,7 +455,7 @@ export default function InventoryPage() {
               <tbody className="divide-y divide-white/5">
                 {purchaseOrders.map((po) => (
                   <tr key={po.id} className="hover:bg-white/[0.02]">
-                    <td className="py-2.5 px-3 font-bold text-[#0055FF]">{po.id}</td>
+                    <td className="py-2.5 px-3 font-bold text-[#c47c3e]">{po.id}</td>
                     <td className="py-2.5 px-3 text-white">{po.supplierName}</td>
                     <td className="py-2.5 px-3 font-sans text-white/70">{po.productName}</td>
                     <td className="py-2.5 px-3 font-bold text-white tabular-nums">{po.quantity} unités</td>
@@ -518,7 +518,7 @@ export default function InventoryPage() {
                     {mov.change > 0 ? `+${mov.change}` : mov.change}
                   </td>
                   <td className="py-2.5 px-3 text-white/80">{mov.type}</td>
-                  <td className="py-2.5 px-3 text-[#0055FF]">{mov.reference}</td>
+                  <td className="py-2.5 px-3 text-[#c47c3e]">{mov.reference}</td>
                   <td className="py-2.5 px-3 text-white/40">{mov.user}</td>
                 </tr>
               ))}
@@ -545,7 +545,7 @@ export default function InventoryPage() {
                   required
                   value={adjustNewCount}
                   onChange={(e) => setAdjustNewCount(e.target.value)}
-                  className="w-full px-3 py-2 bg-black border border-white/20 text-white font-mono text-sm outline-none focus:border-[#0055FF]"
+                  className="w-full px-3 py-2 bg-black border border-white/20 text-white font-mono text-sm outline-none focus:border-[#c47c3e]"
                 />
               </div>
 
@@ -556,7 +556,7 @@ export default function InventoryPage() {
                 <select
                   value={adjustReason}
                   onChange={(e) => setAdjustReason(e.target.value)}
-                  className="w-full px-3 py-2 bg-black border border-white/20 text-white text-xs outline-none focus:border-[#0055FF]"
+                  className="w-full px-3 py-2 bg-black border border-white/20 text-white text-xs outline-none focus:border-[#c47c3e]"
                 >
                   <option value="Inventaire physique périodique">Inventaire physique périodique</option>
                   <option value="Casse / Dégradation entrepôt">Casse / Dégradation entrepôt</option>
@@ -575,7 +575,7 @@ export default function InventoryPage() {
                 </button>
                 <button
                   type="submit"
-                  className="w-1/2 py-2 bg-[#0055FF] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#0044DD] transition"
+                  className="w-1/2 py-2 bg-[#c47c3e] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#d89052] transition"
                 >
                   Enregistrer
                 </button>
@@ -598,7 +598,7 @@ export default function InventoryPage() {
                 <select
                   value={newPoData.supplierId}
                   onChange={(e) => setNewPoData({ ...newPoData, supplierId: e.target.value })}
-                  className="w-full px-3 py-2 bg-black border border-white/20 text-white text-xs outline-none focus:border-[#0055FF]"
+                  className="w-full px-3 py-2 bg-black border border-white/20 text-white text-xs outline-none focus:border-[#c47c3e]"
                 >
                   {suppliers.map(s => (
                     <option key={s.id} value={s.id}>{s.name} ({s.country})</option>
@@ -611,7 +611,7 @@ export default function InventoryPage() {
                 <select
                   value={newPoData.productId}
                   onChange={(e) => setNewPoData({ ...newPoData, productId: e.target.value })}
-                  className="w-full px-3 py-2 bg-black border border-white/20 text-white text-xs outline-none focus:border-[#0055FF]"
+                  className="w-full px-3 py-2 bg-black border border-white/20 text-white text-xs outline-none focus:border-[#c47c3e]"
                 >
                   {products.map(p => (
                     <option key={p.id} value={p.id}>{p.name} ({p.sku})</option>
@@ -659,7 +659,7 @@ export default function InventoryPage() {
                 </button>
                 <button
                   type="submit"
-                  className="w-1/2 py-2 bg-[#0055FF] text-white font-bold uppercase hover:bg-[#0044DD] transition"
+                  className="w-1/2 py-2 bg-[#c47c3e] text-white font-bold uppercase hover:bg-[#d89052] transition"
                 >
                   Émettre Bon de Commande
                 </button>

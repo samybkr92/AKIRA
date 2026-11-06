@@ -22,7 +22,7 @@ export default function OnboardingBar() {
   return (
     <div className="bg-[#050507] border-b border-white/10 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
       <div className="flex items-center gap-3">
-        <span className="text-[10px] uppercase tracking-wider text-white font-bold bg-[#0044FF] px-2 py-0.5 rounded">
+        <span className="text-[10px] uppercase tracking-wider text-white font-bold bg-[#c47c3e] px-2 py-0.5 rounded">
           ONBOARDING : {completedCount}/{steps.length} ({progressPercent}%)
         </span>
         <div className="hidden sm:flex items-center gap-1.5 overflow-x-auto text-[10px] text-[#A1A1A6]">
@@ -42,7 +42,7 @@ export default function OnboardingBar() {
       <Link
         to="/store/dzair-tech"
         target="_blank"
-        className="text-[10px] uppercase tracking-wider text-[#0044FF] hover:underline font-bold flex items-center gap-1"
+        className="text-[10px] uppercase tracking-wider text-[#c47c3e] hover:underline font-bold flex items-center gap-1"
       >
         <span>Tester le Tunnel Storefront</span>
         <ChevronRight className="w-3 h-3" />

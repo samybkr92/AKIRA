@@ -35,7 +35,7 @@ export default function AbandonedRecoveryPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 bg-[#0055FF] text-white text-[9px] uppercase font-bold tracking-wider">
+            <span className="px-2 py-0.5 bg-[#c47c3e] text-white text-[9px] uppercase font-bold tracking-wider">
               FEATURE ONE // PANIERS ABANDONNÉS
             </span>
             <span className="text-white/40 text-[10px]">/dashboard/marketing/recovery</span>
@@ -61,7 +61,7 @@ export default function AbandonedRecoveryPage() {
           }}
           className="flex items-center gap-2 px-4 py-2 bg-black hover:bg-white hover:text-black border border-white/20 text-white uppercase tracking-wider font-bold transition shrink-0"
         >
-          <Download className="w-3.5 h-3.5 text-[#0055FF]" />
+          <Download className="w-3.5 h-3.5 text-[#c47c3e]" />
           <span>EXPORTER CSV</span>
         </button>
       </div>
@@ -76,7 +76,7 @@ export default function AbandonedRecoveryPage() {
 
         <div className="p-4 bg-[#08080C] border border-white/10 space-y-1">
           <span className="text-[10px] uppercase text-white/40">Messages Envoyés</span>
-          <div className="text-2xl font-black text-[#0055FF] tabular-nums">{campaign.stats.messagesSent}</div>
+          <div className="text-2xl font-black text-[#c47c3e] tabular-nums">{campaign.stats.messagesSent}</div>
           <span className="text-[9px] text-white/50">Relances WhatsApp V4</span>
         </div>
 
@@ -94,12 +94,12 @@ export default function AbandonedRecoveryPage() {
 
         <div className="p-4 bg-[#08080C] border border-white/10 space-y-1">
           <span className="text-[10px] uppercase text-white/40">Taux Conversion</span>
-          <div className="text-2xl font-black text-[#0055FF] tabular-nums">{campaign.stats.conversionRate}%</div>
+          <div className="text-2xl font-black text-[#c47c3e] tabular-nums">{campaign.stats.conversionRate}%</div>
           <span className="text-[9px] text-white/40">Objectif {'>'} 25%</span>
         </div>
 
-        <div className="p-4 bg-[#08080C] border border-[#0055FF] space-y-1">
-          <span className="text-[10px] uppercase text-[#0055FF] font-bold">Chiffre Récupéré Réel</span>
+        <div className="p-4 bg-[#08080C] border border-[#c47c3e] space-y-1">
+          <span className="text-[10px] uppercase text-[#c47c3e] font-bold">Chiffre Récupéré Réel</span>
           <div className="text-2xl font-black text-emerald-400 tabular-nums">
             {campaign.stats.recoveredRevenueDZD.toLocaleString()} <span className="text-xs">DZD</span>
           </div>
@@ -113,7 +113,7 @@ export default function AbandonedRecoveryPage() {
           onClick={() => setActiveTab('checkouts')}
           className={`pb-3 font-bold uppercase transition ${
             activeTab === 'checkouts'
-              ? 'text-white border-b-2 border-[#0055FF]'
+              ? 'text-white border-b-2 border-[#c47c3e]'
               : 'text-white/40 hover:text-white'
           }`}
         >
@@ -123,7 +123,7 @@ export default function AbandonedRecoveryPage() {
           onClick={() => setActiveTab('campaigns')}
           className={`pb-3 font-bold uppercase transition ${
             activeTab === 'campaigns'
-              ? 'text-white border-b-2 border-[#0055FF]'
+              ? 'text-white border-b-2 border-[#c47c3e]'
               : 'text-white/40 hover:text-white'
           }`}
         >
@@ -145,7 +145,7 @@ export default function AbandonedRecoveryPage() {
                   onClick={() => setSelectedFilter(st)}
                   className={`px-3 py-1 uppercase text-[10px] font-bold transition ${
                     selectedFilter === st
-                      ? 'bg-[#0055FF] text-white'
+                      ? 'bg-[#c47c3e] text-white'
                       : 'bg-black border border-white/10 text-white/60 hover:text-white'
                   }`}
                 >
@@ -181,7 +181,7 @@ export default function AbandonedRecoveryPage() {
                       <td className="py-2.5 px-3">
                         <div className="font-sans font-medium text-white">{item.customerName}</div>
                         <div className="text-white/50 flex items-center gap-1">
-                          <Phone className="w-3 h-3 text-[#0055FF]" />
+                          <Phone className="w-3 h-3 text-[#c47c3e]" />
                           <span>{item.phone}</span>
                         </div>
                       </td>
@@ -196,7 +196,7 @@ export default function AbandonedRecoveryPage() {
                         {item.cartValue.toLocaleString()} DZD
                       </td>
                       <td className="py-2.5 px-3">
-                        <span className="px-1.5 py-0.5 text-[9px] font-mono bg-white/5 border border-white/10 text-[#0055FF] uppercase">
+                        <span className="px-1.5 py-0.5 text-[9px] font-mono bg-white/5 border border-white/10 text-[#c47c3e] uppercase">
                           {item.stage}
                         </span>
                         <span className="text-[9px] text-white/40 block mt-0.5">
@@ -225,7 +225,7 @@ export default function AbandonedRecoveryPage() {
                           <>
                             <button
                               onClick={() => triggerRecoveryMessage(item.id, 'Now')}
-                              className="px-2 py-1 bg-[#0055FF]/20 hover:bg-[#0055FF] hover:text-white border border-[#0055FF]/50 text-[#0055FF] text-[10px] transition uppercase font-bold"
+                              className="px-2 py-1 bg-[#c47c3e]/20 hover:bg-[#c47c3e] hover:text-white border border-[#c47c3e]/50 text-[#c47c3e] text-[10px] transition uppercase font-bold"
                               title="Envoyer la relance WhatsApp immédiatement"
                             >
                               Relancer
@@ -270,15 +270,15 @@ export default function AbandonedRecoveryPage() {
             <div className="p-3 bg-black border border-white/10 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <span className="w-2 h-2 bg-[#0055FF]" />
+                  <span className="w-2 h-2 bg-[#c47c3e]" />
                   <span>Relance 1 : Après 30 minutes</span>
                 </span>
-                <span className="text-[10px] text-[#0055FF]">Taux conversion : 18.4%</span>
+                <span className="text-[10px] text-[#c47c3e]">Taux conversion : 18.4%</span>
               </div>
               <textarea
                 rows={3}
                 defaultValue={campaign.template1}
-                className="w-full p-2.5 bg-[#09090D] border border-white/15 text-white text-xs outline-none focus:border-[#0055FF]"
+                className="w-full p-2.5 bg-[#09090D] border border-white/15 text-white text-xs outline-none focus:border-[#c47c3e]"
               />
             </div>
 
@@ -294,7 +294,7 @@ export default function AbandonedRecoveryPage() {
               <textarea
                 rows={3}
                 defaultValue={campaign.template2}
-                className="w-full p-2.5 bg-[#09090D] border border-white/15 text-white text-xs outline-none focus:border-[#0055FF]"
+                className="w-full p-2.5 bg-[#09090D] border border-white/15 text-white text-xs outline-none focus:border-[#c47c3e]"
               />
             </div>
 
@@ -310,13 +310,13 @@ export default function AbandonedRecoveryPage() {
               <textarea
                 rows={3}
                 defaultValue={campaign.template3}
-                className="w-full p-2.5 bg-[#09090D] border border-white/15 text-white text-xs outline-none focus:border-[#0055FF]"
+                className="w-full p-2.5 bg-[#09090D] border border-white/15 text-white text-xs outline-none focus:border-[#c47c3e]"
               />
             </div>
 
             <button
               onClick={() => alert("Paramètres de la séquence de relance WhatsApp enregistrés avec succès.")}
-              className="w-full py-2.5 bg-[#0055FF] text-white font-bold text-xs uppercase tracking-widest hover:bg-[#0044DD] transition"
+              className="w-full py-2.5 bg-[#c47c3e] text-white font-bold text-xs uppercase tracking-widest hover:bg-[#d89052] transition"
             >
               ENREGISTRER LES MODÈLES DE MESSAGES
             </button>

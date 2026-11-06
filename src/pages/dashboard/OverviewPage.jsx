@@ -35,7 +35,7 @@ export default function OverviewPage() {
       {/* Top Protocol Status Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-black border border-white/10 font-mono text-xs">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 bg-[#0055FF] animate-pulse" />
+          <span className="w-1.5 h-1.5 bg-[#c47c3e] animate-pulse" />
           <span className="text-white font-bold tracking-widest uppercase">SYSTÈME OPÉRATIONNEL</span>
           <span className="text-white/30">/</span>
           <span className="text-white/60">58 WILAYAS CONNECTÉES // YALIDINE + ZR EXPRESS</span>
@@ -49,7 +49,7 @@ export default function OverviewPage() {
       {/* Main Operational Banner */}
       <div className="bg-[#08080C] border border-white/15 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#0055FF] uppercase font-bold tracking-widest">
+          <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#c47c3e] uppercase font-bold tracking-widest">
             <span>[COMMERCE OS // V4.0]</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black uppercase text-white tracking-tight leading-none">
@@ -67,11 +67,11 @@ export default function OverviewPage() {
             className="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-white border border-white/20 transition flex items-center gap-2"
           >
             <span>Boutique Publique</span>
-            <ExternalLink className="w-3.5 h-3.5 text-[#0055FF]" />
+            <ExternalLink className="w-3.5 h-3.5 text-[#c47c3e]" />
           </Link>
           <Link
             to="/dashboard/ai"
-            className="px-4 py-2.5 bg-[#0055FF] hover:bg-[#0044DD] text-white font-bold transition flex items-center gap-2"
+            className="px-4 py-2.5 bg-[#c47c3e] hover:bg-[#d89052] text-white font-bold transition flex items-center gap-2"
           >
             <Bot className="w-4 h-4" />
             <span>Assistant IA</span>
@@ -86,7 +86,7 @@ export default function OverviewPage() {
         <div className="bg-[#08080C] border border-white/15 p-5 space-y-3">
           <div className="flex justify-between items-center text-[10px] font-mono text-white/50 uppercase tracking-wider">
             <span>CHIFFRE D'AFFAIRES LIVRÉ</span>
-            <ShoppingCart className="w-3.5 h-3.5 text-[#0055FF]" />
+            <ShoppingCart className="w-3.5 h-3.5 text-[#c47c3e]" />
           </div>
           <div className="text-3xl font-black text-white font-mono tabular-nums">
             {netRevenueDZD.toLocaleString()} <span className="text-xs font-normal text-white/40">DZD</span>
@@ -112,12 +112,12 @@ export default function OverviewPage() {
 
         {/* KPI 3: Économies Anti-Retour */}
         <div className="bg-[#08080C] border border-white/15 p-5 space-y-3">
-          <div className="flex justify-between items-center text-[10px] font-mono text-[#0055FF] uppercase tracking-wider">
+          <div className="flex justify-between items-center text-[10px] font-mono text-[#c47c3e] uppercase tracking-wider">
             <span>ÉCONOMISÉ VIA ANTI-RETOUR</span>
-            <ShieldCheck className="w-3.5 h-3.5 text-[#0055FF]" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#c47c3e]" />
           </div>
-          <div className="text-3xl font-black text-[#0055FF] font-mono tabular-nums">
-            {estimatedSavedByAntiRetour.toLocaleString()} <span className="text-xs font-normal text-[#0055FF]/70">DZD</span>
+          <div className="text-3xl font-black text-[#c47c3e] font-mono tabular-nums">
+            {estimatedSavedByAntiRetour.toLocaleString()} <span className="text-xs font-normal text-[#c47c3e]/70">DZD</span>
           </div>
           <div className="text-[10px] font-mono text-white/60">
             Frais d'aller-retour transporteur évités
@@ -147,7 +147,7 @@ export default function OverviewPage() {
         <div className="lg:col-span-8 bg-[#08080C] border border-white/15 p-6 space-y-4">
           <div className="flex justify-between items-center border-b border-white/10 pb-3">
             <div>
-              <div className="text-[10px] font-mono text-[#0055FF] uppercase tracking-widest font-bold">
+              <div className="text-[10px] font-mono text-[#c47c3e] uppercase tracking-widest font-bold">
                 [FLUX COMMANDES EN TEMPS RÉEL]
               </div>
               <h2 className="text-xl font-bold uppercase text-white tracking-tight">
@@ -203,7 +203,7 @@ export default function OverviewPage() {
                     <td className="py-3 px-3 text-right">
                       <span className={`inline-block px-2 py-0.5 text-[9px] uppercase font-bold ${
                         order.status === 'Delivered' ? 'bg-emerald-500/20 text-emerald-400' :
-                        order.status === 'In Transit' ? 'bg-[#0055FF]/20 text-[#0055FF]' :
+                        order.status === 'In Transit' ? 'bg-[#c47c3e]/20 text-[#c47c3e]' :
                         order.status === 'Returned' ? 'bg-rose-500/20 text-rose-400' :
                         'bg-white/10 text-white'
                       }`}>
@@ -242,7 +242,7 @@ export default function OverviewPage() {
               className="w-full p-2.5 bg-white/5 hover:bg-white/10 text-white border border-white/10 flex items-center justify-between transition"
             >
               <span>Relancer Paniers Abandonnés</span>
-              <span className="text-[#0055FF] font-bold">18 en attente</span>
+              <span className="text-[#c47c3e] font-bold">18 en attente</span>
             </Link>
 
             <Link

@@ -28,10 +28,10 @@ export default function Topbar({ onToggleSidebar }) {
         </button>
 
         <div className="hidden sm:flex items-center gap-2">
-          <span className="w-1.5 h-1.5 bg-[#0055FF] animate-pulse" />
+          <span className="w-1.5 h-1.5 bg-[#c47c3e] animate-pulse" />
           <span className="text-white font-bold">{user.businessName}</span>
           <span className="text-white/30">/</span>
-          <span className="text-[#0055FF] font-bold uppercase">{currentPlan.name} V4.0</span>
+          <span className="text-[#c47c3e] font-bold uppercase">{currentPlan.name} V4.0</span>
         </div>
       </div>
 
@@ -48,7 +48,7 @@ export default function Topbar({ onToggleSidebar }) {
           <span className="text-white/20">|</span>
           <div>
             <span className="text-white/40">WA : </span>
-            <span className="text-[#0055FF] font-bold tabular-nums">{usage.whatsappUsed}</span>
+            <span className="text-[#c47c3e] font-bold tabular-nums">{usage.whatsappUsed}</span>
             <span className="text-white/40">/{currentPlan.whatsappLimit}</span>
           </div>
         </div>
@@ -59,7 +59,7 @@ export default function Topbar({ onToggleSidebar }) {
           target="_blank"
           className="flex items-center gap-1.5 px-3 py-1 bg-white/5 hover:bg-white/10 text-white border border-white/15 transition text-[11px]"
         >
-          <Store className="w-3.5 h-3.5 text-[#0055FF]" />
+          <Store className="w-3.5 h-3.5 text-[#c47c3e]" />
           <span className="hidden sm:inline">Storefront</span>
           <ArrowUpRight className="w-3 h-3 text-white/40" />
         </Link>
@@ -84,7 +84,7 @@ export default function Topbar({ onToggleSidebar }) {
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#0055FF]" />
+              <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#c47c3e]" />
             )}
           </button>
 

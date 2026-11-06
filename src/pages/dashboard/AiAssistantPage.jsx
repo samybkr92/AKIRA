@@ -45,7 +45,7 @@ export default function AiAssistantPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 bg-[#0055FF] text-white text-[9px] uppercase font-bold tracking-wider">
+            <span className="px-2 py-0.5 bg-[#c47c3e] text-white text-[9px] uppercase font-bold tracking-wider">
               FEATURE FIVE // ASSISTANT IA MARCHAND
             </span>
             <span className="text-white/40 text-[10px]">/dashboard/ai</span>
@@ -61,7 +61,7 @@ export default function AiAssistantPage() {
         <div className="flex items-center gap-2 text-xs">
           <div className="px-3 py-1.5 bg-black border border-white/15 text-white/70">
             <span>Requêtes IA : </span>
-            <strong className="text-[#0055FF] tabular-nums">{usage.aiRequestsUsed} / {currentPlan.aiRequestsLimit}</strong>
+            <strong className="text-[#c47c3e] tabular-nums">{usage.aiRequestsUsed} / {currentPlan.aiRequestsLimit}</strong>
           </div>
         </div>
       </div>
@@ -88,14 +88,14 @@ export default function AiAssistantPage() {
                 className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
               >
                 {!isUser && (
-                  <div className="w-7 h-7 bg-[#0055FF] flex items-center justify-center text-white shrink-0 font-bold text-xs">
+                  <div className="w-7 h-7 bg-[#c47c3e] flex items-center justify-center text-white shrink-0 font-bold text-xs">
                     A
                   </div>
                 )}
 
                 <div className={`max-w-2xl p-4 text-xs space-y-3 ${
                   isUser 
-                    ? 'bg-[#0055FF] text-white font-sans' 
+                    ? 'bg-[#c47c3e] text-white font-sans' 
                     : 'bg-black border border-white/15 text-[#F5F5F7]'
                 }`}>
                   <p className="leading-relaxed whitespace-pre-line font-sans text-xs">
@@ -105,7 +105,7 @@ export default function AiAssistantPage() {
                   {/* Fact Classification (Section 30 Requirement) */}
                   {msg.verifiedFacts && msg.verifiedFacts.length > 0 && (
                     <div className="pt-2 border-t border-white/10 space-y-1">
-                      <span className="text-[10px] uppercase text-[#0055FF] font-bold block">
+                      <span className="text-[10px] uppercase text-[#c47c3e] font-bold block">
                         [FAITS VÉRIFIÉS EN BASE MARCHAND] :
                       </span>
                       {msg.verifiedFacts.map((fact, idx) => (
@@ -145,8 +145,8 @@ export default function AiAssistantPage() {
           })}
 
           {loading && (
-            <div className="flex gap-2 items-center text-xs text-[#0055FF]">
-              <span className="w-1.5 h-1.5 bg-[#0055FF] animate-ping" />
+            <div className="flex gap-2 items-center text-xs text-[#c47c3e]">
+              <span className="w-1.5 h-1.5 bg-[#c47c3e] animate-ping" />
               <span>Interrogation de la base de données de la boutique en cours...</span>
             </div>
           )}
@@ -179,12 +179,12 @@ export default function AiAssistantPage() {
             value={inputPrompt}
             onChange={(e) => setInputPrompt(e.target.value)}
             placeholder="Posez une question sur vos commandes, wilayas, retours ou stocks..."
-            className="flex-1 px-3 py-2.5 bg-black border border-white/15 text-white text-xs outline-none focus:border-[#0055FF] transition"
+            className="flex-1 px-3 py-2.5 bg-black border border-white/15 text-white text-xs outline-none focus:border-[#c47c3e] transition"
           />
           <button
             type="submit"
             disabled={!inputPrompt.trim() || loading}
-            className="px-5 py-2.5 bg-[#0055FF] hover:bg-[#0044DD] text-white font-bold uppercase tracking-wider disabled:opacity-40 transition flex items-center gap-1.5"
+            className="px-5 py-2.5 bg-[#c47c3e] hover:bg-[#d89052] text-white font-bold uppercase tracking-wider disabled:opacity-40 transition flex items-center gap-1.5"
           >
             <span>ENVOYER</span>
             <Send className="w-3.5 h-3.5" />

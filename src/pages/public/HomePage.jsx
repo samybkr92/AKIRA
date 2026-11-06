@@ -13,17 +13,16 @@ import {
   Sparkles,
   Truck,
   Zap,
-  TrendingUp,
-  Cpu,
-  Layers
+  Building,
+  RotateCcw,
+  Layers,
+  Calculator,
+  ExternalLink,
+  Lock
 } from 'lucide-react';
 import { ALGERIA_WILAYAS } from '../../data/algeriaWilayas';
 import HalftoneWaveBackground from '../../components/common/HalftoneWaveBackground';
 import { AkiraMark } from '../../components/common/AkiraLogo';
-
-function FloatingMetricCard({ className = '', style = {}, children }) {
-  return <div className={`floating-card ${className}`} style={style}>{children}</div>;
-}
 
 export default function HomePage() {
   const [testPhone, setTestPhone] = useState('0550123489');
@@ -31,7 +30,11 @@ export default function HomePage() {
   const [testDeliveryType, setTestDeliveryType] = useState('Home');
   const [openFaq, setOpenFaq] = useState(0);
 
-  // Dynamic anti-retour scoring engine
+  // ROI Calculator states
+  const [monthlyOrders, setMonthlyOrders] = useState(1200);
+  const [currentReturnRate, setCurrentReturnRate] = useState(28);
+
+  // Dynamic anti-retour scoring calculation
   const score = useMemo(() => {
     let value = 82;
     const cleanPhone = testPhone.replace(/\s/g, '');
@@ -40,7 +43,7 @@ export default function HomePage() {
     } else if (/^(05|06|07)/.test(cleanPhone)) {
       value += 4;
     } else {
-      value -= 32;
+      value -= 34;
     }
     if (testDeliveryType === 'Stop-Desk') value += 8;
     if (['08', '11', '39', '47'].includes(testWilaya)) value -= 10;
@@ -48,22 +51,44 @@ export default function HomePage() {
     return Math.max(15, Math.min(99, value));
   }, [testPhone, testWilaya, testDeliveryType]);
 
+  // Detected Algerian telecom carrier
+  const phoneCarrier = useMemo(() => {
+    const cleanPhone = testPhone.replace(/\s/g, '');
+    if (/^05/.test(cleanPhone)) return 'Ooredoo DZ';
+    if (/^06/.test(cleanPhone)) return 'Mobilis DZ';
+    if (/^07/.test(cleanPhone)) return 'Djezzy DZ';
+    return 'Opérateur Inconnu';
+  }, [testPhone]);
+
+  // Estimated ROI computation
+  const estimatedSavings = useMemo(() => {
+    const failedParcelsBefore = Math.round((monthlyOrders * currentReturnRate) / 100);
+    // Akira reduces failed deliveries by 34%
+    const parcelsSaved = Math.round(failedParcelsBefore * 0.34);
+    // Average return delivery cost in Algeria: ~950 DZD (outbound + return fee)
+    const dzdSaved = parcelsSaved * 950;
+    return {
+      parcelsSaved,
+      dzdSaved
+    };
+  }, [monthlyOrders, currentReturnRate]);
+
   const faqs = [
     [
       'What makes Akira different from basic order trackers?',
-      'Akira is an intelligence layer built specifically for Algerian Cash-on-Delivery commerce. It combines real-time buyer risk scoring, WhatsApp cart recovery, multi-carrier routing (Yalidine, ZR Express, Kazitour), and inventory reservation in one calm dashboard.'
+      'Akira is an intelligence layer built specifically for Algerian Cash-on-Delivery commerce. It combines real-time buyer risk scoring, automated WhatsApp recovery, multi-carrier routing (Yalidine, ZR Express, Kazitour), and inventory quarantine in one calm dashboard.'
     ],
     [
-      'Does Akira support both Yalidine and ZR Express?',
-      'Yes. You can connect both accounts simultaneously. Akira automatically suggests the best carrier per wilaya based on historical delivery speed and return rates.'
+      'Does Akira support both Yalidine and ZR Express simultaneously?',
+      'Yes. You can connect both accounts simultaneously with your API keys. Akira automatically suggests the best carrier per wilaya based on historical delivery speed and return rates.'
     ],
     [
       'How does the Stop-Desk vs Home Delivery intelligence work?',
       'Stop-Desk (bureau) orders in Algeria consistently achieve 14-22% higher delivery rates than home delivery. Akira detects wilayas with low home-delivery success and encourages Stop-Desk fulfillment.'
     ],
     [
-      'Can I test Akira before subscribing?',
-      'Yes. Every new merchant receives a 14-day full-access trial with no credit card required. Connect your storefront and experience the intelligence firsthand.'
+      'How does billing work in Algeria?',
+      'Akira natively supports DZD billing via Chargily Pay, Edahabia cards, CIB, and bank transfers with official commercial invoices (NIF, NIS, RC).'
     ]
   ];
 
@@ -71,7 +96,7 @@ export default function HomePage() {
     <div className="akira-home">
       {/* Hero Section with Interactive Halftone Wave Background */}
       <HalftoneWaveBackground
-        bgColor="#07080b"
+        bgColor="#06070a"
         dotColor="245, 238, 230"
         accentColor="196, 124, 62"
         gap={16}
@@ -83,7 +108,7 @@ export default function HomePage() {
           <div className="hero-copy">
             <div className="hero-pill-badge">
               <i />
-              <span>Commerce intelligence for Algeria • 58 Wilayas</span>
+              <span>COMMERCE INTELLIGENCE FOR ALGERIA • 58 WILAYAS</span>
             </div>
 
             <h1 className="hero-dark-title">
@@ -91,8 +116,8 @@ export default function HomePage() {
               <span className="hero-brown">order count.</span>
             </h1>
 
-            <p className="hero-dark-lede">
-              Akira helps ambitious Algerian merchants eliminate failed deliveries, recover lost checkouts, and protect Cash-on-Delivery margins with automated intelligence.
+            <p className="hero-lede">
+              The automated Cash-on-Delivery operating system for Algerian merchants. Eliminate failed parcels with real-time phone scoring, automated WhatsApp recovery, and multi-carrier routing in one calm platform.
             </p>
 
             <div className="hero-actions">
@@ -108,26 +133,26 @@ export default function HomePage() {
               <span><Check size={14} /> 14-day free trial</span>
               <span><Check size={14} /> No card required</span>
               <span><Check size={14} /> 58 wilayas calibrated</span>
-              <span><Check size={14} /> DZD billing ready</span>
+              <span><Check size={14} /> Yalidine &amp; ZR Express direct API</span>
             </div>
           </div>
 
           <div className="hero-art" aria-label="Akira live commerce intelligence preview">
             {/* Live Revenue Metric Card */}
-            <FloatingMetricCard
-              className="revenue-card tilt-left"
+            <div
+              className="floating-card revenue-card"
               style={{
-                border: '1px solid rgba(196, 124, 62, 0.35)',
-                background: '#120d09',
-                boxShadow: '0 24px 50px rgba(0, 0, 0, 0.7)'
+                transform: 'rotate(-4deg)',
+                border: '1px solid rgba(196, 124, 62, 0.4)',
+                background: 'rgba(14, 11, 8, 0.92)'
               }}
             >
               <div className="card-topline">
-                <span style={{ color: 'rgba(244, 241, 233, 0.7)' }}>Live revenue</span>
+                <span style={{ color: 'rgba(245, 246, 248, 0.7)' }}>Live revenue</span>
                 <span className="status-dot" />
               </div>
-              <div className="revenue-value" style={{ color: '#fff' }}>
-                480,000 <small style={{ color: 'var(--brown-light)' }}>DZD</small>
+              <div className="revenue-value">
+                480,000 <small>DZD</small>
               </div>
               <div className="chart">
                 <i /><i /><i /><i /><i /><i /><i />
@@ -135,19 +160,20 @@ export default function HomePage() {
               <div className="chart-labels">
                 <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
               </div>
-            </FloatingMetricCard>
+            </div>
 
             {/* Anti-Retour Confidence Card */}
-            <FloatingMetricCard
-              className="score-card tilt-right"
+            <div
+              className="floating-card score-card"
               style={{
-                border: '2px solid rgba(196, 124, 62, 0.25)',
-                boxShadow: '0 24px 50px rgba(0, 0, 0, 0.6)'
+                transform: 'rotate(5deg)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                background: 'rgba(11, 14, 20, 0.92)'
               }}
             >
               <div className="card-topline">
-                <span style={{ color: '#16100a', fontWeight: 800 }}>Delivery confidence</span>
-                <ShieldCheck size={17} style={{ color: 'var(--brown)' }} />
+                <span style={{ color: '#fff', fontWeight: 800 }}>Delivery confidence</span>
+                <ShieldCheck size={17} style={{ color: 'var(--brown-light)' }} />
               </div>
               <div className="score-ring">
                 <strong>94%</strong>
@@ -161,11 +187,11 @@ export default function HomePage() {
                 <span>Return rate</span>
                 <b className="brown-text">−34% verified</b>
               </div>
-            </FloatingMetricCard>
+            </div>
 
-            {/* Modern Signal Badge */}
+            {/* Floating Quality Sticker */}
             <div className="hero-sticker">
-              <Sparkles size={15} /> Built for momentum in Algeria
+              <Sparkles size={14} /> Built for momentum in Algeria
             </div>
           </div>
         </section>
@@ -188,14 +214,14 @@ export default function HomePage() {
           <MessageCircle size={22} />
           <div>
             <strong>Automated WhatsApp recovery</strong>
-            <span>Convert abandoned checkouts into completed orders with 1-click templates.</span>
+            <span>Convert abandoned checkouts into confirmed orders with 1-click templates.</span>
           </div>
         </div>
         <div className="proof-item">
           <Truck size={22} />
           <div>
             <strong>Multi-carrier routing</strong>
-            <span>Smart dispatch between Yalidine, ZR Express, and local couriers.</span>
+            <span>Smart dispatch between Yalidine, ZR Express, and local drivers.</span>
           </div>
         </div>
       </section>
@@ -219,7 +245,7 @@ export default function HomePage() {
               <span className="muted-label">Performance Pulse</span>
               <h3>Monthly velocity</h3>
             </div>
-            <span className="date-pill" style={{ borderColor: 'rgba(196, 124, 62, 0.4)', color: 'var(--brown)' }}>
+            <span className="date-pill" style={{ borderColor: 'rgba(196, 124, 62, 0.4)', color: 'var(--brown-light)' }}>
               Live telemetry
             </span>
           </div>
@@ -251,12 +277,12 @@ export default function HomePage() {
           <span className="section-kicker">02 / Anti-retour intelligence</span>
           <h2>Ship with confidence, not guesswork.</h2>
           <p>
-            Every returned package costs an Algerian merchant between 600 DZD and 1,400 DZD in wasted logistics fees. Akira analyzes buyer phone patterns, wilaya trends, and delivery preferences before you print the shipping label.
+            Every returned parcel costs an Algerian merchant between 600 DZD and 1,400 DZD in wasted logistics fees. Akira analyzes buyer phone patterns, operator prefixes, wilaya trends, and delivery preferences before you print the shipping label.
           </p>
           <div className="signal-list">
-            <span><ShieldCheck size={18} /> Algérie Télécom / Ooredoo / Djezzy validation</span>
-            <span><PackageCheck size={18} /> Wilaya delivery benchmark (58 Wilayas)</span>
-            <span><Truck size={18} /> Stop-Desk vs Home Delivery propensity</span>
+            <span><ShieldCheck size={18} /> Algérie Télécom / Mobilis / Djezzy / Ooredoo detection</span>
+            <span><PackageCheck size={18} /> Wilaya delivery benchmark (58 Wilayas calibrated)</span>
+            <span><Truck size={18} /> Stop-Desk vs Home Delivery propensity scoring</span>
           </div>
         </div>
 
@@ -273,12 +299,29 @@ export default function HomePage() {
 
           <label>
             Customer phone number (DZ)
-            <input
-              type="text"
-              value={testPhone}
-              onChange={(e) => setTestPhone(e.target.value)}
-              placeholder="e.g. 0550123489"
-            />
+            <div style={{ position: 'relative' }}>
+              <input
+                type="text"
+                value={testPhone}
+                onChange={(e) => setTestPhone(e.target.value)}
+                placeholder="e.g. 0550123489"
+              />
+              <span style={{
+                position: 'absolute',
+                right: 12,
+                top: '50%',
+                transform: 'translateY(-50%)',
+                fontSize: 10,
+                fontWeight: 800,
+                color: 'var(--brown-light)',
+                background: 'rgba(196, 124, 62, 0.15)',
+                padding: '3px 8px',
+                borderRadius: 999,
+                letterSpacing: '0.05em'
+              }}>
+                {phoneCarrier}
+              </span>
+            </div>
           </label>
 
           <div className="field-grid">
@@ -327,70 +370,74 @@ export default function HomePage() {
             </div>
           </div>
 
-          <button className="brown-button full-button" type="button" onClick={() => setTestPhone('0661' + Math.floor(100000 + Math.random() * 900000))}>
+          <button
+            className="brown-button full-button"
+            type="button"
+            onClick={() => setTestPhone('0661' + Math.floor(100000 + Math.random() * 900000))}
+          >
             Test another random order <ArrowUpRight size={17} />
           </button>
         </form>
       </section>
 
-      {/* Algerian Carrier Intelligence Section */}
-      <section className="section-pad" style={{ background: '#120e0a', color: '#f4f1e9', maxWidth: 'none', paddingLeft: 'max(40px, calc((100vw - 1160px)/2))', paddingRight: 'max(40px, calc((100vw - 1160px)/2))' }}>
+      {/* Carrier Intelligence Section */}
+      <section className="section-pad" style={{ background: '#090b10', color: '#f5f6f8', maxWidth: 'none', paddingLeft: 'max(32px, calc((100vw - 1160px)/2))', paddingRight: 'max(32px, calc((100vw - 1160px)/2))', borderTop: '1px solid rgba(255, 255, 255, 0.08)', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
         <div style={{ maxWidth: 1160, margin: '0 auto' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 20, marginBottom: 40 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 24, marginBottom: 44 }}>
             <div>
-              <span className="section-kicker" style={{ color: 'var(--brown)' }}>03 / Carrier Intelligence</span>
-              <h2 style={{ fontFamily: 'Manrope', fontSize: 'clamp(36px, 4.5vw, 60px)', letterSpacing: '-0.06em', margin: '12px 0 0', color: '#fff' }}>
+              <span className="section-kicker">03 / Carrier Intelligence</span>
+              <h2 style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif', fontSize: 'clamp(36px, 4.5vw, 60px)', letterSpacing: '-0.05em', margin: '12px 0 0', color: '#fff' }}>
                 Yalidine or ZR Express?<br />
                 <span style={{ color: 'var(--brown-light)' }}>Akira chooses the winner for every parcel.</span>
               </h2>
             </div>
-            <p style={{ maxWidth: 420, fontSize: 14, lineHeight: 1.6, color: 'rgba(244, 241, 233, 0.7)', margin: 0 }}>
+            <p style={{ maxWidth: 440, fontSize: 14, lineHeight: 1.6, color: 'rgba(245, 246, 248, 0.7)', margin: 0 }}>
               Stop guessing which courier delivers faster to Adrar, Constantine, or Oran. Akira routes orders automatically to the carrier with the highest delivery rate in each wilaya.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
-            <div style={{ background: '#1c1510', border: '1px solid rgba(196, 124, 62, 0.25)', borderRadius: 20, padding: 26 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--brown-light)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Carrier 01</span>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24 }}>
+            <div style={{ background: '#0c0f16', border: '1px solid rgba(196, 124, 62, 0.3)', borderRadius: 24, padding: 30, boxShadow: '0 16px 40px rgba(0,0,0,0.5)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
+                <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--brown-light)', textTransform: 'uppercase', letterSpacing: '0.12em' }}>Carrier 01</span>
                 <span style={{ background: 'rgba(196, 124, 62, 0.15)', color: 'var(--brown-light)', padding: '4px 10px', borderRadius: 999, fontSize: 11, fontWeight: 700 }}>Direct API</span>
               </div>
-              <h3 style={{ fontFamily: 'Manrope', fontSize: 24, margin: '0 0 8px', color: '#fff' }}>Yalidine Express</h3>
-              <p style={{ fontSize: 13, color: 'rgba(244, 241, 233, 0.65)', lineHeight: 1.5, margin: '0 0 16px' }}>
+              <h3 style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif', fontSize: 24, margin: '0 0 10px', color: '#fff' }}>Yalidine Express</h3>
+              <p style={{ fontSize: 13, color: 'rgba(245, 246, 248, 0.65)', lineHeight: 1.6, margin: '0 0 20px' }}>
                 Ideal for Stop-Desk pickups and Northern urban centers. Fast hub processing with automated parcel slip generation.
               </p>
-              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: 14, display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-                <span style={{ color: 'rgba(244, 241, 233, 0.5)' }}>Avg. Delivery</span>
+              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: 16, display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
+                <span style={{ color: 'rgba(245, 246, 248, 0.5)' }}>Avg. Delivery</span>
                 <strong style={{ color: '#fff' }}>24h – 48h</strong>
               </div>
             </div>
 
-            <div style={{ background: '#1c1510', border: '1px solid rgba(196, 124, 62, 0.25)', borderRadius: 20, padding: 26 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--brown-light)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Carrier 02</span>
+            <div style={{ background: '#0c0f16', border: '1px solid rgba(196, 124, 62, 0.3)', borderRadius: 24, padding: 30, boxShadow: '0 16px 40px rgba(0,0,0,0.5)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
+                <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--brown-light)', textTransform: 'uppercase', letterSpacing: '0.12em' }}>Carrier 02</span>
                 <span style={{ background: 'rgba(196, 124, 62, 0.15)', color: 'var(--brown-light)', padding: '4px 10px', borderRadius: 999, fontSize: 11, fontWeight: 700 }}>Direct API</span>
               </div>
-              <h3 style={{ fontFamily: 'Manrope', fontSize: 24, margin: '0 0 8px', color: '#fff' }}>ZR Express</h3>
-              <p style={{ fontSize: 13, color: 'rgba(244, 241, 233, 0.65)', lineHeight: 1.5, margin: '0 0 16px' }}>
+              <h3 style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif', fontSize: 24, margin: '0 0 10px', color: '#fff' }}>ZR Express</h3>
+              <p style={{ fontSize: 13, color: 'rgba(245, 246, 248, 0.65)', lineHeight: 1.6, margin: '0 0 20px' }}>
                 Exceptional home delivery coverage across Highlands and Southern wilayas. Real-time courier telemetry sync.
               </p>
-              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: 14, display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-                <span style={{ color: 'rgba(244, 241, 233, 0.5)' }}>Avg. Delivery</span>
+              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: 16, display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
+                <span style={{ color: 'rgba(245, 246, 248, 0.5)' }}>Avg. Delivery</span>
                 <strong style={{ color: '#fff' }}>48h – 72h</strong>
               </div>
             </div>
 
-            <div style={{ background: '#1c1510', border: '1px solid rgba(196, 124, 62, 0.25)', borderRadius: 20, padding: 26 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--brown-light)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Custom Fleets</span>
+            <div style={{ background: '#0c0f16', border: '1px solid rgba(196, 124, 62, 0.3)', borderRadius: 24, padding: 30, boxShadow: '0 16px 40px rgba(0,0,0,0.5)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
+                <span style={{ fontSize: 11, fontWeight: 800, color: 'var(--brown-light)', textTransform: 'uppercase', letterSpacing: '0.12em' }}>Custom Fleets</span>
                 <span style={{ background: 'rgba(196, 124, 62, 0.15)', color: 'var(--brown-light)', padding: '4px 10px', borderRadius: 999, fontSize: 11, fontWeight: 700 }}>Manual + Local</span>
               </div>
-              <h3 style={{ fontFamily: 'Manrope', fontSize: 24, margin: '0 0 8px', color: '#fff' }}>Local Delivery Drivers</h3>
-              <p style={{ fontSize: 13, color: 'rgba(244, 241, 233, 0.65)', lineHeight: 1.5, margin: '0 0 16px' }}>
+              <h3 style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif', fontSize: 24, margin: '0 0 10px', color: '#fff' }}>Local Delivery Drivers</h3>
+              <p style={{ fontSize: 13, color: 'rgba(245, 246, 248, 0.65)', lineHeight: 1.6, margin: '0 0 20px' }}>
                 Manage your in-house motorcycle delivery drivers in Algiers, Blida, or Oran with mobile manifest dispatch.
               </p>
-              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: 14, display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-                <span style={{ color: 'rgba(244, 241, 233, 0.5)' }}>Avg. Delivery</span>
+              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: 16, display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
+                <span style={{ color: 'rgba(245, 246, 248, 0.5)' }}>Avg. Delivery</span>
                 <strong style={{ color: '#fff' }}>Same-day</strong>
               </div>
             </div>
@@ -398,10 +445,76 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Modules Grid 04 */}
+      {/* Algerian Merchant ROI Calculator (Interactive Feature 04) */}
+      <section className="section-pad">
+        <div style={{ maxWidth: 1000, margin: '0 auto', background: '#0c0e15', border: '1px solid rgba(196, 124, 62, 0.35)', borderRadius: 32, padding: '48px 40px', boxShadow: '0 24px 60px rgba(0,0,0,0.6)' }}>
+          <div style={{ textAlign: 'center', marginBottom: 40 }}>
+            <span className="section-kicker">Interactive Profit Simulator</span>
+            <h2 style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif', fontSize: 'clamp(32px, 4vw, 52px)', letterSpacing: '-0.05em', margin: '10px 0 12px', color: '#fff' }}>
+              How much is cash-on-delivery <span style={{ color: 'var(--brown-light)' }}>costing you?</span>
+            </h2>
+            <p style={{ fontSize: 15, color: 'rgba(245, 246, 248, 0.65)', maxWidth: 600, margin: '0 auto' }}>
+              Adjust your monthly order volume to see how many wasted return shipping fees Akira saves your business every month.
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 36, alignItems: 'center' }}>
+            <div style={{ display: 'grid', gap: 24 }}>
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontSize: 13, fontWeight: 700 }}>
+                  <span style={{ color: 'rgba(245, 246, 248, 0.8)' }}>Monthly Shipped Orders</span>
+                  <span style={{ color: 'var(--brown-light)', fontFamily: 'JetBrains Mono', fontSize: 16 }}>{monthlyOrders.toLocaleString()} orders</span>
+                </div>
+                <input
+                  type="range"
+                  min="200"
+                  max="5000"
+                  step="100"
+                  value={monthlyOrders}
+                  onChange={(e) => setMonthlyOrders(Number(e.target.value))}
+                  style={{ width: '100%', cursor: 'pointer', accentColor: 'var(--brown)' }}
+                />
+              </div>
+
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontSize: 13, fontWeight: 700 }}>
+                  <span style={{ color: 'rgba(245, 246, 248, 0.8)' }}>Current Return Rate</span>
+                  <span style={{ color: 'var(--brown-light)', fontFamily: 'JetBrains Mono', fontSize: 16 }}>{currentReturnRate}%</span>
+                </div>
+                <input
+                  type="range"
+                  min="10"
+                  max="45"
+                  step="1"
+                  value={currentReturnRate}
+                  onChange={(e) => setCurrentReturnRate(Number(e.target.value))}
+                  style={{ width: '100%', cursor: 'pointer', accentColor: 'var(--brown)' }}
+                />
+              </div>
+            </div>
+
+            <div style={{ background: '#14100b', border: '1px solid rgba(196, 124, 62, 0.4)', borderRadius: 24, padding: 32, textAlign: 'center' }}>
+              <span style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'rgba(245, 246, 248, 0.6)' }}>
+                Estimated Monthly Savings
+              </span>
+              <div style={{ fontFamily: 'JetBrains Mono', fontSize: 'clamp(36px, 4vw, 52px)', fontWeight: 900, color: 'var(--brown-light)', margin: '14px 0 8px', letterSpacing: '-0.05em' }}>
+                +{estimatedSavings.dzdSaved.toLocaleString()} <span style={{ fontSize: 18, color: '#fff' }}>DZD</span>
+              </div>
+              <p style={{ fontSize: 13, color: 'rgba(245, 246, 248, 0.7)', margin: 0, lineHeight: 1.5 }}>
+                ~<strong>{estimatedSavings.parcelsSaved} parcels</strong> saved from return fees every month.
+              </p>
+              <Link to="/register" className="brown-button" style={{ marginTop: 20, width: '100%' }}>
+                Claim your savings <ArrowUpRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Modules Grid 05 */}
       <section className="section-pad modules-section">
         <div className="section-heading">
-          <span className="section-kicker">04 / Unified SaaS Architecture</span>
+          <span className="section-kicker">05 / Unified SaaS Architecture</span>
           <h2>Everything your next<br /><em>growth decision</em> needs.</h2>
         </div>
         <div className="module-grid">
@@ -448,7 +561,7 @@ export default function HomePage() {
       {/* Bottom CTA with Halftone Wave Topography */}
       <section style={{ margin: 0 }}>
         <HalftoneWaveBackground
-          bgColor="#120d09"
+          bgColor="#07090e"
           dotColor="230, 215, 200"
           accentColor="196, 124, 62"
           minRadius={1}
@@ -457,8 +570,8 @@ export default function HomePage() {
         >
           <div className="cta-section" style={{ background: 'transparent' }}>
             <div>
-              <AkiraMark size={32} />
-              <span className="section-kicker" style={{ marginTop: 14 }}>Ready when you are</span>
+              <AkiraMark size={34} />
+              <span className="section-kicker" style={{ marginTop: 16 }}>Ready when you are</span>
               <h2>Make room for<br /><em>better commerce.</em></h2>
             </div>
             <Link to="/register" className="brown-button">

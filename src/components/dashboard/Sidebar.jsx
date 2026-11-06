@@ -137,7 +137,7 @@ export default function Sidebar({ isOpen, onClose }) {
             <Link 
               to={`/store/${user.storeSlug}`} 
               target="_blank"
-              className="p-1 text-white/40 hover:text-[#0055FF] transition"
+              className="p-1 text-white/40 hover:text-[#c47c3e] transition"
               title="Ouvrir le storefront client"
             >
               <ExternalLink className="w-3.5 h-3.5" />
@@ -164,7 +164,7 @@ export default function Sidebar({ isOpen, onClose }) {
                       className={({ isActive }) => `
                         flex items-center justify-between px-2.5 py-1.5 text-xs transition-colors
                         ${isActive 
-                          ? 'bg-[#0055FF] text-white font-bold' 
+                          ? 'bg-[#c47c3e] text-white font-bold' 
                           : 'text-[#8E8E93] hover:text-white hover:bg-white/5'}
                       `}
                     >
