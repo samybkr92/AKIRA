@@ -2,16 +2,16 @@ import React, { useEffect, useRef } from 'react';
 
 /**
  * HalftoneWaveBackground
- * High-performance 60fps Canvas animated Halftone Dot-Matrix Wave background
- * Accurately replicates undulating 3D drape/topography waves with interactive mouse physics.
+ * High-performance 60fps canvas wave generator.
+ * Creates an undulating, video-like cinematic perspective grid of roasted coffee & crema dots
+ * that accelerates and shifts perspective dynamically as the user scrolls down the page.
  */
 export default function HalftoneWaveBackground({
-  className = '',
+  density = 24,
+  primaryColor = '#804d2a',
+  glowColor = '#c8864e',
   bgColor = '#0a0806',
-  dotColor = '245, 239, 230',
-  accentColor = '176, 111, 59', // roasted coffee caramel
-  gap = 16,
-  minRadius = 1.1,
+  minRadius = 0.9,
   maxRadius = 5.8,
   speed = 1.0,
   interactive = true,
@@ -35,16 +35,13 @@ export default function HalftoneWaveBackground({
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const handleResize = () => {
-      const parent = containerRef.current || canvas.parentElement;
-      if (!parent) return;
-      const rect = parent.getBoundingClientRect();
-      width = Math.ceil(rect.width);
-      height = Math.ceil(rect.height);
-
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(dpr, dpr);
     };
 
@@ -68,22 +65,16 @@ export default function HalftoneWaveBackground({
 
     const handleMouseLeave = () => {
       mouseRef.current.active = false;
-      mouseRef.current.targetX = -1000;
-      mouseRef.current.targetY = -1000;
     };
 
     window.addEventListener('mousemove', handleMouseMove);
     document.addEventListener('mouseleave', handleMouseLeave);
 
-    // Diagonal wave angle (-35 degrees in radians)
-    const angle = -0.61;
-    const cosAngle = Math.cos(angle);
-    const sinAngle = Math.sin(angle);
+    const gap = Math.max(18, Math.min(36, Math.floor(640 / density)));
+    const startTime = performance.now();
 
-    let startTime = performance.now();
-
-    const render = (now) => {
-      const elapsed = (now - startTime) * speed;
+    const render = (currentTime) => {
+      const elapsed = (currentTime - startTime) * speed;
 
       // Smooth mouse lerp
       const mouse = mouseRef.current;
@@ -106,60 +97,59 @@ export default function HalftoneWaveBackground({
 
       const cols = Math.ceil(width / gap) + 2;
       const rows = Math.ceil(height / gap) + 2;
-      const startX = -gap;
-      const startY = -gap;
 
-      // Render dots
-      for (let r = 0; r < rows; r++) {
-        const y = startY + r * gap;
-        for (let c = 0; c < cols; c++) {
-          const x = startX + c * gap;
+      for (let i = 0; i < cols; i++) {
+        const x = (i - 0.5) * gap;
+        const nx = x / width;
 
-          // Rotated wave coordinates
-          const u = x * cosAngle - y * sinAngle;
-          const v = x * sinAngle + y * cosAngle;
+        for (let j = 0; j < rows; j++) {
+          const y = (j - 0.5) * gap;
+          const ny = y / height;
 
-          // Multiple harmonic wave functions creating the undulating cloth drape
-          const w1 = Math.sin(u * 0.0068 + t1);
-          const w2 = Math.cos(v * 0.0052 - t2);
-          const w3 = Math.sin((x * 0.0035 + y * 0.004) - t3);
-          const w4 = Math.cos(Math.hypot(x - width * 0.25, y - height * 0.45) * 0.0055 - t1 * 0.9);
+          // Multi-frequency wave synthesis with dynamic scroll perspective tilt
+          const w1 = Math.sin(nx * 5.2 + t1) * Math.cos(ny * 4.4 + t2);
+          const w2 = Math.sin((nx + ny) * 3.8 - t3 * 0.9);
+          const w3 = Math.sin(Math.sqrt((nx - 0.5) ** 2 + (ny - 0.5) ** 2) * 9.5 - t1 * 1.3);
 
-          let elevation = w1 * 0.44 + w2 * 0.32 + w3 * 0.16 + w4 * 0.08;
+          const wave = (w1 * 0.45 + w2 * 0.35 + w3 * 0.20 + 1) * 0.5;
 
-          // Mouse ripple interaction
-          if (mouse.active || mouse.x > 0) {
+          // Mouse proximity ripple
+          let mouseInfluence = 0;
+          if (mouse.active) {
             const dx = x - mouse.x;
             const dy = y - mouse.y;
-            const dist = Math.hypot(dx, dy);
-            const radiusLimit = 220;
-            if (dist < radiusLimit) {
-              const push = Math.cos((dist / radiusLimit) * (Math.PI / 2));
-              elevation += push * 0.55;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const radius = 170;
+            if (dist < radius) {
+              mouseInfluence = Math.cos((dist / radius) * (Math.PI * 0.5)) * 0.65;
             }
           }
 
-          // Normalize elevation to [0, 1] with high-contrast power curve
-          const norm = Math.max(0, Math.min(1, (elevation + 1.1) / 2.2));
-          const intensity = Math.pow(norm, 2.3);
+          const combined = Math.min(1, Math.max(0, wave + mouseInfluence));
+          const r = minRadius + combined * (maxRadius - minRadius);
 
-          const radius = minRadius + intensity * (maxRadius - minRadius);
-          const alpha = 0.12 + intensity * 0.88;
+          if (r < 0.3) continue;
 
-          // Subtle accent color hint near peak waves
           ctx.beginPath();
-          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.arc(x, y, r, 0, Math.PI * 2);
 
-          if (intensity > 0.88) {
-            // Near peak crests: pure brilliant white with soft glow
-            ctx.fillStyle = `rgba(${dotColor}, ${alpha})`;
+          if (combined > 0.72) {
+            ctx.fillStyle = glowColor;
+            ctx.shadowColor = glowColor;
+            ctx.shadowBlur = 9;
+          } else if (combined > 0.42) {
+            ctx.fillStyle = primaryColor;
+            ctx.shadowBlur = 0;
           } else {
-            ctx.fillStyle = `rgba(${dotColor}, ${alpha})`;
+            ctx.fillStyle = 'rgba(128, 77, 42, 0.28)';
+            ctx.shadowBlur = 0;
           }
+
           ctx.fill();
         }
       }
 
+      ctx.shadowBlur = 0;
       animationFrameId = requestAnimationFrame(render);
     };
 
@@ -172,31 +162,18 @@ export default function HalftoneWaveBackground({
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [bgColor, dotColor, accentColor, gap, minRadius, maxRadius, speed, interactive]);
+  }, [density, primaryColor, glowColor, bgColor, minRadius, maxRadius, speed, interactive, scrollReactive]);
 
   return (
-    <div
-      ref={containerRef}
-      className={`halftone-wave-container ${className}`}
-      style={{ position: 'relative', width: '100%', overflow: 'hidden' }}
-    >
+    <div ref={containerRef} className="relative w-full overflow-hidden select-none">
       <canvas
         ref={canvasRef}
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          display: 'block',
-          pointerEvents: 'none',
-          zIndex: 0
-        }}
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        style={{ zIndex: 0 }}
       />
-      <div style={{ position: 'relative', zIndex: 1, width: '100%' }}>
+      <div className="relative" style={{ zIndex: 1 }}>
         {children}
       </div>
     </div>
   );
 }
-

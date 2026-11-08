@@ -57,10 +57,10 @@ export default {
         }
       },
       fontFamily: {
-        display: ['Outfit', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        sans: ['"Plus Jakarta Sans"', 'Outfit', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['Outfit', 'Cabinet Grotesk', 'Syne', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
         arabic: ['Cairo', 'Tajawal', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
       letterSpacing: {
         tighter: '-0.05em',

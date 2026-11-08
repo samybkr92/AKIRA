@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   ArrowUpRight, 
@@ -19,345 +19,429 @@ import AkiraMascot from '../../components/common/AkiraMascot';
 import { useAkira } from '../../context/AkiraContext';
 
 export default function HomePage() {
-  const { theme, language } = useAkira();
+  const { language, t } = useAkira();
   const isAr = language === 'ar';
 
-  // Interactive step states
-  const [testNumber, setTestNumber] = useState('0550123489');
-  const [waConfirmed, setWaConfirmed] = useState(false);
+  // Scroll tracking for massive video-like feeling & flying Akira mascot
   const [scrollProgress, setScrollProgress] = useState(0);
-
-  // Active section tracking for Akira flight companion
-  const [activeSection, setActiveSection] = useState(0);
+  const [testPhone, setTestPhone] = useState('0550 12 34 89');
+  const [testResult, setTestResult] = useState({
+    valid: true,
+    carrier: 'Ooredoo DZ',
+    score: 96,
+    message: isAr ? 'رقم حقيقي ومؤكد — جاهز للشحن مع يليدين' : 'Numéro authentique — Prêt pour expédition Yalidine'
+  });
 
   useEffect(() => {
     const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const currentScroll = window.scrollY;
-      const progress = totalScroll > 0 ? currentScroll / totalScroll : 0;
-      setScrollProgress(progress);
-
-      // Section thresholds
-      if (progress < 0.18) setActiveSection(0);
-      else if (progress < 0.42) setActiveSection(1);
-      else if (progress < 0.68) setActiveSection(2);
-      else if (progress < 0.88) setActiveSection(3);
-      else setActiveSection(4);
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const current = window.scrollY;
+      setScrollProgress(total > 0 ? Math.min(100, Math.round((current / total) * 100)) : 0);
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Mascot dynamic messages as user scrolls down
-  const mascotSpeechFr = [
-    "Salam ! Fais défiler, je te montre comment on sécurise tes commandes ! 🦊✨",
-    "Étape 1 : Regarde, on bloque les faux numéros direct pour ne pas payer la livraison pour rien ! 🛡️",
-    "Étape 2 : L'acheteur clique sur Confirmer sur WhatsApp en 2 secondes ! 💬",
-    "Étape 3 : Bordereau Yalidine & ZR Express imprimé, colis en route ! 📦🚚",
-    "C'est aussi simple que ça ! Prêt à tester ? C'est gratuit 14 jours ! 🚀"
+  const handleTestNumber = (number) => {
+    setTestPhone(number);
+    const clean = number.replace(/\s/g, '');
+    if (/^(05|06|07)\d{8}$/.test(clean)) {
+      const carrier = clean.startsWith('05') ? 'Ooredoo DZ' : clean.startsWith('06') ? 'Mobilis DZ' : 'Djezzy DZ';
+      setTestResult({
+        valid: true,
+        carrier,
+        score: 95,
+        message: isAr ? `${carrier} • رقم صالح ومؤكد للتوصيل` : `${carrier} • Numéro valide et fiable pour livraison`
+      });
+    } else {
+      setTestResult({
+        valid: false,
+        carrier: isAr ? 'رقم غير صالح' : 'Invalide',
+        score: 24,
+        message: isAr ? 'تنبيه: رقم هاتف غير مطابق لمعايير الاتصالات الجزائرية' : 'Alerte: Numéro erroné ou suspect, risque de retour élevé'
+      });
+    }
+  };
+
+  const steps = [
+    {
+      num: "01",
+      icon: Phone,
+      title: isAr ? "كشف فوري للأرقام الوهمية" : "Faux Numéros Bloqués Directement",
+      desc: isAr 
+        ? "يفحص أكيرا كل رقم هاتف عبر خوارزميات الاتصالات الجزائرية (موبيليس، أوريدو، جيزي) لكشف الأرقام الخاطئة قبل خروج الطرد."
+        : "Akira valide chaque numéro selon les préfixes officiels (Mobilis, Ooredoo, Djezzy) pour intercepter les fausses commandes avant l'envoi."
+    },
+    {
+      num: "02",
+      icon: MessageSquare,
+      title: isAr ? "تأكيد واتساب بضغطة واحدة" : "Confirmation WhatsApp en 1 Clic",
+      desc: isAr
+        ? "رسالة واتساب آلية ولطيفة تُرسل للزبون لتأكيد المقاس، العنوان، وموعد الاستلام، مما يرفع نسبة التسليم بنسبة 35%."
+        : "Un message courtois et prêt à l'emploi est envoyé au client pour valider son adresse et sa disponibilité, sécurisant 35% de ventes en plus."
+    },
+    {
+      num: "03",
+      icon: Truck,
+      title: isAr ? "بوالص يليدين وزر إكسبريس جاهزة" : "Bordereau Yalidine & ZR Express Prêt",
+      desc: isAr
+        ? "توليد بوالص الشحن الحرارية بضغطة زر واحدة مع تحديد الناقل الأسرع لكل بلدية في الـ 58 ولاية."
+        : "Génération automatique des étiquettes d'expédition au format thermique et routage vers le transporteur le plus rapide par commune."
+    }
   ];
-
-  const mascotSpeechAr = [
-    "سلام! انزل معي لنكتشف كيف نحمي أرباح تجارتك خطوة بخطوة! 🦊✨",
-    "الخطوة 1: نكشف الأرقام الوهمية فوراً لتفادي دفع مصاريف الشحن باطلاً! 🛡️",
-    "الخطوة 2: الزبون يؤكد طلبيته على واتساب بنقرة واحدة بدون اتصال! 💬",
-    "الخطوة 3: بوردرو يليدين وزر إكسبريس مطبوع والطرد في طريقه! 📦🚚",
-    "الأمر في غاية البساطة! جاهز لتجربته مجاناً لمدة 14 يوماً؟ 🚀"
-  ];
-
-  const mascotSpeech = isAr ? mascotSpeechAr : mascotSpeechFr;
-
-  // Phone operator check
-  const isPhoneValid = /^(05|06|07)\d{8}$/.test(testNumber.replace(/\s/g, ''));
-  const phoneOperator = testNumber.startsWith('05') ? 'Ooredoo DZ' : testNumber.startsWith('06') ? 'Mobilis DZ' : testNumber.startsWith('07') ? 'Djezzy DZ' : 'Inconnu';
 
   return (
-    <div className="akira-home font-sans text-[#fbf7f0] min-h-screen relative selection:bg-[#804d2a] selection:text-white">
+    <div className="akira-home font-sans relative selection:bg-[#804d2a] selection:text-[#fbf7f0]">
       
-      {/* ========================================================
-          SCROLLING FLYING ROBOT COMPANION (Akira follows you)
-      ======================================================== */}
-      <div 
-        className="fixed bottom-6 right-6 z-40 hidden md:flex flex-col items-end pointer-events-auto transition-transform duration-300"
-        style={{
-          transform: `translateY(${Math.sin(scrollProgress * 10) * 6}px)`
-        }}
-      >
-        {/* Dynamic speech bubble following the scroll */}
-        <div className="mb-3 max-w-[280px] bg-[#18120c]/95 border border-[#c8864e]/50 rounded-2xl p-3.5 shadow-2xl backdrop-blur-xl text-xs text-[#ded2be] leading-snug animate-in fade-in zoom-in-95">
-          <div className="flex items-center gap-1.5 mb-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <strong className="text-[10px] uppercase font-bold text-[#c8864e]">Akira en vol 🦊</strong>
-          </div>
-          <p className="m-0 text-[#fbf7f0] font-medium text-[11px]">
-            {mascotSpeech[activeSection]}
-          </p>
-        </div>
-
-        {/* Floating Akira in flight mode */}
-        <div className="relative group cursor-pointer hover:scale-105 transition-transform">
-          <AkiraMascot size={78} pose="avatar" showSpeechBubble={false} />
-          {/* Thruster exhaust glow */}
-          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-6 h-3 bg-gradient-to-b from-[#c8864e] to-transparent rounded-full blur-xs opacity-80 animate-pulse" />
-        </div>
-      </div>
-
-      {/* ========================================================
-          1. HERO SECTION WITH CINEMATIC SCROLL-DRIVEN VIDEO WAVE
-      ======================================================== */}
-      <HalftoneWaveBackground
-        bgColor={theme === 'light' ? '#fcf9f2' : '#0a0806'}
-        dotColor={theme === 'light' ? '128, 77, 42' : '245, 239, 230'}
-        accentColor="200, 134, 78"
-        gap={16}
-        speed={1.0}
+      {/* Dynamic 60fps Video-like Canvas Scroll Background */}
+      <HalftoneWaveBackground 
+        density={24} 
+        primaryColor="#804d2a" 
+        glowColor="#c8864e" 
         scrollReactive={true}
-        className="pt-24 pb-20 px-6 sm:px-12 relative overflow-hidden"
-      >
-        <div className="max-w-5xl mx-auto flex flex-col items-center text-center relative z-10">
-          
-          {/* Pill Badge */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18130e]/90 border border-[#804d2a]/50 text-[#c8864e] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-xl mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-[#c8864e]" />
-            <span>{isAr ? 'أكيرا V4.0 • روبوت التجارة الإلكترونية في الجزائر' : 'Akira V4.0 • Le Robot pour le COD en Algérie'}</span>
-          </div>
-
-          {/* Giant Ultra-Clean Headline (Outfit Font) */}
-          <h1 
-            className="text-4xl sm:text-6xl md:text-7xl font-black text-[#fbf7f0] tracking-tight leading-[1.05] max-w-4xl"
-            style={{ fontFamily: 'Outfit, sans-serif' }}
-          >
-            {isAr ? (
-              <>توقف عن دفع مصاريف الشحن للطلبيات الملغاة.<br /><span className="text-[#c8864e]">بع بثقة، واقبض أموالك.</span></>
-            ) : (
-              <>Fini les colis refusés.<br /><span className="text-[#c8864e]">Vendez sans stress, encaissez votre argent.</span></>
-            )}
-          </h1>
-
-          {/* Simple, Non-Confusing Subtitle */}
-          <p className="mt-6 text-base sm:text-xl text-[#ded2be] max-w-2xl leading-relaxed font-normal">
-            {isAr
-              ? 'أكيرا يكشف الأرقام الوهمية، يؤكد الطلبيات على واتساب بنقرة واحدة، ويطبع ملصقات يليدين وزر إكسبريس في ثانية.'
-              : 'Akira bloque les faux clients, confirme vos commandes sur WhatsApp en 1 clic et imprime directement vos bordereaux Yalidine & ZR Express.'}
-          </p>
-
-          {/* Akira Mascot Greeting */}
-          <div className="mt-8">
-            <AkiraMascot size={180} pose="hero" showSpeechBubble={false} />
-          </div>
-
-          {/* Tactile Pill Buttons */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/register"
-              className="px-8 py-4 rounded-full bg-gradient-to-r from-[#c8864e] to-[#804d2a] hover:brightness-110 text-white font-bold text-sm sm:text-base tracking-wide shadow-xl shadow-[#804d2a]/40 transition-all transform hover:-translate-y-0.5 flex items-center gap-2"
-            >
-              <span>{isAr ? 'ابدأ مجاناً (14 يوماً بدون بطاقة)' : 'Démarrer gratuitement (14 jours sans carte)'}</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-
-            <Link
-              to="/store/dzair-tech"
-              className="px-8 py-4 rounded-full bg-[#18120c] hover:bg-[#221810] text-[#ded2be] hover:text-[#fbf7f0] border border-[rgba(230,185,141,0.25)] font-semibold text-sm sm:text-base transition"
-            >
-              <span>{isAr ? 'مشاهدة تجربة حية' : 'Voir la boutique démo'}</span>
-            </Link>
-          </div>
-
-          {/* Simple Trust Points */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-[#a69580]">
-            <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'الدفع 100% بالدينار DZD' : 'Paiements 100% en DZD'}</span>
-            <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? '58 ولاية متصلة' : '58 Wilayas connectées'}</span>
-            <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'يليدين وزر إكسبريس جاهزان' : 'Yalidine & ZR Express prêts'}</span>
-          </div>
-
-        </div>
-      </HalftoneWaveBackground>
+      />
 
       {/* ========================================================
-          3 SIMPLE STEPS (Clean, obvious, zero confusing jargon)
+          1. HERO SECTION: DISCORD-INSPIRED WARM ELEGANCE
       ======================================================== */}
-      <section className="max-w-5xl mx-auto px-6 py-16 space-y-16">
-        
-        <div className="text-center space-y-2 max-w-xl mx-auto">
-          <span className="text-xs uppercase font-bold tracking-wider text-[#c8864e]">
-            {isAr ? 'كيف يعمل أكيرا ببساطة؟' : 'Comment ça marche ?'}
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#fbf7f0]" style={{ fontFamily: 'Outfit, sans-serif' }}>
-            {isAr ? '3 خطوات واضحة فقط.' : '3 étapes simples. Rien de compliqué.'}
-          </h2>
-        </div>
-
-        {/* STEP 1: Bloquer les faux clients */}
-        <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.18)] rounded-3xl p-8 sm:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center shadow-2xl">
-          <div className="space-y-4">
-            <div className="w-10 h-10 rounded-2xl bg-[#804d2a]/20 border border-[#804d2a]/40 text-[#c8864e] flex items-center justify-center font-bold text-sm font-mono">
-              01
+      <section className="relative min-h-[92vh] flex flex-col justify-center px-6 sm:px-12 lg:px-20 pt-24 pb-16 z-10 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          {/* Left: Punchy Clear Headline */}
+          <div className="lg:col-span-7 space-y-6 text-center lg:text-left rtl:lg:text-right">
+            
+            {/* Trust Pill */}
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#1e150e]/90 border border-[#804d2a]/40 text-[#e6b98d] text-xs font-bold tracking-wide uppercase shadow-lg shadow-[#804d2a]/20 backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>{isAr ? 'المساعد الذكي لتجار الدفع عند الاستلام • 58 ولاية' : 'Le Copilote COD N°1 en Algérie • 58 Wilayas'}</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#fbf7f0]" style={{ fontFamily: 'Outfit, sans-serif' }}>
-              {isAr ? 'الخطوة 1: حظر الأرقام الوهمية' : 'Étape 1 : Bloquer les faux clients avant d\'expédier'}
-            </h3>
-            <p className="text-xs sm:text-sm text-[#ded2be] leading-relaxed">
-              {isAr
-                ? 'في الجزائر، إذا أرسلت طرداً لزبون لا يجيب، تدفع 1000 دج للناقل دون فائدة. أكيرا يفحص رقم الهاتف فوراً ويتأكد من أنه رقم جزائري حقيقي نشط.'
-                : 'En Algérie, si un livreur se déplace pour rien, vous payez les frais de transport dans le vide. Akira vérifie instantanément si le numéro est valide avant que vous ne prépariez le colis.'}
+
+            {/* Giant Clean Title */}
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#fbf7f0] tracking-tight leading-[1.08]">
+              {isAr ? (
+                <>
+                  تخيّل تجارة إلكترونية <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e6b98d] via-[#c8864e] to-[#804d2a]">
+                    بدون طرود مرتجعة.
+                  </span>
+                </>
+              ) : (
+                <>
+                  Imaginez un commerce <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e6b98d] via-[#c8864e] to-[#804d2a]">
+                    sans colis retournés.
+                  </span>
+                </>
+              )}
+            </h1>
+
+            {/* Simple Subtitle (Zero jargon) */}
+            <p className="text-base sm:text-xl text-[#ded2be] max-w-2xl leading-relaxed">
+              {isAr 
+                ? "تعرّف على أكيرا، الروبوت الذكي الذي يحمي متجرك من الخسائر: فحص هواتف الزبائن، تأكيد فوري عبر واتساب، وطباعة بوالص الشحن ليليدين وزر إكسبريس في ثوانٍ."
+                : "Rencontrez Akira, le robot fennec intelligent qui veille sur votre boutique. Fini les faux numéros et les retours : scoring instantané, validation WhatsApp et bordereaux d'envoi prêts en 1 clic."}
             </p>
+
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start rtl:lg:justify-end gap-4 pt-2">
+              <Link
+                to="/register"
+                className="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold text-base transition-all duration-300 shadow-xl shadow-[#804d2a]/30 border border-[#c8864e]/40 flex items-center gap-3 transform hover:-translate-y-0.5"
+              >
+                <span>{isAr ? 'ابدأ مجاناً مع أكيرا' : 'Démarrer gratuitement avec Akira'}</span>
+                <ArrowUpRight className="w-5 h-5 rtl:rotate-90" />
+              </Link>
+              
+              <Link
+                to="/store/dzair-tech"
+                target="_blank"
+                className="px-6 py-4 rounded-2xl bg-[#18120c]/90 hover:bg-[#241a12] text-[#fbf7f0] border border-[rgba(230,185,141,0.2)] font-semibold text-sm transition-all duration-200 flex items-center gap-2 backdrop-blur-md"
+              >
+                <span>{isAr ? 'معاينة متجر الزبائن' : 'Explorer la Boutique Démo'}</span>
+                <ChevronRight className="w-4 h-4 text-[#c8864e] rtl:rotate-180" />
+              </Link>
+            </div>
+
+            {/* Micro Trust Indicators */}
+            <div className="flex items-center justify-center lg:justify-start rtl:lg:justify-end gap-6 pt-3 text-xs text-[#a69580] font-medium">
+              <span className="flex items-center gap-1.5">
+                <Check className="w-4 h-4 text-emerald-400" />
+                {isAr ? '14 يوماً مجاناً' : '14 jours gratuits'}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Check className="w-4 h-4 text-emerald-400" />
+                {isAr ? 'بدون بطاقة بنكية' : 'Sans carte bancaire'}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Check className="w-4 h-4 text-emerald-400" />
+                {isAr ? '58 ولاية كاملة' : '58 Wilayas'}
+              </span>
+            </div>
+
           </div>
 
-          {/* Simple interactive tester */}
-          <div className="bg-[#18120c] border border-[rgba(230,185,141,0.2)] rounded-2xl p-6 space-y-4 shadow-xl">
-            <span className="text-xs font-bold text-[#a69580] uppercase tracking-wider block">
-              {isAr ? 'جرب فحص رقم الهاتف :' : 'Testez un numéro mobile algérien :'}
+          {/* Right: Discord-Style Mascot Hero Card */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#1a130d]/95 via-[#140e0a]/90 to-[#0a0705]/95 border border-[rgba(230,185,141,0.25)] shadow-2xl shadow-[#804d2a]/30 backdrop-blur-xl max-w-sm w-full text-center space-y-5">
+              
+              <AkiraMascot size={230} pose="hero" showSpeechBubble={true} interactive={true} />
+
+              <div className="p-4 rounded-2xl bg-[#241810]/70 border border-[#804d2a]/30 text-left rtl:text-right space-y-1">
+                <div className="text-xs font-bold text-[#fbf7f0] flex items-center justify-between">
+                  <span>{isAr ? 'أكيرا الروبوت الذكي' : 'Akira Robot Guard'}</span>
+                  <span className="text-[10px] text-emerald-400 font-mono font-bold bg-emerald-500/15 px-2 py-0.5 rounded-full">
+                    {isAr ? 'نشط الآن' : 'EN LIGNE'}
+                  </span>
+                </div>
+                <div className="text-[11px] text-[#ded2be]">
+                  {isAr ? 'جاهز لمساعدتك في حماية كل طرد وتأكيد كل طلب.' : 'Surveille vos commandes et prévient les retours coûteux.'}
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* ========================================================
+          2. SIMPLE 3-STEP EXPLANATION (ZERO JARGON)
+      ======================================================== */}
+      <section className="relative py-24 px-6 sm:px-12 lg:px-20 z-10 max-w-7xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#804d2a]/20 border border-[#804d2a]/40 text-[#e6b98d] text-xs font-bold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{isAr ? 'كيف يعمل أكيرا؟' : 'Comment ça marche ?'}</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight">
+            {isAr ? '3 خطوات بسيطة لنجاح كل طرد' : '3 étapes simples pour réussir chaque colis'}
+          </h2>
+          <p className="text-sm sm:text-base text-[#ded2be]">
+            {isAr 
+              ? 'لا تعقيد ولا مصطلحات صعبة: نظام متكامل يضمن استلام الزبون لطلبه ودفع ثمنه نقداً.'
+              : 'Pas de jargon technique : tout est automatisé pour que vos clients reçoivent et paient leurs commandes.'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {steps.map((st, idx) => {
+            const Icon = st.icon;
+            return (
+              <div 
+                key={idx}
+                className="relative p-8 rounded-3xl bg-[#140e0a]/90 hover:bg-[#1a120c] border border-[rgba(230,185,141,0.15)] hover:border-[#804d2a]/50 transition-all duration-300 shadow-xl space-y-5 group"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#804d2a] to-[#b06f3b] flex items-center justify-center text-[#fbf7f0] shadow-md shadow-[#804d2a]/30">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <span className="text-2xl font-black font-mono text-[#804d2a]/40 group-hover:text-[#c8864e] transition-colors">
+                    {st.num}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-bold text-[#fbf7f0] leading-snug">
+                  {st.title}
+                </h3>
+
+                <p className="text-sm text-[#ded2be] leading-relaxed">
+                  {st.desc}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ========================================================
+          3. INTERACTIVE 1-CLICK DEMO (PHONE VERIFICATION)
+      ======================================================== */}
+      <section className="relative py-16 px-6 sm:px-12 lg:px-20 z-10 max-w-5xl mx-auto">
+        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#1d140e]/95 to-[#120d08]/95 border border-[#804d2a]/35 shadow-2xl backdrop-blur-xl space-y-8">
+          <div className="text-center max-w-xl mx-auto space-y-2">
+            <span className="text-xs uppercase font-bold tracking-wider text-[#c8864e]">
+              {isAr ? 'جرّب بنفسك الآن' : 'Testez en direct'}
             </span>
-            <div className="relative">
-              <input
-                type="text"
-                value={testNumber}
-                onChange={(e) => setTestNumber(e.target.value)}
-                placeholder="0550123489"
-                className="w-full px-4 py-3 rounded-xl bg-[#100b08] border border-[rgba(230,185,141,0.25)] text-[#fbf7f0] font-mono text-sm outline-none focus:border-[#804d2a]"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 px-2.5 py-0.5 rounded-full bg-[#804d2a]/30 text-[#c8864e] text-[10px] font-bold">
-                {phoneOperator}
-              </span>
-            </div>
+            <h3 className="text-2xl sm:text-4xl font-black text-[#fbf7f0]">
+              {isAr ? 'فحص رقم هاتف جزائري' : 'Vérifiez un numéro algérien'}
+            </h3>
+            <p className="text-xs sm:text-sm text-[#ded2be]">
+              {isAr 
+                ? 'اضغط على أحد الأرقام أو اكتب رقمك لترى كيف يفحصه أكيرا في جزء من الثانية.'
+                : 'Tapez un numéro ou cliquez sur les exemples pour voir le diagnostic immédiat.'}
+            </p>
+          </div>
 
-            <div className={`p-4 rounded-xl border flex items-center gap-3 text-xs font-bold ${
-              isPhoneValid 
-                ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400' 
-                : 'bg-rose-500/15 border-rose-500/30 text-rose-400'
+          {/* Quick Examples */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {['0550 12 34 89', '0661 98 76 54', '0770 45 12 88', '021 44 55 66'].map((num) => (
+              <button
+                key={num}
+                onClick={() => handleTestNumber(num)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold transition ${
+                  testPhone === num 
+                    ? 'bg-[#804d2a] text-[#fbf7f0] border border-[#c8864e]' 
+                    : 'bg-[#18120c] text-[#ded2be] hover:bg-[#221810] border border-[rgba(230,185,141,0.1)]'
+                }`}
+              >
+                {num}
+              </button>
+            ))}
+          </div>
+
+          {/* Input & Instant Feedback Box */}
+          <div className="max-w-md mx-auto space-y-4">
+            <input
+              type="text"
+              value={testPhone}
+              onChange={(e) => handleTestNumber(e.target.value)}
+              placeholder="0550123489"
+              className="w-full px-5 py-3.5 rounded-2xl bg-[#0e0a07] border border-[#804d2a]/40 text-[#fbf7f0] text-center font-mono font-bold text-lg tracking-wider focus:outline-none focus:border-[#c8864e] transition"
+            />
+
+            <div className={`p-4 rounded-2xl border transition-all text-center space-y-1 ${
+              testResult.valid 
+                ? 'bg-emerald-950/20 border-emerald-500/40 text-emerald-300' 
+                : 'bg-rose-950/20 border-rose-500/40 text-rose-300'
             }`}>
-              <span className="text-base">{isPhoneValid ? '✓' : '⚠️'}</span>
-              <span>
-                {isPhoneValid 
-                  ? (isAr ? 'رقم جزائري سليم — يمكنك شحن الطلبية بأمان !' : 'Numéro valide — Vous pouvez expédier sans risque !')
-                  : (isAr ? 'رقم غير مكتمل أو مشبوه — لا تقم بالشحن !' : 'Numéro suspect ou incomplet — Ne pas expédier !')}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* STEP 2: Le client confirme sur WhatsApp */}
-        <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.18)] rounded-3xl p-8 sm:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center shadow-2xl">
-          
-          {/* Simple simulated chat */}
-          <div className="bg-[#0b141a] border border-emerald-500/30 rounded-2xl p-6 space-y-4 shadow-xl order-2 md:order-1">
-            <div className="flex items-center gap-3 pb-3 border-b border-white/10">
-              <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">
-                WA
+              <div className="flex items-center justify-center gap-2 text-xs font-bold font-mono">
+                {testResult.valid ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <ShieldCheck className="w-4 h-4 text-rose-400" />}
+                <span>{testResult.carrier} • Score: {testResult.score}/100</span>
               </div>
-              <div>
-                <div className="text-xs font-bold text-[#fbf7f0]">Message WhatsApp Automatique</div>
-                <div className="text-[10px] text-emerald-400">Délivré en 1 seconde</div>
+              <div className="text-xs text-[#ded2be] font-sans">
+                {testResult.message}
               </div>
             </div>
-
-            <div className="bg-[#005c4b] text-[#e9edef] rounded-2xl p-3.5 text-xs leading-relaxed space-y-2">
-              <p className="m-0">
-                Salam Mohamed ! Votre commande de <strong>4,900 DZD</strong> est prête. Merci de cliquer ci-dessous pour confirmer :
-              </p>
-            </div>
-
-            <button
-              onClick={() => setWaConfirmed(!waConfirmed)}
-              className={`w-full py-3 rounded-xl font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 ${
-                waConfirmed 
-                  ? 'bg-emerald-600 text-white shadow-lg' 
-                  : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
-              }`}
-            >
-              <span>{waConfirmed ? '✓ Commande Confirmée par le client !' : '👉 [Confirmer la livraison] (Cliquez ici)'}</span>
-            </button>
-          </div>
-
-          <div className="space-y-4 order-1 md:order-2">
-            <div className="w-10 h-10 rounded-2xl bg-[#804d2a]/20 border border-[#804d2a]/40 text-[#c8864e] flex items-center justify-center font-bold text-sm font-mono">
-              02
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#fbf7f0]" style={{ fontFamily: 'Outfit, sans-serif' }}>
-              {isAr ? 'الخطوة 2: الزبون يؤكد على واتساب' : 'Étape 2 : Le client confirme en 1 clic sur WhatsApp'}
-            </h3>
-            <p className="text-xs sm:text-sm text-[#ded2be] leading-relaxed">
-              {isAr
-                ? 'لا داعي لقضاء ساعات في الاتصال الهاتفي. يتلقى زبونك رسالة واتساب مع زر أخضر، بنقرة واحدة يؤكد عنوانه ويصبح جاهزاً للاستلام.'
-                : 'Plus besoin de passer des dizaines d\'appels téléphoniques épuisants. Votre acheteur reçoit un message avec un bouton. Il clique dessus, la commande est validée.'}
-            </p>
           </div>
         </div>
-
-        {/* STEP 3: Bordereau Yalidine & ZR Express prêt */}
-        <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.18)] rounded-3xl p-8 sm:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center shadow-2xl">
-          <div className="space-y-4">
-            <div className="w-10 h-10 rounded-2xl bg-[#804d2a]/20 border border-[#804d2a]/40 text-[#c8864e] flex items-center justify-center font-bold text-sm font-mono">
-              03
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#fbf7f0]" style={{ fontFamily: 'Outfit, sans-serif' }}>
-              {isAr ? 'الخطوة 3: طباعة البوردرو وتسليم الطرد' : 'Étape 3 : Bordereau imprimé, argent encaissé'}
-            </h3>
-            <p className="text-xs sm:text-sm text-[#ded2be] leading-relaxed">
-              {isAr
-                ? 'بضغطة واحدة يُطبع ملصق الشحن الحراري مع الباركود لشركة يليدين أو زر إكسبريس. يسلم السائق الطرد ويقبض لك أموالك نقداً.'
-                : 'Plus de saisie manuelle. Vos étiquettes d\'expédition avec code-barres s\'impriment en 1 seconde. Le livreur remet le colis et encaisse vos Dinars.'}
-            </p>
-          </div>
-
-          {/* Simple ticket visual */}
-          <div className="bg-white text-black font-mono rounded-2xl p-6 space-y-3 shadow-2xl text-xs">
-            <div className="flex justify-between items-center font-bold border-b border-black/20 pb-2">
-              <span>YALIDINE / ZR EXPRESS</span>
-              <span className="text-[10px] bg-black text-white px-2 py-0.5 rounded">STOP-DESK</span>
-            </div>
-            <div className="text-[11px] text-gray-800">
-              CLIENT : Mohamed Amine · Oran (31)
-            </div>
-            <div className="text-center font-black text-sm tracking-widest py-2 bg-gray-100 rounded">
-              ||||| ||| ||||||| |||| ||
-            </div>
-            <div className="flex justify-between font-bold border-t border-black/20 pt-2 text-sm">
-              <span>MONTANT ENCAISSÉ :</span>
-              <span className="text-emerald-700 font-black">+4,900 DZD</span>
-            </div>
-          </div>
-        </div>
-
       </section>
 
       {/* ========================================================
-          BIG FINAL CTA BANNER
+          4. SIMPLE PRICING (DZD) & CTA
       ======================================================== */}
-      <section className="max-w-5xl mx-auto px-6 pb-24">
-        <div className="rounded-[36px] bg-gradient-to-r from-[#24160f] via-[#18120c] to-[#120e0a] border border-[#804d2a]/40 p-8 sm:p-14 text-center space-y-6 shadow-2xl relative overflow-hidden">
-          <div className="flex justify-center">
-            <AkiraMascot size={130} pose="waving" showSpeechBubble={false} />
+      <section className="relative py-24 px-6 sm:px-12 lg:px-20 z-10 max-w-7xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#804d2a]/20 border border-[#804d2a]/40 text-[#e6b98d] text-xs font-bold uppercase tracking-wider">
+            <span>{isAr ? 'أسعار واضحة وبسيطة' : 'Tarifs Clairs en Dinars'}</span>
           </div>
-
-          <h2 className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight leading-tight" style={{ fontFamily: 'Outfit, sans-serif' }}>
-            {isAr ? 'جاهز لتأمين تجارتك وتوفير مصاريف الشحن؟' : 'Prêt à vendre sans stress en Algérie ?'}
+          <h2 className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight">
+            {isAr ? 'اختر خطتك وابدأ مجاناً اليوم' : 'Choisissez votre formule et lancez-vous'}
           </h2>
-
-          <p className="text-sm sm:text-base text-[#ded2be] max-w-lg mx-auto">
-            {isAr
-              ? 'إنشاء حسابك يأخذ دقيقتين فقط. ابدأ الآن مجاناً لمدة 14 يوماً بدون بطاقة بنكية.'
-              : 'Créer votre compte prend 2 minutes. Démarrez dès aujourd\'hui sans engagement et sans carte bancaire.'}
+          <p className="text-sm text-[#ded2be]">
+            {isAr ? 'ادفع بالدينار الجزائري عبر البطاقة الذهبية أو CIB مع فاتورة رسمية.' : 'Règlement en DZD via Carte Edahabia ou CIB. Quittance fiscale incluse.'}
           </p>
+        </div>
 
-          <div className="pt-2 flex flex-wrap justify-center gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          {/* Plan 1: Starter */}
+          <div className="p-8 rounded-3xl bg-[#140e0a]/90 border border-[rgba(230,185,141,0.12)] space-y-6 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#a69580]">
+                {isAr ? 'مجاني للمبتدئين' : 'Starter'}
+              </div>
+              <div className="text-4xl font-black text-[#fbf7f0] font-mono">
+                0 <span className="text-sm text-[#a69580]">DZD</span>
+              </div>
+              <p className="text-xs text-[#ded2be]">
+                {isAr ? 'لتجربة المنصة وفحص أول 50 طلبية مجاناً.' : 'Pour tester la plateforme et valider vos 50 premières commandes.'}
+              </p>
+              <ul className="space-y-2.5 text-xs text-[#ded2be] pt-3">
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? '50 طلبية / شهر' : '50 commandes / mois'}</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'فحص أرقام الهواتف' : 'Scoring faux numéros'}</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'متجر إلكتروني مجاني' : 'Boutique Storefront'}</li>
+              </ul>
+            </div>
             <Link
               to="/register"
-              className="px-8 py-4 rounded-full bg-gradient-to-r from-[#c8864e] to-[#804d2a] hover:brightness-110 text-white font-bold text-sm sm:text-base tracking-wide shadow-xl shadow-[#804d2a]/40 transition"
+              className="w-full py-3.5 rounded-2xl bg-[#18120c] hover:bg-[#221810] text-[#fbf7f0] font-semibold text-xs transition text-center border border-[rgba(230,185,141,0.15)]"
             >
-              {isAr ? 'إنشاء حساب مجاني الآن' : 'Créer mon compte gratuit'}
-            </Link>
-            <Link
-              to="/dashboard"
-              className="px-8 py-4 rounded-full bg-[#18120c] hover:bg-[#221810] text-[#ded2be] hover:text-[#fbf7f0] border border-[rgba(230,185,141,0.25)] font-semibold text-sm sm:text-base transition"
-            >
-              {isAr ? 'فتح لوحة التحكم' : 'Accéder au Dashboard'}
+              {isAr ? 'تجربة مجانية' : 'Commencer Gratuitement'}
             </Link>
           </div>
+
+          {/* Plan 2: Pro (Featured) */}
+          <div className="p-8 rounded-3xl bg-gradient-to-b from-[#241710] to-[#160f0a] border-2 border-[#804d2a] shadow-2xl shadow-[#804d2a]/30 space-y-6 flex flex-col justify-between relative transform md:-translate-y-2">
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] text-[#fbf7f0] text-[10px] font-bold uppercase tracking-wider shadow-md">
+              {isAr ? 'الأكثر طلباً للتجار' : 'Le Plus Populaire'}
+            </div>
+            <div className="space-y-4 pt-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#c8864e]">
+                {isAr ? 'نسخة المحترفين PRO' : 'Pro Marchand'}
+              </div>
+              <div className="text-4xl font-black text-[#fbf7f0] font-mono">
+                4,900 <span className="text-sm text-[#c8864e]">DZD / mois</span>
+              </div>
+              <p className="text-xs text-[#ded2be]">
+                {isAr ? 'الحل المتكامل للتجار الذين يشحنون يومياً مع يليدين وزر إكسبريس.' : 'Idéal pour les boutiques actives expédiant chaque jour.'}
+              </p>
+              <ul className="space-y-2.5 text-xs text-[#ded2be] pt-3">
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? '1,500 طلبية شهرياً' : '1 500 commandes / mois'}</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'تأكيد واتساب آلي 1,000 رسالة' : '1 000 relances WhatsApp'}</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'ربط يليدين وزر إكسبريس' : 'Synchro API Yalidine & ZR'}</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'بوالص شحن حرارية فورية' : "Bordereaux d'envoi thermiques"}</li>
+              </ul>
+            </div>
+            <Link
+              to="/register"
+              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold text-xs transition text-center shadow-lg shadow-[#804d2a]/30"
+            >
+              {isAr ? 'ابدأ 14 يوماً تجربة مجانية' : "Essai Gratuit de 14 Jours"}
+            </Link>
+          </div>
+
+          {/* Plan 3: Enterprise */}
+          <div className="p-8 rounded-3xl bg-[#140e0a]/90 border border-[rgba(230,185,141,0.12)] space-y-6 flex flex-col justify-between">
+            <div className="space-y-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#a69580]">
+                {isAr ? 'الشركات الكبرى' : 'Entreprise & Scalers'}
+              </div>
+              <div className="text-4xl font-black text-[#fbf7f0] font-mono">
+                12,900 <span className="text-sm text-[#a69580]">DZD / mois</span>
+              </div>
+              <p className="text-xs text-[#ded2be]">
+                {isAr ? 'لحجم مبيعات ضخم مع فريق عمل ودعم فني مخصص.' : 'Pour les marques à gros volume avec multi-utilisateurs et support dédié.'}
+              </p>
+              <ul className="space-y-2.5 text-xs text-[#ded2be] pt-3">
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'طلبيات غير محدودة' : 'Commandes illimitées'}</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'حسابات متعددة للموظفين' : 'Multi-comptes équipe'}</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'مدير حساب مخصص على الهاتف' : 'Account manager dédié'}</li>
+              </ul>
+            </div>
+            <Link
+              to="/register"
+              className="w-full py-3.5 rounded-2xl bg-[#18120c] hover:bg-[#221810] text-[#fbf7f0] font-semibold text-xs transition text-center border border-[rgba(230,185,141,0.15)]"
+            >
+              {isAr ? 'تواصل معنا' : 'Contacter pour Démo'}
+            </Link>
+          </div>
+
         </div>
       </section>
+
+      {/* ========================================================
+          5. FLYING AKIRA ROBOT COMPANION (SCROLL FOLLOWER)
+      ======================================================== */}
+      <aside 
+        className="fixed bottom-6 right-6 z-40 flex items-end gap-3 pointer-events-none select-none transition-all duration-300"
+        style={{
+          transform: `translateY(${Math.sin(scrollProgress / 5) * 6}px)`
+        }}
+        aria-label="Akira Companion"
+      >
+        <div className="pointer-events-auto bg-[#18120c]/95 border border-[#804d2a]/50 p-3 rounded-2xl shadow-2xl shadow-[#804d2a]/40 backdrop-blur-xl flex items-center gap-3">
+          <AkiraMascot size={52} pose="mini" showSpeechBubble={false} interactive={true} />
+          <div className="hidden sm:block text-left rtl:text-right">
+            <div className="text-[11px] font-bold text-[#fbf7f0] flex items-center gap-1.5">
+              <span>Akira Copilot</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            </div>
+            <div className="text-[10px] text-[#ded2be]/80 max-w-[160px] truncate">
+              {isAr ? 'أنا معك في كل خطوة!' : 'Toujours à vos côtés !'}
+            </div>
+          </div>
+        </div>
+      </aside>
 
     </div>
   );

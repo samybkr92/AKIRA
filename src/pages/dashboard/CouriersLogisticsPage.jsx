@@ -1,64 +1,63 @@
 import React, { useState } from 'react';
+import { useAkira } from '../../context/AkiraContext';
 import { 
   Truck, 
   CheckCircle2, 
-  AlertCircle, 
   RefreshCw, 
   Key, 
-  ShieldCheck, 
-  ExternalLink, 
-  Zap, 
   Check,
   Edit2,
   X,
-  Sliders,
   Sparkles
 } from 'lucide-react';
 
 export default function CouriersLogisticsPage() {
+  const { language } = useAkira();
+  const isAr = language === 'ar';
+
   const [couriers, setCouriers] = useState([
     {
       id: "yalidine",
       name: "Yalidine Express",
-      status: "Connecté",
+      status: isAr ? "متصل" : "Connecté",
       apiKey: "yal_live_8918239019284",
       apiToken: "••••••••••••••••",
       activeShipments: 14,
       avgDeliveryRate: "91.2%",
-      coverage: "58 Wilayas (Stop-Desk & Domicile)",
+      coverage: isAr ? "58 ولاية (توصيل للمنزل والمكتب Stop-Desk)" : "58 Wilayas (Stop-Desk & Domicile)",
       speed: "24h - 48h",
     },
     {
       id: "zr_express",
       name: "ZR Express",
-      status: "Connecté",
+      status: isAr ? "متصل" : "Connecté",
       apiKey: "zr_live_99410294101",
       apiToken: "••••••••••••••••",
       activeShipments: 8,
       avgDeliveryRate: "89.6%",
-      coverage: "58 Wilayas (Spécialiste Agences)",
+      coverage: isAr ? "58 ولاية (شبكة وكالات ومكاتب سريعة)" : "58 Wilayas (Spécialiste Agences)",
       speed: "24h - 48h",
     },
     {
       id: "maystro",
       name: "Maystro Delivery",
-      status: "Configuré",
+      status: isAr ? "مهيأ" : "Configuré",
       apiKey: "may_live_109284102",
       apiToken: "••••••••••••••••",
       activeShipments: 0,
       avgDeliveryRate: "88.0%",
-      coverage: "Grand Alger & Métropoles",
+      coverage: isAr ? "الجزائر الكبرى والمدن الكبرى" : "Grand Alger & Métropoles",
       speed: "Same-Day / 24h",
     },
     {
       id: "procolis",
       name: "Procolis",
-      status: "Configuré",
+      status: isAr ? "مهيأ" : "Configuré",
       apiKey: "pro_live_771920491",
       apiToken: "••••••••••••••••",
       activeShipments: 0,
       avgDeliveryRate: "87.5%",
-      coverage: "Réseau National",
+      coverage: isAr ? "الشبكة الوطنية" : "Réseau National",
       speed: "48h - 72h",
     }
   ]);
@@ -74,7 +73,7 @@ export default function CouriersLogisticsPage() {
     setTestingId(name);
     setTimeout(() => {
       setTestingId(null);
-      setTestResult(`Connexion API avec ${name} vérifiée avec succès ! Statut HTTP 200 OK.`);
+      setTestResult(isAr ? `تم التحقق بنجاح من الربط مع ${name}! الرمز 200 OK.` : `Connexion API avec ${name} vérifiée avec succès ! Statut HTTP 200 OK.`);
       setTimeout(() => setTestResult(null), 4000);
     }, 700);
   };
@@ -94,14 +93,14 @@ export default function CouriersLogisticsPage() {
           ...c,
           apiKey: editApiKey,
           apiToken: '••••••••••••••••',
-          status: 'Connecté'
+          status: isAr ? 'متصل' : 'Connecté'
         };
       }
       return c;
     }));
     const name = editModalCourier.name;
     setEditModalCourier(null);
-    setSaveToast(`Clés d'API pour ${name} enregistrées et validées avec succès.`);
+    setSaveToast(isAr ? `تم حفظ وتفعيل مفاتيح API لشركة ${name} بنجاح.` : `Clés d'API pour ${name} enregistrées et validées avec succès.`);
     setTimeout(() => setSaveToast(null), 3500);
   };
 
@@ -112,20 +111,19 @@ export default function CouriersLogisticsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3.5 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
               <Truck className="w-3.5 h-3.5" />
-              Réseau Transporteurs Certifiés
+              <span>{isAr ? 'شبكة شركات التوصيل المعتمدة' : 'Réseau Transporteurs Certifiés'}</span>
             </span>
-            <span className="text-xs text-[#a69580]">58 Wilayas Connectées</span>
+            <span className="text-xs text-[#a69580]">{isAr ? '58 ولاية متصلة' : '58 Wilayas Connectées'}</span>
           </div>
-          <h1 
-            className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
-          >
-            Comptes Transporteurs &amp; Connecteurs API
+          <h1 className="text-2xl sm:text-4xl font-black text-[#fbf7f0] tracking-tight mt-2">
+            {isAr ? 'حسابات شركات التوصيل وربط API' : 'Comptes Transporteurs & Connecteurs API'}
           </h1>
           <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
-            Intégration directe aux APIs Yalidine, ZR Express, Maystro et Procolis pour l'édition instantanée des bordereaux et la synchronisation du tracking.
+            {isAr 
+              ? 'الربط المباشر مع يليدين، زر إكسبريس ومايسترو لطباعة بوالص الشحن وتتبع الطرود في الوقت الحقيقي.' 
+              : 'Intégration directe aux APIs Yalidine, ZR Express, Maystro et Procolis pour l\'édition instantanée des bordereaux et la synchronisation du tracking.'}
           </p>
         </div>
       </div>
@@ -153,11 +151,8 @@ export default function CouriersLogisticsPage() {
           >
             <div className="flex items-start justify-between">
               <div>
-                <h3 
-                  className="text-xl font-bold text-[#fbf7f0] flex items-center gap-2.5 tracking-tight"
-                  style={{ fontFamily: 'Syne, sans-serif' }}
-                >
-                  <div className="p-2 rounded-xl bg-[#804d2a]/20 border border-[#804d2a]/30 text-[#c8864e]">
+                <h3 className="text-xl font-bold text-[#fbf7f0] flex items-center gap-2.5 tracking-tight">
+                  <div className="p-2.5 rounded-xl bg-[#804d2a]/20 border border-[#804d2a]/30 text-[#c8864e]">
                     <Truck className="w-5 h-5" />
                   </div>
                   <span>{c.name}</span>
@@ -173,23 +168,23 @@ export default function CouriersLogisticsPage() {
             {/* Courier Metrics & Keys */}
             <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] space-y-2.5 text-xs">
               <div className="flex justify-between items-center">
-                <span className="text-[#a69580]">Clé API Publique :</span>
+                <span className="text-[#a69580]">{isAr ? 'مفتاح API العام:' : 'Clé API Publique :'}</span>
                 <span className="font-mono text-[#c8864e] font-semibold">{c.apiKey}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#a69580]">Token d'Authentification :</span>
+                <span className="text-[#a69580]">{isAr ? 'رمز المصادقة:' : "Token d'Authentification :"}</span>
                 <span className="font-mono text-[#ded2be]">{c.apiToken}</span>
               </div>
               <div className="flex justify-between items-center border-t border-[rgba(230,185,141,0.1)] pt-2.5">
-                <span className="text-[#a69580]">Expéditions Actives :</span>
-                <strong className="text-[#fbf7f0] font-semibold">{c.activeShipments} colis en cours</strong>
+                <span className="text-[#a69580]">{isAr ? 'الشحنات النشطة:' : 'Expéditions Actives :'}</span>
+                <strong className="text-[#fbf7f0] font-semibold">{c.activeShipments} {isAr ? 'طرد جاري' : 'colis en cours'}</strong>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#a69580]">Taux de Livraison Moyen :</span>
+                <span className="text-[#a69580]">{isAr ? 'معدل نجاح التوصيل:' : 'Taux de Livraison Moyen :'}</span>
                 <strong className="text-emerald-400 font-bold">{c.avgDeliveryRate}</strong>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#a69580]">Délai Moyen Constaté :</span>
+                <span className="text-[#a69580]">{isAr ? 'متوسط مدة التوصيل:' : 'Délai Moyen Constaté :'}</span>
                 <strong className="text-[#ded2be] font-medium">{c.speed}</strong>
               </div>
             </div>
@@ -199,18 +194,18 @@ export default function CouriersLogisticsPage() {
               <button
                 onClick={() => handleTestConnection(c.name)}
                 disabled={testingId === c.name}
-                className="px-4 py-2 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] text-xs text-[#fbf7f0] font-medium transition flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] text-xs text-[#fbf7f0] font-medium transition flex items-center gap-2 cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${testingId === c.name ? 'animate-spin text-[#c8864e]' : ''}`} />
-                <span>Tester la Connexion API</span>
+                <span>{isAr ? 'فحص الاتصال بـ API' : 'Tester la Connexion API'}</span>
               </button>
 
               <button
                 onClick={() => handleOpenEdit(c)}
-                className="px-5 py-2 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#804d2a]/25 transition-all duration-200 cursor-pointer flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#804d2a]/25 transition-all duration-200 cursor-pointer flex items-center gap-1.5"
               >
                 <Edit2 className="w-3.5 h-3.5" />
-                <span>Modifier Clés</span>
+                <span>{isAr ? 'تعديل المفاتيح' : 'Modifier Clés'}</span>
               </button>
             </div>
           </div>
@@ -220,17 +215,17 @@ export default function CouriersLogisticsPage() {
       {/* Edit Credentials Modal */}
       {editModalCourier && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.25)] rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative">
+          <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.25)] rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative text-[#fbf7f0]">
             <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.12)] pb-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-[#804d2a]/20 border border-[#804d2a]/30 text-[#c8864e] flex items-center justify-center">
                   <Key className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#fbf7f0]" style={{ fontFamily: 'Syne, sans-serif' }}>
-                    Paramètres API — {editModalCourier.name}
+                  <h3 className="text-lg font-bold text-[#fbf7f0]">
+                    {isAr ? `إعدادات API — ${editModalCourier.name}` : `Paramètres API — ${editModalCourier.name}`}
                   </h3>
-                  <span className="text-xs text-[#a69580]">Mise à jour des identifiants marchands</span>
+                  <span className="text-xs text-[#a69580]">{isAr ? 'تحديث المفاتيح السرية' : 'Mise à jour des identifiants marchands'}</span>
                 </div>
               </div>
               <button 
@@ -243,7 +238,7 @@ export default function CouriersLogisticsPage() {
 
             <form onSubmit={handleSaveCourierKeys} className="space-y-4 text-xs">
               <div>
-                <label className="block text-[#ded2be] mb-1.5 font-medium">Clé API Publique (API Key)</label>
+                <label className="block text-[#ded2be] mb-1.5 font-medium">{isAr ? 'مفتاح API العام' : 'Clé API Publique (API Key)'}</label>
                 <input
                   required
                   type="text"
@@ -254,7 +249,7 @@ export default function CouriersLogisticsPage() {
               </div>
 
               <div>
-                <label className="block text-[#ded2be] mb-1.5 font-medium">Token Secret / API Secret Token</label>
+                <label className="block text-[#ded2be] mb-1.5 font-medium">{isAr ? 'الرمز السري الخاص (Token Secret)' : 'Token Secret / API Secret Token'}</label>
                 <input
                   required
                   type="password"
@@ -264,23 +259,23 @@ export default function CouriersLogisticsPage() {
                 />
               </div>
 
-              <div className="p-3 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] text-[#ded2be]/80 text-[11px] leading-relaxed">
-                Les clés sont chiffrées selon la norme AES-256. Akira utilise ces identifiants uniquement pour créer des bordereaux et récupérer le statut des colis.
+              <div className="p-3.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] text-[#ded2be]/80 text-[11px] leading-relaxed">
+                {isAr ? 'يتم تشفير كافة المفاتيح بتشفير AES-256 البنكي لضمان حماية بيانات متجرك وحساباتك.' : 'Les clés sont chiffrées selon la norme AES-256. Akira utilise ces identifiants uniquement pour créer des bordereaux et récupérer le statut des colis.'}
               </div>
 
               <div className="pt-3 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setEditModalCourier(null)}
-                  className="px-4 py-2 rounded-full bg-[#18130e] hover:bg-[#221810] text-[#ded2be] font-medium"
+                  className="px-4 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221810] text-[#ded2be] font-medium"
                 >
-                  Annuler
+                  {isAr ? 'إلغاء' : 'Annuler'}
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold shadow-md shadow-[#804d2a]/30 cursor-pointer"
+                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold shadow-md shadow-[#804d2a]/30 cursor-pointer"
                 >
-                  Enregistrer les Clés
+                  {isAr ? 'حفظ وتفعيل المفاتيح' : 'Enregistrer les Clés'}
                 </button>
               </div>
             </form>

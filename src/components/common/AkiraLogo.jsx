@@ -70,8 +70,8 @@ export function AkiraMark({
 
 /**
  * AkiraLogo
- * Master brand lockup pairing AkiraMark with the slanted bold modern wordmark:
- * "akira." in custom Syne/Cabinet Grotesk styling.
+ * Master brand lockup pairing AkiraMark with the clean modern Outfit wordmark:
+ * "akira."
  */
 export default function AkiraLogo({
   size = 28,
@@ -99,11 +99,11 @@ export default function AkiraLogo({
           <span
             className={`akira-wordmark font-black italic lowercase tracking-tight ${textClassName}`}
             style={{
-              fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
-              fontSize: size * 0.82,
+              fontFamily: "'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif",
+              fontSize: size * 0.88,
               lineHeight: 1,
               color: 'inherit',
-              letterSpacing: '-0.05em'
+              letterSpacing: '-0.04em'
             }}
           >
             {wordmark}

@@ -8,20 +8,21 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const { user, theme, toggleTheme, language, setLanguage, t } = useAkira();
+  const isAr = language === 'ar';
 
   const links = [
-    { label: t('nav.features', 'Fonctionnalités'), path: '/features' },
-    { label: t('nav.pricing', 'Tarifs'), path: '/pricing' },
-    { label: t('nav.about', 'À Propos'), path: '/about' },
-    { label: t('nav.faq', 'FAQ'), path: '/faq' },
-    { label: t('nav.blog', 'Blog'), path: '/blog' },
-    { label: t('nav.contact', 'Contact'), path: '/contact' }
+    { label: t('nav.features', isAr ? 'المميزات' : 'Fonctionnalités'), path: '/features' },
+    { label: t('nav.pricing', isAr ? 'الأسعار' : 'Tarifs'), path: '/pricing' },
+    { label: t('nav.about', isAr ? 'عن أكيرا' : 'À Propos'), path: '/about' },
+    { label: t('nav.faq', isAr ? 'الأسئلة الشائعة' : 'FAQ'), path: '/faq' },
+    { label: t('nav.blog', isAr ? 'المدونة' : 'Blog'), path: '/blog' },
+    { label: t('nav.contact', isAr ? 'اتصل بنا' : 'Contact'), path: '/contact' }
   ];
 
   return (
-    <header className="site-header">
+    <header className="site-header font-sans">
       <Link to="/" className="brand" aria-label="Akira Home">
-        <AkiraLogo size={30} tag="V4.0" />
+        <AkiraLogo size={32} tag="V4.0" />
       </Link>
 
       <nav className={open ? 'nav-links open' : 'nav-links'}>
@@ -36,29 +37,15 @@ export default function Header() {
           </Link>
         ))}
 
-        {/* Mobile Theme & Language */}
+        {/* Mobile drawer quick actions */}
         <div className="flex sm:hidden items-center justify-between py-3 border-t border-[rgba(128,77,42,0.15)] mt-2">
           <button
             onClick={toggleTheme}
             className="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#804d2a]/15 text-[#c8864e]"
           >
             {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            <span>{theme === 'dark' ? t('nav.light_mode', 'Mode Clair') : t('nav.dark_mode', 'Mode Sombre')}</span>
+            <span>{theme === 'dark' ? (isAr ? 'الوضع الفاتح' : 'Mode Clair') : (isAr ? 'الوضع الداكن' : 'Mode Sombre')}</span>
           </button>
-
-          <div className="flex items-center gap-1 bg-[#804d2a]/15 p-1 rounded-full text-xs">
-            {['fr', 'ar', 'en'].map(l => (
-              <button
-                key={l}
-                onClick={() => setLanguage(l)}
-                className={`px-2.5 py-0.5 rounded-full uppercase text-[10px] font-bold ${
-                  language === l ? 'bg-[#804d2a] text-white' : 'text-[#a69580]'
-                }`}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
         </div>
 
         <Link
@@ -66,25 +53,25 @@ export default function Header() {
           to={user ? '/dashboard' : '/login'}
           onClick={() => setOpen(false)}
         >
-          {user ? t('nav.dashboard', 'Tableau de Bord') : t('nav.login', 'Connexion')}
+          {user ? (isAr ? 'لوحة التحكم' : 'Tableau de Bord') : (isAr ? 'تسجيل الدخول' : 'Connexion')}
         </Link>
         <Link
           className="mobile-cta"
           to="/register"
           onClick={() => setOpen(false)}
         >
-          {t('nav.register', "Démarrer l'Essai")} <ArrowUpRight size={15} />
+          {isAr ? 'ابدأ مجاناً' : "Démarrer l'Essai"} <ArrowUpRight size={15} />
         </Link>
       </nav>
 
-      <div className="header-actions">
-        {/* Language Switcher */}
-        <div className="hidden md:flex items-center gap-1 bg-[#18130e] border border-[rgba(230,185,141,0.2)] rounded-full p-1 text-xs">
-          <Globe className="w-3.5 h-3.5 text-[#c8864e] ml-1.5" />
+      <div className="header-actions flex items-center gap-2 sm:gap-3">
+        {/* Language Switcher - ALWAYS VISIBLE ON ALL SCREENS */}
+        <div className="flex items-center gap-0.5 bg-[#18130e] border border-[rgba(230,185,141,0.22)] rounded-full p-1 text-xs shadow-sm">
+          <Globe className="w-3.5 h-3.5 text-[#c8864e] ml-1.5 hidden sm:inline" />
           <button
             onClick={() => setLanguage('fr')}
             className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition ${
-              language === 'fr' ? 'bg-[#804d2a] text-[#fbf7f0]' : 'text-[#a69580] hover:text-[#fbf7f0]'
+              language === 'fr' ? 'bg-[#804d2a] text-[#fbf7f0] shadow-sm' : 'text-[#a69580] hover:text-[#fbf7f0]'
             }`}
           >
             FR
@@ -92,7 +79,7 @@ export default function Header() {
           <button
             onClick={() => setLanguage('ar')}
             className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition ${
-              language === 'ar' ? 'bg-[#804d2a] text-[#fbf7f0]' : 'text-[#a69580] hover:text-[#fbf7f0]'
+              language === 'ar' ? 'bg-[#804d2a] text-[#fbf7f0] shadow-sm' : 'text-[#a69580] hover:text-[#fbf7f0]'
             }`}
           >
             عربي
@@ -100,7 +87,7 @@ export default function Header() {
           <button
             onClick={() => setLanguage('en')}
             className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition ${
-              language === 'en' ? 'bg-[#804d2a] text-[#fbf7f0]' : 'text-[#a69580] hover:text-[#fbf7f0]'
+              language === 'en' ? 'bg-[#804d2a] text-[#fbf7f0] shadow-sm' : 'text-[#a69580] hover:text-[#fbf7f0]'
             }`}
           >
             EN
@@ -111,16 +98,16 @@ export default function Header() {
         <button
           onClick={toggleTheme}
           title={theme === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre'}
-          className="w-8 h-8 rounded-full bg-[#18130e] hover:bg-[#24160f] border border-[rgba(230,185,141,0.2)] flex items-center justify-center text-[#c8864e] transition cursor-pointer"
+          className="w-8 h-8 rounded-full bg-[#18130e] hover:bg-[#24160f] border border-[rgba(230,185,141,0.2)] flex items-center justify-center text-[#c8864e] transition cursor-pointer shrink-0"
         >
           {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
 
-        <Link to={user ? '/dashboard' : '/login'} className="login-link">
-          {user ? t('nav.dashboard', 'Tableau de Bord') : t('nav.login', 'Connexion')}
+        <Link to={user ? '/dashboard' : '/login'} className="login-link hidden sm:inline-flex">
+          {user ? (isAr ? 'لوحة التحكم' : 'Tableau de Bord') : (isAr ? 'تسجيل الدخول' : 'Connexion')}
         </Link>
-        <Link to="/register" className="header-cta">
-          {t('nav.register', "Démarrer l'Essai")} <ArrowUpRight size={15} />
+        <Link to="/register" className="header-cta hidden sm:inline-flex">
+          {isAr ? 'ابدأ مجاناً' : "Démarrer l'Essai"} <ArrowUpRight size={15} />
         </Link>
       </div>
 
