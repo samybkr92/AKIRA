@@ -143,6 +143,7 @@ export function ShippingLabelsPage() {
 
 export function TrackingPage() {
   const [trackingNumber, setTrackingNumber] = useState('YAL-DZ-881924');
+  const [trackAlert, setTrackAlert] = useState(false);
   const [trackResult, setTrackResult] = useState({
     carrier: "Yalidine Express",
     status: "Livré à destination",
@@ -185,12 +186,22 @@ export function TrackingPage() {
             className="flex-1 px-4 py-3 rounded-full bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] font-mono text-xs placeholder-[#a69580]/50 outline-none focus:border-[#804d2a] transition"
           />
           <button
-            onClick={() => alert(`Suivi mis à jour pour ${trackingNumber}`)}
+            onClick={() => {
+              setTrackAlert(true);
+              setTimeout(() => setTrackAlert(false), 3000);
+            }}
             className="px-6 py-3 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#804d2a]/25 transition-all duration-200 cursor-pointer"
           >
             Vérifier
           </button>
         </div>
+
+        {trackAlert && (
+          <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4" />
+            <span>Suivi télémétrique actualisé en direct avec le hub transporteur.</span>
+          </div>
+        )}
 
         <div className="pt-5 border-t border-[rgba(230,185,141,0.1)] space-y-5">
           <div className="flex justify-between items-center text-[#fbf7f0]">

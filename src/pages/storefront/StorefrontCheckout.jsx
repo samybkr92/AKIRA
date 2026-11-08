@@ -52,7 +52,6 @@ export default function StorefrontCheckout() {
         cartValue: subtotal,
       });
     }
-    alert("Événement Panier Abandonné enregistré ! Vous pouvez maintenant vérifier la relance dans le Tableau de bord > Paniers Abandonnés.");
     navigate('/dashboard/marketing/recovery');
   };
 

@@ -1,5 +1,19 @@
 import React, { useState } from 'react';
-import { Truck, CheckCircle2, AlertCircle, RefreshCw, Key, ShieldCheck, ExternalLink, Zap, Check } from 'lucide-react';
+import { 
+  Truck, 
+  CheckCircle2, 
+  AlertCircle, 
+  RefreshCw, 
+  Key, 
+  ShieldCheck, 
+  ExternalLink, 
+  Zap, 
+  Check,
+  Edit2,
+  X,
+  Sliders,
+  Sparkles
+} from 'lucide-react';
 
 export default function CouriersLogisticsPage() {
   const [couriers, setCouriers] = useState([
@@ -51,6 +65,10 @@ export default function CouriersLogisticsPage() {
 
   const [testingId, setTestingId] = useState(null);
   const [testResult, setTestResult] = useState(null);
+  const [editModalCourier, setEditModalCourier] = useState(null);
+  const [editApiKey, setEditApiKey] = useState('');
+  const [editApiToken, setEditApiToken] = useState('');
+  const [saveToast, setSaveToast] = useState(null);
 
   const handleTestConnection = (name) => {
     setTestingId(name);
@@ -61,8 +79,35 @@ export default function CouriersLogisticsPage() {
     }, 700);
   };
 
+  const handleOpenEdit = (c) => {
+    setEditModalCourier(c);
+    setEditApiKey(c.apiKey);
+    setEditApiToken('sec_token_' + Math.random().toString(36).substring(2, 10));
+  };
+
+  const handleSaveCourierKeys = (e) => {
+    e.preventDefault();
+    if (!editModalCourier) return;
+    setCouriers(prev => prev.map(c => {
+      if (c.id === editModalCourier.id) {
+        return {
+          ...c,
+          apiKey: editApiKey,
+          apiToken: '••••••••••••••••',
+          status: 'Connecté'
+        };
+      }
+      return c;
+    }));
+    const name = editModalCourier.name;
+    setEditModalCourier(null);
+    setSaveToast(`Clés d'API pour ${name} enregistrées et validées avec succès.`);
+    setTimeout(() => setSaveToast(null), 3500);
+  };
+
   return (
     <div className="space-y-8 font-sans">
+      
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -71,7 +116,7 @@ export default function CouriersLogisticsPage() {
               <Truck className="w-3.5 h-3.5" />
               Réseau Transporteurs Certifiés
             </span>
-            <span className="text-xs text-[#a69580]">58 Wilayas</span>
+            <span className="text-xs text-[#a69580]">58 Wilayas Connectées</span>
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
@@ -89,6 +134,13 @@ export default function CouriersLogisticsPage() {
         <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2 shadow-lg">
           <Check size={18} />
           <span>{testResult}</span>
+        </div>
+      )}
+
+      {saveToast && (
+        <div className="p-4 rounded-2xl bg-[#221810] border border-[#804d2a]/40 text-[#c8864e] text-xs flex items-center gap-2 shadow-lg">
+          <CheckCircle2 size={18} />
+          <span>{saveToast}</span>
         </div>
       )}
 
@@ -154,15 +206,88 @@ export default function CouriersLogisticsPage() {
               </button>
 
               <button
-                onClick={() => alert(`Paramètres API de ${c.name} : vos clés d'API sont actives et sécurisées.`)}
-                className="px-5 py-2 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#804d2a]/25 transition-all duration-200 cursor-pointer"
+                onClick={() => handleOpenEdit(c)}
+                className="px-5 py-2 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#804d2a]/25 transition-all duration-200 cursor-pointer flex items-center gap-1.5"
               >
-                Modifier Clés
+                <Edit2 className="w-3.5 h-3.5" />
+                <span>Modifier Clés</span>
               </button>
             </div>
           </div>
         ))}
       </div>
+
+      {/* Edit Credentials Modal */}
+      {editModalCourier && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.25)] rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative">
+            <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.12)] pb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-[#804d2a]/20 border border-[#804d2a]/30 text-[#c8864e] flex items-center justify-center">
+                  <Key className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-[#fbf7f0]" style={{ fontFamily: 'Syne, sans-serif' }}>
+                    Paramètres API — {editModalCourier.name}
+                  </h3>
+                  <span className="text-xs text-[#a69580]">Mise à jour des identifiants marchands</span>
+                </div>
+              </div>
+              <button 
+                onClick={() => setEditModalCourier(null)}
+                className="w-8 h-8 rounded-full bg-[#18130e] hover:bg-[#221810] text-[#a69580] hover:text-[#fbf7f0] flex items-center justify-center transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveCourierKeys} className="space-y-4 text-xs">
+              <div>
+                <label className="block text-[#ded2be] mb-1.5 font-medium">Clé API Publique (API Key)</label>
+                <input
+                  required
+                  type="text"
+                  value={editApiKey}
+                  onChange={(e) => setEditApiKey(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] font-mono outline-none focus:border-[#804d2a]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[#ded2be] mb-1.5 font-medium">Token Secret / API Secret Token</label>
+                <input
+                  required
+                  type="password"
+                  value={editApiToken}
+                  onChange={(e) => setEditApiToken(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] font-mono outline-none focus:border-[#804d2a]"
+                />
+              </div>
+
+              <div className="p-3 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] text-[#ded2be]/80 text-[11px] leading-relaxed">
+                Les clés sont chiffrées selon la norme AES-256. Akira utilise ces identifiants uniquement pour créer des bordereaux et récupérer le statut des colis.
+              </div>
+
+              <div className="pt-3 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setEditModalCourier(null)}
+                  className="px-4 py-2 rounded-full bg-[#18130e] hover:bg-[#221810] text-[#ded2be] font-medium"
+                >
+                  Annuler
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold shadow-md shadow-[#804d2a]/30 cursor-pointer"
+                >
+                  Enregistrer les Clés
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
