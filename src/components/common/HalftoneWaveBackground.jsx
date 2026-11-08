@@ -15,11 +15,13 @@ export default function HalftoneWaveBackground({
   maxRadius = 5.8,
   speed = 1.0,
   interactive = true,
+  scrollReactive = true,
   children
 }) {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
   const mouseRef = useRef({ x: -1000, y: -1000, targetX: -1000, targetY: -1000, active: false });
+  const scrollRef = useRef({ current: 0, target: 0 });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -48,6 +50,13 @@ export default function HalftoneWaveBackground({
 
     handleResize();
     window.addEventListener('resize', handleResize);
+
+    const handleScroll = () => {
+      if (!scrollReactive) return;
+      scrollRef.current.target = window.scrollY || document.documentElement.scrollTop || 0;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     const handleMouseMove = (e) => {
       if (!interactive) return;
@@ -81,14 +90,19 @@ export default function HalftoneWaveBackground({
       mouse.x += (mouse.targetX - mouse.x) * 0.08;
       mouse.y += (mouse.targetY - mouse.y) * 0.08;
 
+      // Smooth scroll lerp (creates the cinematic video streaming effect as you scroll)
+      const scroll = scrollRef.current;
+      scroll.current += (scroll.target - scroll.current) * 0.08;
+      const scrollOffset = scroll.current * 0.0035;
+
       // Clear with background color
       ctx.fillStyle = bgColor;
       ctx.fillRect(0, 0, width, height);
 
       const timeSec = elapsed * 0.001;
-      const t1 = timeSec * 1.8;
-      const t2 = timeSec * 1.3;
-      const t3 = timeSec * 2.1;
+      const t1 = timeSec * 1.8 + scrollOffset * 2.4;
+      const t2 = timeSec * 1.3 + scrollOffset * 1.7;
+      const t3 = timeSec * 2.1 + scrollOffset * 2.9;
 
       const cols = Math.ceil(width / gap) + 2;
       const rows = Math.ceil(height / gap) + 2;
@@ -154,6 +168,7 @@ export default function HalftoneWaveBackground({
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };

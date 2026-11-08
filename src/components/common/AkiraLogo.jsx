@@ -99,7 +99,7 @@ export default function AkiraLogo({
           <span
             className={`akira-wordmark font-black italic lowercase tracking-tight ${textClassName}`}
             style={{
-              fontFamily: "'Syne', 'Cabinet Grotesk', sans-serif",
+              fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif",
               fontSize: size * 0.82,
               lineHeight: 1,
               color: 'inherit',

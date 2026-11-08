@@ -14,7 +14,7 @@ export default function DashboardLayout() {
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Main Dashboard Area */}
-      <div className="flex-1 flex flex-col min-w-0 lg:ltr:pl-72 lg:rtl:pr-72">
+      <div className="flex-1 flex flex-col min-w-0 lg:ltr:pl-[340px] lg:rtl:pr-[340px]">
         {/* Topbar */}
         <Topbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
 
