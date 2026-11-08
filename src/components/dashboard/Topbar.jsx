@@ -15,6 +15,7 @@ import {
 export default function Topbar({ onToggleSidebar }) {
   const { user, usage, currentPlan, notifications, isAdmin, setIsAdmin, theme, toggleTheme, language, setLanguage, t } = useAkira();
   const isAr = language === 'ar';
+  const isEn = language === 'en';
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
 
   const unreadCount = notifications.filter(n => !n.read).length;
@@ -105,7 +106,7 @@ export default function Topbar({ onToggleSidebar }) {
           className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18120c] hover:bg-[#221810] text-[#fbf7f0] border border-[rgba(230,185,141,0.15)] transition text-xs font-semibold shadow-sm"
         >
           <Store className="w-3.5 h-3.5 text-[#c8864e]" />
-          <span className="hidden sm:inline">{isAr ? 'متجر الزبائن' : t('nav.storefront', 'Storefront')}</span>
+          <span className="hidden sm:inline">{isAr ? 'متجر الزبائن' : isEn ? 'Demo Store' : 'Boutique Démo'}</span>
           <ArrowUpRight className="w-3 h-3 text-[#a69580] rtl:rotate-90" />
         </Link>
 
@@ -118,7 +119,7 @@ export default function Topbar({ onToggleSidebar }) {
               : 'text-[#ded2be] hover:text-[#fbf7f0] bg-[#18120c] border-[rgba(230,185,141,0.15)]'
           }`}
         >
-          {isAdmin ? (isAr ? 'المدير' : 'Admin') : (isAr ? 'وضع الإدارة' : 'Mode Admin')}
+          {isAdmin ? (isAr ? 'المدير' : isEn ? 'Owner' : 'Admin') : (isAr ? 'لوحة الإدارة' : isEn ? 'Admin Mode' : 'Mode Admin')}
         </button>
 
         {/* Notifications Button */}

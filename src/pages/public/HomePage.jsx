@@ -1,19 +1,24 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
+  ArrowRight, 
   ArrowUpRight, 
   Check, 
   Truck, 
-  Phone, 
+  ShieldCheck, 
   MessageSquare, 
-  ExternalLink,
-  DollarSign,
-  Star,
-  ShieldAlert
+  DollarSign, 
+  ChevronDown, 
+  Star, 
+  Sparkles, 
+  Radar, 
+  PackageCheck,
+  TrendingUp,
+  MapPin
 } from 'lucide-react';
 import HomeAppPreview from '../../components/common/HomeAppPreview';
-import AkiraMascot from '../../components/common/AkiraMascot';
 import { useAkira } from '../../context/AkiraContext';
+import { getWilayaData, getTestimonials, getFaqs } from '../../data/homeData';
 
 export default function HomePage() {
   const { language } = useAkira();
@@ -22,367 +27,324 @@ export default function HomePage() {
 
   // Interactive COD Profit Calculator
   const [monthlyOrders, setMonthlyOrders] = useState(450);
-
-  // 58 Wilayas quick lookup
-  const [selectedWilaya, setSelectedWilaya] = useState('16');
-
-  // Calculations for COD savings
   const returnsAvoided = Math.round(monthlyOrders * 0.18);
   const moneySavedDZD = returnsAvoided * 1100;
   const hoursSaved = Math.round(monthlyOrders * 0.08);
 
-  const wilayaData = {
-    '16': { name: isAr ? '16 الجزائر' : '16 Alger', stopDesk: '450 DZD', home: '750 DZD', topCourier: 'Yalidine Express', speed: '24h', rate: '95.4%' },
-    '31': { name: isAr ? '31 وهران' : '31 Oran', stopDesk: '500 DZD', home: '800 DZD', topCourier: 'Yalidine Express', speed: '24h - 48h', rate: '93.8%' },
-    '25': { name: isAr ? '25 قسنطينة' : '25 Constantine', stopDesk: '500 DZD', home: '800 DZD', topCourier: 'ZR Express', speed: '24h - 48h', rate: '92.6%' },
-    '19': { name: isAr ? '19 سطيف' : '19 Sétif', stopDesk: '450 DZD', home: '750 DZD', topCourier: 'Yalidine Express', speed: '24h', rate: '94.1%' },
-    '09': { name: isAr ? '09 البليدة' : '09 Blida', stopDesk: '400 DZD', home: '700 DZD', topCourier: 'Yalidine Express', speed: '24h', rate: '96.2%' },
-    '30': { name: isAr ? '30 ورقلة' : '30 Ouargla', stopDesk: '650 DZD', home: '1050 DZD', topCourier: 'ZR Express', speed: '48h - 72h', rate: '89.4%' },
-  };
+  // 58 Wilayas quick lookup
+  const [selectedWilaya, setSelectedWilaya] = useState('16');
+  const [openFaq, setOpenFaq] = useState(0);
 
-  const testimonials = [
-    {
-      name: "Mohamed A.",
-      store: "DzAir Tech",
-      city: isAr ? "الجزائر العاصمة (16)" : "Alger (16)",
-      quote: isAr 
-        ? "كنا نخسر أكثر من 30% من الطرود في الراجع. بعد تفعيل أكيرا وتأكيدات واتساب الآلية انخفضت النسبة إلى 7% فقط!"
-        : "On perdait plus de 30% de nos colis en retours. Avec Akira et la confirmation automatique WhatsApp en Darija, on est descendus à 7% !"
-    },
-    {
-      name: "Yasmine B.",
-      store: "Oran Cosmetics",
-      city: isAr ? "وهران (31)" : "Oran (31)",
-      quote: isAr 
-        ? "بوالص يليدين تطبع بضغطة زر واحدة بدون نسخ ولصق. ربحنا أكثر من ساعتين عمل كل مساء."
-        : "L'édition des bordereaux Yalidine en 1 clic sans copier-coller nous fait gagner 2 heures chaque soir."
-    },
-    {
-      name: "Karim H.",
-      store: "Sétif Sportswear",
-      city: isAr ? "سطيف (19)" : "Sétif (19)",
-      quote: isAr 
-        ? "اقتراح الاستلام من المكتب لولايات الجنوب وفّر لنا مبالغ ضخمة كنا ندفعها في التوصيل للمنازل بدون فائدة."
-        : "La recommandation automatique du Stop-Desk pour les wilayas du Sud a protégé notre marge nette."
-    }
-  ];
+  const wilayaData = getWilayaData(isAr);
+  const testimonials = getTestimonials(isAr, isEn);
+  const faqs = getFaqs(isAr, isEn);
 
   return (
-    <div className="akira-home font-sans relative selection:bg-[#804d2a] selection:text-[#fbf7f0] bg-[#080604] text-[#fbf7f0]">
+    <div className="relative min-h-screen bg-[#070605] text-[#fbf7f0] selection:bg-[#804d2a] selection:text-[#fbf7f0] overflow-hidden font-sans">
       
-      {/* Ambient Lighting */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute -top-[15%] left-1/2 -translate-x-1/2 w-[850px] h-[500px] bg-[#804d2a]/20 blur-[140px] rounded-full" />
-        <div className="absolute top-[35%] -left-[10%] w-[500px] h-[500px] bg-[#804d2a]/10 blur-[150px] rounded-full" />
-        <div className="absolute top-[65%] -right-[10%] w-[500px] h-[500px] bg-[#c8864e]/10 blur-[150px] rounded-full" />
+      {/* Background Ambience */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#804d2a]/10 rounded-full blur-[140px]" />
+        <div className="absolute top-1/3 left-10 w-[500px] h-[500px] bg-[#c8864e]/5 rounded-full blur-[130px]" />
       </div>
 
       {/* =========================================================================
-          1. HERO SECTION
+          1. HERO SECTION (1 Screen Height, 1440x900 aware, Equal Edges)
       ========================================================================= */}
-      <section className="relative z-10 pt-24 pb-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto flex flex-col items-center text-center">
-        
-        {/* Kicker Pill */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#1c140d] border border-[#804d2a]/40 text-[#e6b98d] text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#804d2a]/20 mb-8 backdrop-blur-md">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>{isAr ? '🦊 تعرّف على أكيرا • المنصة الأولى لحماية مبيعات الدفع عند الاستلام في الجزائر' : isEn ? '🦊 Meet Akira • The #1 Algerian Cash-on-Delivery Copilot' : '🦊 Rencontrez Akira • Le Copilote COD N°1 des Marchands Algériens'}</span>
+      <section className="relative z-10 pt-10 sm:pt-16 pb-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
+        <div className="text-center max-w-4xl mx-auto space-y-6">
+          
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18120c] border border-[rgba(230,185,141,0.2)] text-xs font-semibold text-[#c8864e] shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>
+              {isAr ? 'الذكاء التجاري لـ 58 ولاية • كشف الراجع آلياً' : isEn ? 'ALGERIAN COMMERCE INTELLIGENCE • 58 WILAYAS' : "L'INTELLIGENCE COMMERCE ALGÉRIENNE • 58 WILAYAS"}
+            </span>
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#fbf7f0] tracking-tight leading-[1.08]">
+            {isAr ? (
+              <>
+                كل طلبية دفع عند الاستلام.<br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d89758] to-[#c8864e]">
+                  قرار تجاري رابح.
+                </span>
+              </>
+            ) : isEn ? (
+              <>
+                Every COD order.<br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d89758] to-[#c8864e]">
+                  A profitable decision.
+                </span>
+              </>
+            ) : (
+              <>
+                Chaque commande COD.<br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d89758] to-[#c8864e]">
+                  Une décision rentable.
+                </span>
+              </>
+            )}
+          </h1>
+
+          <p className="text-base sm:text-lg text-[#ded2be] max-w-2xl mx-auto leading-relaxed">
+            {isAr 
+              ? 'تخلص نهائياً من الطرود الراجعة وأرقام الهاتف الوهمية. يحلل أكيرا طلبياتك آنياً، يرسل رسائل تأكيد ذكية بالدارجة عبر واتساب، ويطبع بوالص الشحن ليليدين وزر إكسبريس بنقرة واحدة.'
+              : isEn
+              ? 'Stop losing margins to phantom numbers and failed deliveries. Akira scores order risk in real time, automates WhatsApp confirmations in Darija, and prints 1-click Yalidine labels.'
+              : 'Fini les retours coûteux et les numéros fantômes. Akira analyse vos commandes en temps réel, automatise les confirmations WhatsApp en Darija et génère vos bordereaux d\'expédition Yalidine et ZR Express en 1 clic.'}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <Link
+              to="/register"
+              className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#804d2a] via-[#9e5d32] to-[#c8864e] hover:brightness-110 text-[#fbf7f0] font-bold text-sm shadow-xl shadow-[#804d2a]/30 border border-[#e6b98d]/30 transition-all cursor-pointer flex items-center gap-2"
+            >
+              <span>{isAr ? 'بدء التجربة المجانية لـ 14 يوماً' : isEn ? 'Start 14-Day Free Trial' : 'Démarrer mon Essai Gratuit'}</span>
+              <ArrowUpRight className="w-4 h-4 rtl:rotate-90" />
+            </Link>
+
+            <a
+              href="#demo-window"
+              className="px-6 py-3.5 rounded-2xl bg-[#140e0a] hover:bg-[#201610] text-[#ded2be] hover:text-[#fbf7f0] font-semibold text-sm border border-[rgba(230,185,141,0.18)] transition-all flex items-center gap-2"
+            >
+              <span>{isAr ? 'معاينة النظام التفاعلي' : isEn ? 'Explore Interactive Demo' : 'Explorer la Démo Interactive'}</span>
+              <ChevronDown className="w-4 h-4" />
+            </a>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-6 pt-3 text-xs text-[#a69580]">
+            <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? '14 يوماً وصول كامل' : '14 jours d\'accès complet'}</span>
+            <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'بدون بطاقة بنكية' : 'Sans carte bancaire'}</span>
+            <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? '58 ولاية جاهزة' : '58 Wilayas connectées'}</span>
+          </div>
+
         </div>
 
-        {/* Master Headline */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#fbf7f0] tracking-tight leading-[1.08] max-w-4xl">
-          {isAr ? (
-            <>
-              تجارتك في الجزائر. <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f6d3a8] via-[#e6b98d] to-[#c8864e]">
-                بدون أي طرد مرتجع.
-              </span>
-            </>
-          ) : isEn ? (
-            <>
-              Your Algerian COD store. <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f6d3a8] via-[#e6b98d] to-[#c8864e]">
-                Zero failed returns.
-              </span>
-            </>
-          ) : (
-            <>
-              Votre e-commerce en Algérie. <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f6d3a8] via-[#e6b98d] to-[#c8864e]">
-                Sans aucun colis retourné.
-              </span>
-            </>
-          )}
-        </h1>
-
-        {/* Clear Subtitle */}
-        <p className="mt-6 text-base sm:text-xl text-[#ded2be] max-w-2xl leading-relaxed">
-          {isAr
-            ? 'كل طرد راجع يكبّدك خسارة تفوق 1 100 دج. أكيرا يفحص الهواتف الوهمية، يؤكد الطلبيات تلقائياً عبر واتساب بالدارجة، ويولّد بوالص يليدين وزر إكسبريس بضغطة زر واحدة.'
-            : isEn
-            ? 'Every returned parcel costs you over 1,100 DZD. Akira intercepts fake phone numbers, triggers automated WhatsApp confirmations in Darija & French, and prints 1-click Yalidine & ZR Express shipping labels.'
-            : 'Chaque colis refusé vous coûte entre 800 et 1 400 DZD. Akira filtre les faux numéros, automatise vos relances WhatsApp en Darija et génère vos bordereaux Yalidine & ZR Express en 1 clic.'}
-        </p>
-
-        {/* Action Buttons */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            to="/register"
-            className="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#804d2a] via-[#9e5d32] to-[#c8864e] hover:brightness-110 text-[#fbf7f0] font-bold text-base transition-all duration-200 shadow-xl shadow-[#804d2a]/30 border border-[#e6b98d]/40 flex items-center gap-3 active:scale-95 cursor-pointer"
-          >
-            <span>{isAr ? 'ابدأ مجاناً مع أكيرا (14 يوماً)' : isEn ? 'Start 14-Day Free Trial' : 'Démarrer gratuitement avec Akira (14 jours)'}</span>
-            <ArrowUpRight className="w-5 h-5 rtl:rotate-90" />
-          </Link>
-
-          <Link
-            to="/store/dzair-tech"
-            target="_blank"
-            className="px-6 py-4 rounded-2xl bg-[#18120c] hover:bg-[#221810] text-[#fbf7f0] border border-[rgba(230,185,141,0.2)] font-semibold text-sm transition-all duration-200 flex items-center gap-2 shadow-sm"
-          >
-            <span>{isAr ? 'معاينة متجر تجريبي مباشر' : isEn ? 'Explore Live Demo Store' : 'Tester la Boutique Démo'}</span>
-            <ExternalLink className="w-4 h-4 text-[#c8864e]" />
-          </Link>
-        </div>
-
-        {/* Proof Strip */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-[#a69580] font-medium">
-          <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? '58 ولاية كاملة' : '58 Wilayas Connectées'}</span>
-          <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'بدون بطاقة بنكية' : 'Sans carte requise'}</span>
-          <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'ربط يليدين وزر إكسبريس' : 'API Yalidine & ZR Express'}</span>
-          <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'دفع بالدينار (الذهبية و CIB)' : 'Paiements DZD Chargily'}</span>
-        </div>
-
-        {/* Interactive Master Preview Window */}
-        <div className="mt-14 w-full flex justify-center">
+        {/* Real Product UI in App-Frame */}
+        <div id="demo-window" className="mt-12 sm:mt-16 flex justify-center">
           <HomeAppPreview language={language} />
         </div>
-
       </section>
 
       {/* =========================================================================
-          2. THE 3 REAL COD CAUSES OF RETURNS
+          2. IMPACT PROOF BAND
       ========================================================================= */}
-      <section className="relative z-10 py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 border border-[#804d2a]/40 text-[#c8864e] text-xs font-bold uppercase tracking-wider">
-            {isAr ? 'الواقع الميداني للتجارة في الجزائر' : 'La Réalité du Terrain Algérien'}
+      <section className="relative z-10 py-12 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto border-y border-[rgba(230,185,141,0.14)]">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div>
+            <div className="text-3xl sm:text-4xl font-black text-[#c8864e] font-mono">31%</div>
+            <div className="text-xs text-[#ded2be] mt-1">{isAr ? 'انخفاض في الطرود الراجعة' : 'Baisse des colis retournés'}</div>
+          </div>
+          <div>
+            <div className="text-3xl sm:text-4xl font-black text-[#fbf7f0] font-mono">58</div>
+            <div className="text-xs text-[#ded2be] mt-1">{isAr ? 'ولاية مغطاة (Stop-Desk ومنزل)' : 'Wilayas couvertes en direct'}</div>
+          </div>
+          <div>
+            <div className="text-3xl sm:text-4xl font-black text-emerald-400 font-mono">+162 800</div>
+            <div className="text-xs text-[#ded2be] mt-1">{isAr ? 'دينار موفر لكل تاجر شهرياً' : 'DZD épargnés / marchand / mois'}</div>
+          </div>
+          <div>
+            <div className="text-3xl sm:text-4xl font-black text-[#fbf7f0] font-mono">1 Clic</div>
+            <div className="text-xs text-[#ded2be] mt-1">{isAr ? 'طباعة جماعية لبوالص يليدين' : 'Bordereaux Yalidine & ZR en 1 clic'}</div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          3. CORE MODULES
+      ========================================================================= */}
+      <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto space-y-10">
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#c8864e]">
+            {isAr ? 'الوحدات التشغيلية الثلاث' : 'Trois Piliers Stratégiques'}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight">
-            {isAr ? 'لماذا يخسر تجار الدفع عند الاستلام أموالهم؟' : 'Pourquoi 1 colis sur 4 est retourné en Algérie ?'}
+          <h2 className="text-3xl sm:text-4xl font-black text-[#fbf7f0] tracking-tight">
+            {isAr ? 'نظام مصمم لواقع التجارة الإلكترونية الجزائرية' : 'Conçu pour le terrain algérien'}
           </h2>
-          <p className="text-sm sm:text-base text-[#ded2be]">
-            {isAr 
-              ? 'كل عملية بيع فاشلة تكلفك بين 800 و 1 400 دج ذهاباً وإياباً. أكيرا يعالج الأسباب الثلاثة الرئيسية:'
-              : 'Chaque échec de livraison entraîne des frais d\'aller-retour transporteur, du stock immobilisé et du temps perdu. Voici comment Akira résout chaque point :'}
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          
-          <div className="p-8 rounded-3xl bg-[#140e0a] border border-[rgba(230,185,141,0.15)] hover:border-[#804d2a]/60 transition-all duration-300 shadow-xl space-y-5">
-            <div className="w-12 h-12 rounded-2xl bg-[#804d2a]/30 border border-[#804d2a]/50 flex items-center justify-center text-[#c8864e]">
-              <Phone className="w-6 h-6" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-4 hover:border-[#804d2a]/50 transition">
+            <div className="w-12 h-12 rounded-2xl bg-[#804d2a]/20 border border-[#804d2a]/30 text-[#c8864e] flex items-center justify-center">
+              <Radar className="w-6 h-6" />
             </div>
-            <span className="text-xs font-bold font-mono uppercase tracking-wider text-rose-400">
-              {isAr ? 'السبب 01 • هواتف وهمية وخاطئة' : 'Cause 01 • Faux Numéros & Erreurs'}
-            </span>
+            <div className="text-xs font-mono text-[#a69580]">01 // RADAR ANTI-RETOUR</div>
             <h3 className="text-xl font-bold text-[#fbf7f0]">
-              {isAr ? 'الزبون يكتب رقماً خاطئاً أو وهمياً' : 'Le client saisit un numéro erroné ou fantôme'}
+              {isAr ? 'كشف الأرقام المشبوهة والطلبيات الوهمية' : 'Détection prédictive des retours'}
             </h3>
-            <p className="text-xs sm:text-sm text-[#ded2be] leading-relaxed">
+            <p className="text-xs text-[#ded2be] leading-relaxed">
               {isAr 
-                ? 'يفحص أكيرا بادئات موبيليس (06)، جيزي (07)، وأوريدو (05) ويمنع فوراً الطلبات غير المطابقة أو المشبوهة قبل دفع أي مصاريف شحن.'
-                : 'Akira analyse immédiatement la structure du numéro, vérifie l\'indicatif officiel de l\'opérateur et croise avec la base des incidents COD pour bloquer les faux leads.'}
+                ? 'فحص فوري لصيغة الرقم ومطابقة الشبكة (موبيليس، جيزي، أوريدو) قبل الشحن، مما يوفر عليك مصاريف الراجع.'
+                : 'Scoring instantané de la ligne téléphonique et détection des doublons pour sécuriser chaque commande avant l\'expédition.'}
             </p>
           </div>
 
-          <div className="p-8 rounded-3xl bg-[#140e0a] border border-[rgba(230,185,141,0.15)] hover:border-[#804d2a]/60 transition-all duration-300 shadow-xl space-y-5">
-            <div className="w-12 h-12 rounded-2xl bg-[#804d2a]/30 border border-[#804d2a]/50 flex items-center justify-center text-[#c8864e]">
+          <div className="p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-4 hover:border-[#804d2a]/50 transition">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
               <MessageSquare className="w-6 h-6" />
             </div>
-            <span className="text-xs font-bold font-mono uppercase tracking-wider text-[#c8864e]">
-              {isAr ? 'السبب 02 • غياب الزبون عند وصول الموزع' : 'Cause 02 • Client Absent ou Hésitant'}
-            </span>
+            <div className="text-xs font-mono text-[#a69580]">02 // RELANCES WHATSAPP DARIJA</div>
             <h3 className="text-xl font-bold text-[#fbf7f0]">
-              {isAr ? 'الزبون ينسى أو لا يكون متواجداً في المنزل' : 'L\'acheteur oublie sa commande ou n\'a pas de cash'}
+              {isAr ? 'تأكيد الطلبات بالدارجة والفرنسية' : 'Confirmation chaleureuse en Darija'}
             </h3>
-            <p className="text-xs sm:text-sm text-[#ded2be] leading-relaxed">
-              {isAr
-                ? 'رسالة واتساب آلية ولطيفة بالدارجة تؤكد جاهزية المبلغ وتاريخ الوصول، مع اقتراح الاستلام من المكتب الأقرب.'
-                : 'La confirmation automatique WhatsApp en Darija rappelle le montant exact à préparer en liquide et permet au client de choisir le Stop-Desk s\'il n\'est pas chez lui.'}
+            <p className="text-xs text-[#ded2be] leading-relaxed">
+              {isAr 
+                ? 'رسائل آلية لطيفة بالدارجة الجزائرية تؤكد العنوان والبلدية، وتقترح الاستلام من المكتب (Stop-Desk) بنقرة واحدة.'
+                : 'Messages automatisés engageants pour valider la commune exacte et proposer le Stop-Desk pour un taux de succès maximal.'}
             </p>
           </div>
 
-          <div className="p-8 rounded-3xl bg-[#140e0a] border border-[rgba(230,185,141,0.15)] hover:border-[#804d2a]/60 transition-all duration-300 shadow-xl space-y-5">
-            <div className="w-12 h-12 rounded-2xl bg-[#804d2a]/30 border border-[#804d2a]/50 flex items-center justify-center text-[#c8864e]">
+          <div className="p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-4 hover:border-[#804d2a]/50 transition">
+            <div className="w-12 h-12 rounded-2xl bg-[#804d2a]/20 border border-[#804d2a]/30 text-[#c8864e] flex items-center justify-center">
               <Truck className="w-6 h-6" />
             </div>
-            <span className="text-xs font-bold font-mono uppercase tracking-wider text-emerald-400">
-              {isAr ? 'السبب 03 • بطء التوصيل واختيار الناقل الخاطئ' : 'Cause 03 • Mauvais Choix de Transporteur'}
-            </span>
+            <div className="text-xs font-mono text-[#a69580]">03 // 58 WILAYAS ROUTING</div>
             <h3 className="text-xl font-bold text-[#fbf7f0]">
-              {isAr ? 'التوصيل يتأخر والزبون يلغي الشراء' : 'Délai trop long dans les wilayas isolées'}
+              {isAr ? 'ربط مباشر مع يليدين وزر إكسبريس' : 'Connecteurs APIs Yalidine & ZR'}
             </h3>
-            <p className="text-xs sm:text-sm text-[#ded2be] leading-relaxed">
-              {isAr
-                ? 'يوجهك أكيرا تلقائياً إلى يليدين أو زر إكسبريس بحسب البلدية ومعدل التسليم الحقيقي لتحقيق أسرع وصول ممكن.'
-                : 'Akira connaît les performances réelles de chaque commune et route automatiquement vers le transporteur le plus rapide pour éviter toute annulation.'}
+            <p className="text-xs text-[#ded2be] leading-relaxed">
+              {isAr 
+                ? 'توليد بوالص الشحن الحرارية الرسمية A6 دفعة واحدة ومزامنة حالة الطرود آلياً بدون إدخال يدوي.'
+                : 'Impression en 1 clic de bordereaux A6 thermiques officiels avec code-barres et suivi de livraison en temps réel.'}
             </p>
           </div>
-
         </div>
       </section>
 
       {/* =========================================================================
-          3. COD PROFIT & SAVINGS CALCULATOR
+          4. INTERACTIVE COD PROFIT CALCULATOR
       ========================================================================= */}
-      <section className="relative z-10 py-20 px-6 sm:px-10 lg:px-16 max-w-5xl mx-auto">
-        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#1a120c] to-[#0f0a06] border border-[#804d2a]/40 shadow-2xl space-y-8">
-          
-          <div className="text-center space-y-2 max-w-xl mx-auto">
-            <span className="text-xs uppercase font-bold tracking-wider text-[#c8864e]">
-              {isAr ? 'احسب أرباحك الصافية مع أكيرا' : 'Calculateur de Rentabilité COD'}
+      <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-5xl mx-auto">
+        <div className="p-8 sm:p-12 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.18)] shadow-2xl space-y-8">
+          <div className="text-center space-y-2">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#c8864e]">
+              {isAr ? 'حاسبة الأرباح والتوفير' : 'Calculateur de Rentabilité COD'}
             </span>
-            <h3 className="text-2xl sm:text-4xl font-black text-[#fbf7f0]">
-              {isAr ? 'كم ستوفر شهرياً في جيبك؟' : 'Combien pouvez-vous économiser chaque mois ?'}
-            </h3>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#fbf7f0]">
+              {isAr ? 'كم ستوفر مع أكيرا شهرياً؟' : 'Combien pouvez-vous économiser chaque mois ?'}
+            </h2>
             <p className="text-xs sm:text-sm text-[#ded2be]">
               {isAr 
-                ? 'حرّك المؤشر بحسب عدد طلبياتك الشهرية وشاهد حجم الخسائر التي يحميها أكيرا.'
-                : 'Ajustez votre volume mensuel de commandes pour estimer vos gains réels.'}
+                ? 'حرك المؤشر حسب عدد طلبياتك الشهرية لتكتشف حجم التوفير المالي والزمني.'
+                : 'Ajustez votre volume mensuel pour estimer vos gains nets et les retours évités.'}
             </p>
           </div>
 
-          <div className="space-y-4 max-w-xl mx-auto">
-            <div className="flex justify-between items-center text-sm font-bold">
-              <span className="text-[#a69580]">{isAr ? 'عدد الطلبيات شهرياً :' : 'Volume de commandes par mois :'}</span>
-              <span className="text-2xl font-black font-mono text-[#fbf7f0]">{monthlyOrders} {isAr ? 'طلبية' : 'colis'}</span>
+          <div className="space-y-4">
+            <div className="flex justify-between items-center text-sm">
+              <span className="text-[#ded2be]">{isAr ? 'حجم الطلبيات الشهري :' : 'Volume de commandes par mois :'}</span>
+              <strong className="text-xl font-mono text-[#c8864e] font-bold">{monthlyOrders} {isAr ? 'طلبية' : 'colis'}</strong>
             </div>
-            <input
-              type="range"
-              min="50"
-              max="2000"
-              step="25"
+            <input 
+              type="range" 
+              min="100" 
+              max="2000" 
+              step="50"
               value={monthlyOrders}
               onChange={(e) => setMonthlyOrders(Number(e.target.value))}
-              className="w-full h-2.5 bg-[#251910] rounded-lg appearance-none cursor-pointer accent-[#c8864e]"
+              className="w-full accent-[#c8864e] cursor-pointer"
             />
-            <div className="flex justify-between text-[11px] text-[#a69580] font-mono">
-              <span>50 colis</span>
-              <span>1 000 colis</span>
-              <span>2 000 colis</span>
-            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[rgba(230,185,141,0.12)]">
-            <div className="p-4 rounded-2xl bg-[#140e09] border border-[rgba(230,185,141,0.1)] text-center space-y-1">
-              <span className="text-xs text-[#a69580]">{isAr ? 'طرود راجعة تم تفاديها' : 'Colis sauvés du retour'}</span>
-              <div className="text-2xl font-black text-[#fbf7f0] font-mono">~{returnsAvoided} {isAr ? 'طرد' : 'colis'}</div>
-              <span className="text-[10px] text-emerald-400 font-semibold">{isAr ? 'نسبة تسليم تفوق 92%' : 'Taux de succès > 92%'}</span>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div className="p-5 rounded-2xl bg-[#1c140d] border border-[rgba(230,185,141,0.12)] text-center space-y-1">
+              <span className="text-xs text-[#a69580]">{isAr ? 'طرود راجعة تم تفاديها' : 'Retours évités'}</span>
+              <div className="text-2xl sm:text-3xl font-black text-[#fbf7f0] font-mono">{returnsAvoided}</div>
+              <span className="text-[10px] text-emerald-400 font-semibold">{isAr ? 'طرد ناجح إضافي' : 'colis sauvés'}</span>
             </div>
-
-            <div className="p-4 rounded-2xl bg-[#1f150e] border border-[#804d2a]/50 text-center space-y-1">
-              <span className="text-xs text-[#c8864e] font-bold">{isAr ? 'أموال وُفرت في حسابك' : 'Économies Transport Net'}</span>
-              <div className="text-3xl font-black text-[#fbf7f0] font-mono">{moneySavedDZD.toLocaleString()} <span className="text-xs text-[#c8864e]">DZD</span></div>
-              <span className="text-[10px] text-[#ded2be]">{isAr ? 'مصاريف نقل وتغليف باطلة' : 'Frais de transport évités'}</span>
+            <div className="p-5 rounded-2xl bg-[#1c140d] border border-emerald-500/30 text-center space-y-1">
+              <span className="text-xs text-emerald-400 font-bold">{isAr ? 'أموال مسترجعة في جيبك' : 'Économies nettes'}</span>
+              <div className="text-2xl sm:text-3xl font-black text-emerald-400 font-mono">+{moneySavedDZD.toLocaleString()} <span className="text-xs">DZD</span></div>
+              <span className="text-[10px] text-[#ded2be]">{isAr ? 'تكاليف شحن راجع ملغاة' : 'frais de retour épargnés'}</span>
             </div>
-
-            <div className="p-4 rounded-2xl bg-[#140e09] border border-[rgba(230,185,141,0.1)] text-center space-y-1">
-              <span className="text-xs text-[#a69580]">{isAr ? 'وقت عمل موفر لفريقك' : 'Temps WhatsApp gagné'}</span>
-              <div className="text-2xl font-black text-[#fbf7f0] font-mono">~{hoursSaved} {isAr ? 'ساعة' : 'heures'}</div>
-              <span className="text-[10px] text-[#ded2be]">{isAr ? 'اتصالات وتأكيدات آلية' : 'Relances 100% automatisées'}</span>
+            <div className="p-5 rounded-2xl bg-[#1c140d] border border-[rgba(230,185,141,0.12)] text-center space-y-1">
+              <span className="text-xs text-[#a69580]">{isAr ? 'وقت موفر في العمل' : 'Temps gagné'}</span>
+              <div className="text-2xl sm:text-3xl font-black text-[#c8864e] font-mono">{hoursSaved}h</div>
+              <span className="text-[10px] text-[#ded2be]">{isAr ? 'ساعات مخصصة للمبيعات' : 'heures de gestion en moins'}</span>
             </div>
           </div>
-
         </div>
       </section>
 
       {/* =========================================================================
-          4. 58 WILAYAS TRANSPORT MATRIX
+          5. 58-WILAYA COURIER COMPARISON MATRIX
       ========================================================================= */}
-      <section className="relative z-10 py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 border border-[#804d2a]/40 text-[#c8864e] text-xs font-bold uppercase tracking-wider">
-            {isAr ? 'الشبكة اللوجستية عبر 58 ولاية' : 'Index Logistique 58 Wilayas'}
+      <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto space-y-8">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#c8864e]">
+            {isAr ? 'شبكة التوصيل الوطنية' : 'Réseau Transporteurs 58 Wilayas'}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight">
-            {isAr ? 'اختر ولايتك واكتشف أسرع ناقل وأوفر سعر' : 'Vitesse et Tarifs Réels par Wilaya'}
+          <h2 className="text-3xl font-black text-[#fbf7f0]">
+            {isAr ? 'مقارنة أسعار ونسب التوصيل' : 'Comparatif Stop-Desk vs Domicile'}
           </h2>
-          <p className="text-sm sm:text-base text-[#ded2be]">
-            {isAr 
-              ? 'مقارنة فورية بين أسعار التوصيل للمنزل وللمكتب في أهم الولايات الجزائرية:' 
-              : 'Comparatif direct Stop-Desk vs Domicile avec routage optimal Yalidine & ZR Express :'}
-          </p>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
-          {Object.keys(wilayaData).map((code) => (
+        <div className="flex flex-wrap justify-center gap-2">
+          {Object.entries(wilayaData).map(([code, item]) => (
             <button
               key={code}
               onClick={() => setSelectedWilaya(code)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 selectedWilaya === code 
-                  ? 'bg-[#804d2a] text-[#fbf7f0] border border-[#c8864e] shadow-md shadow-[#804d2a]/20' 
-                  : 'bg-[#140e0a] text-[#ded2be] hover:bg-[#20160f] border border-[rgba(230,185,141,0.12)]'
+                  ? 'bg-[#804d2a] text-[#fbf7f0] border border-[#c8864e]' 
+                  : 'bg-[#140f0b] text-[#ded2be] border border-[rgba(230,185,141,0.15)] hover:border-[#c8864e]/50'
               }`}
             >
-              {wilayaData[code].name}
+              {item.name}
             </button>
           ))}
         </div>
 
-        <div className="max-w-2xl mx-auto p-6 sm:p-8 rounded-3xl bg-[#140e0a] border border-[rgba(230,185,141,0.18)] shadow-2xl space-y-6">
-          <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.12)] pb-4">
-            <div>
-              <h4 className="text-2xl font-black text-[#fbf7f0]">{wilayaData[selectedWilaya].name}</h4>
-              <span className="text-xs text-[#c8864e] font-semibold">{isAr ? 'الناقل الموصى به :' : 'Meilleur transporteur :'} {wilayaData[selectedWilaya].topCourier}</span>
-            </div>
-            <div className="text-right rtl:text-left">
-              <span className="text-xs text-[#a69580] block">{isAr ? 'معدل النجاح' : 'Taux de succès'}</span>
-              <span className="text-xl font-mono font-black text-emerald-400">{wilayaData[selectedWilaya].rate}</span>
-            </div>
+        <div className="max-w-2xl mx-auto p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.16)] space-y-4">
+          <div className="flex justify-between items-center pb-3 border-b border-[rgba(230,185,141,0.1)]">
+            <strong className="text-lg text-[#fbf7f0]">{wilayaData[selectedWilaya].name}</strong>
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold font-mono">
+              {isAr ? `نسبة النجاح: ${wilayaData[selectedWilaya].rate}` : `Succès: ${wilayaData[selectedWilaya].rate}`}
+            </span>
           </div>
-
           <div className="grid grid-cols-2 gap-4 text-xs">
-            <div className="p-4 rounded-2xl bg-[#1a120c] border border-[rgba(230,185,141,0.1)] space-y-1">
-              <span className="text-[#a69580] font-bold">{isAr ? 'استلام من المكتب (Stop-Desk)' : 'Tarif Stop-Desk (Bureau)'}</span>
-              <div className="text-xl font-mono font-black text-[#fbf7f0]">{wilayaData[selectedWilaya].stopDesk}</div>
-              <span className="text-[10px] text-emerald-400 font-semibold">{isAr ? 'الأعلى تسليماً وتوفيراً' : 'Recommandé anti-retour'}</span>
+            <div className="p-4 rounded-2xl bg-[#1c140d] space-y-1">
+              <span className="text-[#a69580]">{isAr ? 'استلام من المكتب (Stop-Desk) :' : 'Retrait Agence (Stop-Desk) :'}</span>
+              <div className="text-xl font-mono font-bold text-[#fbf7f0]">{wilayaData[selectedWilaya].stopDesk}</div>
             </div>
-            <div className="p-4 rounded-2xl bg-[#1a120c] border border-[rgba(230,185,141,0.1)] space-y-1">
-              <span className="text-[#a69580] font-bold">{isAr ? 'توصيل للمنزل (Domicile)' : 'Tarif Livraison Domicile'}</span>
-              <div className="text-xl font-mono font-black text-[#ded2be]">{wilayaData[selectedWilaya].home}</div>
-              <span className="text-[10px] text-[#a69580]">{wilayaData[selectedWilaya].speed}</span>
+            <div className="p-4 rounded-2xl bg-[#1c140d] space-y-1">
+              <span className="text-[#a69580]">{isAr ? 'توصيل للمنزل (Domicile) :' : 'Livraison à Domicile :'}</span>
+              <div className="text-xl font-mono font-bold text-[#c8864e]">{wilayaData[selectedWilaya].home}</div>
             </div>
           </div>
         </div>
-
       </section>
 
       {/* =========================================================================
-          5. MERCHANT TESTIMONIALS (DISCORD STYLE)
+          6. MERCHANT TESTIMONIALS
       ========================================================================= */}
-      <section className="relative z-10 py-20 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-          <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 border border-[#804d2a]/40 text-[#c8864e] text-xs font-bold uppercase tracking-wider">
+      <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto space-y-8">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#c8864e]">
             {isAr ? 'آراء التجار الجزائريين' : 'Témoignages Marchands'}
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#fbf7f0]">
-            {isAr ? 'تجار يشحنون بثقة كل يوم' : 'Ils sécurisent leurs livraisons avec Akira'}
+          <h2 className="text-3xl font-black text-[#fbf7f0]">
+            {isAr ? 'يثق بنا أكثر من 1 200 متجر إلكتروني' : 'Recommandé par les e-commerçants'}
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.map((t, idx) => (
-            <div key={idx} className="p-6 rounded-3xl bg-[#140e0a] border border-[rgba(230,185,141,0.12)] space-y-4 flex flex-col justify-between">
+            <div key={idx} className="p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-4 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex gap-1 text-[#c8864e]">
                   {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
                 </div>
-                <p className="text-xs sm:text-sm text-[#ded2be] leading-relaxed italic">"{t.quote}"</p>
+                <p className="text-xs text-[#ded2be] leading-relaxed italic">
+                  "{t.quote}"
+                </p>
               </div>
-              <div className="border-t border-[rgba(230,185,141,0.1)] pt-3 text-xs">
-                <strong className="text-[#fbf7f0] block">{t.name} • {t.store}</strong>
-                <span className="text-[#a69580] text-[11px]">{t.city}</span>
+              <div className="pt-3 border-t border-[rgba(230,185,141,0.1)] flex justify-between items-center text-xs">
+                <div>
+                  <strong className="text-[#fbf7f0] block">{t.name}</strong>
+                  <span className="text-[11px] text-[#a69580]">{t.store}</span>
+                </div>
+                <span className="text-[11px] text-[#c8864e] font-mono">{t.city}</span>
               </div>
             </div>
           ))}
@@ -390,102 +352,108 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          6. PRICING IN DZD (CLEAR, SIMPLE, CHARGILY PAY)
+          7. PRICING PLANS IN DZD
       ========================================================================= */}
-      <section className="relative z-10 py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 border border-[#804d2a]/40 text-[#c8864e] text-xs font-bold uppercase tracking-wider">
-            {isAr ? 'خطط أسعار بالدينار الجزائري' : 'Tarifs Transparents en DZD'}
+      <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto space-y-8">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#c8864e]">
+            {isAr ? 'الأسعار بالدينار الجزائري DZD' : 'Tarifs Clairs en DZD'}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight">
-            {isAr ? 'اختر خطتك وابدأ مجاناً اليوم' : 'Tarifs adaptés à votre rythme de vente'}
+          <h2 className="text-3xl sm:text-4xl font-black text-[#fbf7f0]">
+            {isAr ? 'خطط بسيطة تدفع ثمنها من أول أسبوع' : 'Rentabilisé dès la première semaine'}
           </h2>
-          <p className="text-sm sm:text-base text-[#ded2be]">
-            {isAr 
-              ? 'الدفع بالدينار الجزائري عبر البطاقة الذهبية لبريد الجزائر أو بطاقات CIB البنكية مع فاتورة قانونية.' 
-              : 'Paiement officiel en Dinars via carte Edahabia ou CIB. Facture fiscale téléchargeable.'}
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          
-          <div className="p-8 rounded-3xl bg-[#140e0a] border border-[rgba(230,185,141,0.12)] space-y-6 flex flex-col justify-between">
-            <div className="space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#a69580]">{isAr ? 'للمبتدئين' : 'Starter'}</span>
-              <div className="text-4xl font-black text-[#fbf7f0] font-mono">0 <span className="text-sm text-[#a69580]">DZD</span></div>
-              <p className="text-xs text-[#ded2be]">{isAr ? 'لتجربة المنصة وفحص أول 50 طلبية مجاناً.' : 'Pour tester la plateforme et valider vos 50 premières commandes.'}</p>
-              <ul className="space-y-2.5 text-xs text-[#ded2be] pt-3">
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? '50 طلبية شهرياً' : '50 commandes / mois'}</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'فحص أرقام الهواتف' : 'Scoring faux numéros'}</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'متجر إلكتروني مجاني' : 'Storefront boutique'}</li>
-              </ul>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-6 flex flex-col justify-between">
+            <div className="space-y-3">
+              <h3 className="text-lg font-bold text-[#fbf7f0]">{isAr ? 'البداية (Starter)' : 'Formule Starter'}</h3>
+              <div className="text-3xl font-black text-[#fbf7f0] font-mono">4,900 <span className="text-xs text-[#a69580]">DZD / {isAr ? 'شهر' : 'mois'}</span></div>
+              <p className="text-xs text-[#ded2be]">{isAr ? 'للتجار في بداية نشاطهم حتى 250 طرد شهرياً.' : 'Idéal pour démarrer jusqu\'à 250 commandes/mois.'}</p>
             </div>
-            <Link to="/register" className="w-full py-3.5 rounded-2xl bg-[#1a120c] hover:bg-[#251910] text-[#fbf7f0] font-semibold text-xs transition text-center border border-[rgba(230,185,141,0.15)]">
-              {isAr ? 'ابدأ مجاناً' : 'Commencer Gratuitement'}
+            <Link to="/register" className="w-full py-3 rounded-xl bg-[#1c140d] hover:bg-[#251910] text-[#fbf7f0] text-xs font-bold text-center border border-[rgba(230,185,141,0.15)] transition">
+              {isAr ? 'ابدأ تجربة مجانية' : 'Démarrer l\'essai'}
             </Link>
           </div>
 
-          <div className="p-8 rounded-3xl bg-gradient-to-b from-[#241710] to-[#160f0a] border-2 border-[#804d2a] shadow-2xl shadow-[#804d2a]/30 space-y-6 flex flex-col justify-between relative transform md:-translate-y-2">
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#804d2a] to-[#c8864e] text-[#fbf7f0] text-[10px] font-bold uppercase tracking-wider shadow-md">
-              {isAr ? 'الأكثر طلباً للتجار' : 'Le Plus Choisi'}
+          <div className="p-7 rounded-3xl bg-gradient-to-b from-[#1c120a] to-[#120c08] border-2 border-[#c8864e] space-y-6 shadow-2xl relative flex flex-col justify-between">
+            <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#804d2a] text-[#fbf7f0] text-[10px] font-bold uppercase tracking-wider">
+              {isAr ? 'الأكثر طلباً' : 'Recommandé'}
+            </span>
+            <div className="space-y-3">
+              <h3 className="text-lg font-bold text-[#c8864e]">{isAr ? 'المحترف (Pro)' : 'Formule Pro'}</h3>
+              <div className="text-3xl font-black text-[#fbf7f0] font-mono">7,900 <span className="text-xs text-[#a69580]">DZD / {isAr ? 'شهر' : 'mois'}</span></div>
+              <p className="text-xs text-[#ded2be]">{isAr ? 'للمتاجر النشطة حتى 1 000 طرد مع بوالص غير محدودة.' : 'Pour les marques en croissance jusqu\'à 1 000 commandes/mois.'}</p>
             </div>
-            <div className="space-y-4 pt-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#c8864e]">Pro Marchand</span>
-              <div className="text-4xl font-black text-[#fbf7f0] font-mono">4,900 <span className="text-sm text-[#c8864e]">DZD / {isAr ? 'شهر' : 'mois'}</span></div>
-              <p className="text-xs text-[#ded2be]">{isAr ? 'الحل المتكامل للتجار الذين يشحنون يومياً مع يليدين وزر إكسبريس.' : 'Idéal pour les boutiques actives expédiant chaque jour.'}</p>
-              <ul className="space-y-2.5 text-xs text-[#ded2be] pt-3">
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? '1 500 طلبية شهرياً' : '1 500 commandes / mois'}</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? '1 000 تأكيد واتساب آلي' : '1 000 relances WhatsApp'}</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'ربط يليدين وزر إكسبريس' : 'API Yalidine & ZR Express'}</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'بوالص شحن حرارية A6' : 'Bordereaux Thermiques A6'}</li>
-              </ul>
-            </div>
-            <Link to="/register" className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold text-xs transition text-center shadow-lg shadow-[#804d2a]/30">
-              {isAr ? 'ابدأ 14 يوماً مجاناً' : 'Essai Gratuit de 14 Jours'}
+            <Link to="/register" className="w-full py-3 rounded-xl bg-gradient-to-r from-[#804d2a] to-[#c8864e] hover:brightness-110 text-[#fbf7f0] text-xs font-bold text-center shadow-lg transition">
+              {isAr ? 'تجربة المحترف مجاناً' : 'Démarrer l\'essai Pro'}
             </Link>
           </div>
 
-          <div className="p-8 rounded-3xl bg-[#140e0a] border border-[rgba(230,185,141,0.12)] space-y-6 flex flex-col justify-between">
-            <div className="space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#a69580]">{isAr ? 'الشركات الكبرى' : 'Entreprise & Scale'}</span>
-              <div className="text-4xl font-black text-[#fbf7f0] font-mono">12,900 <span className="text-sm text-[#a69580]">DZD / {isAr ? 'شهر' : 'mois'}</span></div>
-              <p className="text-xs text-[#ded2be]">{isAr ? 'لحجم مبيعات ضخم مع فريق عمل كامل ودعم فني مخصص.' : 'Pour les marques à gros volume avec multi-utilisateurs et support dédié.'}</p>
-              <ul className="space-y-2.5 text-xs text-[#ded2be] pt-3">
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'طلبيات غير محدودة' : 'Commandes illimitées'}</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'حسابات متعددة للموظفين' : 'Multi-comptes équipe'}</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> {isAr ? 'مدير حساب مخصص على الهاتف' : 'Account manager dédié'}</li>
-              </ul>
+          <div className="p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-6 flex flex-col justify-between">
+            <div className="space-y-3">
+              <h3 className="text-lg font-bold text-[#fbf7f0]">{isAr ? 'المتوسع (Scaler)' : 'Formule Scaler'}</h3>
+              <div className="text-3xl font-black text-[#fbf7f0] font-mono">12,900 <span className="text-xs text-[#a69580]">DZD / {isAr ? 'شهر' : 'mois'}</span></div>
+              <p className="text-xs text-[#ded2be]">{isAr ? 'لحجم مبيعات ضخم مع فريق عمل ودعم فني مخصص.' : 'Pour les gros volumes sans limite et équipe dédiée.'}</p>
             </div>
-            <Link to="/register" className="w-full py-3.5 rounded-2xl bg-[#1a120c] hover:bg-[#251910] text-[#fbf7f0] font-semibold text-xs transition text-center border border-[rgba(230,185,141,0.15)]">
+            <Link to="/contact" className="w-full py-3 rounded-xl bg-[#1c140d] hover:bg-[#251910] text-[#fbf7f0] text-xs font-bold text-center border border-[rgba(230,185,141,0.15)] transition">
               {isAr ? 'تواصل معنا' : 'Contacter pour Démo'}
             </Link>
           </div>
-
         </div>
       </section>
 
       {/* =========================================================================
-          7. BOTTOM CTA
+          8. FAQ ACCORDION
+      ========================================================================= */}
+      <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-4xl mx-auto space-y-6">
+        <div className="text-center space-y-2">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#c8864e]">FAQ</span>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#fbf7f0]">
+            {isAr ? 'أسئلة شائعة من التجار' : 'Questions Fréquentes'}
+          </h2>
+        </div>
+
+        <div className="space-y-3">
+          {faqs.map((f, i) => (
+            <div key={i} className="rounded-2xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] overflow-hidden">
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
+                className="w-full p-5 text-left rtl:text-right flex justify-between items-center text-xs sm:text-sm font-bold text-[#fbf7f0] hover:text-[#c8864e] transition cursor-pointer"
+              >
+                <span>{f.q}</span>
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openFaq === i ? 'rotate-180 text-[#c8864e]' : 'text-[#a69580]'}`} />
+              </button>
+              {openFaq === i && (
+                <div className="px-5 pb-5 text-xs text-[#ded2be] leading-relaxed border-t border-[rgba(230,185,141,0.08)] pt-3">
+                  {f.a}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* =========================================================================
+          9. CLOSING CTA SECTION
       ========================================================================= */}
       <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-5xl mx-auto">
-        <div className="p-8 sm:p-14 rounded-3xl bg-gradient-to-br from-[#24160e] via-[#1a100a] to-[#0a0705] border border-[#804d2a]/50 shadow-2xl text-center space-y-6 relative overflow-hidden">
-          <div className="flex justify-center">
-            <AkiraMascot size={80} pose="mini" showSpeechBubble={false} interactive={false} />
-          </div>
+        <div className="p-8 sm:p-14 rounded-3xl bg-gradient-to-br from-[#24160e] via-[#1a100a] to-[#0a0705] border border-[#804d2a]/50 shadow-2xl text-center space-y-6">
           <h3 className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight max-w-2xl mx-auto">
             {isAr ? 'جاهز لحماية تجارتك وزيادة مبيعاتك في الجزائر؟' : 'Prêt à sécuriser vos expéditions sur les 58 wilayas ?'}
           </h3>
-          <p className="text-sm text-[#ded2be] max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm text-[#ded2be] max-w-xl mx-auto">
             {isAr 
               ? 'انضم لأكثر من 1 200 تاجر جزائري يسترجعون أموالهم ويتفادون الطرود الراجعة مع أكيرا.' 
-              : 'Rejoignez plus de 1 200 marchands algériens qui ont réduit leurs retours de plus de 60%.'}
+              : 'Rejoignez plus de 1 200 marchands algériens qui ont réduit leurs retours de plus de 30% dès le premier mois.'}
           </p>
           <div className="pt-2 flex justify-center">
             <Link
               to="/register"
-              className="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#804d2a] via-[#9e5d32] to-[#c8864e] hover:brightness-110 text-[#fbf7f0] font-bold text-sm transition shadow-xl shadow-[#804d2a]/30 border border-[#e6b98d]/40"
+              className="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#804d2a] via-[#9e5d32] to-[#c8864e] hover:brightness-110 text-[#fbf7f0] font-bold text-sm transition shadow-xl shadow-[#804d2a]/30 border border-[#e6b98d]/40 flex items-center gap-2"
             >
-              {isAr ? 'ابدأ تجربتك المجانية لمدة 14 يوماً' : 'Démarrer mon Essai Gratuit de 14 Jours'} ↗
+              <span>{isAr ? 'ابدأ تجربتك المجانية لـ 14 يوماً' : 'Démarrer mon Essai Gratuit de 14 Jours'}</span>
+              <ArrowUpRight className="w-4 h-4 rtl:rotate-90" />
             </Link>
           </div>
         </div>

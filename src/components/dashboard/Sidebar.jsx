@@ -19,6 +19,7 @@ import {
 export default function Sidebar({ isOpen, onClose }) {
   const { user, currentPlan, language } = useAkira();
   const isAr = language === 'ar';
+  const isEn = language === 'en';
 
   const navigationSections = [
     {
@@ -172,12 +173,18 @@ export default function Sidebar({ isOpen, onClose }) {
         {/* Bottom Mascot & System Status */}
         <div className="p-4 border-t border-[rgba(230,185,141,0.12)] bg-[#0a0705]">
           <div className="flex items-center gap-3 p-3 rounded-2xl bg-[#18120c] border border-[rgba(230,185,141,0.12)]">
-            <AkiraMascot size={44} pose="mini" showSpeechBubble={false} interactive={false} />
+            <div className="w-10 h-10 rounded-xl bg-[#1f150d] border border-[#c8864e]/40 flex items-center justify-center overflow-hidden shrink-0">
+              <AkiraMascot size={38} pose="avatar" showSpeechBubble={false} interactive={false} />
+            </div>
             <div className="truncate">
-              <div className="text-xs font-bold text-[#fbf7f0]">Akira Robot COD</div>
-              <div className="text-[11px] text-emerald-400 flex items-center gap-1.5 mt-0.5">
+              <div className="text-xs font-bold text-[#fbf7f0]">
+                {isAr ? 'أكيرا روبوت COD' : isEn ? 'Akira COD Copilot' : 'Akira Robot COD'}
+              </div>
+              <div className="text-[11px] text-emerald-400 flex items-center gap-1.5 mt-0.5 font-medium">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{isAr ? 'الـ 58 ولاية متصلة' : '58 Wilayas Connectées'}</span>
+                <span>
+                  {isAr ? 'الـ 58 ولاية متصلة' : isEn ? '58 Wilayas Connected' : '58 Wilayas Connectées'}
+                </span>
               </div>
             </div>
           </div>

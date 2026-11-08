@@ -416,21 +416,25 @@ export function AkiraBuddy() {
 
   const tips = language === 'ar' ? tipsAr : tipsFr;
 
+  const isAr = language === 'ar';
+  const isEn = language === 'en';
+
   return (
-    <div className="fixed bottom-6 right-6 rtl:right-auto rtl:left-6 z-50 flex flex-col items-end rtl:items-start font-sans">
+    <div className="akira-companion-root flex flex-col items-end rtl:items-start font-sans select-none">
       {/* Expanded Quick Helper Bubble */}
       {open && (
         <div className="mb-3 w-80 max-w-[calc(100vw-32px)] bg-[#18120c] border border-[#c8864e]/40 rounded-3xl p-5 shadow-2xl shadow-[#804d2a]/40 text-[#fbf7f0] backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-300">
           <div className="flex items-center justify-between pb-3 border-b border-[rgba(230,185,141,0.12)]">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-              <strong className="text-sm font-bold text-[#fbf7f0]" style={{ fontFamily: 'Syne, sans-serif' }}>
-                Akira Copilote IA
+              <strong className="text-sm font-bold text-[#fbf7f0]" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                {isAr ? 'أكيرا كوبايلوت' : isEn ? 'Akira Copilot' : 'Akira Copilote IA'}
               </strong>
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="w-7 h-7 rounded-full bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-[#ded2be] hover:text-white transition"
+              className="w-7 h-7 rounded-full bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-[#ded2be] hover:text-white transition cursor-pointer"
+              aria-label="Fermer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -449,16 +453,16 @@ export function AkiraBuddy() {
           <div className="flex items-center justify-between pt-3 border-t border-[rgba(230,185,141,0.12)] text-xs">
             <button
               onClick={() => setTipIndex(prev => (prev + 1) % tips.length)}
-              className="text-[11px] text-[#c8864e] hover:text-[#fbf7f0] font-semibold transition"
+              className="text-[11px] text-[#c8864e] hover:text-[#fbf7f0] font-semibold transition cursor-pointer"
             >
-              {language === 'ar' ? 'نصيحة أخرى ←' : 'Autre conseil →'}
+              {isAr ? 'نصيحة أخرى ←' : isEn ? 'Next tip →' : 'Autre conseil →'}
             </button>
             <a
               href="/dashboard/ai"
               className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#c8864e] hover:brightness-110 text-[#fbf7f0] font-bold text-[11px] flex items-center gap-1 shadow-md shadow-[#804d2a]/30 transition"
             >
               <Bot className="w-3.5 h-3.5" />
-              <span>{language === 'ar' ? 'المساعد الذكي' : 'Ouvrir Assistant'}</span>
+              <span>{isAr ? 'المساعد الذكي' : isEn ? 'Open AI' : 'Ouvrir Assistant'}</span>
             </a>
           </div>
         </div>
@@ -467,15 +471,17 @@ export function AkiraBuddy() {
       {/* Floating Mascot Trigger Button */}
       <button
         onClick={() => setOpen(!open)}
-        className="group relative flex items-center gap-2 p-2 rounded-full bg-gradient-to-br from-[#24160e] to-[#120e0a] hover:from-[#3a2012] hover:to-[#1a120b] border-2 border-[#c8864e] shadow-2xl shadow-[#804d2a]/60 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
+        className="group relative flex items-center gap-2.5 px-3 py-2 rounded-full bg-gradient-to-br from-[#24160e] to-[#120e0a] hover:from-[#3a2012] hover:to-[#1a120b] border border-[#c8864e] shadow-2xl shadow-[#804d2a]/50 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
         title="Discuter avec Akira"
       >
-        <AkiraMascot size={52} pose="avatar" showSpeechBubble={false} interactive={false} />
-        <span className="hidden sm:inline-block pr-3 text-xs font-bold text-[#fbf7f0]">
-          Akira Bot <span className="text-[#c8864e] font-mono">v4.0</span>
+        <div className="w-7 h-7 rounded-full bg-[#1b120c] border border-[#c8864e]/50 flex items-center justify-center overflow-hidden shrink-0">
+          <Bot className="w-4 h-4 text-[#c8864e]" />
+        </div>
+        <span className="text-xs font-bold text-[#fbf7f0] pr-1.5 rtl:pr-0 rtl:pl-1.5 flex items-center gap-1.5">
+          <span>{isAr ? 'أكيرا' : 'Akira'}</span>
+          <span className="text-[10px] text-[#c8864e] font-mono bg-[#804d2a]/30 px-1.5 py-0.5 rounded-full">v4.0</span>
         </span>
-        <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#120e0a] animate-ping" />
-        <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#120e0a]" />
+        <span className="w-2 h-2 rounded-full bg-emerald-400" />
       </button>
     </div>
   );

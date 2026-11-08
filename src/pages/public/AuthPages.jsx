@@ -9,6 +9,7 @@ export function LoginPage() {
   const [password, setPassword] = useState('akira2026');
   const { setUser, setIsAdmin, language } = useAkira();
   const isAr = language === 'ar';
+  const isEn = language === 'en';
   const navigate = useNavigate();
 
   const handleLogin = (e) => {
@@ -160,6 +161,7 @@ export function RegisterPage() {
   const [password, setPassword] = useState('');
   const { setUser, setIsAdmin, language } = useAkira();
   const isAr = language === 'ar';
+  const isEn = language === 'en';
   const navigate = useNavigate();
 
   const handleRegister = (e) => {

@@ -14,6 +14,7 @@ import {
 export default function CouriersLogisticsPage() {
   const { language } = useAkira();
   const isAr = language === 'ar';
+  const isEn = language === 'en';
 
   const [couriers, setCouriers] = useState([
     {
@@ -66,15 +67,15 @@ export default function CouriersLogisticsPage() {
   const [saveToast, setSaveToast] = useState(null);
 
   const getCourierStatus = (c) => {
-    if (c.statusKey === 'connected') return isAr ? 'متصل' : 'Connecté';
-    return isAr ? 'مهيأ' : 'Configuré';
+    if (c.statusKey === 'connected') return isAr ? 'متصل' : isEn ? 'Connected' : 'Connecté';
+    return isAr ? 'مهيأ' : isEn ? 'Configured' : 'Configuré';
   };
 
   const getCourierCoverage = (id) => {
-    if (id === 'yalidine') return isAr ? '58 ولاية (توصيل منزلي واستلام من المكتب)' : '58 Wilayas (Stop-Desk & Domicile)';
-    if (id === 'zr_express') return isAr ? '58 ولاية (شبكة وكالات ومكاتب سريعة)' : '58 Wilayas (Spécialiste Agences)';
-    if (id === 'maystro') return isAr ? 'الجزائر الكبرى والمدن الكبرى' : 'Grand Alger & Métropoles';
-    return isAr ? 'الشبكة الوطنية' : 'Réseau National';
+    if (id === 'yalidine') return isAr ? '58 ولاية (توصيل منزلي واستلام من المكتب)' : isEn ? '58 Wilayas (Stop-Desk & Home)' : '58 Wilayas (Stop-Desk & Domicile)';
+    if (id === 'zr_express') return isAr ? '58 ولاية (شبكة وكالات ومكاتب سريعة)' : isEn ? '58 Wilayas (Agency Network)' : '58 Wilayas (Spécialiste Agences)';
+    if (id === 'maystro') return isAr ? 'الجزائر الكبرى والمدن الكبرى' : isEn ? 'Algiers Metro & Major Cities' : 'Grand Alger & Métropoles';
+    return isAr ? 'الشبكة الوطنية' : isEn ? 'National Network' : 'Réseau National';
   };
 
   const handleTestConnection = (name) => {
@@ -176,23 +177,23 @@ export default function CouriersLogisticsPage() {
             {/* Courier Metrics & Keys */}
             <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] space-y-2.5 text-xs">
               <div className="flex justify-between items-center">
-                <span className="text-[#a69580]">{isAr ? 'مفتاح API العام:' : 'Clé API Publique :'}</span>
+                <span className="text-[#a69580]">{isAr ? 'مفتاح API العام:' : isEn ? 'Public API Key:' : 'Clé API Publique :'}</span>
                 <span className="font-mono text-[#c8864e] font-semibold">{c.apiKey}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#a69580]">{isAr ? 'رمز المصادقة:' : "Token d'Authentification :"}</span>
+                <span className="text-[#a69580]">{isAr ? 'رمز المصادقة:' : isEn ? 'Secret Token:' : "Token d'Authentification :"}</span>
                 <span className="font-mono text-[#ded2be]">{c.apiToken}</span>
               </div>
               <div className="flex justify-between items-center border-t border-[rgba(230,185,141,0.1)] pt-2.5">
-                <span className="text-[#a69580]">{isAr ? 'الشحنات النشطة:' : 'Expéditions Actives :'}</span>
-                <strong className="text-[#fbf7f0] font-semibold">{c.activeShipments} {isAr ? 'طرد جاري' : 'colis en cours'}</strong>
+                <span className="text-[#a69580]">{isAr ? 'الشحنات النشطة:' : isEn ? 'Active Shipments:' : 'Expéditions Actives :'}</span>
+                <strong className="text-[#fbf7f0] font-semibold">{c.activeShipments} {isAr ? 'طرد جاري' : isEn ? 'active parcels' : 'colis en cours'}</strong>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#a69580]">{isAr ? 'معدل نجاح التوصيل:' : 'Taux de Livraison Moyen :'}</span>
+                <span className="text-[#a69580]">{isAr ? 'معدل نجاح التوصيل:' : isEn ? 'Avg Delivery Rate:' : 'Taux de Livraison Moyen :'}</span>
                 <strong className="text-emerald-400 font-bold">{c.avgDeliveryRate}</strong>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#a69580]">{isAr ? 'متوسط مدة التوصيل:' : 'Délai Moyen Constaté :'}</span>
+                <span className="text-[#a69580]">{isAr ? 'متوسط مدة التوصيل:' : isEn ? 'Avg Lead Time:' : 'Délai Moyen Constaté :'}</span>
                 <strong className="text-[#ded2be] font-medium">{c.speed}</strong>
               </div>
             </div>
@@ -205,7 +206,7 @@ export default function CouriersLogisticsPage() {
                 className="px-4 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] text-xs text-[#fbf7f0] font-medium transition flex items-center gap-2 cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${testingId === c.name ? 'animate-spin text-[#c8864e]' : ''}`} />
-                <span>{isAr ? 'فحص الاتصال بـ API' : 'Tester la Connexion API'}</span>
+                <span>{isAr ? 'فحص الاتصال بـ API' : isEn ? 'Test API Link' : 'Tester la Connexion API'}</span>
               </button>
 
               <button
@@ -213,7 +214,7 @@ export default function CouriersLogisticsPage() {
                 className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#804d2a]/25 transition-all duration-200 cursor-pointer flex items-center gap-1.5"
               >
                 <Edit2 className="w-3.5 h-3.5" />
-                <span>{isAr ? 'تعديل المفاتيح' : 'Modifier Clés'}</span>
+                <span>{isAr ? 'تعديل المفاتيح' : isEn ? 'Edit Keys' : 'Modifier Clés'}</span>
               </button>
             </div>
           </div>
