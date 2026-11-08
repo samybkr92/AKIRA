@@ -2310,7 +2310,7 @@ a {
 
 @media(max-width: 800px) {
   .site-header { height: 70px; }
-  .header-actions { display: none; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
   .menu-button { display: block; }
   .nav-links {
     display: none;
