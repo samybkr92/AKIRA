@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useAkira } from '../../context/AkiraContext';
+import AkiraMascot from '../../components/common/AkiraMascot';
 import { 
   Bot, 
   Send, 
@@ -96,8 +97,8 @@ export default function AiAssistantPage() {
                 className={`flex gap-3.5 ${isUser ? 'justify-end' : 'justify-start'}`}
               >
                 {!isUser && (
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#804d2a] to-[#6b3f20] flex items-center justify-center text-[#fbf7f0] shrink-0 font-bold text-xs shadow-md shadow-[#804d2a]/25 border border-[#c8864e]/30">
-                    <Bot className="w-4 h-4" />
+                  <div className="shrink-0 flex items-start">
+                    <AkiraMascot size={36} pose="avatar" showSpeechBubble={false} interactive={false} />
                   </div>
                 )}
 

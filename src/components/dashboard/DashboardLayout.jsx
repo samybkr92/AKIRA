@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Topbar from './Topbar';
 import OnboardingBar from './OnboardingBar';
+import { AkiraBuddy } from '../common/AkiraMascot';
 
 export default function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -25,6 +26,9 @@ export default function DashboardLayout() {
           <Outlet />
         </main>
       </div>
+
+      {/* Akira Robot Companion */}
+      <AkiraBuddy />
     </div>
   );
 }

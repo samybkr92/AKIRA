@@ -18,12 +18,12 @@ export const TRANSLATIONS = {
     'nav.language': 'Langue',
 
     // Hero
-    'hero.badge': 'INTELLIGENCE COMMERCIALE • 58 WILAYAS ALGÉRIE',
-    'hero.title_part1': 'Rendez chaque',
-    'hero.title_part2': 'commande rentable.',
-    'hero.subtitle': "Le système d'exploitation automatisé pour le Cash-on-Delivery en Algérie. Éliminez les retours coûteux avec le scoring en temps réel, la relance WhatsApp et le routage multi-transporteurs.",
-    'hero.cta_primary': 'Créer votre Espace',
-    'hero.cta_secondary': 'Voir la Boutique Démo →',
+    'hero.badge': '✨ LE COPILOTE DES MARCHANDS COD EN ALGÉRIE • 58 WILAYAS',
+    'hero.title_part1': 'Imaginez un commerce',
+    'hero.title_part2': 'sans colis retournés.',
+    'hero.subtitle': "Rencontrez Akira, le robot fennec intelligent qui veille sur votre boutique. Fini les faux numéros et les frais de retour inutiles : scoring instantané, relance WhatsApp automatisée et synchronisation directe Yalidine & ZR Express.",
+    'hero.cta_primary': 'Démarrer gratuitement avec Akira',
+    'hero.cta_secondary': 'Explorer la Boutique Démo →',
     'hero.trust_trial': '14 jours gratuits',
     'hero.trust_nocard': 'Sans carte bancaire',
     'hero.trust_wilayas': '58 wilayas calibrées',
@@ -105,12 +105,12 @@ export const TRANSLATIONS = {
     'nav.language': 'اللغة',
 
     // Hero
-    'hero.badge': 'ذكاء التجارة الإلكترونية والدفع عند الاستلام • 58 ولاية',
-    'hero.title_part1': 'اجعل كل طلب COD',
-    'hero.title_part2': 'مضموناً ومربحاً.',
-    'hero.subtitle': 'نظام التشغيل الذكي والآلي لتجار الدفع عند الاستلام في الجزائر. تخلص من الطرود المرتجعة بفضل فحص الهواتف الآني، والربط مع يليدين وزر إكسبريس، واسترجاع السلات عبر واتساب.',
-    'hero.cta_primary': 'أنشئ حسابك الآن',
-    'hero.cta_secondary': 'معاينة المتجر الحي ←',
+    'hero.badge': '✨ المساعد الذكي لتجار الدفع عند الاستلام في الجزائر • 58 ولاية',
+    'hero.title_part1': 'تخيّل تجارة إلكترونية',
+    'hero.title_part2': 'بدون طرود مرتجعة.',
+    'hero.subtitle': 'تعرّف على أكيرا، الروبوت الذكي الذي يحمي متجرك ويضمن أرباحك. وداعاً للهواتف الوهمية وخسائر الطرود: فحص آني، تأكيد واتساب آلي، وربط مباشر مع يليدين وزر إكسبريس.',
+    'hero.cta_primary': 'ابدأ مجاناً مع أكيرا',
+    'hero.cta_secondary': 'معاينة المتجر التجريبي ←',
     'hero.trust_trial': '14 يوماً تجربة مجانية',
     'hero.trust_nocard': 'بدون بطاقة بنكية',
     'hero.trust_wilayas': 'مهيأ لكافة الـ 58 ولاية',
@@ -192,11 +192,11 @@ export const TRANSLATIONS = {
     'nav.language': 'Language',
 
     // Hero
-    'hero.badge': 'COMMERCE INTELLIGENCE • 58 ALGERIAN WILAYAS',
-    'hero.title_part1': 'Make every',
-    'hero.title_part2': 'order count.',
-    'hero.subtitle': 'The automated Cash-on-Delivery operating system for Algerian merchants. Eliminate failed parcels with real-time phone scoring, automated WhatsApp recovery, and multi-carrier routing in one calm platform.',
-    'hero.cta_primary': 'Build your workspace',
+    'hero.badge': '✨ THE AI COPILOT FOR ALGERIAN COD MERCHANTS • 58 WILAYAS',
+    'hero.title_part1': 'Imagine a commerce',
+    'hero.title_part2': 'with zero failed returns.',
+    'hero.subtitle': 'Meet Akira, the intelligent robot companion protecting your store. Eliminate fake phone numbers and costly return fees with real-time scoring, automated WhatsApp confirmations, and direct Yalidine & ZR Express dispatch.',
+    'hero.cta_primary': 'Start Free with Akira',
     'hero.cta_secondary': 'See live store demo →',
     'hero.trust_trial': '14-day free trial',
     'hero.trust_nocard': 'No card required',
@@ -260,3 +260,4 @@ export const TRANSLATIONS = {
     'store.shipping': 'Shipping Fee'
   }
 };
+
