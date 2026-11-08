@@ -417,7 +417,7 @@ export function AkiraBuddy() {
   const tips = language === 'ar' ? tipsAr : tipsFr;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end font-sans">
+    <div className="fixed bottom-6 right-6 rtl:right-auto rtl:left-6 z-50 flex flex-col items-end rtl:items-start font-sans">
       {/* Expanded Quick Helper Bubble */}
       {open && (
         <div className="mb-3 w-80 max-w-[calc(100vw-32px)] bg-[#18120c] border border-[#c8864e]/40 rounded-3xl p-5 shadow-2xl shadow-[#804d2a]/40 text-[#fbf7f0] backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-300">

@@ -13,8 +13,8 @@ export default function DashboardLayout() {
       {/* Merchant Sidebar */}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      {/* Main Dashboard Area (padded for 340px sidebar) */}
-      <div className="flex-1 flex flex-col min-w-0 lg:ltr:pl-[340px] lg:rtl:pr-[340px]">
+      {/* Main Dashboard Area (padded for 340px sidebar in CSS) */}
+      <div className="dashboard-main-area flex-1 flex flex-col min-w-0">
         {/* Topbar */}
         <Topbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
 

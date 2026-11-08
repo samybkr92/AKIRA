@@ -11,12 +11,12 @@ export default function Header() {
   const isAr = language === 'ar';
 
   const links = [
-    { label: t('nav.features', isAr ? 'المميزات' : 'Fonctionnalités'), path: '/features' },
-    { label: t('nav.pricing', isAr ? 'الأسعار' : 'Tarifs'), path: '/pricing' },
-    { label: t('nav.about', isAr ? 'عن أكيرا' : 'À Propos'), path: '/about' },
-    { label: t('nav.faq', isAr ? 'الأسئلة الشائعة' : 'FAQ'), path: '/faq' },
-    { label: t('nav.blog', isAr ? 'المدونة' : 'Blog'), path: '/blog' },
-    { label: t('nav.contact', isAr ? 'اتصل بنا' : 'Contact'), path: '/contact' }
+    { label: t('nav.features', 'Fonctionnalités'), path: '/features' },
+    { label: t('nav.pricing', 'Tarifs'), path: '/pricing' },
+    { label: t('nav.about', 'À Propos'), path: '/about' },
+    { label: t('nav.faq', 'FAQ'), path: '/faq' },
+    { label: t('nav.blog', 'Blog'), path: '/blog' },
+    { label: t('nav.contact', 'Contact'), path: '/contact' }
   ];
 
   return (
@@ -44,7 +44,7 @@ export default function Header() {
             className="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#804d2a]/15 text-[#c8864e]"
           >
             {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            <span>{theme === 'dark' ? (isAr ? 'الوضع الفاتح' : 'Mode Clair') : (isAr ? 'الوضع الداكن' : 'Mode Sombre')}</span>
+            <span>{theme === 'dark' ? t('nav.light_mode', 'Mode Clair') : t('nav.dark_mode', 'Mode Sombre')}</span>
           </button>
         </div>
 
@@ -53,14 +53,14 @@ export default function Header() {
           to={user ? '/dashboard' : '/login'}
           onClick={() => setOpen(false)}
         >
-          {user ? (isAr ? 'لوحة التحكم' : 'Tableau de Bord') : (isAr ? 'تسجيل الدخول' : 'Connexion')}
+          {user ? t('nav.dashboard', 'Tableau de Bord') : t('nav.login', 'Connexion')}
         </Link>
         <Link
           className="mobile-cta"
           to="/register"
           onClick={() => setOpen(false)}
         >
-          {isAr ? 'ابدأ مجاناً' : "Démarrer l'Essai"} <ArrowUpRight size={15} />
+          {t('nav.register', "Démarrer l'Essai")} <ArrowUpRight size={15} />
         </Link>
       </nav>
 
@@ -97,17 +97,17 @@ export default function Header() {
         {/* Theme Switcher */}
         <button
           onClick={toggleTheme}
-          title={theme === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre'}
+          title={theme === 'dark' ? t('nav.light_mode', 'Activer le mode clair') : t('nav.dark_mode', 'Activer le mode sombre')}
           className="w-8 h-8 rounded-full bg-[#18130e] hover:bg-[#24160f] border border-[rgba(230,185,141,0.2)] flex items-center justify-center text-[#c8864e] transition cursor-pointer shrink-0"
         >
           {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
 
         <Link to={user ? '/dashboard' : '/login'} className="login-link hidden sm:inline-flex">
-          {user ? (isAr ? 'لوحة التحكم' : 'Tableau de Bord') : (isAr ? 'تسجيل الدخول' : 'Connexion')}
+          {user ? t('nav.dashboard', 'Tableau de Bord') : t('nav.login', 'Connexion')}
         </Link>
         <Link to="/register" className="header-cta hidden sm:inline-flex">
-          {isAr ? 'ابدأ مجاناً' : "Démarrer l'Essai"} <ArrowUpRight size={15} />
+          {t('nav.register', "Démarrer l'Essai")} <ArrowUpRight size={15} />
         </Link>
       </div>
 

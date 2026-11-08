@@ -93,8 +93,8 @@ export default function Sidebar({ isOpen, onClose }) {
         />
       )}
 
-      <aside className={`fixed top-0 bottom-0 start-0 z-40 w-[340px] bg-[#0e0a07]/98 backdrop-blur-2xl border-e border-[rgba(230,185,141,0.14)] flex flex-col font-sans transition-transform duration-300 lg:translate-x-0 ${
-        isOpen ? 'translate-x-0' : '-translate-x-full'
+      <aside className={`merchant-sidebar fixed top-0 bottom-0 start-0 z-40 w-[340px] bg-[#0e0a07]/98 backdrop-blur-2xl border-e border-[rgba(230,185,141,0.14)] flex flex-col font-sans ${
+        isOpen ? 'mobile-open' : 'mobile-closed'
       }`}>
         
         {/* Brand Header */}

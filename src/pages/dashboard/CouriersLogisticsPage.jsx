@@ -19,45 +19,41 @@ export default function CouriersLogisticsPage() {
     {
       id: "yalidine",
       name: "Yalidine Express",
-      status: isAr ? "متصل" : "Connecté",
+      statusKey: "connected",
       apiKey: "yal_live_8918239019284",
       apiToken: "••••••••••••••••",
       activeShipments: 14,
       avgDeliveryRate: "91.2%",
-      coverage: isAr ? "58 ولاية (توصيل للمنزل والمكتب Stop-Desk)" : "58 Wilayas (Stop-Desk & Domicile)",
       speed: "24h - 48h",
     },
     {
       id: "zr_express",
       name: "ZR Express",
-      status: isAr ? "متصل" : "Connecté",
+      statusKey: "connected",
       apiKey: "zr_live_99410294101",
       apiToken: "••••••••••••••••",
       activeShipments: 8,
       avgDeliveryRate: "89.6%",
-      coverage: isAr ? "58 ولاية (شبكة وكالات ومكاتب سريعة)" : "58 Wilayas (Spécialiste Agences)",
       speed: "24h - 48h",
     },
     {
       id: "maystro",
       name: "Maystro Delivery",
-      status: isAr ? "مهيأ" : "Configuré",
+      statusKey: "configured",
       apiKey: "may_live_109284102",
       apiToken: "••••••••••••••••",
       activeShipments: 0,
       avgDeliveryRate: "88.0%",
-      coverage: isAr ? "الجزائر الكبرى والمدن الكبرى" : "Grand Alger & Métropoles",
       speed: "Same-Day / 24h",
     },
     {
       id: "procolis",
       name: "Procolis",
-      status: isAr ? "مهيأ" : "Configuré",
+      statusKey: "configured",
       apiKey: "pro_live_771920491",
       apiToken: "••••••••••••••••",
       activeShipments: 0,
       avgDeliveryRate: "87.5%",
-      coverage: isAr ? "الشبكة الوطنية" : "Réseau National",
       speed: "48h - 72h",
     }
   ]);
@@ -68,6 +64,18 @@ export default function CouriersLogisticsPage() {
   const [editApiKey, setEditApiKey] = useState('');
   const [editApiToken, setEditApiToken] = useState('');
   const [saveToast, setSaveToast] = useState(null);
+
+  const getCourierStatus = (c) => {
+    if (c.statusKey === 'connected') return isAr ? 'متصل' : 'Connecté';
+    return isAr ? 'مهيأ' : 'Configuré';
+  };
+
+  const getCourierCoverage = (id) => {
+    if (id === 'yalidine') return isAr ? '58 ولاية (توصيل منزلي واستلام من المكتب)' : '58 Wilayas (Stop-Desk & Domicile)';
+    if (id === 'zr_express') return isAr ? '58 ولاية (شبكة وكالات ومكاتب سريعة)' : '58 Wilayas (Spécialiste Agences)';
+    if (id === 'maystro') return isAr ? 'الجزائر الكبرى والمدن الكبرى' : 'Grand Alger & Métropoles';
+    return isAr ? 'الشبكة الوطنية' : 'Réseau National';
+  };
 
   const handleTestConnection = (name) => {
     setTestingId(name);
@@ -93,7 +101,7 @@ export default function CouriersLogisticsPage() {
           ...c,
           apiKey: editApiKey,
           apiToken: '••••••••••••••••',
-          status: isAr ? 'متصل' : 'Connecté'
+          statusKey: 'connected'
         };
       }
       return c;
@@ -157,11 +165,11 @@ export default function CouriersLogisticsPage() {
                   </div>
                   <span>{c.name}</span>
                 </h3>
-                <span className="text-xs text-[#a69580] block mt-1">{c.coverage}</span>
+                <span className="text-xs text-[#a69580] block mt-1">{getCourierCoverage(c.id)}</span>
               </div>
               <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>{c.status}</span>
+                <span>{getCourierStatus(c)}</span>
               </span>
             </div>
 

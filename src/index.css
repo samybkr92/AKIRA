@@ -338,19 +338,6 @@ html.light .border-t {
   font-family: 'Cairo', 'Tajawal', 'Plus Jakarta Sans', system-ui, sans-serif !important;
 }
 
-[dir="rtl"] .lg\:pl-72 {
-  padding-left: 0 !important;
-  padding-right: 18rem !important;
-}
-
-[dir="rtl"] aside.-translate-x-full {
-  transform: translateX(100%) !important;
-}
-
-[dir="rtl"] aside.translate-x-0 {
-  transform: translateX(0) !important;
-}
-
 [dir="rtl"] input,
 [dir="rtl"] select,
 [dir="rtl"] textarea {
@@ -363,6 +350,51 @@ html.light .border-t {
 
 [dir="rtl"] .text-right {
   text-align: left !important;
+}
+
+/* Merchant Sidebar & Dashboard Responsive Layout */
+@media (min-width: 1024px) {
+  aside.merchant-sidebar {
+    transform: none !important;
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+  }
+  [dir="rtl"] aside.merchant-sidebar {
+    left: auto !important;
+    right: 0 !important;
+  }
+  .dashboard-main-area {
+    padding-left: 340px !important;
+    padding-right: 0 !important;
+  }
+  [dir="rtl"] .dashboard-main-area {
+    padding-left: 0 !important;
+    padding-right: 340px !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  aside.merchant-sidebar {
+    transition: transform 0.3s ease-in-out;
+    left: 0 !important;
+    right: auto !important;
+  }
+  [dir="rtl"] aside.merchant-sidebar {
+    left: auto !important;
+    right: 0 !important;
+  }
+  aside.merchant-sidebar.mobile-closed {
+    transform: translateX(-100%) !important;
+  }
+  [dir="rtl"] aside.merchant-sidebar.mobile-closed {
+    transform: translateX(100%) !important;
+  }
+  aside.merchant-sidebar.mobile-open {
+    transform: translateX(0) !important;
+  }
 }
 
 * {
