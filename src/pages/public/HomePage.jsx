@@ -18,6 +18,7 @@ import HomeAppPreview from '../../components/common/HomeAppPreview';
 import AkiraMascot from '../../components/common/AkiraMascot';
 import HomeScrollCompanion from '../../components/home/HomeScrollCompanion';
 import HomeModuleCards from '../../components/home/HomeModuleCards';
+import HomeLiveTicker from '../../components/home/HomeLiveTicker';
 import { useAkira } from '../../context/AkiraContext';
 import { getWilayaData, getTestimonials, getFaqs } from '../../data/homeData';
 
@@ -41,18 +42,18 @@ export default function HomePage() {
   const faqs = getFaqs(isAr, isEn);
 
   return (
-    <div className="relative min-h-screen bg-[#070605] text-[#fbf7f0] selection:bg-[#804d2a] selection:text-[#fbf7f0] overflow-hidden font-sans">
+    <div className="relative min-h-screen bg-[#070605] bg-grid-akira text-[#fbf7f0] selection:bg-[#804d2a] selection:text-[#fbf7f0] overflow-hidden font-sans">
       
-      {/* Background Ambience */}
+      {/* Background Ambience with warm radial glows */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#804d2a]/10 rounded-full blur-[140px]" />
-        <div className="absolute top-1/3 left-10 w-[500px] h-[500px] bg-[#c8864e]/5 rounded-full blur-[130px]" />
+        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#804d2a]/15 rounded-full blur-[140px]" />
+        <div className="absolute top-1/3 left-10 w-[500px] h-[500px] bg-[#c8864e]/8 rounded-full blur-[130px]" />
       </div>
 
       {/* =========================================================================
           1. HERO SECTION (1440x900 aware with Akira the Mascot Copilot)
       ========================================================================= */}
-      <section className="relative z-10 pt-8 sm:pt-14 pb-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
+      <section className="relative z-10 pt-8 sm:pt-14 pb-12 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           
           {/* Hero Left: Value Proposition */}
@@ -69,21 +70,21 @@ export default function HomePage() {
               {isAr ? (
                 <>
                   كل طلبية دفع عند الاستلام.<br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d89758] to-[#c8864e]">
+                  <span className="text-shimmer">
                     قرار تجاري رابح.
                   </span>
                 </>
               ) : isEn ? (
                 <>
                   Every COD order.<br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d89758] to-[#c8864e]">
+                  <span className="text-shimmer">
                     A profitable decision.
                   </span>
                 </>
               ) : (
                 <>
                   Imaginez un commerce<br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e6b98d] via-[#d89758] to-[#c8864e]">
+                  <span className="text-shimmer">
                     sans colis retournés.
                   </span>
                 </>
@@ -101,7 +102,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1">
               <Link
                 to="/register"
-                className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#804d2a] via-[#9e5d32] to-[#c8864e] hover:brightness-110 text-[#fbf7f0] font-bold text-sm shadow-xl shadow-[#804d2a]/30 border border-[#e6b98d]/30 transition-all cursor-pointer flex items-center gap-2"
+                className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#804d2a] via-[#9e5d32] to-[#c8864e] hover:brightness-110 text-[#fbf7f0] font-bold text-sm shadow-xl shadow-[#804d2a]/30 border border-[#e6b98d]/30 transition-all cursor-pointer flex items-center gap-2 hover:scale-102 active:scale-98"
               >
                 <span>{isAr ? 'ابدأ مجاناً مع أكيرا' : isEn ? 'Start free with Akira' : 'Démarrer gratuitement avec Akira'}</span>
                 <ArrowUpRight className="w-4 h-4 rtl:rotate-90" />
@@ -109,7 +110,7 @@ export default function HomePage() {
 
               <a
                 href="#demo-window"
-                className="px-6 py-3.5 rounded-2xl bg-[#140e0a] hover:bg-[#201610] text-[#ded2be] hover:text-[#fbf7f0] font-semibold text-sm border border-[rgba(230,185,141,0.18)] transition-all flex items-center gap-2"
+                className="px-6 py-3.5 rounded-2xl bg-[#140e0a] hover:bg-[#201610] text-[#ded2be] hover:text-[#fbf7f0] font-semibold text-sm border border-[rgba(230,185,141,0.18)] transition-all flex items-center gap-2 hover:border-[#c8864e]/50"
               >
                 <span>{isAr ? 'معاينة النظام التفاعلي' : isEn ? 'Explore Interactive Demo' : 'Explorer la Démo Interactive'}</span>
                 <ChevronDown className="w-4 h-4" />
@@ -124,12 +125,12 @@ export default function HomePage() {
 
           </div>
 
-          {/* Hero Right: Akira Mascot Showcase Card */}
+          {/* Hero Right: Discord-style Akira Mascot Showcase Stage */}
           <div className="lg:col-span-5 flex justify-center">
             <div className="w-full max-w-md rounded-3xl bg-[#16100b]/90 border border-[#804d2a]/40 p-6 pt-7 shadow-2xl shadow-[#804d2a]/30 backdrop-blur-xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#c8864e]/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-36 h-36 bg-[#c8864e]/15 rounded-full blur-3xl pointer-events-none" />
               
-              <div className="flex items-center justify-between pb-4 border-b border-[rgba(230,185,141,0.12)]">
+              <div className="flex items-center justify-between pb-3 border-b border-[rgba(230,185,141,0.12)] relative z-30">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                   <span className="text-xs sm:text-sm font-bold text-[#fbf7f0]">
@@ -141,10 +142,29 @@ export default function HomePage() {
                 </span>
               </div>
 
-              {/* Center Mascot with animated blink */}
-              <div className="pt-8 pb-4 flex justify-center">
+              {/* Center Mascot with animated blink & satellite tags */}
+              <div className="pt-14 pb-3 flex justify-center relative">
+                
+                {/* Floating Satellite Badge 1 (Top Right) */}
+                <div className="absolute top-1 -right-1 sm:-right-3 px-2.5 py-1 rounded-full bg-[#20140c]/90 border border-[#c8864e]/50 text-[10px] font-bold text-[#fbf7f0] shadow-lg backdrop-blur-md animate-float-badge-1 hidden sm:flex items-center gap-1.5 z-20">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span>{isAr ? '95.4% نجاح التوصيل' : '95.4% Succès Alger & Oran'}</span>
+                </div>
+
+                {/* Floating Satellite Badge 2 (Bottom Left) */}
+                <div className="absolute bottom-5 -left-1 sm:-left-4 px-2.5 py-1 rounded-full bg-[#18110b]/90 border border-emerald-500/40 text-[10px] font-bold text-emerald-400 shadow-lg backdrop-blur-md animate-float-badge-2 hidden sm:flex items-center gap-1.5 z-20">
+                  <ShieldCheck className="w-3 h-3" />
+                  <span>{isAr ? '0 طرد ملغى' : '0 Colis Fantôme'}</span>
+                </div>
+
+                {/* Floating Satellite Badge 3 (Bottom Right) */}
+                <div className="absolute bottom-3 -right-1 sm:-right-4 px-2.5 py-1 rounded-full bg-[#1c120a]/90 border border-[#804d2a]/50 text-[10px] font-bold text-[#ded2be] shadow-lg backdrop-blur-md animate-float-badge-3 hidden sm:flex items-center gap-1.5 z-20">
+                  <Truck className="w-3 h-3 text-[#c8864e]" />
+                  <span>{isAr ? 'يليدين وزر إكسبريس' : 'Yalidine & ZR Prêts'}</span>
+                </div>
+
                 <AkiraMascot 
-                  size={200} 
+                  size={185} 
                   pose="hero" 
                   showSpeechBubble={true} 
                   interactive={true} 
@@ -170,9 +190,14 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          2. IMPACT PROOF BAND
+          2. CINEMATIC LIVE 58-WILAYAS DISPATCH TICKER (Continuous flowing data-stream)
       ========================================================================= */}
-      <section className="relative z-10 py-12 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto border-y border-[rgba(230,185,141,0.14)]">
+      <HomeLiveTicker language={language} />
+
+      {/* =========================================================================
+          3. IMPACT PROOF BAND
+      ========================================================================= */}
+      <section className="relative z-10 py-12 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto border-b border-[rgba(230,185,141,0.14)]">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div>
             <div className="text-3xl sm:text-4xl font-black text-[#c8864e] font-mono">31%</div>
@@ -194,12 +219,12 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          3. CORE MODULES (Interactive UI Fragments)
+          4. CORE MODULES (Interactive UI Fragments)
       ========================================================================= */}
       <HomeModuleCards language={language} />
 
       {/* =========================================================================
-          4. INTERACTIVE COD PROFIT CALCULATOR
+          5. INTERACTIVE COD PROFIT CALCULATOR
       ========================================================================= */}
       <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-5xl mx-auto">
         <div className="p-8 sm:p-12 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.18)] shadow-2xl space-y-8">
@@ -254,7 +279,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          5. 58-WILAYA COURIER COMPARISON MATRIX
+          6. 58-WILAYA COURIER COMPARISON MATRIX
       ========================================================================= */}
       <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -303,7 +328,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          6. MERCHANT TESTIMONIALS
+          7. MERCHANT TESTIMONIALS
       ========================================================================= */}
       <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -317,7 +342,7 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.map((t, idx) => (
-            <div key={idx} className="p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-4 flex flex-col justify-between">
+            <div key={idx} className="p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-4 flex flex-col justify-between hover:border-[#804d2a]/50 transition">
               <div className="space-y-3">
                 <div className="flex gap-1 text-[#c8864e]">
                   {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
@@ -339,7 +364,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          7. PRICING PLANS IN DZD
+          8. PRICING PLANS IN DZD
       ========================================================================= */}
       <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -352,7 +377,7 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-6 flex flex-col justify-between">
+          <div className="p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-6 flex flex-col justify-between hover:border-[#804d2a]/50 transition">
             <div className="space-y-3">
               <h3 className="text-lg font-bold text-[#fbf7f0]">{isAr ? 'البداية (Starter)' : 'Formule Starter'}</h3>
               <div className="text-3xl font-black text-[#fbf7f0] font-mono">4,900 <span className="text-xs text-[#a69580]">DZD / {isAr ? 'شهر' : 'mois'}</span></div>
@@ -377,7 +402,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-6 flex flex-col justify-between">
+          <div className="p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-6 flex flex-col justify-between hover:border-[#804d2a]/50 transition">
             <div className="space-y-3">
               <h3 className="text-lg font-bold text-[#fbf7f0]">{isAr ? 'المتوسع (Scaler)' : 'Formule Scaler'}</h3>
               <div className="text-3xl font-black text-[#fbf7f0] font-mono">12,900 <span className="text-xs text-[#a69580]">DZD / {isAr ? 'شهر' : 'mois'}</span></div>
@@ -391,7 +416,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          8. FAQ ACCORDION
+          9. FAQ ACCORDION
       ========================================================================= */}
       <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-4xl mx-auto space-y-6">
         <div className="text-center space-y-2">
@@ -422,7 +447,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          9. CLOSING CTA SECTION
+          10. CLOSING CTA SECTION
       ========================================================================= */}
       <section className="relative z-10 py-16 px-6 sm:px-10 lg:px-16 max-w-5xl mx-auto">
         <div className="p-8 sm:p-14 rounded-3xl bg-gradient-to-br from-[#24160e] via-[#1a100a] to-[#0a0705] border border-[#804d2a]/50 shadow-2xl text-center space-y-6">
@@ -447,7 +472,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          10. FLYING AKIRA ROBOT SCROLL FOLLOWER (SINGLE INSTANCE)
+          11. FLYING AKIRA ROBOT SCROLL FOLLOWER (SINGLE INSTANCE)
       ========================================================================= */}
       <HomeScrollCompanion language={language} />
 
