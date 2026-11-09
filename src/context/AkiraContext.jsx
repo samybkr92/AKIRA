@@ -22,6 +22,13 @@ export function AkiraProvider({ children }) {
 
   // Language state ('fr' | 'ar' | 'en')
   const [language, setLanguageState] = useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const queryLang = params.get('lang');
+      if (queryLang && ['fr', 'ar', 'en'].includes(queryLang)) {
+        return queryLang;
+      }
+    } catch (_) {}
     return localStorage.getItem('akira_lang') || 'fr';
   });
 
