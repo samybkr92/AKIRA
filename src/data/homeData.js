@@ -58,4 +58,3 @@ export const getFaqs = (isAr, isEn) => [
     a: isAr ? 'نعم، جميع خطط الأسعار معروضة ومفوترة بالدينار الجزائري DZD عبر بريدي موب، البطاقة الذهبية، أو التحويل البنكي.' : isEn ? 'Yes, all prices are in Algerian Dinars (DZD) with BaridiMob, Dahabia card, or bank transfer.' : 'Absolument, toutes nos formules sont facturées en Dinars Algériens (DZD) avec règlement par BaridiMob, carte Edahabia ou virement.'
   }
 ];
-
