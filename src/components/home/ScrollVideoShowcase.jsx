@@ -87,31 +87,31 @@ export default function ScrollVideoShowcase() {
   return (
     <section 
       ref={containerRef}
-      className="section py-16 relative z-10 bg-[#070605] border-y border-[rgba(230,185,141,0.12)] selection:bg-[#804d2a] selection:text-[#fcfaf6]"
+      className="relative bg-[#070605] border-y border-[rgba(230,185,141,0.12)] min-h-[160vh] lg:min-h-[260vh] py-12 lg:py-0 selection:bg-[#804d2a] selection:text-[#fcfaf6]"
       id="akira-engine-scroll"
-      aria-labelledby="engine-h"
     >
       {/* Background Subtle Ambience */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 start-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gradient-to-b from-[#804d2a]/10 via-[#c8864e]/5 to-transparent blur-[140px] rounded-full" />
+        <div className="absolute top-1/4 start-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-gradient-to-b from-[#804d2a]/10 via-[#c8864e]/5 to-transparent blur-[140px] rounded-full" />
       </div>
 
-      <div className="wrap space-y-8 relative z-10">
+      {/* Sticky Frame: Pins on screen on Desktop */}
+      <div className="lg:sticky lg:top-20 lg:h-[calc(100vh-100px)] flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         
         {/* Header Kicker with Video Timeline Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[rgba(230,185,141,0.14)]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[rgba(230,185,141,0.14)] mb-8">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b140e] border border-[#c8864e]/30 text-xs font-semibold text-[#c8864e]">
               <Zap className="w-3.5 h-3.5 text-[#c8864e]" />
-              <span>{isAr ? "محرك أكيرا الميداني • الانتقال التفاعلي" : isEn ? "Akira Pipeline Engine • Interactive Demo" : "Moteur de Flux Akira • Démonstration Interactive"}</span>
+              <span>{isAr ? "محرك أكيرا الميداني • الانتقال التلقائي" : isEn ? "Akira Pipeline Engine • Scroll Simulation" : "Moteur de Flux Akira • Défilement Guidé"}</span>
             </div>
-            <h2 id="engine-h" className="text-3xl sm:text-4xl font-black text-[#fcfaf6] tracking-tight mt-2 font-display">
-              {isAr ? "نظام أكيرا: دورة الشحن الآمن في 3 خطوات" : isEn ? "Akira Engine: 3-Step Secure Delivery Cycle" : "Moteur Akira : Cycle d'Expédition Sécurisé en 3 Étapes"}
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#fcfaf6] tracking-tight mt-2 font-display">
+              {isAr ? "شاهد كيف يحمي أكيرا أرباحك خطوة بخطوة" : isEn ? "Watch Akira secure your delivery in 3 live steps" : "Le cycle complet d'une commande sans retour"}
             </h2>
           </div>
 
           {/* Video Scrub / Status Control */}
-          <div className="flex items-center gap-3 bg-[#120d09] border border-[rgba(230,185,141,0.18)] px-4 py-2 rounded-2xl shadow-lg shrink-0">
+          <div className="flex items-center gap-3 bg-[#120d09] border border-[rgba(230,185,141,0.18)] px-4 py-2 rounded-2xl shadow-lg">
             <button 
               onClick={() => setIsPlaying(!isPlaying)}
               className="w-8 h-8 rounded-xl bg-[#221710] hover:bg-[#2c1d14] border border-[#c8864e]/40 flex items-center justify-center text-[#c8864e] transition cursor-pointer"
@@ -129,13 +129,13 @@ export default function ScrollVideoShowcase() {
         </div>
 
         {/* Main 2-Column Split: Steps with Following Mascot (Left) & Cinematic Preview (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* LEFT: 3 Steps with Following Akira Mascot Rail */}
           <div className="lg:col-span-5 relative space-y-4">
             
             {/* Mascot Tracker Badge that moves with activeStep */}
-            <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#1a120b] border border-[#c8864e]/40 shadow-xl transition-all duration-500">
+            <div className="hidden lg:flex items-center gap-3 p-3 rounded-2xl bg-[#1a120b] border border-[#c8864e]/40 shadow-xl mb-4 transition-all duration-500">
               <div className="w-10 h-10 rounded-xl bg-[#2a1a10] border border-[#c8864e]/50 flex items-center justify-center overflow-hidden shrink-0">
                 <AkiraMascot size={36} pose="avatar" showSpeechBubble={false} interactive={false} />
               </div>
@@ -144,7 +144,7 @@ export default function ScrollVideoShowcase() {
                   <span>{isAr ? "أكيرا يرافق شحنتك" : isEn ? "Akira Tracking Step" : "Akira surveille cette étape"}</span>
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 </div>
-                <div className="text-[11px] text-[#c8864e] font-semibold truncate">
+                <div className="text-[11px] text-[#c8864e] truncate">
                   {steps[activeStep].title}
                 </div>
               </div>
@@ -382,4 +382,3 @@ export default function ScrollVideoShowcase() {
     </section>
   );
 }
-

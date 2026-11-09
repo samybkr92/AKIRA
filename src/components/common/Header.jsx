@@ -21,33 +21,33 @@ export default function Header() {
 
   return (
     <header className="nav font-sans">
-      <div className="wrap nav__bar">
+      <div className="wrap nav__bar flex items-center justify-between w-full h-full">
         <a className="skip-link sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:p-2 focus:bg-[#804d2a] focus:text-white focus:rounded-md" href="#main-content">
           {isAr ? 'الانتقال إلى المحتوى' : 'Aller au contenu'}
         </a>
 
         {/* Brand / Logo */}
-        <Link to="/" className="nav__logo" aria-label="Akira Home">
-          <AkiraLogo size={30} tag="V4.0" />
+        <Link to="/" className="nav__logo flex items-center gap-2" aria-label="Akira Home">
+          <AkiraLogo size={32} tag="V4.0" />
         </Link>
 
         {/* Navigation Links Desktop */}
-        <nav className="nav__links hidden lg:flex" aria-label="Main">
+        <nav className="nav__links hidden lg:flex items-center gap-7 text-xs font-semibold" aria-label="Main">
           {links.map((link) => (
-            <div key={link.path} className="nav__item">
-              <Link
-                className="nav__link"
-                aria-current={location.pathname === link.path ? 'page' : undefined}
-                to={link.path}
-              >
-                <span>{link.label}</span>
-              </Link>
-            </div>
+            <Link
+              key={link.path}
+              className={`transition hover:text-[#c8864e] ${
+                location.pathname === link.path ? 'text-[#c8864e] font-bold' : 'text-[#ded2be]'
+              }`}
+              to={link.path}
+            >
+              {link.label}
+            </Link>
           ))}
         </nav>
 
         {/* Right Actions */}
-        <div className="nav__actions">
+        <div className="nav__actions flex items-center gap-2.5 sm:gap-3.5">
           {/* Language Switcher */}
           <div className="flex items-center gap-0.5 bg-[#18130e] border border-[rgba(230,185,141,0.22)] rounded-full p-1 text-xs shadow-sm">
             <Globe className="w-3.5 h-3.5 text-[#c8864e] ml-1.5 hidden sm:inline" />
