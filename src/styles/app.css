@@ -216,7 +216,7 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 4px 8px; border-r
 .pg-detail-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
 .pg-detail-top small, .pg-return-top small { color: var(--muted); font-family: var(--font-mono); font-size: 11.5px; }
 .pg-detail-top h2 { margin: 6px 0 0; font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
-.pg-phone { display: inline-flex; align-items: center; gap: 14px; width: fit-content; font-family: var(--font-display); font-weight: 650; font-size: clamp(1.8rem, 3.4vw, 3.2rem); letter-spacing: -0.04em; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pg-phone { display: inline-flex; align-items: center; gap: 14px; width: fit-content; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.8rem, 3.2vw, 3rem); letter-spacing: -0.04em; line-height: 1; color: var(--cream); font-variant-numeric: tabular-nums; }
 .pg-phone svg { color: var(--choc-300); width: 30px; height: 30px; }
 .pg-facts { display: grid; gap: 8px; font-size: 14px; color: var(--cream-2); }
 .pg-facts span { display: flex; gap: 9px; align-items: center; } .pg-facts svg { color: var(--choc-300); flex: none; } .pg-facts b { color: var(--cream); }

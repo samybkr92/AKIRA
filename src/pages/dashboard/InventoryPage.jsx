@@ -104,7 +104,7 @@ export default function InventoryPage() {
             </span>
             <span className="text-xs text-[#a69580]">Multi-Emplacements</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2">
             Inventaire &amp; Contrôle des Retours
           </h1>
           <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
@@ -134,7 +134,7 @@ export default function InventoryPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-1">
           <span className="text-xs text-[#a69580] font-medium">Valeur Marchande du Stock</span>
-          <div className="text-2xl font-black text-[#fbf7f0] tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-[#fbf7f0] tabular-nums tracking-tight">
             {(totalValuationDZD || 0).toLocaleString()} <span className="text-sm font-normal text-[#a69580]">DZD</span>
           </div>
           <span className="text-xs text-[#a69580] block">Coût d'achat HT valorisé</span>
@@ -142,7 +142,7 @@ export default function InventoryPage() {
 
         <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-1">
           <span className="text-xs text-[#a69580] font-medium">Unités Physiques Disponibles</span>
-          <div className="text-2xl font-black text-emerald-400 tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-emerald-400 tabular-nums tracking-tight">
             {totalAvailableUnits} <span className="text-sm font-normal text-emerald-400/70">pièces</span>
           </div>
           <span className="text-xs text-emerald-400/80 font-medium block">Prêtes à être expédiées</span>
@@ -150,7 +150,7 @@ export default function InventoryPage() {
 
         <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-1">
           <span className="text-xs text-[#a69580] font-medium">Réservations COD en Transit</span>
-          <div className="text-2xl font-black text-[#b08468] tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-[#b08468] tabular-nums tracking-tight">
             {totalReservedUnits} <span className="text-sm font-normal text-[#b08468]/70">unités</span>
           </div>
           <span className="text-xs text-[#a69580] block">Colis chez Yalidine &amp; ZR</span>
@@ -158,7 +158,7 @@ export default function InventoryPage() {
 
         <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-1">
           <span className="text-xs text-[#a69580] font-medium">Alertes Stock Critique</span>
-          <div className="text-2xl font-black text-rose-400 tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-rose-400 tabular-nums tracking-tight">
             {lowStockItems.length} <span className="text-sm font-normal text-rose-400/70">SKUs</span>
           </div>
           <span className="text-xs text-rose-300/80 font-medium block">Réapprovisionnement requis</span>
@@ -191,7 +191,7 @@ export default function InventoryPage() {
       {activeTab === 'matrix' && (
         <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(230,185,141,0.1)] pb-4">
-            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight">
               Inventaire Global Multi-SKU
             </h3>
             <div className="relative">
@@ -262,7 +262,7 @@ export default function InventoryPage() {
       {activeTab === 'quarantine' && (
         <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
           <div className="border-b border-[rgba(230,185,141,0.1)] pb-4">
-            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight">
               Colis Retournés en Quarantaine d'Inspection
             </h3>
             <p className="text-xs text-[#a69580] mt-0.5">Vérifiez l'état du produit avant réintégration en stock vendable ou mise au rebut</p>
@@ -313,7 +313,7 @@ export default function InventoryPage() {
       {activeTab === 'orders' && (
         <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
           <div className="border-b border-[rgba(230,185,141,0.1)] pb-4">
-            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight">
               Bons de Commande Fournisseurs (PO)
             </h3>
             <p className="text-xs text-[#a69580] mt-0.5">Suivi des réceptions d'approvisionnement</p>
@@ -367,7 +367,7 @@ export default function InventoryPage() {
       {activeTab === 'history' && (
         <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
           <div className="border-b border-[rgba(230,185,141,0.1)] pb-4">
-            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight">
               Registre des Mouvements de Stock
             </h3>
             <p className="text-xs text-[#a69580] mt-0.5">Audit immuable des variations d'inventaire</p>
@@ -394,7 +394,7 @@ export default function InventoryPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
           <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.2)] rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.1)] pb-4">
-              <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+              <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight">
                 Ajuster le Stock : {adjustModalProduct.name}
               </h3>
               <button onClick={() => setAdjustModalProduct(null)} className="text-[#a69580] hover:text-[#fbf7f0] cursor-pointer">
@@ -432,7 +432,7 @@ export default function InventoryPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
           <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.2)] rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.1)] pb-4">
-              <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+              <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight">
                 Bon de Commande Fournisseur (PO)
               </h3>
               <button onClick={() => setPoModalOpen(false)} className="text-[#a69580] hover:text-[#fbf7f0] cursor-pointer">

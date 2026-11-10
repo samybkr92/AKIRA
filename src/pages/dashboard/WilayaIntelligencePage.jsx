@@ -108,7 +108,6 @@ export default function WilayaIntelligencePage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Wilaya Intelligence &amp; Répartition Spatiale
           </h1>
@@ -163,7 +162,6 @@ export default function WilayaIntelligencePage() {
             <div>
               <h2 
                 className="text-base font-bold text-[#fbf7f0] tracking-tight"
-                style={{ fontFamily: 'Syne, sans-serif' }}
               >
                 Cartographie Interactive des 58 Wilayas
               </h2>
@@ -247,7 +245,6 @@ export default function WilayaIntelligencePage() {
                 <div className="flex items-baseline gap-2.5">
                   <h3 
                     className="text-2xl font-bold text-[#fbf7f0] tracking-tight"
-                    style={{ fontFamily: 'Syne, sans-serif' }}
                   >
                     {selectedWilaya.name}
                   </h3>
@@ -264,7 +261,7 @@ export default function WilayaIntelligencePage() {
             <div className="grid grid-cols-2 gap-3.5">
               <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] space-y-1">
                 <span className="text-[#a69580] text-xs font-medium">Commandes Totales</span>
-                <div className="text-2xl font-black text-[#fbf7f0] tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+                <div className="text-2xl font-black text-[#fbf7f0] tabular-nums">
                   {selectedWilaya.totalOrders}
                 </div>
                 <span className="text-xs text-emerald-400 font-medium block">{selectedWilaya.delivered} livrés / {selectedWilaya.returned} retours</span>
@@ -272,7 +269,7 @@ export default function WilayaIntelligencePage() {
 
               <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] space-y-1">
                 <span className="text-[#a69580] text-xs font-medium">Revenu Net Encaissé</span>
-                <div className="text-2xl font-black text-emerald-400 tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+                <div className="text-2xl font-black text-emerald-400 tabular-nums">
                   {(selectedWilaya.netRevenue || 0).toLocaleString()} <span className="text-xs text-emerald-400/70 font-normal">DZD</span>
                 </div>
                 <span className="text-xs text-[#a69580] block">Hors retours</span>
@@ -328,7 +325,6 @@ export default function WilayaIntelligencePage() {
           <div>
             <h3 
               className="text-lg font-bold text-[#fbf7f0] tracking-tight"
-              style={{ fontFamily: 'Syne, sans-serif' }}
             >
               Classement Exhaustif des 58 Wilayas
             </h3>

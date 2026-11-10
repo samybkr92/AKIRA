@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../../lib/motion';
 
-export const FILM_FRAMES = 33;
+export const FILM_FRAMES = 45;
 const INTRO = 0.13; // the first seconds of the film play on arrival, the scroll drives the rest
 const EDGES = [0, 0.22, 0.48, 0.74, 1];
 const src = (i) => `/film/f${String(i).padStart(3, '0')}.webp`;
@@ -28,7 +28,7 @@ export default function ScrollFilm({ c }) {
     const ctx = canvas.getContext('2d');
     const reduced = prefersReducedMotion();
     const state = { intro: reduced ? 1 : 0, scroll: 0 };
-    let W = 0, H = 0, last = -1, alive = true, ground = '#060403', lastBeat = 0;
+    let W = 0, H = 0, last = -1, alive = true, ground = '#0b0807', lastBeat = 0;
 
     const total = () => (reduced ? 1 : state.intro * INTRO + (1 - state.intro * INTRO) * state.scroll);
     const ok = (k) => { const f = frames.current[k]; return f && f.complete && f.naturalWidth ? f : null; };
@@ -61,11 +61,12 @@ export default function ScrollFilm({ c }) {
           ctx.fillRect(0, 0, W, H);
           const box = paint(a, 1);
           const b = exact && frac > 0.02 ? ok(lo + 1) : null;
-          if (b) paint(b, frac); // cross-dissolve so the scrub reads as continuous motion
+          // short cross-dissolve between neighbours: most of the time a single crisp frame is shown
+          if (b) paint(b, frac * frac * (3 - 2 * frac));
           if (W / H < 0.9) {
             const y1 = box.dy + box.dh;
             const g = ctx.createLinearGradient(0, y1 - box.dh * 0.35, 0, y1);
-            g.addColorStop(0, 'rgba(6,4,3,0)');
+            g.addColorStop(0, 'rgba(11,8,7,0)');
             g.addColorStop(1, ground);
             ctx.fillStyle = g;
             ctx.fillRect(0, y1 - box.dh * 0.35, W, box.dh * 0.35 + 2);
@@ -116,7 +117,7 @@ export default function ScrollFilm({ c }) {
             pc.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1);
             const d = pc.getImageData(0, 0, 1, 1).data;
             ground = `rgb(${d[0]},${d[1]},${d[2]})`;
-            root.style.setProperty('--film-ground', ground);
+            (root.closest('.lp') || root).style.setProperty('--film-ground', ground);
           } catch { /* keep default */ }
           setReady(true);
           if (!reduced) intro = gsap.to(state, { intro: 1, duration: 2.4, delay: 0.5, ease: 'power2.inOut', onUpdate: () => draw(false) });

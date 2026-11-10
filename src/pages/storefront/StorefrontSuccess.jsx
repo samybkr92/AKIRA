@@ -22,7 +22,6 @@ export default function StorefrontSuccess() {
         </span>
         <h1 
           className="text-3xl sm:text-4xl font-bold text-[#fbf7f0] tracking-tight"
-          style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
         >
           Merci Pour Votre Commande !
         </h1>

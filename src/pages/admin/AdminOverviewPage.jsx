@@ -48,7 +48,6 @@ export default function AdminOverviewPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Vue d'Ensemble &amp; Métriques Commerciales AKIRA
           </h1>
@@ -67,7 +66,7 @@ export default function AdminOverviewPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">MRR (Revenu Récurrent Mensuel)</span>
-          <div className="text-2xl sm:text-3xl font-black text-emerald-400 font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-emerald-400 font-mono tabular-nums tracking-tight">
             {stats.mrrDZD.toLocaleString()} <span className="text-sm font-normal text-emerald-400/70">DZD</span>
           </div>
           <span className="text-xs text-emerald-400 font-medium block">+14.8% vs mois précédent</span>
@@ -75,7 +74,7 @@ export default function AdminOverviewPage() {
 
         <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">ARR (Revenu Annualisé)</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#fbf7f0] font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-[#fbf7f0] font-mono tabular-nums tracking-tight">
             {stats.arrDZD.toLocaleString()} <span className="text-sm font-normal text-[#a69580]">DZD</span>
           </div>
           <span className="text-xs text-[#a69580] block">Base abonnés réels</span>
@@ -83,7 +82,7 @@ export default function AdminOverviewPage() {
 
         <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">Marchands Payants</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#b08468] font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-[#b08468] font-mono tabular-nums tracking-tight">
             {stats.payingMerchants} <span className="text-sm font-normal text-[#a69580]">/ {stats.totalMerchants}</span>
           </div>
           <span className="text-xs text-emerald-400 font-medium block">68.4% conversion d'essai</span>
@@ -91,7 +90,7 @@ export default function AdminOverviewPage() {
 
         <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">Taux d'Étrition (Churn)</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#d6b8a4] font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-[#d6b8a4] font-mono tabular-nums tracking-tight">
             {stats.churnRate}
           </div>
           <span className="text-xs text-[#a69580] block">Marge brute SaaS : {stats.grossMargin}</span>
@@ -107,7 +106,6 @@ export default function AdminOverviewPage() {
             <div>
               <h2 
                 className="text-base font-bold text-[#fbf7f0] tracking-tight"
-                style={{ fontFamily: 'Syne, sans-serif' }}
               >
                 Économie Unitaire &amp; Structure des Coûts
               </h2>
@@ -166,7 +164,6 @@ export default function AdminOverviewPage() {
         <div className="lg:col-span-5 bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
           <h2 
             className="text-base font-bold text-[#fbf7f0] tracking-tight border-b border-[rgba(230,185,141,0.1)] pb-4"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Répartition des Abonnements Marchands
           </h2>

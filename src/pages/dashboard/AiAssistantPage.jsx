@@ -55,7 +55,6 @@ export default function AiAssistantPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Assistant IA & Diagnostic Décisionnel
           </h1>

@@ -19,7 +19,6 @@ export function ShipmentsPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Expéditions &amp; Envois en Cours
           </h1>
@@ -84,7 +83,6 @@ export function ShippingLabelsPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Génération des Bordereaux d'Envoi
           </h1>
@@ -110,7 +108,7 @@ export function ShippingLabelsPage() {
             <div className="flex justify-between items-center border-b border-[rgba(230,185,141,0.1)] pb-3">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#b08468]" />
-                <span className="font-bold text-[#fbf7f0] text-sm" style={{ fontFamily: 'Syne, sans-serif' }}>
+                <span className="font-bold text-[#fbf7f0] text-sm">
                   {o.courier} EXPRESS
                 </span>
               </div>
@@ -168,7 +166,6 @@ export function TrackingPage() {
         </div>
         <h1 
           className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-          style={{ fontFamily: 'Syne, sans-serif' }}
         >
           Suivi Multi-Transporteurs
         </h1>
@@ -205,7 +202,7 @@ export function TrackingPage() {
 
         <div className="pt-5 border-t border-[rgba(230,185,141,0.1)] space-y-5">
           <div className="flex justify-between items-center text-[#fbf7f0]">
-            <span className="font-bold text-sm" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <span className="font-bold text-sm">
               {trackResult.carrier}
             </span>
             <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-semibold text-xs flex items-center gap-1.5">
@@ -248,7 +245,6 @@ export function CampaignsPage() {
         </div>
         <h1 
           className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-          style={{ fontFamily: 'Syne, sans-serif' }}
         >
           Campagnes &amp; Automatisations Commerciales
         </h1>
@@ -260,7 +256,6 @@ export function CampaignsPage() {
       <div className="p-6 sm:p-8 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-5 shadow-xl">
         <h3 
           className="text-base font-bold text-[#fbf7f0] tracking-tight"
-          style={{ fontFamily: 'Syne, sans-serif' }}
         >
           Campagnes Actives en Production
         </h3>

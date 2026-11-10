@@ -20,7 +20,6 @@ export default function StorefrontHome() {
         </span>
         <h1 
           className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight"
-          style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
         >
           {user.businessName}
         </h1>
@@ -51,7 +50,6 @@ export default function StorefrontHome() {
           <div>
             <h2 
               className="text-xl sm:text-2xl font-bold text-[#fbf7f0] tracking-tight"
-              style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
             >
               Catalogue Disponible Immédiatement
             </h2>
@@ -89,7 +87,6 @@ export default function StorefrontHome() {
 
                   <h3 
                     className="text-lg font-bold text-[#fbf7f0] tracking-tight leading-snug group-hover:text-[#d6b8a4] transition-colors"
-                    style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
                   >
                     {p.name}
                   </h3>

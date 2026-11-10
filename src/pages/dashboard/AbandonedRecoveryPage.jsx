@@ -65,7 +65,6 @@ export default function AbandonedRecoveryPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Moteur de Récupération des Paniers Abandonnés
           </h1>
@@ -96,7 +95,7 @@ export default function AbandonedRecoveryPage() {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <div className="p-5 rounded-2xl bg-[#140f0b] border border-[rgba(230,185,141,0.12)] shadow-lg space-y-1.5">
           <span className="text-xs text-[#a69580] font-medium">Paniers Détectés</span>
-          <div className="text-2xl font-black text-[#fbf7f0] tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-[#fbf7f0] tabular-nums">
             {campaign.stats.checkouts}
           </div>
           <span className="text-[11px] text-[#ded2be]/60">Avec numéro valide</span>
@@ -104,7 +103,7 @@ export default function AbandonedRecoveryPage() {
 
         <div className="p-5 rounded-2xl bg-[#140f0b] border border-[rgba(230,185,141,0.12)] shadow-lg space-y-1.5">
           <span className="text-xs text-[#a69580] font-medium">Messages Envoyés</span>
-          <div className="text-2xl font-black text-[#b08468] tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-[#b08468] tabular-nums">
             {campaign.stats.messagesSent}
           </div>
           <span className="text-[11px] text-[#ded2be]/60">Relances WhatsApp</span>
@@ -112,7 +111,7 @@ export default function AbandonedRecoveryPage() {
 
         <div className="p-5 rounded-2xl bg-[#140f0b] border border-[rgba(230,185,141,0.12)] shadow-lg space-y-1.5">
           <span className="text-xs text-[#a69580] font-medium">Messages Délivrés</span>
-          <div className="text-2xl font-black text-emerald-400 tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-emerald-400 tabular-nums">
             {campaign.stats.messagesDelivered}
           </div>
           <span className="text-[11px] text-emerald-400/80 font-medium">97.3% délivrabilité</span>
@@ -120,7 +119,7 @@ export default function AbandonedRecoveryPage() {
 
         <div className="p-5 rounded-2xl bg-[#140f0b] border border-[rgba(230,185,141,0.12)] shadow-lg space-y-1.5">
           <span className="text-xs text-[#a69580] font-medium">Commandes Récupérées</span>
-          <div className="text-2xl font-black text-[#fbf7f0] tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-[#fbf7f0] tabular-nums">
             {campaign.stats.recoveredOrders}
           </div>
           <span className="text-[11px] text-emerald-400 font-semibold">+1 aujourd'hui</span>
@@ -128,7 +127,7 @@ export default function AbandonedRecoveryPage() {
 
         <div className="p-5 rounded-2xl bg-[#140f0b] border border-[rgba(230,185,141,0.12)] shadow-lg space-y-1.5">
           <span className="text-xs text-[#a69580] font-medium">Taux Conversion</span>
-          <div className="text-2xl font-black text-[#b08468] tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-[#b08468] tabular-nums">
             {campaign.stats.conversionRate}%
           </div>
           <span className="text-[11px] text-[#ded2be]/60">Objectif {'>'} 25%</span>
@@ -136,7 +135,7 @@ export default function AbandonedRecoveryPage() {
 
         <div className="p-5 rounded-2xl bg-[#140f0b] border border-[#6b3d24]/40 shadow-lg space-y-1.5">
           <span className="text-xs text-[#b08468] font-semibold">Chiffre Récupéré</span>
-          <div className="text-xl font-black text-emerald-400 tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-xl font-black text-emerald-400 tabular-nums">
             {(campaign.stats.recoveredRevenueDZD || 0).toLocaleString()} <span className="text-[11px] font-medium text-emerald-400/70">DZD</span>
           </div>
           <span className="text-[11px] text-emerald-400 font-semibold">100% Cash-on-Delivery</span>
@@ -278,7 +277,6 @@ export default function AbandonedRecoveryPage() {
               <div>
                 <h3 
                   className="text-lg font-bold text-[#fbf7f0] tracking-tight"
-                  style={{ fontFamily: 'Syne, sans-serif' }}
                 >
                   Modèles de Relance Automatique (Multi-Étapes)
                 </h3>
@@ -359,7 +357,6 @@ export default function AbandonedRecoveryPage() {
             <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl">
               <h3 
                 className="text-base font-bold text-[#fbf7f0] tracking-tight flex items-center gap-2"
-                style={{ fontFamily: 'Syne, sans-serif' }}
               >
                 <ShieldCheck className="w-5 h-5 text-emerald-400" />
                 <span>Garde-Fous Opérationnels &amp; Consentement</span>

@@ -41,7 +41,6 @@ export default function BlogPage() {
 
           <h1 
             className="text-4xl sm:text-6xl font-black text-[#fbf7f0] tracking-tight leading-[1.08] max-w-3xl"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             {isAr ? (
               <>أدلة عملية للتجار <span className="text-[#b08468]">الطموحين في الجزائر</span>.</>
@@ -112,7 +111,6 @@ export default function BlogPage() {
 
                 <h3 
                   className="text-xl font-bold text-[#fbf7f0] group-hover:text-[#b08468] transition-colors leading-snug"
-                  style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
                 >
                   {post.title}
                 </h3>
@@ -143,7 +141,6 @@ export default function BlogPage() {
           <AkiraMascot size={70} mood="happy" showGlow={true} />
           <h3 
             className="text-2xl sm:text-3xl font-black text-[#fbf7f0]"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             {isAr ? 'تريد تطبيق هذه الاستراتيجيات في متجرك؟' : 'Prêt à appliquer ces tactiques ?'}
           </h3>

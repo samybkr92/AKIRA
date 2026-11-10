@@ -80,7 +80,6 @@ export default function WhatsAppPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             WhatsApp Business Automation
           </h1>
@@ -101,7 +100,7 @@ export default function WhatsAppPage() {
       <div className="p-6 sm:p-8 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
         <div className="space-y-1.5">
           <span className="text-xs text-[#a69580] font-medium">Consommation Mensuelle WhatsApp</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-[#fbf7f0] tracking-tight">
             {usage.whatsappUsed} <span className="text-lg text-[#a69580] font-normal">/ {currentPlan.whatsappLimit.toLocaleString()} messages</span>
           </div>
           <p className="text-xs text-emerald-400 font-medium">
@@ -133,7 +132,7 @@ export default function WhatsAppPage() {
                 </span>
                 <span className="text-[#a69580] text-[11px]">{tpl.lang}</span>
               </div>
-              <h3 className="text-base font-bold text-[#fbf7f0]" style={{ fontFamily: 'Syne, sans-serif' }}>
+              <h3 className="text-base font-bold text-[#fbf7f0]">
                 {tpl.name}
               </h3>
               <p className="p-3 rounded-xl bg-[#100b08] border border-[rgba(230,185,141,0.08)] text-xs text-[#ded2be]/80 leading-relaxed line-clamp-3">
@@ -157,7 +156,7 @@ export default function WhatsAppPage() {
               <Edit3 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-[#fbf7f0]" style={{ fontFamily: 'Syne, sans-serif' }}>
+              <h3 className="text-lg font-bold text-[#fbf7f0]">
                 Personnalisation du Modèle Actif
               </h3>
               <span className="text-xs text-[#a69580]">Modifiez le texte et prévisualisez en temps réel.</span>

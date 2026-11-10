@@ -33,7 +33,6 @@ export default function TeamPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Équipe Marchande &amp; Gestion des Accès
           </h1>
@@ -97,7 +96,7 @@ export default function TeamPage() {
             </button>
             <div>
               <span className="text-xs text-[#b08468] font-bold uppercase tracking-wider">Équipe Marchande</span>
-              <h2 className="text-xl font-bold text-[#fbf7f0] mt-1" style={{ fontFamily: 'Syne, sans-serif' }}>
+              <h2 className="text-xl font-bold text-[#fbf7f0] mt-1">
                 Inviter un Nouveau Collaborateur
               </h2>
             </div>

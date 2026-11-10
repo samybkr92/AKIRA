@@ -53,7 +53,6 @@ export default function ContactPage() {
 
           <h1 
             className="text-4xl sm:text-6xl font-black text-[#fbf7f0] tracking-tight leading-[1.08] max-w-3xl"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             {isAr ? (
               <>تحدث مباشرة مع فريق <span className="text-[#b08468]">أكيرا الجزائر</span>.</>
@@ -85,7 +84,6 @@ export default function ContactPage() {
                 </div>
                 <h3 
                   className="text-2xl font-bold text-[#fbf7f0]"
-                  style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
                 >
                   {isAr ? 'تم استلام رسالتك بنجاح !' : 'Message reçu avec succès !'}
                 </h3>
@@ -108,7 +106,6 @@ export default function ContactPage() {
                 <div>
                   <h3 
                     className="text-xl sm:text-2xl font-bold text-[#fbf7f0]"
-                    style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
                   >
                     {isAr ? 'أرسل لنا استفسارك' : 'Formulaire de Contact'}
                   </h3>
@@ -217,7 +214,6 @@ export default function ContactPage() {
                 </span>
                 <h4 
                   className="text-base font-bold text-[#fbf7f0]"
-                  style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
                 >
                   {isAr ? 'هل تحتاج إجابة عاجلة؟' : 'Besoin d\'une réponse rapide ?'}
                 </h4>

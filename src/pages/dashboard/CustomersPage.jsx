@@ -150,7 +150,6 @@ export default function CustomersPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Répertoire des Acheteurs &amp; Profils COD
           </h1>
@@ -247,7 +246,7 @@ export default function CustomersPage() {
 
             <div className="space-y-1">
               <span className="text-xs uppercase font-bold text-[#b08468]">Profil Acheteur Vérifié</span>
-              <h3 className="text-2xl font-bold text-[#fbf7f0]" style={{ fontFamily: 'Syne, sans-serif' }}>
+              <h3 className="text-2xl font-bold text-[#fbf7f0]">
                 {selectedCustomer.name}
               </h3>
               <div className="flex items-center gap-3 text-xs text-[#ded2be] pt-1">

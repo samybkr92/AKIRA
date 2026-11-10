@@ -70,7 +70,6 @@ export default function AboutPage() {
 
           <h1 
             className="text-4xl sm:text-6xl md:text-7xl font-black text-[#fbf7f0] tracking-tight leading-[1.08] max-w-4xl"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             {isAr ? (
               <>نبني البنية التحتية لتجارة <span className="text-[#b08468]">جزائرية جادة ومربحة</span>.</>
@@ -104,7 +103,6 @@ export default function AboutPage() {
               </span>
               <h2 
                 className="text-2xl sm:text-4xl font-black text-[#fbf7f0] tracking-tight"
-                style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
               >
                 {isAr ? 'وُلدنا من واقع المعاناة الحقيقية للتاجر الجزائري.' : 'Née des réalités et des luttes du terrain algérien.'}
               </h2>
@@ -141,7 +139,6 @@ export default function AboutPage() {
                   </span>
                   <h3 
                     className="text-xl font-bold text-[#fbf7f0] mt-1"
-                    style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
                   >
                     {isAr ? 'معايير أكيرا الصارمة' : 'Le Standard Akira'}
                   </h3>
@@ -189,7 +186,6 @@ export default function AboutPage() {
           </span>
           <h2 
             className="text-3xl sm:text-4xl font-black text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             {isAr ? 'ما يوجه كل سطر برمجي نكتبه.' : 'Ce qui guide chaque ligne de code.'}
           </h2>
@@ -209,7 +205,6 @@ export default function AboutPage() {
                   </div>
                   <h3 
                     className="text-lg font-bold text-[#fbf7f0] tracking-tight"
-                    style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
                   >
                     {val.title}
                   </h3>

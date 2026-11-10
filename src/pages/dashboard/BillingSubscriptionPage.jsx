@@ -42,7 +42,6 @@ export default function BillingSubscriptionPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Facturation &amp; Forfait d'Abonnement
           </h1>
@@ -80,7 +79,6 @@ export default function BillingSubscriptionPage() {
             <div className="flex items-baseline gap-3">
               <h2 
                 className="text-3xl sm:text-4xl font-bold text-[#fbf7f0] tracking-tight"
-                style={{ fontFamily: 'Syne, sans-serif' }}
               >
                 AKIRA {currentPlan.name}
               </h2>
@@ -96,7 +94,7 @@ export default function BillingSubscriptionPage() {
 
           <div className="text-left md:text-right space-y-1.5 border-t md:border-t-0 md:border-l border-[rgba(230,185,141,0.1)] pt-4 md:pt-0 md:pl-8">
             <span className="text-xs text-[#a69580] font-medium">Tarif Souscrit</span>
-            <div className="text-3xl sm:text-4xl font-black text-emerald-400 tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <div className="text-3xl sm:text-4xl font-black text-emerald-400 tabular-nums tracking-tight">
               {((selectedCycle === 'annual' ? Math.round(currentPlan.priceAnnual / 12) : currentPlan.priceMonthly) || 0).toLocaleString()} <span className="text-sm font-normal text-emerald-400/70">DZD / mois</span>
             </div>
             <span className="text-xs text-[#a69580] block">
@@ -111,7 +109,6 @@ export default function BillingSubscriptionPage() {
         <div className="border-b border-[rgba(230,185,141,0.1)] pb-4">
           <h3 
             className="text-base font-bold text-[#fbf7f0] tracking-tight"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Compteurs de Consommation Mensuelle
           </h3>
@@ -171,7 +168,6 @@ export default function BillingSubscriptionPage() {
         <div className="border-b border-[rgba(230,185,141,0.1)] pb-4">
           <h3 
             className="text-base font-bold text-[#fbf7f0] tracking-tight"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Historique des Factures Fiscales
           </h3>
@@ -232,7 +228,6 @@ export default function BillingSubscriptionPage() {
                 <span className="text-xs text-[#a69580] block font-medium">Facture Numérique Officielle</span>
                 <h3 
                   className="text-xl font-bold text-[#fbf7f0] tracking-tight mt-1"
-                  style={{ fontFamily: 'Syne, sans-serif' }}
                 >
                   AKIRA Commerce Cloud
                 </h3>
@@ -299,7 +294,6 @@ export default function BillingSubscriptionPage() {
             <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.1)] pb-4">
               <h3 
                 className="text-lg font-bold text-[#fbf7f0] tracking-tight"
-                style={{ fontFamily: 'Syne, sans-serif' }}
               >
                 Modifier votre Forfait d'Abonnement
               </h3>
@@ -323,7 +317,7 @@ export default function BillingSubscriptionPage() {
                   }`}
                 >
                   <div>
-                    <strong className="text-sm font-bold text-[#fbf7f0]" style={{ fontFamily: 'Syne, sans-serif' }}>
+                    <strong className="text-sm font-bold text-[#fbf7f0]">
                       AKIRA {pl.name}
                     </strong>
                     <div className="text-xs text-[#a69580] mt-1">

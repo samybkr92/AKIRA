@@ -49,7 +49,6 @@ export default function PricingPage() {
 
         <h1 
           className="text-4xl sm:text-6xl font-black text-[#fbf7f0] tracking-tight leading-tight"
-          style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
         >
           {language === 'ar' ? 'اختر الخطة المناسبة' : 'Choisissez le forfait adapté'}<br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d6b8a4] via-[#b08468] to-[#6b3d24]">
@@ -121,7 +120,6 @@ export default function PricingPage() {
                   <div>
                     <h3
                       className="text-2xl font-bold text-[#fbf7f0] tracking-tight"
-                      style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
                     >
                       {plan.name}
                     </h3>
@@ -136,7 +134,6 @@ export default function PricingPage() {
                   <div className="flex items-baseline gap-2">
                     <span
                       className="text-4xl sm:text-5xl font-black text-[#fbf7f0] font-mono tracking-tight"
-                      style={{ fontFamily: 'Syne, sans-serif' }}
                     >
                       {displayPrice.toLocaleString()}
                     </span>
@@ -240,7 +237,7 @@ export default function PricingPage() {
               <>
                 <div className="space-y-1">
                   <div className="text-xs font-bold uppercase tracking-wider text-[#b08468]">Chargily Pay Passerelle DZD</div>
-                  <h3 className="text-2xl font-bold text-[#fbf7f0]" style={{ fontFamily: 'Syne, sans-serif' }}>
+                  <h3 className="text-2xl font-bold text-[#fbf7f0]">
                     Souscrire à {selectedPlanForUpgrade.name}
                   </h3>
                 </div>

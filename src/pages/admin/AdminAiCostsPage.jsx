@@ -30,7 +30,6 @@ export default function AdminAiCostsPage() {
         </div>
         <h1 
           className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-          style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
         >
           Supervision des Coûts & Jetons IA
         </h1>
@@ -42,7 +41,7 @@ export default function AdminAiCostsPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#b08468]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">Jetons (Tokens) Traités ce Mois</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#d6b8a4] font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-[#d6b8a4] font-mono tabular-nums tracking-tight">
             18.4 Millions
           </div>
           <span className="text-xs text-[#a69580] block">Scoring anti-retour et relance WhatsApp</span>
@@ -50,7 +49,7 @@ export default function AdminAiCostsPage() {
 
         <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#b08468]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">Coût d'API Serveur Estimé</span>
-          <div className="text-2xl sm:text-3xl font-black text-emerald-400 font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-emerald-400 font-mono tabular-nums tracking-tight">
             142 000 <span className="text-sm font-normal text-emerald-400/70">DZD</span>
           </div>
           <span className="text-xs text-emerald-400/80 font-medium block">~0.88 DZD par requête marchande</span>
@@ -58,7 +57,7 @@ export default function AdminAiCostsPage() {
 
         <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#b08468]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">Temps Moyen de Réponse</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#b08468] font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-[#b08468] font-mono tabular-nums tracking-tight">
             420 ms
           </div>
           <span className="text-xs text-[#a69580] block">Mise en cache vectorielle locale</span>
@@ -70,7 +69,7 @@ export default function AdminAiCostsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="text-xs uppercase font-bold tracking-wider text-[#b08468]">Consommation Multi-Tenant</div>
-            <h2 className="text-xl font-bold text-[#fbf7f0] mt-1" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+            <h2 className="text-xl font-bold text-[#fbf7f0] mt-1">
               Top Marchands par Utilisation IA
             </h2>
           </div>
@@ -109,7 +108,7 @@ export default function AdminAiCostsPage() {
 
       {/* Budget Control Controls */}
       <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
-        <h3 className="text-lg font-bold text-[#fbf7f0]" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+        <h3 className="text-lg font-bold text-[#fbf7f0]">
           Garde-fou & Plafond Budgétaire Mensuel
         </h3>
         <p className="text-xs text-[#ded2be]">

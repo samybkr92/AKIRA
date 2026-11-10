@@ -186,7 +186,7 @@ export default function FeaturesPage() {
             <span>{isAr ? 'الجزائر 58 ولاية' : '58 Wilayas Algérie'}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#fbf7f0] tracking-tight leading-[1.08] max-w-4xl" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#fbf7f0] tracking-tight leading-[1.08] max-w-4xl">
             {isAr ? <>الترسانة الذكية لتجارة <span className="text-[#b08468]">COD عالية الربحية</span>.</> : <>L'infrastructure d'élite pour le <span className="text-[#b08468]">COD algérien</span>.</>}
           </h1>
 
@@ -248,7 +248,7 @@ export default function FeaturesPage() {
                 <span>{current.badge}</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-black text-[#fbf7f0] tracking-tight leading-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+              <h2 className="text-3xl sm:text-4xl font-black text-[#fbf7f0] tracking-tight leading-tight">
                 {current.tagline}
               </h2>
 
@@ -368,7 +368,7 @@ export default function FeaturesPage() {
       {/* Bottom CTA */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div className="rounded-3xl bg-gradient-to-r from-[#24160f] via-[#1a120c] to-[#120e0a] border border-[#6b3d24]/40 p-8 sm:p-14 text-center space-y-6 shadow-2xl relative overflow-hidden">
-          <h2 className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight leading-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+          <h2 className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight leading-tight">
             {isAr ? 'جاهز لحماية أرباحك وتنمية متجرك؟' : 'Prêt à propulser votre commerce ?'}
           </h2>
           <p className="text-sm sm:text-base text-[#ded2be] max-w-xl mx-auto">

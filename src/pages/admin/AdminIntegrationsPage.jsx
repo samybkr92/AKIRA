@@ -21,7 +21,6 @@ export default function AdminIntegrationsPage() {
         </div>
         <h1 
           className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-          style={{ fontFamily: 'Syne, sans-serif' }}
         >
           Supervision des Connecteurs &amp; Webhooks Plateforme
         </h1>
@@ -42,7 +41,7 @@ export default function AdminIntegrationsPage() {
               <span className="font-semibold text-[#fbf7f0] text-xs">{c.name}</span>
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             </div>
-            <div className="text-2xl font-black text-emerald-400 font-mono tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <div className="text-2xl font-black text-emerald-400 font-mono tracking-tight">
               {c.uptime}
             </div>
             <div className="text-xs text-[#ded2be] flex justify-between border-t border-[rgba(230,185,141,0.1)] pt-2">
@@ -57,7 +56,6 @@ export default function AdminIntegrationsPage() {
         <div className="p-5 border-b border-[rgba(230,185,141,0.1)] flex items-center justify-between">
           <h3 
             className="text-base font-bold text-[#fbf7f0] tracking-tight"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Flux Webhooks Temps Réel
           </h3>

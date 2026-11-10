@@ -114,7 +114,6 @@ export default function FaqPage() {
 
           <h1 
             className="text-4xl sm:text-6xl font-black text-[#fbf7f0] tracking-tight leading-[1.08] max-w-3xl"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             {isAr ? (
               <>كل ما تحتاج معرفته عن <span className="text-[#b08468]">أكيرا الجزائر</span>.</>
@@ -185,7 +184,6 @@ export default function FaqPage() {
                 >
                   <span 
                     className="text-base sm:text-lg font-bold text-[#fbf7f0] tracking-tight"
-                    style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
                   >
                     {item.q}
                   </span>
@@ -215,7 +213,6 @@ export default function FaqPage() {
             <div className="space-y-1">
               <h4 
                 className="text-lg font-bold text-[#fbf7f0]"
-                style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
               >
                 {isAr ? 'هل لديك سؤال غير موجود هنا؟' : 'Vous avez une question spécifique ?'}
               </h4>

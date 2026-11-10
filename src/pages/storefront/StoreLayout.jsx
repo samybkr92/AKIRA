@@ -43,13 +43,12 @@ export default function StoreLayout() {
       {/* Store Header */}
       <header className="sticky top-0 z-40 bg-[#140f0b]/95 backdrop-blur-2xl border-b border-[rgba(230,185,141,0.14)] px-4 sm:px-8 h-18 flex items-center justify-between">
         <Link to={`/store/${storeSlug || 'dzair-tech'}`} className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl ak-grad flex items-center justify-center font-bold text-[#fbf7f0] text-lg shadow-md shadow-[#6b3d24]/30" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+          <div className="w-10 h-10 rounded-xl ak-grad flex items-center justify-center font-bold text-[#fbf7f0] text-lg shadow-md shadow-[#6b3d24]/30">
             {user.businessName?.charAt(0) || 'A'}
           </div>
           <div>
             <span 
               className="font-bold text-lg text-[#fbf7f0] tracking-tight block"
-              style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
             >
               {user.businessName}
             </span>

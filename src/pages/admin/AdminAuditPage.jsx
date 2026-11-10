@@ -49,7 +49,6 @@ export default function AdminAuditPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             Registre d'Audit & Journal des Événements
           </h1>

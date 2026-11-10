@@ -82,7 +82,6 @@ export default function BlogPostPage() {
           {/* Post Title */}
           <h1 
             className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight leading-tight"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             {post.title}
           </h1>
@@ -111,7 +110,6 @@ export default function BlogPostPage() {
           <div className="space-y-4">
             <h2 
               className="text-2xl font-bold text-[#fbf7f0] tracking-tight"
-              style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
             >
               1. Le coût réel d'un colis refusé pour un e-commerçant algérien
             </h2>
@@ -123,7 +121,6 @@ export default function BlogPostPage() {
           <div className="space-y-4">
             <h2 
               className="text-2xl font-bold text-[#fbf7f0] tracking-tight"
-              style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
             >
               2. La puissance du retrait en agence (Stop-Desk)
             </h2>
@@ -135,7 +132,6 @@ export default function BlogPostPage() {
           <div className="space-y-4">
             <h2 
               className="text-2xl font-bold text-[#fbf7f0] tracking-tight"
-              style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
             >
               3. Pourquoi la confirmation WhatsApp surpasse les appels vocaux
             </h2>

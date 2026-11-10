@@ -141,7 +141,6 @@ export default function AdminMerchantsPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Gestion du Cycle de Vie des Marchands
           </h1>
@@ -237,7 +236,6 @@ export default function AdminMerchantsPage() {
             <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.1)] pb-4">
               <h3 
                 className="text-base font-bold text-[#fbf7f0] tracking-tight"
-                style={{ fontFamily: 'Syne, sans-serif' }}
               >
                 Cycle de Vie : {selectedMerchant.businessName}
               </h3>
