@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowDown, Check, CheckCheck } from 'lucide-react';
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../../lib/motion';
 
-export const FILM_FRAMES = 60;
+export const FILM_FRAMES = 75;
 const src = (i) => `/film/f${String(i).padStart(3, '0')}.webp`;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
