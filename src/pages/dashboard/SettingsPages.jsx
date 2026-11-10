@@ -103,7 +103,7 @@ export default function SettingsPages() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-gradient-to-r from-[#804d2a] to-[#b06f3b] text-[#fbf7f0] shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/30'
+                  ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/30'
                   : 'bg-[#18120c] hover:bg-[#221810] text-[#ded2be] border border-[rgba(230,185,141,0.1)]'
               }`}
             >
@@ -187,7 +187,7 @@ export default function SettingsPages() {
             <div className="pt-2 flex justify-end">
               <button 
                 type="submit" 
-                className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#804d2a]/30 transition cursor-pointer"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#804d2a]/30 transition cursor-pointer"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{isAr ? 'حفظ البيانات' : 'Enregistrer les Modifications'}</span>

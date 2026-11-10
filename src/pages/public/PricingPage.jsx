@@ -70,7 +70,7 @@ export default function PricingPage() {
               onClick={() => setIsAnnual(false)}
               className={`px-6 py-2.5 rounded-full text-xs font-bold transition-all duration-200 ${
                 !isAnnual
-                  ? 'bg-gradient-to-r from-[#804d2a] to-[#c8864e] text-white shadow-md'
+                  ? 'ak-grad text-white shadow-md'
                   : 'text-[#ded2be] hover:text-[#fbf7f0]'
               }`}
             >
@@ -80,7 +80,7 @@ export default function PricingPage() {
               onClick={() => setIsAnnual(true)}
               className={`px-6 py-2.5 rounded-full text-xs font-bold transition-all duration-200 flex items-center gap-2 ${
                 isAnnual
-                  ? 'bg-gradient-to-r from-[#804d2a] to-[#c8864e] text-white shadow-md'
+                  ? 'ak-grad text-white shadow-md'
                   : 'text-[#ded2be] hover:text-[#fbf7f0]'
               }`}
             >

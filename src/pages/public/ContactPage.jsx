@@ -195,7 +195,7 @@ export default function ContactPage() {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold text-xs tracking-wide shadow-xl shadow-[#804d2a]/30 transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs tracking-wide shadow-xl shadow-[#804d2a]/30 transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>{isAr ? 'إرسال الرسالة إلى الفريق' : 'Envoyer la demande'}</span>

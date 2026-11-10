@@ -396,7 +396,46 @@ export const INITIAL_ORDERS = [
     antiRetourScore: 78,
     riskLevel: "Low",
     createdAt: "2026-11-05T18:40:00Z",
-  }
+  },
+  {
+    id: "ORD-9847", customerName: "Sofiane Meziane", phone: "0661447720", wilayaCode: "16", wilayaName: "Alger", commune: "Kouba",
+    address: "Rue des Frères Abdeslami, Bt C", items: [{ productId: "prod-002", name: "UltraWatch Ultra 2 AMOLED", qty: 1, price: 11500 }],
+    subtotal: 11500, shippingCost: 450, total: 11950, deliveryType: "Stop-Desk", courier: "Yalidine", trackingId: "YAL-DZ-902114",
+    status: "Pending", antiRetourScore: 71, riskLevel: "Medium", callAttempts: 1, createdAt: "2026-11-08T09:12:00Z",
+  },
+  {
+    id: "ORD-9848", customerName: "Amel Kaci", phone: "0555555555", wilayaCode: "30", wilayaName: "Ouargla", commune: "Hassi Messaoud",
+    address: "Cité 400", items: [{ productId: "prod-001", name: "AirFlow Pro ANC Earbuds", qty: 2, price: 6800 }],
+    subtotal: 13600, shippingCost: 1050, total: 14650, deliveryType: "Home", courier: "ZR Express", trackingId: "ZR-EXP-470551",
+    status: "Pending", antiRetourScore: 24, riskLevel: "High", callAttempts: 2, createdAt: "2026-11-08T11:40:00Z",
+  },
+  {
+    id: "ORD-9849", customerName: "Rachid Boudiaf", phone: "0770221894", wilayaCode: "19", wilayaName: "Sétif", commune: "El Eulma",
+    address: "Cité 1014 logements, Bt 22", items: [{ productId: "prod-004", name: "Sérum Anti-Taches Éclat Naturel 50ml", qty: 2, price: 3400 }],
+    subtotal: 6800, shippingCost: 450, total: 7250, deliveryType: "Stop-Desk", courier: "Yalidine", trackingId: "YAL-DZ-902377",
+    status: "Pending", antiRetourScore: 88, riskLevel: "Low", callAttempts: 0, createdAt: "2026-11-09T08:05:00Z",
+  },
+  {
+    id: "ORD-9850", customerName: "Lina Hamdani", phone: "0540118273", wilayaCode: "25", wilayaName: "Constantine", commune: "El Khroub",
+    address: "Nouvelle ville Massinissa, Bloc 9", items: [{ productId: "prod-003", name: "Caftan Moderne Velours Royal", qty: 1, price: 18900 }],
+    subtotal: 18900, shippingCost: 800, total: 19700, deliveryType: "Home", courier: "Yalidine", trackingId: "YAL-DZ-899120",
+    status: "Returned", antiRetourScore: 58, riskLevel: "Medium", returnReason: "refused", returnFee: 800, restockStatus: "Quarantined",
+    createdAt: "2026-11-01T13:22:00Z", returnedAt: "2026-11-06T10:00:00Z",
+  },
+  {
+    id: "ORD-9851", customerName: "Hichem Brahimi", phone: "0699341120", wilayaCode: "31", wilayaName: "Oran", commune: "Es Senia",
+    address: "Hai Sabah, Ilot 4", items: [{ productId: "prod-005", name: "Support Téléphone MagSafe Voiture", qty: 1, price: 2600 }],
+    subtotal: 2600, shippingCost: 500, total: 3100, deliveryType: "Stop-Desk", courier: "ZR Express", trackingId: "ZR-EXP-466870",
+    status: "Returned", antiRetourScore: 49, riskLevel: "Medium", returnReason: "unreachable", returnFee: 350, restockStatus: "Quarantined",
+    createdAt: "2026-11-02T17:45:00Z", returnedAt: "2026-11-07T15:30:00Z",
+  },
+  {
+    id: "ORD-9852", customerName: "Farid Ouali", phone: "0661900452", wilayaCode: "06", wilayaName: "Béjaïa", commune: "Akbou",
+    address: "Rue de la Liberté", items: [{ productId: "prod-001", name: "AirFlow Pro ANC Earbuds", qty: 1, price: 6800 }],
+    subtotal: 6800, shippingCost: 650, total: 7450, deliveryType: "Home", courier: "Yalidine", trackingId: "YAL-DZ-897004",
+    status: "Returned", antiRetourScore: 62, riskLevel: "Medium", returnReason: "wrong_address", returnFee: 650, restockStatus: "Quarantined",
+    createdAt: "2026-10-30T12:10:00Z", returnedAt: "2026-11-05T09:10:00Z",
+  },
 ];
 
 export const INITIAL_ABANDONED_CHECKOUTS = [

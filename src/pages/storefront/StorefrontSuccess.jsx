@@ -71,7 +71,7 @@ export default function StorefrontSuccess() {
 
         <Link
           to="/dashboard/orders"
-          className="w-full sm:w-auto px-6 py-3 rounded-full bg-gradient-to-r from-[#804d2a] to-[#c8864e] hover:brightness-110 text-[#fbf7f0] text-xs font-bold shadow-lg shadow-[#804d2a]/25 transition flex items-center justify-center gap-2"
+          className="w-full sm:w-auto px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-bold shadow-lg shadow-[#804d2a]/25 transition flex items-center justify-center gap-2"
         >
           <span>Voir la Commande dans le Dashboard</span>
           <ArrowRight className="w-4 h-4" />

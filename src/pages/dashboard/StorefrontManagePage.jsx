@@ -55,7 +55,7 @@ export default function StorefrontManagePage() {
             <Link
               to={`/store/${user.storeSlug}`}
               target="_blank"
-              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] text-xs font-semibold flex items-center gap-2 shadow-lg shadow-[#804d2a]/20 transition"
+              className="px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-semibold flex items-center gap-2 shadow-lg shadow-[#804d2a]/20 transition"
             >
               <span>{isAr ? 'زيارة المتجر' : 'Visiter'}</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -87,7 +87,7 @@ export default function StorefrontManagePage() {
               <div className="p-3.5 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)]">
                 <label className="block text-[#a69580] mb-1.5 font-medium">{isAr ? 'التصميم اللوني' : 'Palette Principale'}</label>
                 <div className="flex items-center gap-2.5">
-                  <span className="w-6 h-6 rounded-lg bg-gradient-to-r from-[#804d2a] to-[#c8864e] shadow-sm" />
+                  <span className="w-6 h-6 rounded-lg ak-grad shadow-sm" />
                   <span className="text-[#fbf7f0] font-medium">{isAr ? 'بني قهوة وبيج كريمي' : 'Café & Crème Obsidienne'}</span>
                 </div>
               </div>
@@ -107,7 +107,7 @@ export default function StorefrontManagePage() {
 
               <button
                 type="submit"
-                className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-semibold text-xs shadow-md shadow-[#804d2a]/30 transition"
+                className="px-6 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-semibold text-xs shadow-md shadow-[#804d2a]/30 transition"
               >
                 {isAr ? 'حفظ إعدادات المتجر' : 'Sauvegarder les Réglages'}
               </button>
@@ -138,7 +138,7 @@ export default function StorefrontManagePage() {
               <div className="p-2 rounded-lg bg-black/40 text-[#a69580] text-[10px]">
                 {isAr ? 'الاسم، رقم الهاتف والولاية...' : 'Nom, Téléphone, Wilaya...'}
               </div>
-              <div className="w-full py-2 rounded-xl bg-gradient-to-r from-[#804d2a] to-[#b06f3b] text-center text-[#fbf7f0] font-bold text-[11px]">
+              <div className="w-full py-2 rounded-xl ak-grad text-center text-[#fbf7f0] font-bold text-[11px]">
                 {isAr ? 'تأكيد الطلب والدفع عند الاستلام' : 'Commander en Paiement à la Livraison'}
               </div>
             </div>

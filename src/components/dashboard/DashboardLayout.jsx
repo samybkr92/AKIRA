@@ -1,34 +1,51 @@
-import React, { useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Topbar from './Topbar';
 import OnboardingBar from './OnboardingBar';
-import { AkiraBuddy } from '../common/AkiraMascot';
+import CommandPalette from './CommandPalette';
+import { useReveal } from '../../lib/motion';
+import { useAkira } from '../../context/AkiraContext';
 
 export default function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [palette, setPalette] = useState(false);
+  const [scroll, setScroll] = useState(0);
+  const { pathname } = useLocation();
+  const { language } = useAkira();
+  const main = useRef(null);
+
+  // Blocks of every page rise into place as they scroll into view.
+  useReveal(main, ':scope > * > *', [pathname, language]);
+
+  useEffect(() => { window.scrollTo(0, 0); setSidebarOpen(false); }, [pathname]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette((v) => !v); }
+    };
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScroll(max > 0 ? window.scrollY / max : 0);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('scroll', onScroll); };
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#0a0806] text-[#fbf7f0] flex font-sans selection:bg-[#804d2a] selection:text-[#fbf7f0]">
-      {/* Merchant Sidebar */}
+    <div className="app">
+      <div className="app-aura" />
+      <div className="app-progress"><i style={{ transform: `scaleX(${scroll})` }} /></div>
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-
-      {/* Main Dashboard Area (padded for 340px sidebar in CSS) */}
-      <div className="dashboard-main-area flex-1 flex flex-col min-w-0">
-        {/* Topbar */}
-        <Topbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-
-        {/* Guided Merchant Onboarding Banner */}
+      <div className="app-body">
+        <Topbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} onOpenPalette={() => setPalette(true)} scrolled={scroll > 0.005} />
         <OnboardingBar />
-
-        {/* Page Content */}
-        <main className="flex-1 p-5 sm:p-8 lg:p-10 max-w-7xl w-full mx-auto space-y-8">
+        <main className="app-main" ref={main}>
           <Outlet />
         </main>
       </div>
-
-      {/* Akira Robot Companion */}
-      <AkiraBuddy />
+      <CommandPalette open={palette} onClose={() => setPalette(false)} />
     </div>
   );
 }

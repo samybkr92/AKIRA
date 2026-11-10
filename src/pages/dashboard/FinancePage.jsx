@@ -82,7 +82,7 @@ export default function FinancePage() {
                 onClick={() => setPeriod(p.id)}
                 className={`px-3 py-1 rounded-full font-semibold transition ${
                   period === p.id 
-                    ? 'bg-gradient-to-r from-[#804d2a] to-[#b06f3b] text-[#fbf7f0] shadow-sm' 
+                    ? 'ak-grad text-[#fbf7f0] shadow-sm' 
                     : 'text-[#a69580] hover:text-[#fbf7f0]'
                 }`}
               >

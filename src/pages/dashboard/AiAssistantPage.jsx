@@ -104,7 +104,7 @@ export default function AiAssistantPage() {
 
                 <div className={`max-w-2xl p-5 text-xs space-y-3.5 rounded-2xl ${
                   isUser 
-                    ? 'bg-gradient-to-r from-[#804d2a] to-[#6b3f20] text-[#fbf7f0] shadow-lg shadow-[#804d2a]/25' 
+                    ? 'ak-grad text-[#fbf7f0] shadow-lg shadow-[#804d2a]/25' 
                     : 'bg-[#18130e] border border-[rgba(230,185,141,0.12)] text-[#fbf7f0]'
                 }`}>
                   <p className="leading-relaxed whitespace-pre-line text-xs sm:text-sm text-[#fbf7f0]">
@@ -195,7 +195,7 @@ export default function AiAssistantPage() {
           <button
             type="submit"
             disabled={!inputPrompt.trim() || loading}
-            className="px-6 py-3 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] font-semibold text-xs disabled:opacity-40 shadow-lg shadow-[#804d2a]/25 transition-all duration-200 flex items-center gap-2 cursor-pointer"
+            className="px-6 py-3 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] font-semibold text-xs disabled:opacity-40 shadow-lg shadow-[#804d2a]/25 transition-all duration-200 flex items-center gap-2 cursor-pointer"
           >
             <span>Envoyer</span>
             <Send className="w-3.5 h-3.5" />

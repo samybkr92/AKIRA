@@ -109,6 +109,11 @@ export function AkiraProvider({ children }) {
 
   // 3. Orders & Logistics
   const [orders, setOrders] = useState(() => {
+    // v2 demo dataset adds the call-queue and returns-center orders
+    if (localStorage.getItem('akira_data_v') !== '2') {
+      localStorage.setItem('akira_data_v', '2');
+      localStorage.removeItem('akira_orders');
+    }
     const saved = localStorage.getItem('akira_orders');
     return saved ? JSON.parse(saved) : INITIAL_ORDERS;
   });
@@ -790,6 +795,11 @@ Le Sérum Anti-Taches risque une rupture totale d'ici 48h au rythme de vente act
     addNotification("Statut Mis à Jour", `La commande ${orderId} est maintenant ${newStatus}.`, "info");
   };
 
+  // Patch any fields of an order (call attempts, return workflow…)
+  const updateOrder = (orderId, patch) => {
+    setOrders(prev => prev.map(o => (o.id === orderId ? { ...o, ...patch } : o)));
+  };
+
   // Blacklist Management
   const addBlacklistPhone = (phone, reason = "Commandes frauduleuses répétées") => {
     const cleanPhone = phone.replace(/\s/g, '');
@@ -846,6 +856,7 @@ Le Sérum Anti-Taches risque une rupture totale d'ici 48h au rythme de vente act
       orders,
       setOrders,
       updateOrderStatus,
+      updateOrder,
       abandonedCheckouts,
       recoveryCampaigns,
       suppliers,

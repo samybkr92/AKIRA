@@ -136,7 +136,7 @@ export default function AdminAiCostsPage() {
           <span className="text-xs text-[#a69580]">Notification automatique transmise aux administrateurs par webhook.</span>
           <button
             onClick={handleSaveCeiling}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#804d2a] to-[#c8864e] text-[#fbf7f0] font-bold text-xs shadow-lg hover:brightness-110 transition flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl ak-grad text-[#fbf7f0] font-bold text-xs shadow-lg hover:brightness-110 transition flex items-center gap-2"
           >
             {savedSuccess ? (
               <>

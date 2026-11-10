@@ -153,7 +153,7 @@ export default function FaqPage() {
               onClick={() => setSelectedCategory(c.id)}
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
                 selectedCategory === c.id
-                  ? 'bg-gradient-to-r from-[#804d2a] to-[#b06f3b] text-[#fbf7f0] shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/30'
+                  ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/30'
                   : 'bg-[#18130e] hover:bg-[#221810] text-[#ded2be] border border-[rgba(230,185,141,0.15)]'
               }`}
             >
@@ -228,7 +228,7 @@ export default function FaqPage() {
           </div>
           <Link
             to="/contact"
-            className="px-6 py-3 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#804d2a]/30 transition shrink-0 flex items-center gap-2"
+            className="px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#804d2a]/30 transition shrink-0 flex items-center gap-2"
           >
             <span>{isAr ? 'تواصل معنا الآن' : 'Contacter le support'}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />

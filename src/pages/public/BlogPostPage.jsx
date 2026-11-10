@@ -160,7 +160,7 @@ export default function BlogPostPage() {
 
             <Link
               to="/register"
-              className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#804d2a]/30 transition flex items-center gap-2"
+              className="px-6 py-2.5 rounded-full ak-grad text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#804d2a]/30 transition flex items-center gap-2"
             >
               <span>{isAr ? 'ابدأ مع أكيرا مجاناً' : 'Démarrer avec Akira'}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

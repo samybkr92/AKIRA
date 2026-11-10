@@ -94,7 +94,7 @@ export function ShippingLabelsPage() {
         </div>
         <button
           onClick={() => { window.print(); }}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition-all duration-200 shrink-0 self-start sm:self-auto cursor-pointer"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition-all duration-200 shrink-0 self-start sm:self-auto cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           <span>Imprimer Tous les Bordereaux</span>
@@ -190,7 +190,7 @@ export function TrackingPage() {
               setTrackAlert(true);
               setTimeout(() => setTrackAlert(false), 3000);
             }}
-            className="px-6 py-3 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#804d2a]/25 transition-all duration-200 cursor-pointer"
+            className="px-6 py-3 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#804d2a]/25 transition-all duration-200 cursor-pointer"
           >
             Vérifier
           </button>

@@ -13,9 +13,9 @@
 
 ## Overview
 
-**AKIRA V4.0** is an enterprise-grade commercial SaaS platform engineered specifically for the realities of Algerian Cash On Delivery (COD) commerce. Built with a Swiss International Style & Brutalist graphic design aesthetic, AKIRA integrates:
+**AKIRA V4.0** is an enterprise-grade commercial SaaS platform engineered specifically for the realities of Algerian Cash On Delivery (COD) commerce. AKIRA integrates:
 
-- **Public Marketing Website**: Editorial landing page with the iconic kinetic 3D optical loop poster, live interactive Anti-Retour risk simulator, DZD pricing matrix via Chargily Pay, 5 legal compliance pages, and blog resources.
+- **Public Marketing Website**: Scroll-driven landing page built around a scrubbed 3D film, live interactive Anti-Retour risk simulator, DZD pricing matrix via Chargily Pay, 5 legal compliance pages, and blog resources.
 - **Merchant Operating System**: Authenticated control center covering orders, products, inventory quarantine, WhatsApp automation, and couriers.
 - **5 Mandatory Core Features**:
   1. **Abandoned Order Recovery** (`/dashboard/marketing/recovery`): Multi-stage WhatsApp sequences (30m, 6h, 24h) with explicit customer consent tracking.
@@ -52,7 +52,7 @@ npm run build
 
 | Section | Route | Description |
 |---|---|---|
-| **Public Landing** | `/` | Hero with 3D optical loops, simulator, features & pricing |
+| **Public Landing** | `/` | Scroll-scrubbed film hero, simulator, features & pricing |
 | **Features** | `/features` | 7 core pillars of the platform |
 | **Pricing DZD** | `/pricing` | Starter, Pro, Business & Enterprise via Chargily Pay |
 | **Storefront Demo** | `/store/dzair-tech` | Customer COD purchase flow & abandoned cart capture |
@@ -68,9 +68,19 @@ npm run build
 
 ## Design System
 
-- **Palette**: Pitch Black (`#050507`), Pure Paper White (`#FFFFFF`), Electric Klein Blue (`#0055FF`), Emerald Green (`#10B981`).
-- **Typography**: Display Grotesque (`Syne`, `Space Grotesk`), Monospace (`JetBrains Mono`), Body (`Inter`).
-- **Aesthetic**: Swiss modernism, architectural hairline borders, zero rounded pill clutter, brutalist precision.
+- **Palette**: black (`#050302`) and molten chocolate — a caramel-to-cocoa gradient (`#ffd9ae → #e89c58 → #8a4f26`) used for primary actions, numbers and light.
+- **Typography**: Bricolage Grotesque (display), Geist (interface), Geist Mono (data), IBM Plex Sans Arabic (RTL). All self-hosted through `@fontsource`.
+- **Surfaces**: glass cards with a warm top highlight, pill controls, floating capsule navigation.
+- **Motion**: GSAP ScrollTrigger + Lenis smooth scrolling. The landing hero is a pre-rendered 3D film (`public/film/*.webp`) scrubbed frame by frame with the scroll position; sections pin, slide horizontally and reveal on scroll. Inside the app, page blocks rise into view and a scroll progress line tracks the page. `prefers-reduced-motion` is respected.
+
+## What's new in this redesign
+
+| Area | Route | Description |
+|---|---|---|
+| **Call queue** | `/dashboard/confirmation` | Pending orders sorted by risk, Darija call script, attempt counter, confirm / no-answer / cancel / blacklist |
+| **Returns center** | `/dashboard/returns` | Returned parcels with reason, real cost, inspection → restock / damaged, second delivery attempt, reason analytics |
+| **Command palette** | `⌘K` / `Ctrl K` anywhere in the app | Jump to any page, find an order by ref, name or phone, quick actions |
+| **Live simulator** | `/` | Phone risk scoring and return-loss calculator on the landing page |
 
 ---
 

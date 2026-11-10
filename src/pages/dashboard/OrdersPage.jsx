@@ -19,7 +19,7 @@ export default function OrdersPage() {
   const { orders, updateOrderStatus, language } = useAkira();
   const isAr = language === 'ar';
   const [statusFilter, setStatusFilter] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => new URLSearchParams(window.location.search).get('q') || '');
   const [selectedOrderModal, setSelectedOrderModal] = useState(null);
 
   const filteredOrders = orders.filter(o => {
@@ -93,7 +93,7 @@ export default function OrdersPage() {
               onClick={() => setStatusFilter(st.id)}
               className={`px-4 py-2 rounded-xl font-semibold transition-all duration-200 ${
                 statusFilter === st.id
-                  ? 'bg-gradient-to-r from-[#804d2a] to-[#b06f3b] text-[#fbf7f0] shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/30'
+                  ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/30'
                   : 'bg-[#18120c] text-[#ded2be] hover:text-[#fbf7f0] hover:bg-[#221810] border border-[#e6b98d]/08'
               }`}
             >
@@ -177,7 +177,7 @@ export default function OrdersPage() {
                         {isAr ? (
                           o.status === 'Delivered' ? 'تم التسليم' :
                           o.status === 'Shipped' || o.status === 'In Transit' ? 'في الطريق' :
-                          o.status === 'Returned' ? 'مرتجع' : 'قيد الانتظار'
+                          o.status === 'Returned' ? 'مرتجع' : o.status === 'Cancelled' ? 'ملغاة' : 'قيد الانتظار'
                         ) : o.status}
                       </span>
                     </td>
@@ -270,7 +270,7 @@ export default function OrdersPage() {
 
             <button
               onClick={() => setSelectedOrderModal(null)}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#804d2a] to-[#b06f3b] text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/30"
+              className="w-full py-3.5 rounded-2xl ak-grad text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/30"
             >
               {isAr ? 'إغلاق النافذة' : 'Fermer la Fiche'}
             </button>

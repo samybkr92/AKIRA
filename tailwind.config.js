@@ -1,74 +1,34 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        coffee: {
-          void: '#0a0806',
-          espresso: '#140d09',
-          roast: '#24160f',
-          dark: '#362116',
-          DEFAULT: '#804d2a',
-          rich: '#6b3f20',
-          caramel: '#b06f3b',
-          crema: '#c8864e',
-          latte: '#e6b98d',
-          glow: 'rgba(200, 134, 78, 0.35)',
+        ink: { 0: '#050302', 1: '#0a0705', 2: '#120c08', 3: '#1a110b', 4: '#26190f' },
+        choc: {
+          900: '#24160f', 800: '#362116', 700: '#4a2c17', 600: '#6b3f20',
+          500: '#8a5530', 400: '#b06f3b', 300: '#c8864e', 200: '#e6b98d', 100: '#f1d9bd',
         },
-        cream: {
-          DEFAULT: '#fbf7f0',
-          soft: '#f5efe4',
-          beige: '#ded2be',
-          muted: '#a69580',
-          dark: '#6b5e50',
-        },
-        akira: {
-          black: '#0a0806',
-          void: '#0c0907',
-          card: '#16110c',
-          surface: '#1c150f',
-          subtle: '#261c14',
-          border: 'rgba(230, 185, 141, 0.12)',
-          borderSubtle: 'rgba(230, 185, 141, 0.06)',
-          brown: {
-            DEFAULT: '#804d2a',
-            light: '#c8864e',
-            glow: 'rgba(200, 134, 78, 0.4)',
-            dark: '#1c120b',
-          },
-          blue: {
-            DEFAULT: '#804d2a',
-            electric: '#b06f3b',
-            vibrant: '#c8864e',
-            cyan: '#e6b98d',
-            deep: '#4a2c17',
-            glow: 'rgba(200, 134, 78, 0.4)',
-          },
-          text: {
-            primary: '#fbf7f0',
-            secondary: '#ded2be',
-            muted: '#a69580',
-          }
-        }
+        cream: { DEFAULT: '#f3ead9', soft: '#ded2be', muted: '#a39483', dark: '#6b5e50' },
       },
       fontFamily: {
-        display: ['Outfit', 'Cabinet Grotesk', 'Syne', 'sans-serif'],
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
-        arabic: ['Cairo', 'Tajawal', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['"Bricolage Grotesque Variable"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+        sans: ['"Geist Variable"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+        arabic: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+        mono: ['"Geist Mono Variable"', 'ui-monospace', 'monospace'],
       },
-      letterSpacing: {
-        tighter: '-0.05em',
-        tight: '-0.03em',
-        widest: '0.15em',
-        mega: '0.25em',
-      }
+      borderRadius: { xl: '14px', '2xl': '18px', '3xl': '24px' },
+      letterSpacing: { tighter: '-0.04em', tight: '-0.02em', widest: '0.14em', mega: '0.22em' },
+      boxShadow: {
+        sm: '0 1px 0 rgba(0,0,0,.4)',
+        DEFAULT: '0 1px 2px rgba(0,0,0,.5)',
+        md: '0 4px 14px -6px rgba(0,0,0,.6)',
+        lg: '0 10px 30px -12px rgba(0,0,0,.7)',
+        xl: '0 18px 44px -18px rgba(0,0,0,.75)',
+        '2xl': '0 30px 80px -30px rgba(0,0,0,.85)',
+      },
     },
   },
   plugins: [],
-}
+};
