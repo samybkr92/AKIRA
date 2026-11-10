@@ -39,30 +39,30 @@ export default function OverviewPage() {
     <div className="space-y-8 font-sans">
       
       {/* Top Status Bar Pill */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-[#140f0b] border border-[#e6b98d]/12 text-xs shadow-lg">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-[#140f0b] border border-[#d6b8a4]/12 text-xs shadow-lg">
         <div className="flex items-center gap-3">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-[#fbf7f0] font-bold tracking-wider uppercase text-[11px]">
             {isAr ? 'النظام متصل وبكامل الجاهزية' : 'Système Opérationnel'}
           </span>
-          <span className="text-[#e6b98d]/20">•</span>
+          <span className="text-[#d6b8a4]/20">•</span>
           <span className="text-[#ded2be]/80">
-            {isAr ? 'الـ 58 ولاية متصلة مع يليدين وزر إكسبريس' : '58 Wilayas Connectées — Yalidine & ZR Express'}
+            {isAr ? 'الـ 58 ولاية متصلة مع يليدين وزر إكسبريس' : '58 Wilayas Connectées - Yalidine & ZR Express'}
           </span>
         </div>
         <div className="flex items-center gap-3 text-xs text-[#a69580]">
           <span>{isAr ? 'المتجر:' : 'Marchand:'} <strong className="text-[#fbf7f0] font-semibold">{user.businessName}</strong></span>
           <span>•</span>
-          <span className="text-[#c8864e] font-semibold">{isAr ? 'نسخة برو 4.0' : 'Édition Pro 4.0'}</span>
+          <span className="text-[#b08468] font-semibold">{isAr ? 'نسخة برو 4.0' : 'Édition Pro 4.0'}</span>
         </div>
       </div>
 
       {/* Hero Operational Banner with Akira Mascot */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#24160e] via-[#16110c] to-[#0a0806] border border-[#804d2a]/35 p-7 sm:p-10 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#24160e] via-[#16110c] to-[#0a0806] border border-[#6b3d24]/35 p-7 sm:p-10 shadow-2xl">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-3.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#804d2a]/25 border border-[#804d2a]/45 text-[#e6b98d] text-xs font-bold tracking-wider uppercase">
-              <Sparkles className="w-3.5 h-3.5 text-[#c8864e]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#6b3d24]/25 border border-[#6b3d24]/45 text-[#d6b8a4] text-xs font-bold tracking-wider uppercase">
+              <Sparkles className="w-3.5 h-3.5 text-[#b08468]" />
               <span>{isAr ? 'ذكاء التجارة الإلكترونية الجزائري' : 'Commerce Intelligence V4.0'}</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight leading-tight">
@@ -79,14 +79,14 @@ export default function OverviewPage() {
             <Link
               to={`/store/${user.storeSlug}`}
               target="_blank"
-              className="px-5 py-3 rounded-2xl bg-[#18120c] hover:bg-[#241a12] text-[#fbf7f0] border border-[#e6b98d]/16 transition-all font-semibold text-xs flex items-center gap-2 shadow-sm"
+              className="px-5 py-3 rounded-2xl bg-[#18120c] hover:bg-[#241a12] text-[#fbf7f0] border border-[#d6b8a4]/16 transition-all font-semibold text-xs flex items-center gap-2 shadow-sm"
             >
               <span>{isAr ? 'زيارة المتجر' : 'Boutique Publique'}</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#c8864e]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#b08468]" />
             </Link>
             <Link
               to="/dashboard/antiretour"
-              className="px-5 py-3 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold transition-all text-xs flex items-center gap-2 shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/40"
+              className="px-5 py-3 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold transition-all text-xs flex items-center gap-2 shadow-lg shadow-[#6b3d24]/30 border border-[#b08468]/40"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>{isAr ? 'كشف الاحتيال' : 'Anti-Retour IA'}</span>
@@ -99,10 +99,10 @@ export default function OverviewPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         
         {/* KPI 1: Chiffre d'Affaires Livré */}
-        <div className="bg-[#16110c] border border-[#e6b98d]/12 hover:border-[#804d2a]/50 rounded-2xl p-6 space-y-3 transition-all duration-300 shadow-xl">
+        <div className="bg-[#16110c] border border-[#d6b8a4]/12 hover:border-[#6b3d24]/50 rounded-2xl p-6 space-y-3 transition-all duration-300 shadow-xl">
           <div className="flex justify-between items-center text-xs font-semibold text-[#a69580] uppercase tracking-wider">
             <span>{isAr ? 'المبيعات المستلمة' : "Chiffre d'Affaires"}</span>
-            <div className="w-8 h-8 rounded-xl bg-white/[0.04] flex items-center justify-center text-[#c8864e]">
+            <div className="w-8 h-8 rounded-xl bg-white/[0.04] flex items-center justify-center text-[#b08468]">
               <ShoppingCart className="w-4 h-4" />
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function OverviewPage() {
         </div>
 
         {/* KPI 2: Taux de Livraison COD */}
-        <div className="bg-[#16110c] border border-[#e6b98d]/12 hover:border-[#804d2a]/50 rounded-2xl p-6 space-y-3 transition-all duration-300 shadow-xl">
+        <div className="bg-[#16110c] border border-[#d6b8a4]/12 hover:border-[#6b3d24]/50 rounded-2xl p-6 space-y-3 transition-all duration-300 shadow-xl">
           <div className="flex justify-between items-center text-xs font-semibold text-[#a69580] uppercase tracking-wider">
             <span>{isAr ? 'نسبة تسليم الطرود' : 'Taux de Livraison'}</span>
             <div className="w-8 h-8 rounded-xl bg-white/[0.04] flex items-center justify-center text-emerald-400">
@@ -132,14 +132,14 @@ export default function OverviewPage() {
         </div>
 
         {/* KPI 3: Économies Anti-Retour */}
-        <div className="bg-[#221711] border border-[#804d2a]/45 hover:border-[#804d2a]/70 rounded-2xl p-6 space-y-3 transition-all duration-300 shadow-xl">
-          <div className="flex justify-between items-center text-xs font-semibold text-[#e6b98d] uppercase tracking-wider">
+        <div className="bg-[#221711] border border-[#6b3d24]/45 hover:border-[#6b3d24]/70 rounded-2xl p-6 space-y-3 transition-all duration-300 shadow-xl">
+          <div className="flex justify-between items-center text-xs font-semibold text-[#d6b8a4] uppercase tracking-wider">
             <span>{isAr ? 'وفرت عبر أكيرا' : 'Économisé Anti-Retour'}</span>
-            <div className="w-8 h-8 rounded-xl bg-[#804d2a]/25 flex items-center justify-center text-[#c8864e]">
+            <div className="w-8 h-8 rounded-xl bg-[#6b3d24]/25 flex items-center justify-center text-[#b08468]">
               <ShieldCheck className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-3xl font-black text-[#e6b98d] font-mono tabular-nums">
+          <div className="text-3xl font-black text-[#d6b8a4] font-mono tabular-nums">
             {(estimatedSavedByAntiRetour || 0).toLocaleString()} <span className="text-sm font-normal text-[#ded2be]/60">DZD</span>
           </div>
           <div className="text-xs text-[#ded2be]/80">
@@ -148,7 +148,7 @@ export default function OverviewPage() {
         </div>
 
         {/* KPI 4: Revenu Récupéré Paniers */}
-        <div className="bg-[#16110c] border border-[#e6b98d]/12 hover:border-[#804d2a]/50 rounded-2xl p-6 space-y-3 transition-all duration-300 shadow-xl">
+        <div className="bg-[#16110c] border border-[#d6b8a4]/12 hover:border-[#6b3d24]/50 rounded-2xl p-6 space-y-3 transition-all duration-300 shadow-xl">
           <div className="flex justify-between items-center text-xs font-semibold text-[#a69580] uppercase tracking-wider">
             <span>{isAr ? 'استرجاع واتساب' : 'Paniers Récupérés'}</span>
             <div className="w-8 h-8 rounded-xl bg-white/[0.04] flex items-center justify-center text-[#ded2be]">
@@ -172,7 +172,7 @@ export default function OverviewPage() {
         <div className="lg:col-span-2 bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-xs uppercase font-bold tracking-wider text-[#c8864e]">
+              <div className="text-xs uppercase font-bold tracking-wider text-[#b08468]">
                 {isAr ? 'الطلبيات الحديثة' : 'Flux en Temps Réel'}
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-[#fbf7f0] mt-1">
@@ -181,7 +181,7 @@ export default function OverviewPage() {
             </div>
             <Link
               to="/dashboard/orders"
-              className="text-xs font-semibold text-[#c8864e] hover:text-[#fbf7f0] flex items-center gap-1 transition"
+              className="text-xs font-semibold text-[#b08468] hover:text-[#fbf7f0] flex items-center gap-1 transition"
             >
               <span>{isAr ? `عرض الكل (${orders.length})` : `Voir tout (${orders.length})`}</span>
               <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
@@ -191,7 +191,7 @@ export default function OverviewPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left rtl:text-right text-xs">
               <thead>
-                <tr className="border-b border-[#e6b98d]/10 text-[#a69580] uppercase tracking-wider text-[10px]">
+                <tr className="border-b border-[#d6b8a4]/10 text-[#a69580] uppercase tracking-wider text-[10px]">
                   <th className="py-3 px-3">{isAr ? 'الرقم' : 'Réf'}</th>
                   <th className="py-3 px-3">{isAr ? 'الزبون' : 'Client'}</th>
                   <th className="py-3 px-3">{isAr ? 'الوجهة' : 'Destination'}</th>
@@ -200,12 +200,12 @@ export default function OverviewPage() {
                   <th className="py-3 px-3">{isAr ? 'الحالة' : 'Statut'}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e6b98d]/08">
+              <tbody className="divide-y divide-[#d6b8a4]/08">
                 {orders.slice(0, 6).map((order) => {
                   const isSafe = (order.antiRetourScore ?? 85) >= 70;
                   return (
                     <tr key={order.id} className="hover:bg-[#221810]/50 transition-colors">
-                      <td className="py-3.5 px-3 font-mono font-semibold text-[#c8864e]">{order.id}</td>
+                      <td className="py-3.5 px-3 font-mono font-semibold text-[#b08468]">{order.id}</td>
                       <td className="py-3.5 px-3 font-medium text-[#fbf7f0]">{order.customerName}</td>
                       <td className="py-3.5 px-3 text-[#ded2be]">
                         <div>{isAr ? `ولاية ${order.wilayaCode}` : `Wilaya ${order.wilayaCode}`}</div>
@@ -226,7 +226,7 @@ export default function OverviewPage() {
                       <td className="py-3.5 px-3">
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                           order.status === 'Delivered' ? 'bg-emerald-500/15 text-emerald-400' :
-                          order.status === 'In Transit' ? 'bg-[#804d2a]/20 text-[#e6b98d]' :
+                          order.status === 'In Transit' ? 'bg-[#6b3d24]/20 text-[#d6b8a4]' :
                           order.status === 'Returned' ? 'bg-rose-500/15 text-rose-400' :
                           'bg-[#221810] text-[#ded2be]'
                         }`}>
@@ -246,10 +246,10 @@ export default function OverviewPage() {
         </div>
 
         {/* Right 1 Col: Carrier Routing Intelligence + Akira Card */}
-        <div className="bg-[#16110c] border border-[#e6b98d]/12 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl flex flex-col justify-between">
+        <div className="bg-[#16110c] border border-[#d6b8a4]/12 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl flex flex-col justify-between">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#c8864e]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#b08468]">
                 {isAr ? 'الربط المباشر' : 'Carrier Matrix'}
               </span>
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
@@ -267,13 +267,13 @@ export default function OverviewPage() {
             </p>
 
             <div className="space-y-3 pt-2">
-              <div className="p-4 rounded-2xl bg-[#1d1611] border border-[#e6b98d]/10 space-y-2">
+              <div className="p-4 rounded-2xl bg-[#1d1611] border border-[#d6b8a4]/10 space-y-2">
                 <div className="flex justify-between items-center text-xs">
                   <span className="font-bold text-[#fbf7f0]">Yalidine Express</span>
-                  <span className="text-[#c8864e] font-mono font-bold">94.2% {isAr ? 'نجاح' : 'succès'}</span>
+                  <span className="text-[#b08468] font-mono font-bold">94.2% {isAr ? 'نجاح' : 'succès'}</span>
                 </div>
                 <div className="w-full bg-[#241a12] rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-[#804d2a] h-full rounded-full" style={{ width: '94.2%' }} />
+                  <div className="bg-[#6b3d24] h-full rounded-full" style={{ width: '94.2%' }} />
                 </div>
                 <div className="text-[10px] text-[#a69580] flex justify-between">
                   <span>{isAr ? 'الموصى بها: الجزائر، وهران، البليدة' : 'Recommandé: Alger, Oran, Blida'}</span>
@@ -281,7 +281,7 @@ export default function OverviewPage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#1d1611] border border-[#e6b98d]/10 space-y-2">
+              <div className="p-4 rounded-2xl bg-[#1d1611] border border-[#d6b8a4]/10 space-y-2">
                 <div className="flex justify-between items-center text-xs">
                   <span className="font-bold text-[#fbf7f0]">ZR Express</span>
                   <span className="text-emerald-400 font-mono font-bold">89.8% {isAr ? 'نجاح' : 'succès'}</span>
@@ -299,10 +299,10 @@ export default function OverviewPage() {
 
           <Link
             to="/dashboard/couriers"
-            className="w-full py-3.5 rounded-2xl bg-[#18120c] hover:bg-[#221810] text-[#fbf7f0] font-semibold text-xs transition text-center flex items-center justify-center gap-2 border border-[#e6b98d]/16 shadow-sm"
+            className="w-full py-3.5 rounded-2xl bg-[#18120c] hover:bg-[#221810] text-[#fbf7f0] font-semibold text-xs transition text-center flex items-center justify-center gap-2 border border-[#d6b8a4]/16 shadow-sm"
           >
             <span>{isAr ? 'إدارة حسابات التوصيل' : 'Gérer les Comptes Transporteurs'}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#c8864e]" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#b08468]" />
           </Link>
         </div>
 

@@ -39,7 +39,7 @@ export default function AntiRetourPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3.5 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3.5 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               <span>{isAr ? 'نظام الحماية والذكاء الاصطناعي' : 'Moteur Prédictif IA'}</span>
             </span>
@@ -58,7 +58,7 @@ export default function AntiRetourPage() {
 
       {/* 3 Modern Metric Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-3 relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300">
+        <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-3 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#ded2be]">{isAr ? 'المبالغ الموفرة هذا الشهر' : 'Économies Réalisées ce Mois'}</span>
             <span className="p-2 rounded-xl bg-emerald-500/15 text-emerald-400">
@@ -73,14 +73,14 @@ export default function AntiRetourPage() {
           </p>
         </div>
 
-        <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-3 relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300">
+        <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-3 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#ded2be]">{isAr ? 'متوسط أمان الطلبيات' : 'Score Moyen des Commandes'}</span>
-            <span className="p-2 rounded-xl bg-[#804d2a]/20 text-[#c8864e]">
+            <span className="p-2 rounded-xl bg-[#6b3d24]/20 text-[#b08468]">
               <Zap className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-3xl sm:text-4xl font-black text-[#c8864e] tracking-tight font-mono">
+          <div className="text-3xl sm:text-4xl font-black text-[#b08468] tracking-tight font-mono">
             87.6 <span className="text-lg font-bold text-[#a69580]">/ 100</span>
           </div>
           <p className="text-xs text-[#ded2be]/80 leading-relaxed">
@@ -88,15 +88,15 @@ export default function AntiRetourPage() {
           </p>
         </div>
 
-        <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-3 relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300">
+        <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-3 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#ded2be]">{isAr ? 'نمط الحماية' : 'Mode de Protection'}</span>
-            <span className="p-2 rounded-xl bg-[#804d2a]/20 text-[#e6b98d]">
+            <span className="p-2 rounded-xl bg-[#6b3d24]/20 text-[#d6b8a4]">
               <CheckCircle2 className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-3xl sm:text-4xl font-black text-[#e6b98d] tracking-tight">
-            100% <span className="text-lg font-bold text-[#e6b98d]/80">{isAr ? 'آلي وفوري' : 'Automatique'}</span>
+          <div className="text-3xl sm:text-4xl font-black text-[#d6b8a4] tracking-tight">
+            100% <span className="text-lg font-bold text-[#d6b8a4]/80">{isAr ? 'آلي وفوري' : 'Automatique'}</span>
           </div>
           <p className="text-xs text-[#ded2be]/80 leading-relaxed">
             {isAr ? 'تأكيد واتساب ذكي يُفعل فوراً لأي طلب يقل تقييمه عن 70 نقطة.' : 'Vérification WhatsApp interactive déclenchée sur tous les scores inférieurs à 70 points.'}
@@ -113,13 +113,13 @@ export default function AntiRetourPage() {
             <h3 className="text-lg font-bold text-[#fbf7f0] tracking-tight">
               {isAr ? 'قواعد الفحص الذكي' : "Règles d'Évaluation Algorithmique"}
             </h3>
-            <span className="text-xs text-[#c8864e] font-mono font-bold">V4.0 {isAr ? 'معاير' : 'CALIBRÉ'}</span>
+            <span className="text-xs text-[#b08468] font-mono font-bold">V4.0 {isAr ? 'معاير' : 'CALIBRÉ'}</span>
           </div>
 
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] hover:border-[#804d2a]/30 transition-colors space-y-1.5">
+            <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] hover:border-[#6b3d24]/30 transition-colors space-y-1.5">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#c8864e]" />
+                <span className="w-2 h-2 rounded-full bg-[#b08468]" />
                 <strong className="text-sm font-semibold text-[#fbf7f0]">{isAr ? '1. فحص مشغلي الهاتف الجزائري' : "1. Analyse de l'Opérateur Téléphonique"}</strong>
               </div>
               <p className="text-xs text-[#ded2be] leading-relaxed pl-4 rtl:pl-0 rtl:pr-4">
@@ -127,7 +127,7 @@ export default function AntiRetourPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] hover:border-[#804d2a]/30 transition-colors space-y-1.5">
+            <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] hover:border-[#6b3d24]/30 transition-colors space-y-1.5">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 <strong className="text-sm font-semibold text-[#fbf7f0]">{isAr ? '2. التوافق الجغرافي للولاية والبلدية' : '2. Cohérence Géographique Wilaya & Commune'}</strong>
@@ -137,9 +137,9 @@ export default function AntiRetourPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] hover:border-[#804d2a]/30 transition-colors space-y-1.5">
+            <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] hover:border-[#6b3d24]/30 transition-colors space-y-1.5">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#e6b98d]" />
+                <span className="w-2 h-2 rounded-full bg-[#d6b8a4]" />
                 <strong className="text-sm font-semibold text-[#fbf7f0]">{isAr ? '3. السجل المشترك لرفض الطرود' : '3. Base Mutualisée des Refus de Colis'}</strong>
               </div>
               <p className="text-xs text-[#ded2be] leading-relaxed pl-4 rtl:pl-0 rtl:pr-4">
@@ -169,7 +169,7 @@ export default function AntiRetourPage() {
                 value={newBlacklistPhone}
                 onChange={(e) => setNewBlacklistPhone(e.target.value)}
                 placeholder="Ex: 0550123489"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] placeholder-[#a69580]/50 text-xs focus:outline-none focus:border-[#804d2a] transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] placeholder-[#a69580]/50 text-xs focus:outline-none focus:border-[#6b3d24] transition"
               />
             </div>
             <div>
@@ -179,7 +179,7 @@ export default function AntiRetourPage() {
                 value={newBlacklistReason}
                 onChange={(e) => setNewBlacklistReason(e.target.value)}
                 placeholder={isAr ? 'مثال: رفض متكرر للاستلام' : 'Ex: Refus systématique après confirmation'}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] placeholder-[#a69580]/50 text-xs focus:outline-none focus:border-[#804d2a] transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] placeholder-[#a69580]/50 text-xs focus:outline-none focus:border-[#6b3d24] transition"
               />
             </div>
             <button
@@ -192,7 +192,7 @@ export default function AntiRetourPage() {
 
           <div className="space-y-2 max-h-56 overflow-y-auto scrollbar-thin pt-2">
             {blacklist.map((b, idx) => (
-              <div key={idx} className="p-3.5 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] flex justify-between items-start hover:border-[#804d2a]/30 transition-colors">
+              <div key={idx} className="p-3.5 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] flex justify-between items-start hover:border-[#6b3d24]/30 transition-colors">
                 <div>
                   <span className="text-xs font-bold text-[#fbf7f0] font-mono">{b.phone}</span>
                   <span className="text-[11px] text-[#ded2be]/80 block mt-0.5">{b.reason}</span>

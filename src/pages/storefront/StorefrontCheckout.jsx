@@ -63,7 +63,7 @@ export default function StorefrontCheckout() {
     return (
       <div className="text-center py-16 space-y-4">
         <p className="text-[#ded2be]">{isAr ? 'لا توجد منتجات محددة.' : 'Aucun produit sélectionné ou catalogue en cours de synchronisation.'}</p>
-        <Link to={`/store/${storeSlug || 'dzair-tech'}`} className="px-5 py-2.5 rounded-xl bg-[#804d2a] text-[#fbf7f0] text-xs font-bold">
+        <Link to={`/store/${storeSlug || 'dzair-tech'}`} className="px-5 py-2.5 rounded-xl bg-[#6b3d24] text-[#fbf7f0] text-xs font-bold">
           {isAr ? 'العودة للمتجر' : 'Retour à la boutique'}
         </Link>
       </div>
@@ -104,7 +104,7 @@ export default function StorefrontCheckout() {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Ex. Mohamed Amine Benali"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] placeholder-[#a69580] text-xs outline-none focus:border-[#c8864e] transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] placeholder-[#a69580] text-xs outline-none focus:border-[#b08468] transition"
               />
             </div>
 
@@ -119,7 +119,7 @@ export default function StorefrontCheckout() {
                 onBlur={handlePhoneBlur}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="0550 12 34 89"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#c8864e] transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#b08468] transition"
               />
               <span className="text-[11px] text-[#a69580] mt-1 block">
                 {isAr ? 'سيتصل بك موزع شركة التوصيل قبل الحضور لعنوانك.' : 'Le livreur vous appellera avant de se présenter à votre adresse.'}
@@ -132,7 +132,7 @@ export default function StorefrontCheckout() {
                 <select
                   value={wilayaCode}
                   onChange={(e) => setWilayaCode(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#c8864e] transition cursor-pointer"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition cursor-pointer"
                 >
                   {ALGERIA_WILAYAS.map((w) => (
                     <option key={w.code} value={w.code} className="bg-[#18130e] text-[#fbf7f0]">
@@ -149,7 +149,7 @@ export default function StorefrontCheckout() {
                   required
                   value={commune}
                   onChange={(e) => setCommune(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#c8864e] transition"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition"
                 />
               </div>
             </div>
@@ -161,24 +161,24 @@ export default function StorefrontCheckout() {
                   onClick={() => setDeliveryType('Home')}
                   className={`p-3.5 rounded-2xl border cursor-pointer transition-all duration-200 ${
                     deliveryType === 'Home'
-                      ? 'bg-[#804d2a]/20 border-[#c8864e] text-[#fbf7f0] shadow-md shadow-[#804d2a]/20'
-                      : 'bg-[#18130e] border-[rgba(230,185,141,0.1)] text-[#ded2be] hover:border-[#c8864e]/40'
+                      ? 'bg-[#6b3d24]/20 border-[#b08468] text-[#fbf7f0] shadow-md shadow-[#6b3d24]/20'
+                      : 'bg-[#18130e] border-[rgba(230,185,141,0.1)] text-[#ded2be] hover:border-[#b08468]/40'
                   }`}
                 >
                   <strong className="block text-xs font-semibold text-[#fbf7f0]">{isAr ? 'توصيل للمنزل' : 'À Domicile'}</strong>
-                  <span className="text-xs text-[#c8864e] font-mono mt-0.5 block">+{(selectedWilaya.homeCost || 0).toLocaleString()} DZD</span>
+                  <span className="text-xs text-[#b08468] font-mono mt-0.5 block">+{(selectedWilaya.homeCost || 0).toLocaleString()} DZD</span>
                 </div>
 
                 <div
                   onClick={() => setDeliveryType('Stop-Desk')}
                   className={`p-3.5 rounded-2xl border cursor-pointer transition-all duration-200 ${
                     deliveryType === 'Stop-Desk'
-                      ? 'bg-[#804d2a]/20 border-[#c8864e] text-[#fbf7f0] shadow-md shadow-[#804d2a]/20'
-                      : 'bg-[#18130e] border-[rgba(230,185,141,0.1)] text-[#ded2be] hover:border-[#c8864e]/40'
+                      ? 'bg-[#6b3d24]/20 border-[#b08468] text-[#fbf7f0] shadow-md shadow-[#6b3d24]/20'
+                      : 'bg-[#18130e] border-[rgba(230,185,141,0.1)] text-[#ded2be] hover:border-[#b08468]/40'
                   }`}
                 >
                   <strong className="block text-xs font-semibold text-[#fbf7f0]">{isAr ? 'استلام من المكتب (Stop-Desk)' : 'Stop-Desk (Agence)'}</strong>
-                  <span className="text-xs text-[#c8864e] font-mono mt-0.5 block">+{(selectedWilaya.stopDeskCost || 0).toLocaleString()} DZD</span>
+                  <span className="text-xs text-[#b08468] font-mono mt-0.5 block">+{(selectedWilaya.stopDeskCost || 0).toLocaleString()} DZD</span>
                 </div>
               </div>
             </div>
@@ -190,13 +190,13 @@ export default function StorefrontCheckout() {
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Ex. Rue de la Liberté, Bâtiment 4"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#c8864e] transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-4 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-sm shadow-xl shadow-[#804d2a]/30 border border-[#c8864e]/40 transition cursor-pointer"
+              className="w-full py-4 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-sm shadow-xl shadow-[#6b3d24]/30 border border-[#b08468]/40 transition cursor-pointer"
             >
               {isAr ? 'تأكيد الطلبية والدفع عند الاستلام' : 'Confirmer la Commande & Payer à la Livraison'}
             </button>
@@ -212,7 +212,7 @@ export default function StorefrontCheckout() {
           <div className="p-4 rounded-2xl bg-[#18120c] border border-[rgba(230,185,141,0.1)] space-y-3">
             <div className="flex justify-between items-center text-[#fbf7f0]">
               <span className="font-semibold">{product.name}</span>
-              <span className="font-mono font-bold text-[#c8864e]">{(product.price || 0).toLocaleString()} DZD</span>
+              <span className="font-mono font-bold text-[#b08468]">{(product.price || 0).toLocaleString()} DZD</span>
             </div>
             <div className="flex justify-between items-center text-[#ded2be]">
               <span>{isAr ? 'الكمية' : 'Quantité'}</span>
@@ -243,11 +243,11 @@ export default function StorefrontCheckout() {
             </div>
             <div className="flex justify-between">
               <span>{isAr ? 'مصاريف التوصيل:' : 'Frais de port :'}</span>
-              <span className="font-mono font-semibold text-[#c8864e]">{shippingCost.toLocaleString()} DZD</span>
+              <span className="font-mono font-semibold text-[#b08468]">{shippingCost.toLocaleString()} DZD</span>
             </div>
             <div className="flex justify-between text-base font-bold text-[#fbf7f0] border-t border-[rgba(230,185,141,0.1)] pt-3">
               <span>{isAr ? 'المجموع الإجمالي عند الاستلام:' : 'Total à Payer (COD) :'}</span>
-              <span className="font-mono text-[#c8864e]">{total.toLocaleString()} DZD</span>
+              <span className="font-mono text-[#b08468]">{total.toLocaleString()} DZD</span>
             </div>
           </div>
         </div>

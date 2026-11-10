@@ -96,7 +96,7 @@ export default function FaqPage() {
   });
 
   return (
-    <div className="faq-page font-sans text-[#fbf7f0] min-h-screen">
+    <div className="faq-page font-sans text-[#fbf7f0] min-h-dvh">
       
       {/* Hero Header */}
       <HalftoneWaveBackground
@@ -107,7 +107,7 @@ export default function FaqPage() {
       >
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center relative z-10">
           
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18130e]/90 border border-[#804d2a]/40 text-[#c8864e] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18130e]/90 border border-[#6b3d24]/40 text-[#b08468] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
             <HelpCircle className="w-3.5 h-3.5" />
             <span>{isAr ? 'مركز المساعدة والإجابات' : 'Centre d\'Aide & FAQ'}</span>
           </div>
@@ -117,9 +117,9 @@ export default function FaqPage() {
             style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             {isAr ? (
-              <>كل ما تحتاج معرفته عن <span className="text-[#c8864e]">أكيرا الجزائر</span>.</>
+              <>كل ما تحتاج معرفته عن <span className="text-[#b08468]">أكيرا الجزائر</span>.</>
             ) : (
-              <>Toutes les réponses à vos questions sur <span className="text-[#c8864e]">Akira V4.0</span>.</>
+              <>Toutes les réponses à vos questions sur <span className="text-[#b08468]">Akira V4.0</span>.</>
             )}
           </h1>
 
@@ -137,7 +137,7 @@ export default function FaqPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={isAr ? 'ابحث في الأسئلة الشائعة...' : 'Rechercher une question (ex: Yalidine, Chargily)...'}
-              className="w-full pl-11 pr-4 py-3.5 rounded-full bg-[#140f0b]/90 border border-[rgba(230,185,141,0.25)] text-[#fbf7f0] text-xs placeholder-[#a69580] outline-none focus:border-[#804d2a] shadow-xl backdrop-blur-md transition"
+              className="w-full pl-11 pr-4 py-3.5 rounded-full bg-[#140f0b]/90 border border-[rgba(230,185,141,0.25)] text-[#fbf7f0] text-xs placeholder-[#a69580] outline-none focus:border-[#6b3d24] shadow-xl backdrop-blur-md transition"
             />
           </div>
 
@@ -153,7 +153,7 @@ export default function FaqPage() {
               onClick={() => setSelectedCategory(c.id)}
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
                 selectedCategory === c.id
-                  ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/30'
+                  ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#6b3d24]/30 border border-[#b08468]/30'
                   : 'bg-[#18130e] hover:bg-[#221810] text-[#ded2be] border border-[rgba(230,185,141,0.15)]'
               }`}
             >
@@ -177,7 +177,7 @@ export default function FaqPage() {
             return (
               <div
                 key={idx}
-                className="bg-[#140f0b] border border-[rgba(230,185,141,0.15)] hover:border-[#804d2a]/40 rounded-2xl overflow-hidden transition-all duration-200 shadow-lg"
+                className="bg-[#140f0b] border border-[rgba(230,185,141,0.15)] hover:border-[#6b3d24]/40 rounded-2xl overflow-hidden transition-all duration-200 shadow-lg"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
@@ -190,7 +190,7 @@ export default function FaqPage() {
                     {item.q}
                   </span>
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                    isOpen ? 'bg-[#804d2a] text-[#fbf7f0]' : 'bg-[#18130e] text-[#a69580]'
+                    isOpen ? 'bg-[#6b3d24] text-[#fbf7f0]' : 'bg-[#18130e] text-[#a69580]'
                   }`}>
                     {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </div>
@@ -228,7 +228,7 @@ export default function FaqPage() {
           </div>
           <Link
             to="/contact"
-            className="px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#804d2a]/30 transition shrink-0 flex items-center gap-2"
+            className="px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#6b3d24]/30 transition shrink-0 flex items-center gap-2"
           >
             <span>{isAr ? 'تواصل معنا الآن' : 'Contacter le support'}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />

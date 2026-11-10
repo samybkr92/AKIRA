@@ -109,9 +109,9 @@ export function AkiraProvider({ children }) {
 
   // 3. Orders & Logistics
   const [orders, setOrders] = useState(() => {
-    // v2 demo dataset adds the call-queue and returns-center orders
-    if (localStorage.getItem('akira_data_v') !== '2') {
-      localStorage.setItem('akira_data_v', '2');
+    // v3 demo dataset: call-queue, returns-center and a realistic share of delivered orders
+    if (localStorage.getItem('akira_data_v') !== '3') {
+      localStorage.setItem('akira_data_v', '3');
       localStorage.removeItem('akira_orders');
     }
     const saved = localStorage.getItem('akira_orders');

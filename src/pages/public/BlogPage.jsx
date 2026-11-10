@@ -23,7 +23,7 @@ export default function BlogPage() {
   });
 
   return (
-    <div className="blog-page font-sans text-[#fbf7f0] min-h-screen">
+    <div className="blog-page font-sans text-[#fbf7f0] min-h-dvh">
       
       {/* Hero Header */}
       <HalftoneWaveBackground
@@ -34,7 +34,7 @@ export default function BlogPage() {
       >
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center relative z-10">
           
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18130e]/90 border border-[#804d2a]/40 text-[#c8864e] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18130e]/90 border border-[#6b3d24]/40 text-[#b08468] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
             <BookOpen className="w-3.5 h-3.5" />
             <span>{isAr ? 'مدونة التجارة واللوجستيك' : 'Ressources & Guides de Terrain'}</span>
           </div>
@@ -44,9 +44,9 @@ export default function BlogPage() {
             style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             {isAr ? (
-              <>أدلة عملية للتجار <span className="text-[#c8864e]">الطموحين في الجزائر</span>.</>
+              <>أدلة عملية للتجار <span className="text-[#b08468]">الطموحين في الجزائر</span>.</>
             ) : (
-              <>Analyses &amp; tactiques pour les <span className="text-[#c8864e]">marchands algériens</span>.</>
+              <>Analyses &amp; tactiques pour les <span className="text-[#b08468]">marchands algériens</span>.</>
             )}
           </h1>
 
@@ -64,7 +64,7 @@ export default function BlogPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={isAr ? 'ابحث في المقالات...' : 'Rechercher un article ou un thème...'}
-              className="w-full pl-11 pr-4 py-3.5 rounded-full bg-[#140f0b]/90 border border-[rgba(230,185,141,0.25)] text-[#fbf7f0] text-xs placeholder-[#a69580] outline-none focus:border-[#804d2a] shadow-xl backdrop-blur-md transition"
+              className="w-full pl-11 pr-4 py-3.5 rounded-full bg-[#140f0b]/90 border border-[rgba(230,185,141,0.25)] text-[#fbf7f0] text-xs placeholder-[#a69580] outline-none focus:border-[#6b3d24] shadow-xl backdrop-blur-md transition"
             />
           </div>
 
@@ -80,7 +80,7 @@ export default function BlogPage() {
               onClick={() => setSelectedTag(t)}
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
                 selectedTag === t
-                  ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/30'
+                  ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#6b3d24]/30 border border-[#b08468]/30'
                   : 'bg-[#18130e] hover:bg-[#221810] text-[#ded2be] border border-[rgba(230,185,141,0.15)]'
               }`}
             >
@@ -97,11 +97,11 @@ export default function BlogPage() {
             <Link 
               key={post.id} 
               to={`/blog/${post.slug}`} 
-              className="bg-[#140f0b] border border-[rgba(230,185,141,0.16)] hover:border-[#804d2a]/50 rounded-3xl p-6 sm:p-7 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"
+              className="bg-[#140f0b] border border-[rgba(230,185,141,0.16)] hover:border-[#6b3d24]/50 rounded-3xl p-6 sm:p-7 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 font-bold text-[10px] uppercase">
+                  <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 font-bold text-[10px] uppercase">
                     {post.category}
                   </span>
                   <div className="flex items-center gap-1.5 text-[#a69580] text-[11px]">
@@ -111,7 +111,7 @@ export default function BlogPage() {
                 </div>
 
                 <h3 
-                  className="text-xl font-bold text-[#fbf7f0] group-hover:text-[#c8864e] transition-colors leading-snug"
+                  className="text-xl font-bold text-[#fbf7f0] group-hover:text-[#b08468] transition-colors leading-snug"
                   style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
                 >
                   {post.title}
@@ -127,7 +127,7 @@ export default function BlogPage() {
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{post.date}</span>
                 </div>
-                <span className="text-[#c8864e] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                <span className="text-[#b08468] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                   <span>{isAr ? 'اقرأ المقال' : 'Lire le guide'}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
@@ -139,7 +139,7 @@ export default function BlogPage() {
 
       {/* Bottom CTA Banner */}
       <section className="max-w-4xl mx-auto px-6 pb-20">
-        <div className="bg-gradient-to-r from-[#24160f] to-[#140f0b] border border-[#804d2a]/40 rounded-3xl p-8 sm:p-10 text-center space-y-4 shadow-2xl">
+        <div className="bg-gradient-to-r from-[#24160f] to-[#140f0b] border border-[#6b3d24]/40 rounded-3xl p-8 sm:p-10 text-center space-y-4 shadow-2xl">
           <AkiraMascot size={70} mood="happy" showGlow={true} />
           <h3 
             className="text-2xl sm:text-3xl font-black text-[#fbf7f0]"

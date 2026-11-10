@@ -5,15 +5,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: { 0: '#050302', 1: '#0a0705', 2: '#120c08', 3: '#1a110b', 4: '#26190f' },
+        ink: { 0: '#0b0807', 1: '#110c0a', 2: '#18110e', 3: '#211813', 4: '#2d211a' },
         choc: {
-          900: '#24160f', 800: '#362116', 700: '#4a2c17', 600: '#6b3f20',
-          500: '#8a5530', 400: '#b06f3b', 300: '#c8864e', 200: '#e6b98d', 100: '#f1d9bd',
+          700: '#3a2014', 600: '#54301d', 500: '#6b3d24', 400: '#86502f', 300: '#b08468', 200: '#d6b8a4',
         },
-        cream: { DEFAULT: '#f3ead9', soft: '#ded2be', muted: '#a39483', dark: '#6b5e50' },
+        cream: { DEFAULT: '#f3ece5', soft: '#cbbdb1', muted: '#93857a', dark: '#6b5e55' },
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque Variable"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+        display: ['"Geist Variable"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
         sans: ['"Geist Variable"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
         arabic: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
         mono: ['"Geist Mono Variable"', 'ui-monospace', 'monospace'],

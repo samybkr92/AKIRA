@@ -13,7 +13,7 @@ export default function AdminIntegrationsPage() {
     <div className="space-y-8 font-sans">
       <div>
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
             <Plug className="w-3.5 h-3.5" />
             Connecteurs &amp; Infrastructure
           </span>
@@ -37,7 +37,7 @@ export default function AdminIntegrationsPage() {
           { name: "Chargily Pay V2", uptime: "100.0%", status: "Opérationnel", ping: "31ms" },
           { name: "Meta WhatsApp Cloud", uptime: "99.9%", status: "Opérationnel", ping: "64ms" },
         ].map((c, i) => (
-          <div key={i} className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-3 relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300">
+          <div key={i} className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-3 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
             <div className="flex items-center justify-between">
               <span className="font-semibold text-[#fbf7f0] text-xs">{c.name}</span>
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -47,7 +47,7 @@ export default function AdminIntegrationsPage() {
             </div>
             <div className="text-xs text-[#ded2be] flex justify-between border-t border-[rgba(230,185,141,0.1)] pt-2">
               <span>{c.status}</span>
-              <span className="font-mono text-[#c8864e]">{c.ping}</span>
+              <span className="font-mono text-[#b08468]">{c.ping}</span>
             </div>
           </div>
         ))}
@@ -81,7 +81,7 @@ export default function AdminIntegrationsPage() {
               {webhooks.map(w => (
                 <tr key={w.id} className="hover:bg-[#18130e]/40 transition-colors">
                   <td className="py-3.5 px-5 font-mono text-[#ded2be] font-semibold">{w.id}</td>
-                  <td className="py-3.5 px-5 text-[#c8864e] font-semibold">{w.source}</td>
+                  <td className="py-3.5 px-5 text-[#b08468] font-semibold">{w.source}</td>
                   <td className="py-3.5 px-5 text-[#fbf7f0] font-mono">{w.event}</td>
                   <td className="py-3.5 px-5 text-[#ded2be] font-mono">{w.target}</td>
                   <td className="py-3.5 px-5 font-mono font-bold text-emerald-400">{w.status}</td>

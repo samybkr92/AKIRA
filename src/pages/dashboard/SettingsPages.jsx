@@ -70,7 +70,7 @@ export default function SettingsPages() {
       {/* Page Header */}
       <div>
         <div className="flex items-center gap-2">
-          <span className="px-3.5 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+          <span className="px-3.5 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
             <Settings className="w-3.5 h-3.5" />
             <span>{isAr ? 'الإعدادات والملف التعريفي' : 'Configuration & Sécurité'}</span>
           </span>
@@ -103,7 +103,7 @@ export default function SettingsPages() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                 activeTab === tab.id
-                  ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/30'
+                  ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#6b3d24]/30 border border-[#b08468]/30'
                   : 'bg-[#18120c] hover:bg-[#221810] text-[#ded2be] border border-[rgba(230,185,141,0.1)]'
               }`}
             >
@@ -129,7 +129,7 @@ export default function SettingsPages() {
                   type="text" 
                   value={bName} 
                   onChange={(e) => setBName(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] outline-none focus:border-[#804d2a] transition" 
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] outline-none focus:border-[#6b3d24] transition" 
                 />
               </div>
 
@@ -139,7 +139,7 @@ export default function SettingsPages() {
                   type="text" 
                   value={uName} 
                   onChange={(e) => setUName(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] outline-none focus:border-[#804d2a] transition" 
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] outline-none focus:border-[#6b3d24] transition" 
                 />
               </div>
 
@@ -149,7 +149,7 @@ export default function SettingsPages() {
                   type="text" 
                   value={rcNumber} 
                   onChange={(e) => setRcNumber(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] font-mono outline-none focus:border-[#804d2a] transition" 
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] font-mono outline-none focus:border-[#6b3d24] transition" 
                 />
               </div>
 
@@ -159,7 +159,7 @@ export default function SettingsPages() {
                   type="text" 
                   value={nifNumber} 
                   onChange={(e) => setNifNumber(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] font-mono outline-none focus:border-[#804d2a] transition" 
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] font-mono outline-none focus:border-[#6b3d24] transition" 
                 />
               </div>
 
@@ -169,7 +169,7 @@ export default function SettingsPages() {
                   type="email" 
                   value={uEmail} 
                   onChange={(e) => setUEmail(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] outline-none focus:border-[#804d2a] transition" 
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] outline-none focus:border-[#6b3d24] transition" 
                 />
               </div>
 
@@ -179,7 +179,7 @@ export default function SettingsPages() {
                   type="tel" 
                   value={uPhone} 
                   onChange={(e) => setUPhone(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] font-mono outline-none focus:border-[#804d2a] transition" 
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] font-mono outline-none focus:border-[#6b3d24] transition" 
                 />
               </div>
             </div>
@@ -187,7 +187,7 @@ export default function SettingsPages() {
             <div className="pt-2 flex justify-end">
               <button 
                 type="submit" 
-                className="flex items-center gap-2 px-6 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#804d2a]/30 transition cursor-pointer"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#6b3d24]/30 transition cursor-pointer"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{isAr ? 'حفظ البيانات' : 'Enregistrer les Modifications'}</span>
@@ -214,7 +214,7 @@ export default function SettingsPages() {
                 type="checkbox" 
                 checked={notifyOnHighRisk} 
                 onChange={(e) => setNotifyOnHighRisk(e.target.checked)} 
-                className="w-4 h-4 accent-[#804d2a]"
+                className="w-4 h-4 accent-[#6b3d24]"
               />
             </label>
 
@@ -227,7 +227,7 @@ export default function SettingsPages() {
                 type="checkbox" 
                 checked={notifyOnReturn} 
                 onChange={(e) => setNotifyOnReturn(e.target.checked)} 
-                className="w-4 h-4 accent-[#804d2a]"
+                className="w-4 h-4 accent-[#6b3d24]"
               />
             </label>
 
@@ -240,7 +240,7 @@ export default function SettingsPages() {
                 type="checkbox" 
                 checked={dailyDigest} 
                 onChange={(e) => setDailyDigest(e.target.checked)} 
-                className="w-4 h-4 accent-[#804d2a]"
+                className="w-4 h-4 accent-[#6b3d24]"
               />
             </label>
           </div>
@@ -262,11 +262,11 @@ export default function SettingsPages() {
                   type="text" 
                   readOnly 
                   value={merchantApiKey} 
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#c8864e] font-mono"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#b08468] font-mono"
                 />
                 <button 
                   onClick={handleCopyKey}
-                  className="px-4 py-2.5 rounded-xl bg-[#804d2a]/20 hover:bg-[#804d2a]/40 text-[#fbf7f0] border border-[#804d2a]/40 font-semibold flex items-center gap-1.5 shrink-0"
+                  className="px-4 py-2.5 rounded-xl bg-[#6b3d24]/20 hover:bg-[#6b3d24]/40 text-[#fbf7f0] border border-[#6b3d24]/40 font-semibold flex items-center gap-1.5 shrink-0"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{copiedKey ? (isAr ? 'تم النسخ!' : 'Copié !') : (isAr ? 'نسخ' : 'Copier')}</span>

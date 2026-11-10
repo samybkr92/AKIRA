@@ -38,12 +38,12 @@ export default function PricingPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0a0806] text-[#fbf7f0] font-sans selection:bg-[#804d2a] selection:text-[#fbf7f0] py-16 sm:py-24 px-5 sm:px-8">
+    <div className="min-h-dvh bg-[#0a0806] text-[#fbf7f0] font-sans selection:bg-[#6b3d24] selection:text-[#fbf7f0] py-16 sm:py-24 px-5 sm:px-8">
       
       {/* Intro Header */}
       <section className="max-w-4xl mx-auto text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#804d2a]/20 border border-[#c8864e]/35 text-[#c8864e] text-xs font-bold tracking-wider uppercase">
-          <Sparkles className="w-3.5 h-3.5 text-[#c8864e]" />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#6b3d24]/20 border border-[#b08468]/35 text-[#b08468] text-xs font-bold tracking-wider uppercase">
+          <Sparkles className="w-3.5 h-3.5 text-[#b08468]" />
           <span>{language === 'ar' ? 'خطط أسعار واضحة وبالدينار الجزائري' : 'Tarifs Transparents en Dinar Algérien'}</span>
         </div>
 
@@ -52,7 +52,7 @@ export default function PricingPage() {
           style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
         >
           {language === 'ar' ? 'اختر الخطة المناسبة' : 'Choisissez le forfait adapté'}<br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e6b98d] via-[#c8864e] to-[#804d2a]">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#d6b8a4] via-[#b08468] to-[#6b3d24]">
             {language === 'ar' ? 'لنمو تجارتك في 58 ولاية.' : 'à votre rythme de vente.'}
           </span>
         </h1>
@@ -105,12 +105,12 @@ export default function PricingPage() {
               key={plan.id}
               className={`rounded-[32px] p-8 flex flex-col justify-between transition-all duration-300 shadow-2xl relative ${
                 isFeatured
-                  ? 'bg-gradient-to-b from-[#221711] via-[#1a120c] to-[#120e0a] border-2 border-[#c8864e] md:-translate-y-4 shadow-[#804d2a]/30'
-                  : 'bg-[#140f0b] border border-[rgba(230,185,141,0.14)] hover:border-[#c8864e]/40'
+                  ? 'bg-gradient-to-b from-[#221711] via-[#1a120c] to-[#120e0a] border-2 border-[#b08468] md:-translate-y-4 shadow-[#6b3d24]/30'
+                  : 'bg-[#140f0b] border border-[rgba(230,185,141,0.14)] hover:border-[#b08468]/40'
               }`}
             >
               {isFeatured && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#c8864e] to-[#804d2a] text-white text-[11px] font-black uppercase tracking-wider shadow-lg flex items-center gap-1.5">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#b08468] to-[#6b3d24] text-white text-[11px] font-black uppercase tracking-wider shadow-lg flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{language === 'ar' ? 'الخيار الأكثر شعبية' : 'Recommandé par Akira'}</span>
                 </div>
@@ -156,7 +156,7 @@ export default function PricingPage() {
                   </div>
                   <div className="flex justify-between text-[#ded2be]">
                     <span>Boutiques Storefront :</span>
-                    <strong className="text-[#c8864e] font-mono">{plan.storefrontsLimit} boutique{plan.storefrontsLimit > 1 ? 's' : ''}</strong>
+                    <strong className="text-[#b08468] font-mono">{plan.storefrontsLimit} boutique{plan.storefrontsLimit > 1 ? 's' : ''}</strong>
                   </div>
                 </div>
 
@@ -184,7 +184,7 @@ export default function PricingPage() {
                     onClick={() => handleSelectPlan(plan)}
                     className={`w-full py-4 rounded-full font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${
                       isFeatured
-                        ? 'bg-gradient-to-r from-[#c8864e] via-[#b06f3b] to-[#804d2a] hover:brightness-110 text-white shadow-xl shadow-[#804d2a]/40'
+                        ? 'bg-gradient-to-r from-[#b08468] via-[#8a5a3c] to-[#6b3d24] hover:brightness-110 text-white shadow-xl shadow-[#6b3d24]/40'
                         : 'bg-[#18120c] hover:bg-[#221810] text-[#fbf7f0] border border-[rgba(230,185,141,0.2)]'
                     }`}
                   >
@@ -208,7 +208,7 @@ export default function PricingPage() {
         </div>
         <Link
           to="/contact"
-          className="text-[#c8864e] hover:text-[#fbf7f0] font-bold shrink-0 flex items-center gap-1 transition"
+          className="text-[#b08468] hover:text-[#fbf7f0] font-bold shrink-0 flex items-center gap-1 transition"
         >
           <span>Besoin d'un devis sur-mesure ?</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -218,7 +218,7 @@ export default function PricingPage() {
       {/* Chargily Payment Modal */}
       {chargilyModalOpen && selectedPlanForUpgrade && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#18120c] border border-[#c8864e]/40 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-[#fbf7f0]">
+          <div className="bg-[#18120c] border border-[#b08468]/40 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-[#fbf7f0]">
             <button
               onClick={() => setChargilyModalOpen(false)}
               className="absolute top-5 right-5 text-[#a69580] hover:text-white"
@@ -239,7 +239,7 @@ export default function PricingPage() {
             ) : (
               <>
                 <div className="space-y-1">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#c8864e]">Chargily Pay Passerelle DZD</div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#b08468]">Chargily Pay Passerelle DZD</div>
                   <h3 className="text-2xl font-bold text-[#fbf7f0]" style={{ fontFamily: 'Syne, sans-serif' }}>
                     Souscrire à {selectedPlanForUpgrade.name}
                   </h3>
@@ -259,7 +259,7 @@ export default function PricingPage() {
                       type="button"
                       onClick={() => setPaymentMethod('edahabia')}
                       className={`p-3 rounded-2xl border text-xs font-bold transition flex flex-col items-center gap-1 ${
-                        paymentMethod === 'edahabia' ? 'bg-[#804d2a]/30 border-[#c8864e] text-white ring-1 ring-[#c8864e]' : 'bg-[#140f0b] border-white/10 text-[#a69580]'
+                        paymentMethod === 'edahabia' ? 'bg-[#6b3d24]/30 border-[#b08468] text-white ring-1 ring-[#b08468]' : 'bg-[#140f0b] border-white/10 text-[#a69580]'
                       }`}
                     >
                       <CreditCard className="w-5 h-5 text-amber-400" />
@@ -270,10 +270,10 @@ export default function PricingPage() {
                       type="button"
                       onClick={() => setPaymentMethod('cib')}
                       className={`p-3 rounded-2xl border text-xs font-bold transition flex flex-col items-center gap-1 ${
-                        paymentMethod === 'cib' ? 'bg-[#804d2a]/30 border-[#c8864e] text-white ring-1 ring-[#c8864e]' : 'bg-[#140f0b] border-white/10 text-[#a69580]'
+                        paymentMethod === 'cib' ? 'bg-[#6b3d24]/30 border-[#b08468] text-white ring-1 ring-[#b08468]' : 'bg-[#140f0b] border-white/10 text-[#a69580]'
                       }`}
                     >
-                      <CreditCard className="w-5 h-5 text-[#c8864e]" />
+                      <CreditCard className="w-5 h-5 text-[#b08468]" />
                       <span>Carte CIB</span>
                       <span className="text-[10px] font-normal text-white/50">Banques Algériennes</span>
                     </button>
@@ -282,7 +282,7 @@ export default function PricingPage() {
 
                 <button
                   onClick={handleConfirmChargilyPayment}
-                  className="w-full py-4 rounded-full bg-gradient-to-r from-[#c8864e] to-[#804d2a] hover:brightness-110 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#804d2a]/30 transition"
+                  className="w-full py-4 rounded-full bg-gradient-to-r from-[#b08468] to-[#6b3d24] hover:brightness-110 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#6b3d24]/30 transition"
                 >
                   Confirmer et Payer en DZD 🔒
                 </button>
@@ -295,7 +295,7 @@ export default function PricingPage() {
       {/* Enterprise Inquiry Modal */}
       {enterpriseModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#18120c] border border-[#c8864e]/40 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-[#fbf7f0]">
+          <div className="bg-[#18120c] border border-[#b08468]/40 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-[#fbf7f0]">
             <button
               onClick={() => setEnterpriseModalOpen(false)}
               className="absolute top-5 right-5 text-[#a69580] hover:text-white"
@@ -303,7 +303,7 @@ export default function PricingPage() {
               <X size={20} />
             </button>
             <div className="space-y-1">
-              <span className="text-xs font-bold text-[#c8864e] uppercase">Grand Compte</span>
+              <span className="text-xs font-bold text-[#b08468] uppercase">Grand Compte</span>
               <h3 className="text-2xl font-bold">Solution Entreprise &amp; Multi-Hubs</h3>
               <p className="text-xs text-[#ded2be]">
                 Pour les marques expédiant plus de 5,000 colis par mois avec SLA dédié.
@@ -316,7 +316,7 @@ export default function PricingPage() {
             </div>
             <button
               onClick={() => setEnterpriseModalOpen(false)}
-              className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#c8864e] to-[#804d2a] text-white font-bold text-xs uppercase shadow-lg"
+              className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#b08468] to-[#6b3d24] text-white font-bold text-xs uppercase shadow-lg"
             >
               Envoyer la Demande ↗
             </button>

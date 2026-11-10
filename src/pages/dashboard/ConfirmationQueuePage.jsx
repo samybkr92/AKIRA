@@ -104,9 +104,9 @@ export default function ConfirmationQueuePage() {
             <a className="pg-phone" href={`tel:${current.phone}`} dir="ltr"><Phone size={20} />{current.phone.replace(/(\d{4})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4')}</a>
 
             <div className="pg-facts">
-              <span><MapPin size={14} />{current.commune}, {current.wilayaName} — {current.address}</span>
+              <span><MapPin size={14} />{current.commune}, {current.wilayaName} - {current.address}</span>
               <span><Clock size={14} />{L('Tentatives', 'Attempts', 'المحاولات')} : {current.callAttempts || 0} / {MAX_ATTEMPTS}</span>
-              <span>{current.items.map((i) => `${i.qty} × ${i.name}`).join(', ')} — <b>{current.total.toLocaleString('fr-FR')} DZD</b></span>
+              <span>{current.items.map((i) => `${i.qty} × ${i.name}`).join(', ')} - <b>{current.total.toLocaleString('fr-FR')} DZD</b></span>
             </div>
 
             <div className="pg-script">

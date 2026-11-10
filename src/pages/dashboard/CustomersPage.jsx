@@ -142,7 +142,7 @@ export default function CustomersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5" />
               Base Acheteurs Nationaux
             </span>
@@ -167,7 +167,7 @@ export default function CustomersPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Rechercher nom, tél, wilaya..."
-              className="pl-9 pr-4 py-2.5 rounded-full bg-[#18130e] border border-[#e6b98d]/15 text-[#fbf7f0] text-xs placeholder-[#a69580]/60 outline-none focus:border-[#804d2a] transition w-56 sm:w-64"
+              className="pl-9 pr-4 py-2.5 rounded-full bg-[#18130e] border border-[#d6b8a4]/15 text-[#fbf7f0] text-xs placeholder-[#a69580]/60 outline-none focus:border-[#6b3d24] transition w-56 sm:w-64"
             />
           </div>
 
@@ -175,7 +175,7 @@ export default function CustomersPage() {
             onClick={handleExportCSV}
             className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] text-xs font-semibold transition shrink-0 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-[#c8864e]" />
+            <Download className="w-3.5 h-3.5 text-[#b08468]" />
             <span className="hidden sm:inline">Exporter CSV</span>
           </button>
         </div>
@@ -205,7 +205,7 @@ export default function CustomersPage() {
                   className="hover:bg-[#18130e]/70 transition-colors cursor-pointer"
                 >
                   <td className="py-3.5 px-5 font-semibold text-[#fbf7f0]">{c.name}</td>
-                  <td className="py-3.5 px-5 font-mono text-[#c8864e]">{c.phone}</td>
+                  <td className="py-3.5 px-5 font-mono text-[#b08468]">{c.phone}</td>
                   <td className="py-3.5 px-5 text-[#ded2be]">{c.wilaya}</td>
                   <td className="py-3.5 px-5 font-mono font-bold text-[#fbf7f0]">{c.ordersCount}</td>
                   <td className="py-3.5 px-5 font-mono font-bold text-emerald-400 tabular-nums">{(c.totalSpent || 0).toLocaleString()} DZD</td>
@@ -214,18 +214,18 @@ export default function CustomersPage() {
                       c.trustScore > 80 
                         ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-400' 
                         : c.trustScore > 50 
-                        ? 'bg-[#804d2a]/20 border border-[#804d2a]/35 text-[#c8864e]' 
+                        ? 'bg-[#6b3d24]/20 border border-[#6b3d24]/35 text-[#b08468]' 
                         : 'bg-rose-500/15 border border-rose-500/30 text-rose-400'
                     }`}>
                       <span className={`w-1.5 h-1.5 rounded-full ${
-                        c.trustScore > 80 ? 'bg-emerald-400' : c.trustScore > 50 ? 'bg-[#c8864e]' : 'bg-rose-400'
+                        c.trustScore > 80 ? 'bg-emerald-400' : c.trustScore > 50 ? 'bg-[#b08468]' : 'bg-rose-400'
                       }`} />
                       {c.trustScore} / 100
                     </span>
                   </td>
                   <td className="py-3.5 px-5 text-[#a69580]">{c.status}</td>
                   <td className="py-3.5 px-5 text-right">
-                    <span className="text-[#c8864e] font-bold text-xs hover:underline">Voir ↗</span>
+                    <span className="text-[#b08468] font-bold text-xs hover:underline">Voir ↗</span>
                   </td>
                 </tr>
               ))}
@@ -237,7 +237,7 @@ export default function CustomersPage() {
       {/* Customer Detail Drawer / Modal */}
       {selectedCustomer && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#18120c] border border-[#c8864e]/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-[#fbf7f0]">
+          <div className="bg-[#18120c] border border-[#b08468]/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-[#fbf7f0]">
             <button
               onClick={() => setSelectedCustomer(null)}
               className="absolute top-5 right-5 text-[#a69580] hover:text-white"
@@ -246,12 +246,12 @@ export default function CustomersPage() {
             </button>
 
             <div className="space-y-1">
-              <span className="text-xs uppercase font-bold text-[#c8864e]">Profil Acheteur Vérifié</span>
+              <span className="text-xs uppercase font-bold text-[#b08468]">Profil Acheteur Vérifié</span>
               <h3 className="text-2xl font-bold text-[#fbf7f0]" style={{ fontFamily: 'Syne, sans-serif' }}>
                 {selectedCustomer.name}
               </h3>
               <div className="flex items-center gap-3 text-xs text-[#ded2be] pt-1">
-                <span className="font-mono text-[#c8864e]">{selectedCustomer.phone}</span>
+                <span className="font-mono text-[#b08468]">{selectedCustomer.phone}</span>
                 <span>•</span>
                 <span>{selectedCustomer.wilaya} ({selectedCustomer.commune})</span>
               </div>

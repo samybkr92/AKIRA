@@ -12,12 +12,12 @@ export default function StorefrontSuccess() {
   return (
     <div className="max-w-2xl mx-auto py-12 px-4 text-center space-y-8 font-sans">
       
-      <div className="w-20 h-20 rounded-full bg-[#804d2a]/25 border-2 border-[#c8864e]/50 flex items-center justify-center text-[#c8864e] mx-auto shadow-2xl shadow-[#804d2a]/30 animate-pulse">
+      <div className="w-20 h-20 rounded-full bg-[#6b3d24]/25 border-2 border-[#b08468]/50 flex items-center justify-center text-[#b08468] mx-auto shadow-2xl shadow-[#6b3d24]/30 animate-pulse">
         <CheckCircle2 className="w-10 h-10" />
       </div>
 
       <div className="space-y-3">
-        <span className="text-xs uppercase tracking-wider text-[#c8864e] font-bold bg-[#804d2a]/20 px-3.5 py-1 rounded-full border border-[#804d2a]/40 inline-block">
+        <span className="text-xs uppercase tracking-wider text-[#b08468] font-bold bg-[#6b3d24]/20 px-3.5 py-1 rounded-full border border-[#6b3d24]/40 inline-block">
           Commande COD Enregistrée avec Succès
         </span>
         <h1 
@@ -40,7 +40,7 @@ export default function StorefrontSuccess() {
 
           <div className="flex justify-between items-center">
             <span className="text-[#a69580]">Numéro de Suivi Colis :</span>
-            <span className="text-[#c8864e] font-mono font-bold">{order.trackingId}</span>
+            <span className="text-[#b08468] font-mono font-bold">{order.trackingId}</span>
           </div>
 
           <div className="flex justify-between items-center">
@@ -55,7 +55,7 @@ export default function StorefrontSuccess() {
 
           <div className="flex justify-between items-center border-t border-[rgba(230,185,141,0.1)] pt-3 text-sm">
             <span className="text-[#fbf7f0] font-semibold">Montant à Régler à Réception :</span>
-            <span className="text-[#e6b98d] font-black text-lg font-mono tabular-nums">{(order.total || 0).toLocaleString()} DZD</span>
+            <span className="text-[#d6b8a4] font-black text-lg font-mono tabular-nums">{(order.total || 0).toLocaleString()} DZD</span>
           </div>
         </div>
       )}
@@ -65,13 +65,13 @@ export default function StorefrontSuccess() {
           to={`/store/${storeSlug || 'dzair-tech'}`}
           className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#18130e] hover:bg-[#24160f] border border-[rgba(230,185,141,0.2)] text-[#ded2be] text-xs font-semibold transition flex items-center justify-center gap-2"
         >
-          <Store className="w-4 h-4 text-[#c8864e]" />
+          <Store className="w-4 h-4 text-[#b08468]" />
           <span>Retour à la Boutique</span>
         </Link>
 
         <Link
           to="/dashboard/orders"
-          className="w-full sm:w-auto px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-bold shadow-lg shadow-[#804d2a]/25 transition flex items-center justify-center gap-2"
+          className="w-full sm:w-auto px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-bold shadow-lg shadow-[#6b3d24]/25 transition flex items-center justify-center gap-2"
         >
           <span>Voir la Commande dans le Dashboard</span>
           <ArrowRight className="w-4 h-4" />

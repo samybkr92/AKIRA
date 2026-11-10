@@ -436,6 +436,54 @@ export const INITIAL_ORDERS = [
     status: "Returned", antiRetourScore: 62, riskLevel: "Medium", returnReason: "wrong_address", returnFee: 650, restockStatus: "Quarantined",
     createdAt: "2026-10-30T12:10:00Z", returnedAt: "2026-11-05T09:10:00Z",
   },
+  {
+    id: "ORD-9853", customerName: "Sarah Mebarki", phone: "0550771204", wilayaCode: "16", wilayaName: "Alger", commune: "Hydra",
+    address: "Chemin Mackley, Résidence El Djamila", items: [{ productId: "prod-003", name: "Caftan Moderne Velours Royal", qty: 1, price: 18900 }],
+    subtotal: 18900, shippingCost: 450, total: 19350, deliveryType: "Stop-Desk", courier: "Yalidine", trackingId: "YAL-DZ-903412",
+    status: "Delivered", antiRetourScore: 93, riskLevel: "Low", createdAt: "2026-11-06T09:20:00Z", deliveredAt: "2026-11-07T11:05:00Z",
+  },
+  {
+    id: "ORD-9854", customerName: "Yacine Ferhat", phone: "0661203377", wilayaCode: "09", wilayaName: "Blida", commune: "Ouled Yaïch",
+    address: "Cité 500 logements, Bt 7", items: [{ productId: "prod-001", name: "AirFlow Pro ANC Earbuds", qty: 1, price: 6800 }],
+    subtotal: 6800, shippingCost: 400, total: 7200, deliveryType: "Stop-Desk", courier: "ZR Express", trackingId: "ZR-EXP-471220",
+    status: "Delivered", antiRetourScore: 90, riskLevel: "Low", createdAt: "2026-11-06T13:45:00Z", deliveredAt: "2026-11-07T16:30:00Z",
+  },
+  {
+    id: "ORD-9855", customerName: "Meriem Aït Ali", phone: "0770445512", wilayaCode: "15", wilayaName: "Tizi Ouzou", commune: "Azazga",
+    address: "Rue du 1er Novembre", items: [{ productId: "prod-004", name: "Sérum Anti-Taches Éclat Naturel 50ml", qty: 2, price: 3400 }],
+    subtotal: 6800, shippingCost: 650, total: 7450, deliveryType: "Home", courier: "Yalidine", trackingId: "YAL-DZ-903977",
+    status: "Delivered", antiRetourScore: 86, riskLevel: "Low", createdAt: "2026-11-06T17:10:00Z", deliveredAt: "2026-11-08T10:15:00Z",
+  },
+  {
+    id: "ORD-9856", customerName: "Abdelkader Slimani", phone: "0699120045", wilayaCode: "31", wilayaName: "Oran", commune: "Bir El Djir",
+    address: "Hai Khemisti, Ilot 12", items: [{ productId: "prod-002", name: "UltraWatch Ultra 2 AMOLED", qty: 1, price: 11500 }],
+    subtotal: 11500, shippingCost: 500, total: 12000, deliveryType: "Stop-Desk", courier: "ZR Express", trackingId: "ZR-EXP-471903",
+    status: "Delivered", antiRetourScore: 91, riskLevel: "Low", createdAt: "2026-11-07T08:30:00Z", deliveredAt: "2026-11-08T14:40:00Z",
+  },
+  {
+    id: "ORD-9857", customerName: "Houda Benkhaled", phone: "0555309981", wilayaCode: "25", wilayaName: "Constantine", commune: "Ali Mendjeli",
+    address: "UV 17, Bt 44", items: [{ productId: "prod-005", name: "Support Téléphone MagSafe Voiture", qty: 2, price: 2600 }],
+    subtotal: 5200, shippingCost: 500, total: 5700, deliveryType: "Stop-Desk", courier: "Yalidine", trackingId: "YAL-DZ-904310",
+    status: "Delivered", antiRetourScore: 88, riskLevel: "Low", createdAt: "2026-11-07T10:55:00Z", deliveredAt: "2026-11-08T17:20:00Z",
+  },
+  {
+    id: "ORD-9858", customerName: "Nassim Touati", phone: "0661557820", wilayaCode: "19", wilayaName: "Sétif", commune: "Sétif Centre",
+    address: "Cité Tlidjène, Bt B3", items: [{ productId: "prod-001", name: "AirFlow Pro ANC Earbuds", qty: 1, price: 6800 }],
+    subtotal: 6800, shippingCost: 450, total: 7250, deliveryType: "Stop-Desk", courier: "Yalidine", trackingId: "YAL-DZ-904622",
+    status: "Delivered", antiRetourScore: 95, riskLevel: "Low", createdAt: "2026-11-07T15:05:00Z", deliveredAt: "2026-11-08T12:10:00Z",
+  },
+  {
+    id: "ORD-9859", customerName: "Fatima Zohra Belaid", phone: "0770889034", wilayaCode: "23", wilayaName: "Annaba", commune: "El Bouni",
+    address: "Cité 1er Mai, Bt 9", items: [{ productId: "prod-004", name: "Sérum Anti-Taches Éclat Naturel 50ml", qty: 1, price: 3400 }],
+    subtotal: 3400, shippingCost: 700, total: 4100, deliveryType: "Home", courier: "ZR Express", trackingId: "ZR-EXP-472415",
+    status: "Delivered", antiRetourScore: 84, riskLevel: "Low", createdAt: "2026-11-07T18:40:00Z", deliveredAt: "2026-11-09T11:30:00Z",
+  },
+  {
+    id: "ORD-9860", customerName: "Ilyes Chergui", phone: "0550662198", wilayaCode: "35", wilayaName: "Boumerdès", commune: "Boudouaou",
+    address: "Lotissement Ben Adjal", items: [{ productId: "prod-002", name: "UltraWatch Ultra 2 AMOLED", qty: 1, price: 11500 }],
+    subtotal: 11500, shippingCost: 450, total: 11950, deliveryType: "Stop-Desk", courier: "Yalidine", trackingId: "YAL-DZ-905018",
+    status: "Delivered", antiRetourScore: 92, riskLevel: "Low", createdAt: "2026-11-08T09:00:00Z", deliveredAt: "2026-11-09T13:45:00Z",
+  },
 ];
 
 export const INITIAL_ABANDONED_CHECKOUTS = [

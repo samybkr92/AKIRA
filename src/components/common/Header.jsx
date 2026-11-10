@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Sun, Moon } from 'lucide-react';
+import { Sun, Moon } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
 import AkiraLogo from './AkiraLogo';
+import { ScrollTrigger } from '../../lib/motion';
 
 export function LangSwitch({ className = '' }) {
   const { language, setLanguage } = useAkira();
@@ -20,7 +21,6 @@ export function LangSwitch({ className = '' }) {
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [state, setState] = useState({ solid: false, hidden: false });
-  const lastY = useRef(0);
   const location = useLocation();
   const { user, theme, toggleTheme, t } = useAkira();
 
@@ -34,14 +34,22 @@ export default function Header() {
   ];
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setState({ solid: y > 24, hidden: y > 500 && y > lastY.current });
-      lastY.current = y;
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    // ScrollTrigger batches scroll reads; state only changes when a threshold is crossed
+    let solid = false, hidden = false;
+    const st = ScrollTrigger.create({
+      start: 0,
+      end: 'max',
+      onUpdate: (self) => {
+        const y = self.scroll();
+        const nSolid = y > 24;
+        const nHidden = y > 500 && self.direction === 1;
+        if (nSolid !== solid || nHidden !== hidden) {
+          solid = nSolid; hidden = nHidden;
+          setState({ solid, hidden });
+        }
+      },
+    });
+    return () => st.kill();
   }, []);
 
   useEffect(() => { setOpen(false); }, [location.pathname]);
@@ -52,7 +60,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`ak-nav${state.solid ? ' is-solid' : ''}${state.hidden && !open ? ' is-hidden' : ''}${open ? ' is-open' : ''}`}>
+      <header className={`ak-nav${location.pathname === '/' ? ' on-film' : ''}${state.solid ? ' is-solid' : ''}${state.hidden && !open ? ' is-hidden' : ''}${open ? ' is-open' : ''}`}>
         <Link to="/" aria-label="Akira" className="ak-nav-brand"><AkiraLogo size={26} /></Link>
 
         <nav className="ak-nav-links">
@@ -70,7 +78,7 @@ export default function Header() {
             {user ? t('nav.dashboard', 'Tableau de Bord') : t('nav.login', 'Connexion')}
           </Link>
           <Link to="/register" className="ak-btn ak-btn--sm ak-nav-cta">
-            {t('nav.register', "Démarrer l'Essai")} <ArrowUpRight size={14} />
+            {t('nav.register', 'Essayer gratuitement')}
           </Link>
           <button type="button" className="ak-burger" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
             <i /><i />
@@ -91,7 +99,7 @@ export default function Header() {
           <Link to={user ? '/dashboard' : '/login'} className="ak-btn ak-btn--ghost">
             {user ? t('nav.dashboard', 'Tableau de Bord') : t('nav.login', 'Connexion')}
           </Link>
-          <Link to="/register" className="ak-btn">{t('nav.register', "Démarrer l'Essai")} <ArrowUpRight size={16} /></Link>
+          <Link to="/register" className="ak-btn">{t('nav.register', 'Essayer gratuitement')}</Link>
         </div>
       </div>
     </>

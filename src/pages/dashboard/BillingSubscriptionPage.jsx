@@ -34,7 +34,7 @@ export default function BillingSubscriptionPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
               <CreditCard className="w-3.5 h-3.5" />
               Facturation Sécurisée
             </span>
@@ -53,7 +53,7 @@ export default function BillingSubscriptionPage() {
 
         <button
           onClick={() => setUpgradeModalOpen(true)}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition-all duration-200 shrink-0 self-start sm:self-auto cursor-pointer"
+          className="flex items-center gap-2 px-6 py-2.5 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#6b3d24]/25 transition-all duration-200 shrink-0 self-start sm:self-auto cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>Changer de Forfait</span>
@@ -61,13 +61,13 @@ export default function BillingSubscriptionPage() {
       </div>
 
       {/* Current Active Plan Banner */}
-      <div className="bg-[#140f0b] border border-[#804d2a]/50 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#804d2a]/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-[#140f0b] border border-[#6b3d24]/50 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#6b3d24]/15 rounded-full blur-3xl pointer-events-none" />
         
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/35 text-xs font-semibold">
+              <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/35 text-xs font-semibold">
                 Forfait Actif
               </span>
               {user.isTrialActive && (
@@ -157,7 +157,7 @@ export default function BillingSubscriptionPage() {
             </div>
             <div className="w-full h-2 rounded-full bg-[#0a0806] overflow-hidden">
               <div 
-                className="h-full bg-gradient-to-r from-[#b06f3b] to-[#e6b98d] rounded-full transition-all duration-500"
+                className="h-full bg-gradient-to-r from-[#8a5a3c] to-[#d6b8a4] rounded-full transition-all duration-500"
                 style={{ width: `${aiPct}%` }}
               />
             </div>
@@ -212,7 +212,7 @@ export default function BillingSubscriptionPage() {
                       onClick={() => setInvoiceModal(inv)}
                       className="px-4 py-1.5 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] text-xs font-medium transition flex items-center gap-1.5 ml-auto cursor-pointer"
                     >
-                      <Download className="w-3.5 h-3.5 text-[#c8864e]" />
+                      <Download className="w-3.5 h-3.5 text-[#b08468]" />
                       <span>Quittance</span>
                     </button>
                   </td>
@@ -239,7 +239,7 @@ export default function BillingSubscriptionPage() {
               </div>
               <div className="text-right">
                 <span className="text-xs text-[#a69580] block">Numéro</span>
-                <span className="text-[#c8864e] font-mono font-bold block">{invoiceModal.id}</span>
+                <span className="text-[#b08468] font-mono font-bold block">{invoiceModal.id}</span>
               </div>
             </div>
 
@@ -282,7 +282,7 @@ export default function BillingSubscriptionPage() {
               </button>
               <button
                 onClick={() => { window.print(); }}
-                className="px-6 py-2.5 rounded-full ak-grad text-[#fbf7f0] font-semibold text-xs flex items-center gap-2 shadow-lg shadow-[#804d2a]/25 hover:from-[#b06f3b] hover:to-[#804d2a] transition cursor-pointer"
+                className="px-6 py-2.5 rounded-full ak-grad text-[#fbf7f0] font-semibold text-xs flex items-center gap-2 shadow-lg shadow-[#6b3d24]/25 hover:from-[#8a5a3c] hover:to-[#6b3d24] transition cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Imprimer la Quittance</span>
@@ -318,7 +318,7 @@ export default function BillingSubscriptionPage() {
                   onClick={() => setTargetPlanId(pl.id)}
                   className={`p-4 rounded-2xl border cursor-pointer transition-all duration-200 flex items-center justify-between ${
                     targetPlanId === pl.id
-                      ? 'bg-[#804d2a]/20 border-[#804d2a] text-[#fbf7f0] shadow-md shadow-[#804d2a]/20'
+                      ? 'bg-[#6b3d24]/20 border-[#6b3d24] text-[#fbf7f0] shadow-md shadow-[#6b3d24]/20'
                       : 'bg-[#18130e] border-[rgba(230,185,141,0.1)] text-[#ded2be] hover:border-[rgba(230,185,141,0.3)]'
                   }`}
                 >
@@ -349,7 +349,7 @@ export default function BillingSubscriptionPage() {
               </button>
               <button
                 onClick={handleUpgradeSubmit}
-                className="w-1/2 py-3 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] font-semibold text-xs shadow-lg shadow-[#804d2a]/25 transition cursor-pointer"
+                className="w-1/2 py-3 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] font-semibold text-xs shadow-lg shadow-[#6b3d24]/25 transition cursor-pointer"
               >
                 Confirmer via Chargily Pay
               </button>

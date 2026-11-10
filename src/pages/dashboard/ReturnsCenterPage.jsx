@@ -79,7 +79,7 @@ export default function ReturnsCenterPage() {
                 <div className="pg-return-top">
                   <div>
                     <small>{o.id} · {o.courier} · {o.trackingId}</small>
-                    <h3>{o.customerName} <span>— {o.commune}, {o.wilayaName}</span></h3>
+                    <h3>{o.customerName} <span>- {o.commune}, {o.wilayaName}</span></h3>
                     <p>{o.items.map((i) => `${i.qty} × ${i.name}`).join(', ')}</p>
                   </div>
                   <div className="pg-return-cost">
@@ -103,7 +103,7 @@ export default function ReturnsCenterPage() {
                     <button type="button" className="ak-btn ak-btn--sm" onClick={() => inspect(o, 'restock')}><PackageCheck size={15} />{L('Remettre en stock', 'Restock', 'إرجاع للمخزون')}</button>
                     <button type="button" className="ak-btn ak-btn--ghost ak-btn--sm" onClick={() => reship(o)}><Send size={14} />{L('Seconde tentative', 'Second attempt', 'محاولة ثانية')}</button>
                     <button type="button" className="ak-btn ak-btn--ghost ak-btn--sm" onClick={() => inspect(o, 'damaged')}><PackageX size={15} />{L('Endommagé', 'Damaged', 'تالف')}</button>
-                    <button type="button" className="pg-link is-bad" disabled={isBlack(o)} onClick={() => addBlacklistPhone(o.phone, `${REASONS[reasonOf(o)][0]} — ${o.id}`)}>
+                    <button type="button" className="pg-link is-bad" disabled={isBlack(o)} onClick={() => addBlacklistPhone(o.phone, `${REASONS[reasonOf(o)][0]} - ${o.id}`)}>
                       <ShieldAlert size={14} />{isBlack(o) ? L('Déjà en liste noire', 'Already blacklisted', 'في القائمة السوداء') : L('Liste noire', 'Blacklist', 'قائمة سوداء')}
                     </button>
                   </div>
@@ -121,7 +121,7 @@ export default function ReturnsCenterPage() {
               <i><em style={{ width: `${(r.n / max) * 100}%` }} /></i>
             </div>
           ))}
-          <p>{L('Conseil : les retours « injoignable » se règlent en amont — activez la confirmation WhatsApp et passez ces wilayas en stop-desk.', 'Tip: "unreachable" returns are solved upstream — enable WhatsApp confirmation and switch those wilayas to stop-desk.', 'نصيحة: مرتجعات «لا يرد» تُحل مسبقاً — فعّل تأكيد واتساب وحوّل هذه الولايات إلى المكتب.')}</p>
+          <p>{L('Conseil : les retours « injoignable » se règlent en amont - activez la confirmation WhatsApp et passez ces wilayas en stop-desk.', 'Tip: "unreachable" returns are solved upstream - enable WhatsApp confirmation and switch those wilayas to stop-desk.', 'نصيحة: مرتجعات «لا يرد» تُحل مسبقاً - فعّل تأكيد واتساب وحوّل هذه الولايات إلى المكتب.')}</p>
         </aside>
       </section>
     </div>

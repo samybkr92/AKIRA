@@ -57,7 +57,7 @@ export default function FinancePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3.5 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3.5 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
               <DollarSign className="w-3.5 h-3.5" />
               <span>{isAr ? 'التقرير المالي والأرباح' : 'Consolidation Comptable'}</span>
             </span>
@@ -95,7 +95,7 @@ export default function FinancePage() {
             onClick={handleExportCSV}
             className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#18120c] hover:bg-[#221810] border border-[rgba(230,185,141,0.2)] text-xs font-semibold text-[#fbf7f0] transition shadow-sm cursor-pointer shrink-0"
           >
-            <Download className="w-3.5 h-3.5 text-[#c8864e]" />
+            <Download className="w-3.5 h-3.5 text-[#b08468]" />
             <span>{isAr ? 'تصدير CSV' : 'Exporter CSV'}</span>
           </button>
         </div>
@@ -105,7 +105,7 @@ export default function FinancePage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         
         {/* KPI 1: Chiffre d'Affaires Encaissé */}
-        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300">
+        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium uppercase tracking-wider">
             {isAr ? 'المبالغ المحصلة فعلياً' : "Chiffre d'Affaires Encaissé"}
           </span>
@@ -118,7 +118,7 @@ export default function FinancePage() {
         </div>
 
         {/* KPI 2: Coût d'Achat Marchandises */}
-        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300">
+        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium uppercase tracking-wider">
             {isAr ? 'تكلفة شراء السلع (COGS)' : "Coût d'Achat Produits (COGS)"}
           </span>
@@ -131,12 +131,12 @@ export default function FinancePage() {
         </div>
 
         {/* KPI 3: Frais de Port Décaissés */}
-        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300">
+        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium uppercase tracking-wider">
             {isAr ? 'مصاريف التوصيل المدفوعة' : 'Frais Transporteurs Décaissés'}
           </span>
-          <div className="text-2xl sm:text-3xl font-black text-[#c8864e] tabular-nums tracking-tight font-mono">
-            {(totalShipping || 0).toLocaleString()} <span className="text-sm font-normal text-[#c8864e]/70">DZD</span>
+          <div className="text-2xl sm:text-3xl font-black text-[#b08468] tabular-nums tracking-tight font-mono">
+            {(totalShipping || 0).toLocaleString()} <span className="text-sm font-normal text-[#b08468]/70">DZD</span>
           </div>
           <span className="text-xs text-[#a69580] block">
             {isAr ? 'فواتير يليدين وزر إكسبريس' : 'Facturation Yalidine & ZR Express'}
@@ -144,8 +144,8 @@ export default function FinancePage() {
         </div>
 
         {/* KPI 4: Marge Nette Réelle */}
-        <div className="p-6 rounded-3xl bg-gradient-to-br from-[#24160f] to-[#140f0b] border border-[#804d2a]/40 shadow-xl space-y-2 relative overflow-hidden group hover:border-[#804d2a]/60 transition-all duration-300">
-          <span className="text-xs text-[#c8864e] font-semibold uppercase tracking-wider">
+        <div className="p-6 rounded-3xl bg-gradient-to-br from-[#24160f] to-[#140f0b] border border-[#6b3d24]/40 shadow-xl space-y-2 relative overflow-hidden group hover:border-[#6b3d24]/60 transition-all duration-300">
+          <span className="text-xs text-[#b08468] font-semibold uppercase tracking-wider">
             {isAr ? 'صافي الربح الفعلي' : 'Marge Brute Réelle'}
           </span>
           <div className="text-2xl sm:text-3xl font-black text-emerald-400 tabular-nums tracking-tight font-mono">
@@ -162,7 +162,7 @@ export default function FinancePage() {
       <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#c8864e]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#b08468]">
               {isAr ? 'مستحقات شركات التوصيل' : 'Rapprochement Versements'}
             </span>
             <h2 className="text-lg sm:text-xl font-bold text-[#fbf7f0] mt-0.5">
@@ -179,7 +179,7 @@ export default function FinancePage() {
           <div className="p-5 rounded-2xl bg-[#18120c] border border-[rgba(230,185,141,0.12)] space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-bold text-[#fbf7f0] text-sm">Yalidine Express</span>
-              <span className="text-xs font-mono text-[#c8864e]">{yalidineDelivered.length} {isAr ? 'توصيلات' : 'livraisons'}</span>
+              <span className="text-xs font-mono text-[#b08468]">{yalidineDelivered.length} {isAr ? 'توصيلات' : 'livraisons'}</span>
             </div>
             <div className="text-2xl font-black text-[#fbf7f0] font-mono">
               {yalidineTotal.toLocaleString()} <span className="text-xs font-normal text-[#a69580]">DZD</span>
@@ -194,7 +194,7 @@ export default function FinancePage() {
           <div className="p-5 rounded-2xl bg-[#18120c] border border-[rgba(230,185,141,0.12)] space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-bold text-[#fbf7f0] text-sm">ZR Express</span>
-              <span className="text-xs font-mono text-[#c8864e]">{zrDelivered.length} {isAr ? 'توصيلات' : 'livraisons'}</span>
+              <span className="text-xs font-mono text-[#b08468]">{zrDelivered.length} {isAr ? 'توصيلات' : 'livraisons'}</span>
             </div>
             <div className="text-2xl font-black text-[#fbf7f0] font-mono">
               {zrTotal.toLocaleString()} <span className="text-xs font-normal text-[#a69580]">DZD</span>

@@ -54,7 +54,7 @@ export default function ProductsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3.5 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/35 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3.5 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/35 text-xs font-semibold flex items-center gap-1.5">
               <Package className="w-3.5 h-3.5" />
               <span>{isAr ? 'مخزون وكتالوج المنتجات' : 'Catalogue Produits COD'}</span>
             </span>
@@ -78,13 +78,13 @@ export default function ProductsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={isAr ? 'ابحث عن منتج أو رمز...' : 'Rechercher SKU...'}
-              className="pl-9 pr-4 rtl:pr-9 rtl:pl-4 py-2.5 rounded-full bg-[#18130e] border border-[#e6b98d]/15 text-[#fbf7f0] text-xs placeholder-[#a69580]/60 outline-none focus:border-[#804d2a] transition"
+              className="pl-9 pr-4 rtl:pr-9 rtl:pl-4 py-2.5 rounded-full bg-[#18130e] border border-[#d6b8a4]/15 text-[#fbf7f0] text-xs placeholder-[#a69580]/60 outline-none focus:border-[#6b3d24] transition"
             />
           </div>
 
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-bold shadow-lg shadow-[#804d2a]/25 transition-all duration-200 shrink-0 cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-bold shadow-lg shadow-[#6b3d24]/25 transition-all duration-200 shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>{isAr ? 'إضافة منتج جديد' : 'Ajouter un Produit'}</span>
@@ -98,17 +98,17 @@ export default function ProductsPage() {
           return (
             <div 
               key={prod.id} 
-              className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300"
+              className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300"
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <span className="text-xs font-mono text-[#c8864e] font-bold bg-[#804d2a]/15 px-2.5 py-0.5 rounded-full border border-[#804d2a]/25">{prod.sku}</span>
+                  <span className="text-xs font-mono text-[#b08468] font-bold bg-[#6b3d24]/15 px-2.5 py-0.5 rounded-full border border-[#6b3d24]/25">{prod.sku}</span>
                   <h3 className="text-lg font-bold text-[#fbf7f0] tracking-tight mt-2">
                     {prod.name}
                   </h3>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full text-xs bg-[#18130e] border border-[#e6b98d]/15 text-[#ded2be] font-medium">
+                  <span className="px-3 py-1 rounded-full text-xs bg-[#18130e] border border-[#d6b8a4]/15 text-[#ded2be] font-medium">
                     {prod.category}
                   </span>
                   <button
@@ -132,7 +132,7 @@ export default function ProductsPage() {
               <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <span className="text-[#a69580] block text-[11px]">{isAr ? 'سعر البيع COD:' : 'Prix Public COD :'}</span>
-                  <div className="text-sm font-bold text-[#c8864e] font-mono mt-0.5">{(prod.price || 0).toLocaleString()} DZD</div>
+                  <div className="text-sm font-bold text-[#b08468] font-mono mt-0.5">{(prod.price || 0).toLocaleString()} DZD</div>
                 </div>
                 <div>
                   <span className="text-[#a69580] block text-[11px]">{isAr ? 'سعر التكلفة:' : "Coût d'Achat :"}</span>
@@ -140,7 +140,7 @@ export default function ProductsPage() {
                 </div>
                 <div>
                   <span className="text-[#a69580] block text-[11px]">{isAr ? 'المخزون المتوفر:' : 'Stock Vendable :'}</span>
-                  <div className={`font-mono font-bold mt-0.5 ${prod.availableStock <= prod.minThreshold ? 'text-rose-400' : 'text-[#c8864e]'}`}>
+                  <div className={`font-mono font-bold mt-0.5 ${prod.availableStock <= prod.minThreshold ? 'text-rose-400' : 'text-[#b08468]'}`}>
                     {prod.availableStock} {isAr ? 'قطعة' : 'pièces'}
                   </div>
                 </div>
@@ -165,7 +165,7 @@ export default function ProductsPage() {
               <X size={20} />
             </button>
             <div>
-              <span className="text-xs text-[#c8864e] font-bold uppercase tracking-wider">{isAr ? 'إضافة منتج' : 'Catalogue Marchand'}</span>
+              <span className="text-xs text-[#b08468] font-bold uppercase tracking-wider">{isAr ? 'إضافة منتج' : 'Catalogue Marchand'}</span>
               <h2 className="text-xl font-bold text-[#fbf7f0] mt-1">
                 {isAr ? 'إنشاء منتج جديد' : 'Créer un Nouveau Produit'}
               </h2>
@@ -180,7 +180,7 @@ export default function ProductsPage() {
                   value={newProd.name}
                   onChange={(e) => setNewProd({...newProd, name: e.target.value})}
                   placeholder="Ex: Écouteurs Sans Fil Pro DZ"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] outline-none focus:border-[#6b3d24]"
                 />
               </div>
 
@@ -193,7 +193,7 @@ export default function ProductsPage() {
                     value={newProd.sku}
                     onChange={(e) => setNewProd({...newProd, sku: e.target.value})}
                     placeholder="DZ-TECH-09"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] outline-none focus:border-[#6b3d24]"
                   />
                 </div>
                 <div>
@@ -201,7 +201,7 @@ export default function ProductsPage() {
                   <select 
                     value={newProd.category}
                     onChange={(e) => setNewProd({...newProd, category: e.target.value})}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] outline-none focus:border-[#6b3d24]"
                   >
                     <option value="High-Tech">High-Tech</option>
                     <option value="Beauté & Soins">Beauté & Soins</option>
@@ -219,7 +219,7 @@ export default function ProductsPage() {
                     required
                     value={newProd.price}
                     onChange={(e) => setNewProd({...newProd, price: e.target.value})}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] outline-none focus:border-[#6b3d24]"
                   />
                 </div>
                 <div>
@@ -229,7 +229,7 @@ export default function ProductsPage() {
                     required
                     value={newProd.costPrice}
                     onChange={(e) => setNewProd({...newProd, costPrice: e.target.value})}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] outline-none focus:border-[#6b3d24]"
                   />
                 </div>
               </div>
@@ -242,7 +242,7 @@ export default function ProductsPage() {
                     required
                     value={newProd.availableStock}
                     onChange={(e) => setNewProd({...newProd, availableStock: e.target.value})}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] outline-none focus:border-[#6b3d24]"
                   />
                 </div>
                 <div>
@@ -252,7 +252,7 @@ export default function ProductsPage() {
                     required
                     value={newProd.minThreshold}
                     onChange={(e) => setNewProd({...newProd, minThreshold: e.target.value})}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] outline-none focus:border-[#6b3d24]"
                   />
                 </div>
               </div>
@@ -261,13 +261,13 @@ export default function ProductsPage() {
                 <button 
                   type="button" 
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2.5 rounded-full border border-[#e6b98d]/20 text-[#ded2be] hover:bg-white/5"
+                  className="px-4 py-2.5 rounded-full border border-[#d6b8a4]/20 text-[#ded2be] hover:bg-white/5"
                 >
                   {isAr ? 'إلغاء' : 'Annuler'}
                 </button>
                 <button 
                   type="submit" 
-                  className="px-6 py-2.5 rounded-full ak-grad text-[#fbf7f0] font-semibold hover:brightness-110 shadow-lg shadow-[#804d2a]/30"
+                  className="px-6 py-2.5 rounded-full ak-grad text-[#fbf7f0] font-semibold hover:brightness-110 shadow-lg shadow-[#6b3d24]/30"
                 >
                   {isAr ? 'حفظ المنتج' : 'Enregistrer Produit'}
                 </button>

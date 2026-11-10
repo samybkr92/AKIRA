@@ -22,7 +22,7 @@ export default function AdminAiCostsPage() {
     <div className="space-y-8 font-sans">
       <div>
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/40 text-xs font-semibold flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/40 text-xs font-semibold flex items-center gap-1.5">
             <Cpu className="w-3.5 h-3.5" />
             Consommation Modèles IA
           </span>
@@ -40,15 +40,15 @@ export default function AdminAiCostsPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#c8864e]/40 transition-all duration-300">
+        <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#b08468]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">Jetons (Tokens) Traités ce Mois</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#e6b98d] font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-[#d6b8a4] font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
             18.4 Millions
           </div>
           <span className="text-xs text-[#a69580] block">Scoring anti-retour et relance WhatsApp</span>
         </div>
 
-        <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#c8864e]/40 transition-all duration-300">
+        <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#b08468]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">Coût d'API Serveur Estimé</span>
           <div className="text-2xl sm:text-3xl font-black text-emerald-400 font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
             142 000 <span className="text-sm font-normal text-emerald-400/70">DZD</span>
@@ -56,9 +56,9 @@ export default function AdminAiCostsPage() {
           <span className="text-xs text-emerald-400/80 font-medium block">~0.88 DZD par requête marchande</span>
         </div>
 
-        <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#c8864e]/40 transition-all duration-300">
+        <div className="p-6 sm:p-7 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#b08468]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">Temps Moyen de Réponse</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#c8864e] font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-[#b08468] font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
             420 ms
           </div>
           <span className="text-xs text-[#a69580] block">Mise en cache vectorielle locale</span>
@@ -69,7 +69,7 @@ export default function AdminAiCostsPage() {
       <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="text-xs uppercase font-bold tracking-wider text-[#c8864e]">Consommation Multi-Tenant</div>
+            <div className="text-xs uppercase font-bold tracking-wider text-[#b08468]">Consommation Multi-Tenant</div>
             <h2 className="text-xl font-bold text-[#fbf7f0] mt-1" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
               Top Marchands par Utilisation IA
             </h2>
@@ -93,11 +93,11 @@ export default function AdminAiCostsPage() {
                 <tr key={idx} className="hover:bg-[rgba(230,185,141,0.03)] transition-colors">
                   <td className="py-3.5 px-5 font-semibold text-[#fbf7f0]">{t.name}</td>
                   <td className="py-3.5 px-5">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30">
                       {t.tier}
                     </span>
                   </td>
-                  <td className="py-3.5 px-5 text-[#e6b98d] font-mono">{t.tokens}</td>
+                  <td className="py-3.5 px-5 text-[#d6b8a4] font-mono">{t.tokens}</td>
                   <td className="py-3.5 px-5 text-[#ded2be] font-mono">{t.calls}</td>
                   <td className="py-3.5 px-5 font-bold text-emerald-400 font-mono">{t.cost}</td>
                 </tr>
@@ -128,7 +128,7 @@ export default function AdminAiCostsPage() {
             step="25000"
             value={budgetCeiling}
             onChange={(e) => setBudgetCeiling(Number(e.target.value))}
-            className="w-full accent-[#c8864e] bg-[#18130e] cursor-pointer"
+            className="w-full accent-[#b08468] bg-[#18130e] cursor-pointer"
           />
         </div>
 

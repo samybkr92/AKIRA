@@ -60,7 +60,7 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-8 font-sans selection:bg-[#804d2a] selection:text-[#fbf7f0]">
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-8 font-sans selection:bg-[#6b3d24] selection:text-[#fbf7f0]">
       <div className="w-full max-w-md bg-[#16110c] border border-[rgba(230,185,141,0.18)] rounded-3xl p-7 sm:p-10 shadow-2xl space-y-6">
         
         {/* Header */}
@@ -89,7 +89,7 @@ export function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="amine@dzairtech.dz"
-                className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#c8864e] transition"
+                className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition"
               />
             </div>
           </div>
@@ -99,7 +99,7 @@ export function LoginPage() {
               <label className="block text-[11px] font-bold uppercase tracking-wider text-[#ded2be]">
                 {isAr ? 'كلمة المرور' : 'Mot de Passe'}
               </label>
-              <Link to="/forgot-password" className="text-[10px] text-[#c8864e] hover:underline">
+              <Link to="/forgot-password" className="text-[10px] text-[#b08468] hover:underline">
                 {isAr ? 'نسيت كلمة المرور؟' : 'Oublié ?'}
               </Link>
             </div>
@@ -111,14 +111,14 @@ export function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#c8864e] transition"
+                className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full py-3.5 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/30 flex items-center justify-center gap-2 transition cursor-pointer"
+            className="w-full py-3.5 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#6b3d24]/30 border border-[#b08468]/30 flex items-center justify-center gap-2 transition cursor-pointer"
           >
             <span>{isAr ? 'دخول لوحة التحكم' : 'Accéder au Dashboard'}</span>
             <ArrowUpRight className="w-4 h-4 rtl:rotate-90" />
@@ -143,7 +143,7 @@ export function LoginPage() {
 
         <div className="text-center text-xs text-[#a69580] pt-2 border-t border-[rgba(230,185,141,0.1)]">
           <span>{isAr ? 'ليس لديك حساب بعد؟ ' : 'Pas encore de compte ? '}</span>
-          <Link to="/register" className="text-[#c8864e] font-bold hover:underline">
+          <Link to="/register" className="text-[#b08468] font-bold hover:underline">
             {isAr ? 'سجل مجاناً' : 'Créer un compte gratuit'}
           </Link>
         </div>
@@ -187,7 +187,7 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-8 font-sans selection:bg-[#804d2a] selection:text-[#fbf7f0]">
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-8 font-sans selection:bg-[#6b3d24] selection:text-[#fbf7f0]">
       <div className="w-full max-w-lg bg-[#16110c] border border-[rgba(230,185,141,0.18)] rounded-3xl p-7 sm:p-10 shadow-2xl space-y-6">
         
         {/* Header */}
@@ -218,7 +218,7 @@ export function RegisterPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ex. Mohamed Amine"
-                className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#c8864e] transition"
+                className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition"
               />
             </div>
           </div>
@@ -236,7 +236,7 @@ export function RegisterPage() {
                 value={businessName}
                 onChange={(e) => setBusinessName(e.target.value)}
                 placeholder="Ex. DzAir Tech"
-                className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#c8864e] transition"
+                className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition"
               />
             </div>
           </div>
@@ -255,7 +255,7 @@ export function RegisterPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="amine@brand.dz"
-                  className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#c8864e] transition"
+                  className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition"
                 />
               </div>
             </div>
@@ -272,7 +272,7 @@ export function RegisterPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="0550 12 34 89"
-                  className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#c8864e] transition"
+                  className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#b08468] transition"
                 />
               </div>
             </div>
@@ -291,14 +291,14 @@ export function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={isAr ? '8 أحرف على الأقل' : 'Minimum 8 caractères'}
-                className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#c8864e] transition"
+                className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full py-4 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/30 flex items-center justify-center gap-2 transition cursor-pointer"
+            className="w-full py-4 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#6b3d24]/30 border border-[#b08468]/30 flex items-center justify-center gap-2 transition cursor-pointer"
           >
             <span>{isAr ? 'إنشاء الحساب والبدء مجاناً' : 'Lancer mon Espace Marchand'}</span>
             <ArrowUpRight className="w-4 h-4 rtl:rotate-90" />
@@ -318,7 +318,7 @@ export function RegisterPage() {
 
         <div className="text-center text-xs text-[#a69580] pt-2 border-t border-[rgba(230,185,141,0.1)]">
           <span>{isAr ? 'لديك حساب بالفعل؟ ' : 'Vous avez déjà un compte ? '}</span>
-          <Link to="/login" className="text-[#c8864e] font-bold hover:underline">
+          <Link to="/login" className="text-[#b08468] font-bold hover:underline">
             {isAr ? 'تسجيل الدخول' : 'Connectez-vous ici'}
           </Link>
         </div>
@@ -340,7 +340,7 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-8 font-sans selection:bg-[#804d2a] selection:text-[#fbf7f0]">
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-4 sm:p-8 font-sans selection:bg-[#6b3d24] selection:text-[#fbf7f0]">
       <div className="w-full max-w-md bg-[#16110c] border border-[rgba(230,185,141,0.18)] rounded-3xl p-7 sm:p-10 shadow-2xl space-y-6">
         <div className="text-center space-y-2">
           <div className="flex justify-center mb-3">
@@ -371,12 +371,12 @@ export function ForgotPasswordPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="amine@dzairtech.dz"
-                className="w-full px-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#c8864e] transition"
+                className="w-full px-4 py-3 rounded-2xl bg-[#0f0b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition"
               />
             </div>
             <button
               type="submit"
-              className="w-full py-3.5 rounded-2xl ak-grad text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#804d2a]/30 transition cursor-pointer"
+              className="w-full py-3.5 rounded-2xl ak-grad text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#6b3d24]/30 transition cursor-pointer"
             >
               {isAr ? 'إرسال رابط الاسترجاع' : 'Envoyer le Lien'}
             </button>
@@ -384,7 +384,7 @@ export function ForgotPasswordPage() {
         )}
 
         <div className="text-center text-xs text-[#a69580] pt-2 border-t border-[rgba(230,185,141,0.1)]">
-          <Link to="/login" className="text-[#c8864e] font-bold hover:underline">
+          <Link to="/login" className="text-[#b08468] font-bold hover:underline">
             {isAr ? '← العودة لتسجيل الدخول' : '← Retour à la connexion'}
           </Link>
         </div>

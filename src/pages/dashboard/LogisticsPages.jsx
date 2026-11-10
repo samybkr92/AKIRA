@@ -11,7 +11,7 @@ export function ShipmentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
               <Truck className="w-3.5 h-3.5" />
               Transit National
             </span>
@@ -47,7 +47,7 @@ export function ShipmentsPage() {
               {shippedOrders.map(o => (
                 <tr key={o.id} className="hover:bg-[#18130e]/40 transition-colors">
                   <td className="py-3.5 px-5 font-bold text-[#fbf7f0] font-mono">{o.id}</td>
-                  <td className="py-3.5 px-5 text-[#c8864e] font-semibold">{o.courier}</td>
+                  <td className="py-3.5 px-5 text-[#b08468] font-semibold">{o.courier}</td>
                   <td className="py-3.5 px-5 text-[#ded2be] font-mono">{o.trackingId}</td>
                   <td className="py-3.5 px-5 text-[#ded2be]">{o.wilayaName} <span className="text-[#a69580] font-normal">({o.commune})</span></td>
                   <td className="py-3.5 px-5 text-[#a69580]">{o.deliveryType === 'Stop-Desk' ? 'Agence' : 'Domicile'}</td>
@@ -76,7 +76,7 @@ export function ShippingLabelsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
               <Tag className="w-3.5 h-3.5" />
               Impression Thermique
             </span>
@@ -94,7 +94,7 @@ export function ShippingLabelsPage() {
         </div>
         <button
           onClick={() => { window.print(); }}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition-all duration-200 shrink-0 self-start sm:self-auto cursor-pointer"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#6b3d24]/25 transition-all duration-200 shrink-0 self-start sm:self-auto cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           <span>Imprimer Tous les Bordereaux</span>
@@ -105,16 +105,16 @@ export function ShippingLabelsPage() {
         {orders.slice(0, 4).map(o => (
           <div 
             key={o.id} 
-            className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-4 shadow-xl relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300"
+            className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-4 shadow-xl relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300"
           >
             <div className="flex justify-between items-center border-b border-[rgba(230,185,141,0.1)] pb-3">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#c8864e]" />
+                <span className="w-2 h-2 rounded-full bg-[#b08468]" />
                 <span className="font-bold text-[#fbf7f0] text-sm" style={{ fontFamily: 'Syne, sans-serif' }}>
                   {o.courier} EXPRESS
                 </span>
               </div>
-              <span className="text-[#c8864e] font-mono font-bold text-xs bg-[#804d2a]/20 px-2.5 py-1 rounded-full border border-[#804d2a]/30">
+              <span className="text-[#b08468] font-mono font-bold text-xs bg-[#6b3d24]/20 px-2.5 py-1 rounded-full border border-[#6b3d24]/30">
                 {o.trackingId}
               </span>
             </div>
@@ -125,7 +125,7 @@ export function ShippingLabelsPage() {
                 <span className="text-emerald-400 font-mono">{o.phone}</span>
               </div>
               <div className="text-[#ded2be] flex items-center gap-1.5 pt-1">
-                <MapPin className="w-3.5 h-3.5 text-[#c8864e] shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#b08468] shrink-0" />
                 <span>{o.address}, {o.commune}, {o.wilayaName} ({o.wilayaCode})</span>
               </div>
             </div>
@@ -160,7 +160,7 @@ export function TrackingPage() {
     <div className="space-y-8 max-w-2xl font-sans">
       <div>
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
             <Truck className="w-3.5 h-3.5" />
             Suivi Centralisé
           </span>
@@ -183,14 +183,14 @@ export function TrackingPage() {
             type="text"
             value={trackingNumber}
             onChange={(e) => setTrackingNumber(e.target.value)}
-            className="flex-1 px-4 py-3 rounded-full bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] font-mono text-xs placeholder-[#a69580]/50 outline-none focus:border-[#804d2a] transition"
+            className="flex-1 px-4 py-3 rounded-full bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] font-mono text-xs placeholder-[#a69580]/50 outline-none focus:border-[#6b3d24] transition"
           />
           <button
             onClick={() => {
               setTrackAlert(true);
               setTimeout(() => setTrackAlert(false), 3000);
             }}
-            className="px-6 py-3 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#804d2a]/25 transition-all duration-200 cursor-pointer"
+            className="px-6 py-3 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#6b3d24]/25 transition-all duration-200 cursor-pointer"
           >
             Vérifier
           </button>
@@ -240,7 +240,7 @@ export function CampaignsPage() {
     <div className="space-y-8 font-sans">
       <div>
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" />
             Automations &amp; Relances
           </span>
@@ -267,7 +267,7 @@ export function CampaignsPage() {
         {recoveryCampaigns.map(camp => (
           <div 
             key={camp.id} 
-            className="p-5 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] hover:border-[#804d2a]/30 flex items-center justify-between text-xs transition-colors"
+            className="p-5 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] hover:border-[#6b3d24]/30 flex items-center justify-between text-xs transition-colors"
           >
             <div>
               <strong className="text-[#fbf7f0] block text-sm font-semibold">{camp.name}</strong>

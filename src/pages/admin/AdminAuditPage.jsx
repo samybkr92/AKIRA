@@ -41,7 +41,7 @@ export default function AdminAuditPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/40 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/40 text-xs font-semibold flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
               Sécurité & Conformité
             </span>
@@ -62,7 +62,7 @@ export default function AdminAuditPage() {
           onClick={exportAuditCSV}
           className="px-4 py-2.5 rounded-xl bg-[#18130e] hover:bg-[#24160f] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] text-xs font-semibold flex items-center gap-2 transition"
         >
-          <Download className="w-4 h-4 text-[#c8864e]" />
+          <Download className="w-4 h-4 text-[#b08468]" />
           <span>Exporter CSV</span>
         </button>
       </div>
@@ -76,15 +76,15 @@ export default function AdminAuditPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Rechercher par action, cible, opérateur ou IP..."
-            className="w-full pl-10 pr-4 py-2 bg-[#18130e] border border-[rgba(230,185,141,0.15)] rounded-xl text-xs text-[#fbf7f0] placeholder-[#a69580] outline-none focus:border-[#c8864e]"
+            className="w-full pl-10 pr-4 py-2 bg-[#18130e] border border-[rgba(230,185,141,0.15)] rounded-xl text-xs text-[#fbf7f0] placeholder-[#a69580] outline-none focus:border-[#b08468]"
           />
         </div>
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Filter className="w-3.5 h-3.5 text-[#c8864e]" />
+          <Filter className="w-3.5 h-3.5 text-[#b08468]" />
           <select
             value={selectedAction}
             onChange={(e) => setSelectedAction(e.target.value)}
-            className="w-full sm:w-auto px-3 py-2 bg-[#18130e] border border-[rgba(230,185,141,0.15)] rounded-xl text-xs text-[#ded2be] outline-none focus:border-[#c8864e]"
+            className="w-full sm:w-auto px-3 py-2 bg-[#18130e] border border-[rgba(230,185,141,0.15)] rounded-xl text-xs text-[#ded2be] outline-none focus:border-[#b08468]"
           >
             <option value="ALL">Toutes les actions</option>
             <option value="SUSPEND_MERCHANT">SUSPEND_MERCHANT</option>
@@ -113,7 +113,7 @@ export default function AdminAuditPage() {
                 <tr key={l.id} className="hover:bg-[rgba(230,185,141,0.03)] transition-colors">
                   <td className="py-3.5 px-5 text-[#a69580] font-mono">{l.time}</td>
                   <td className="py-3.5 px-5">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#804d2a]/20 border border-[#804d2a]/40 text-[#c8864e]">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#6b3d24]/20 border border-[#6b3d24]/40 text-[#b08468]">
                       {l.action}
                     </span>
                   </td>

@@ -1,12 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check, X, Minus } from 'lucide-react';
+import { Check, X, Minus } from 'lucide-react';
 import { ALGERIA_WILAYAS } from '../../data/algeriaWilayas';
 
 const OPERATORS = { '05': 'Ooredoo', '06': 'Mobilis', '07': 'Djezzy' };
 const DEMO_BLACKLIST = ['0550123456', '0770987654', '0661234567'];
 
-/** Deterministic demo scoring — same logic family as the in-app Anti-Retour engine. */
+/** Deterministic demo scoring, the same family of rules as the in-app Anti-Retour engine. */
 export function scorePhone(raw, wilayaCode, mode, r) {
   const phone = raw.replace(/\D/g, '');
   const reasons = [];
@@ -14,10 +13,8 @@ export function scorePhone(raw, wilayaCode, mode, r) {
     return { score: 8, verdict: 'bad', reasons: [{ k: 'bad', t: r.format }] };
   }
   let score = 70;
-  const op = OPERATORS[phone.slice(0, 2)];
-  reasons.push({ k: 'ok', t: `${r.operator} · ${op}` });
+  reasons.push({ k: 'ok', t: `${r.operator} (${OPERATORS[phone.slice(0, 2)]})` });
   score += 6;
-
   if (DEMO_BLACKLIST.includes(phone)) {
     score -= 58;
     reasons.push({ k: 'bad', t: r.black });
@@ -62,11 +59,12 @@ export default function Simulator({ c, isAr }) {
   const result = useMemo(() => scorePhone(phone, wilaya, mode, s.reasons), [phone, wilaya, mode, s]);
 
   const [orders, setOrders] = useState(600);
-  const [rate, setRate] = useState(28);
+  const [rate, setRate] = useState(25);
+  const [cost, setCost] = useState(1100);
+  const [oneIn, setOneIn] = useState(3);
   const returns = (orders * rate) / 100;
-  const lost = returns * 1100;
-  const savedParcels = returns * 0.314;
-  const saved = savedParcels * 1100;
+  const lost = returns * cost;
+  const saved = lost / oneIn;
 
   const C = 2 * Math.PI * 54;
 
@@ -76,7 +74,7 @@ export default function Simulator({ c, isAr }) {
         <div className="lp-sim-form">
           <label>
             <span>{s.phone}</span>
-            <input dir="ltr" inputMode="numeric" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="0550 12 34 56" />
+            <input dir="ltr" inputMode="numeric" value={phone} onChange={(e) => setPhone(e.target.value)} />
           </label>
           <div className="lp-sim-try">
             <span>{s.try}</span>
@@ -89,7 +87,7 @@ export default function Simulator({ c, isAr }) {
               <span>{s.wilaya}</span>
               <select value={wilaya} onChange={(e) => setWilaya(e.target.value)}>
                 {ALGERIA_WILAYAS.map((w) => (
-                  <option key={w.code} value={w.code}>{w.code} · {isAr ? w.ar : w.name}</option>
+                  <option key={w.code} value={w.code}>{w.code} {isAr ? w.ar : w.name}</option>
                 ))}
               </select>
             </label>
@@ -103,10 +101,9 @@ export default function Simulator({ c, isAr }) {
           </div>
         </div>
 
-        <div className={`lp-sim-result is-${result.verdict}`}>
+        <div className={`lp-sim-result is-${result.verdict}`} aria-live="polite">
           <div className="lp-dial">
-            <svg viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="54" className="lp-dial-track" />
+            <svg viewBox="0 0 120 120" aria-hidden="true">
               <circle cx="60" cy="60" r="54" className="lp-dial-val" strokeDasharray={C} strokeDashoffset={C * (1 - result.score / 100)} />
             </svg>
             <div><b>{result.score}</b><span>{s.score}</span></div>
@@ -116,7 +113,7 @@ export default function Simulator({ c, isAr }) {
             <ul>
               {result.reasons.map((x) => (
                 <li key={x.t} className={`is-${x.k}`}>
-                  {x.k === 'ok' ? <Check size={13} /> : x.k === 'bad' ? <X size={13} /> : <Minus size={13} />}
+                  {x.k === 'ok' ? <Check size={14} /> : x.k === 'bad' ? <X size={14} /> : <Minus size={14} />}
                   {x.t}
                 </li>
               ))}
@@ -127,26 +124,30 @@ export default function Simulator({ c, isAr }) {
 
       <div className="lp-sim-panel lp-sim-calc">
         <label className="lp-range">
-          <span>{s.orders}<b>{fmt(orders)}</b></span>
+          <span>{s.orders}<b dir="ltr">{fmt(orders)}</b></span>
           <input type="range" min="100" max="5000" step="50" value={orders} onChange={(e) => setOrders(+e.target.value)} />
         </label>
         <label className="lp-range">
-          <span>{s.rate}<b>{rate} %</b></span>
+          <span>{s.rate}<b dir="ltr">{rate} %</b></span>
           <input type="range" min="5" max="50" step="1" value={rate} onChange={(e) => setRate(+e.target.value)} />
         </label>
-        <div className="lp-calc-out">
-          <div>
-            <span>{s.lost}</span>
-            <b className="is-bad">−{fmt(lost)} <i>DZD</i></b>
-          </div>
-          <div>
-            <span>{s.saved}</span>
-            <b className="is-ok">+{fmt(saved)} <i>DZD</i></b>
-            <em>{fmt(savedParcels)} {s.parcels}</em>
+        <label className="lp-range">
+          <span>{s.cost}<b dir="ltr">{fmt(cost)} DZD</b></span>
+          <input type="range" min="400" max="2500" step="50" value={cost} onChange={(e) => setCost(+e.target.value)} />
+        </label>
+        <div className="lp-sim-field">
+          <span>{s.avoided}</span>
+          <div className="lp-seg lp-seg--3">
+            {[4, 3, 2].map((n) => (
+              <button key={n} type="button" className={oneIn === n ? 'is-on' : ''} onClick={() => setOneIn(n)}>{s.oneIn} {n}</button>
+            ))}
           </div>
         </div>
+        <div className="lp-calc-out" aria-live="polite">
+          <div><span>{s.lost}</span><b dir="ltr">{fmt(lost)} <i>DZD</i></b></div>
+          <div><span>{s.saved}</span><b dir="ltr" className="is-keep">{fmt(saved)} <i>DZD</i></b></div>
+        </div>
         <p className="lp-sim-note">{s.note}</p>
-        <Link to="/register" className="ak-btn ak-btn--choc">{c.ctaPrimary} <ArrowUpRight size={16} /></Link>
       </div>
     </div>
   );

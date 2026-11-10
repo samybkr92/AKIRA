@@ -176,18 +176,18 @@ export default function FeaturesPage() {
   const current = features.find(f => f.id === activeTab) || features[0];
 
   return (
-    <div className="features-page font-sans text-[#fbf7f0] min-h-screen">
+    <div className="features-page font-sans text-[#fbf7f0] min-h-dvh">
       <HalftoneWaveBackground className="pt-28 pb-20 px-6 sm:px-12 relative overflow-hidden" bgColor="#0a0806" dotColor="245, 239, 230" accentColor="200, 134, 78">
         <div className="max-w-6xl mx-auto flex flex-col items-center text-center relative z-10">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18130e]/90 border border-[#804d2a]/40 text-[#c8864e] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#c8864e] animate-ping" />
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18130e]/90 border border-[#6b3d24]/40 text-[#b08468] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
+            <span className="w-2 h-2 rounded-full bg-[#b08468] animate-ping" />
             <span>{isAr ? 'البنية التقنية المتقدمة' : 'Architecture Produit V4.0'}</span>
             <span className="text-white/20">•</span>
             <span>{isAr ? 'الجزائر 58 ولاية' : '58 Wilayas Algérie'}</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-[#fbf7f0] tracking-tight leading-[1.08] max-w-4xl" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
-            {isAr ? <>الترسانة الذكية لتجارة <span className="text-[#c8864e]">COD عالية الربحية</span>.</> : <>L'infrastructure d'élite pour le <span className="text-[#c8864e]">COD algérien</span>.</>}
+            {isAr ? <>الترسانة الذكية لتجارة <span className="text-[#b08468]">COD عالية الربحية</span>.</> : <>L'infrastructure d'élite pour le <span className="text-[#b08468]">COD algérien</span>.</>}
           </h1>
 
           <p className="mt-6 text-base sm:text-xl text-[#ded2be] max-w-2xl leading-relaxed">
@@ -196,12 +196,12 @@ export default function FeaturesPage() {
               : 'Chaque module Akira a été conçu pour un objectif fondamental : sécuriser vos marges nettes, pulvériser les retours transporteurs et automatiser votre expansion.'}
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 bg-[#140f0b]/90 border border-[#804d2a]/40 p-4 sm:p-5 rounded-3xl backdrop-blur-md shadow-2xl max-w-xl">
+          <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 bg-[#140f0b]/90 border border-[#6b3d24]/40 p-4 sm:p-5 rounded-3xl backdrop-blur-md shadow-2xl max-w-xl">
             <AkiraMascot size={70} mood="happy" showGlow={true} />
             <div className="text-left sm:text-start text-xs sm:text-sm text-[#ded2be]">
               <div className="font-bold text-[#fbf7f0] flex items-center gap-2">
-                <span>{isAr ? 'أكيرا — رفيقك الذكي' : 'Akira — Votre copilote opérationnel'}</span>
-                <span className="px-2 py-0.5 rounded-full bg-[#804d2a]/30 text-[#c8864e] text-[10px] uppercase font-bold">Bot Actif</span>
+                <span>{isAr ? 'أكيرا - رفيقك الذكي' : 'Akira - Votre copilote opérationnel'}</span>
+                <span className="px-2 py-0.5 rounded-full bg-[#6b3d24]/30 text-[#b08468] text-[10px] uppercase font-bold">Bot Actif</span>
               </div>
               <p className="mt-1 text-[#ded2be]/80 leading-snug">
                 {isAr ? 'مرحباً! لقد قمت ببرمجة هذه الوحدات الست لتفادي أي خسارة مالية قبل إرسال أول طرد.' : 'Salam ! J\'ai conçu ces six moteurs pour protéger chaque dinar avant même que votre colis ne quitte votre entrepôt.'}
@@ -210,7 +210,7 @@ export default function FeaturesPage() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link to="/register" className="px-8 py-4 rounded-full bg-[#fbf7f0] hover:bg-[#ded2be] text-[#0a0806] font-bold text-sm tracking-wide transition shadow-xl shadow-[#804d2a]/20 flex items-center gap-2 transform hover:-translate-y-0.5">
+            <Link to="/register" className="px-8 py-4 rounded-full bg-[#fbf7f0] hover:bg-[#ded2be] text-[#0a0806] font-bold text-sm tracking-wide transition shadow-xl shadow-[#6b3d24]/20 flex items-center gap-2 transform hover:-translate-y-0.5">
               <span>{isAr ? 'ابدأ تجربتك المجانية 14 يوماً' : 'Démarrer l\'essai gratuit 14 jours'}</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
@@ -228,7 +228,7 @@ export default function FeaturesPage() {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
             return (
-              <button key={item.id} onClick={() => setActiveTab(item.id)} className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${isActive ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/40' : 'text-[#ded2be]/80 hover:text-[#fbf7f0] hover:bg-[#221810]'}`}>
+              <button key={item.id} onClick={() => setActiveTab(item.id)} className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${isActive ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#6b3d24]/30 border border-[#b08468]/40' : 'text-[#ded2be]/80 hover:text-[#fbf7f0] hover:bg-[#221810]'}`}>
                 <Icon className="w-4 h-4" />
                 <span>{item.title}</span>
               </button>
@@ -243,7 +243,7 @@ export default function FeaturesPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#804d2a]/20 border border-[#804d2a]/40 text-[#c8864e] text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#6b3d24]/20 border border-[#6b3d24]/40 text-[#b08468] text-xs font-bold uppercase tracking-wider">
                 <current.icon className="w-3.5 h-3.5" />
                 <span>{current.badge}</span>
               </div>
@@ -259,7 +259,7 @@ export default function FeaturesPage() {
               <div className="space-y-3 pt-2">
                 {current.points.map((pt, idx) => (
                   <div key={idx} className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-[#804d2a]/25 border border-[#804d2a]/50 text-[#c8864e] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-5 h-5 rounded-full bg-[#6b3d24]/25 border border-[#6b3d24]/50 text-[#b08468] flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </div>
                     <span className="text-xs sm:text-sm text-[#ded2be]/90">{pt}</span>
@@ -268,7 +268,7 @@ export default function FeaturesPage() {
               </div>
 
               <div className="pt-4 flex flex-wrap items-center gap-4">
-                <Link to="/register" className="px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/30 transition flex items-center gap-2">
+                <Link to="/register" className="px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#6b3d24]/30 border border-[#b08468]/30 transition flex items-center gap-2">
                   <span>{isAr ? 'تفعيل الميزة الآن' : 'Activer ce module'}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
@@ -283,7 +283,7 @@ export default function FeaturesPage() {
                 <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.12)] pb-4">
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#a69580]">{current.metricLabel}</span>
-                    <div className="text-3xl sm:text-4xl font-black text-[#c8864e] font-mono mt-0.5">
+                    <div className="text-3xl sm:text-4xl font-black text-[#b08468] font-mono mt-0.5">
                       {current.metricNumber}
                     </div>
                   </div>
@@ -295,8 +295,8 @@ export default function FeaturesPage() {
                 {activeTab === 'antiretour' && (
                   <div className="space-y-4">
                     <span className="text-xs font-bold text-[#fbf7f0] block">{isAr ? 'اختبار كشف المخاطر المباشر' : 'Simulateur de Risque Téléphonique'}</span>
-                    <input type="text" value={simPhone} onChange={(e) => setSimPhone(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-[#100b08] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#804d2a]" placeholder="0550123489" />
-                    <div className="p-3.5 rounded-xl bg-[#221810] border border-[#804d2a]/30 flex items-center justify-between">
+                    <input type="text" value={simPhone} onChange={(e) => setSimPhone(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-[#100b08] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#6b3d24]" placeholder="0550123489" />
+                    <div className="p-3.5 rounded-xl bg-[#221810] border border-[#6b3d24]/30 flex items-center justify-between">
                       <span className="text-xs text-[#ded2be]">Score de Confiance :</span>
                       <span className="text-sm font-mono font-bold text-emerald-400">92/100 (SÉCURISÉ)</span>
                     </div>
@@ -307,8 +307,8 @@ export default function FeaturesPage() {
                   <div className="space-y-4">
                     <span className="text-xs font-bold text-[#fbf7f0] block">{isAr ? 'محاكاة سرعة الدفع' : 'Simulateur Tunnel Mobile 1-Page'}</span>
                     <div className="p-4 rounded-xl bg-[#100b08] border border-[rgba(230,185,141,0.15)] space-y-2 text-xs">
-                      <div className="flex justify-between"><span className="text-[#a69580]">Mode Sélectionné :</span><strong className="text-[#c8864e]">Bureau Stop-Desk (-250 DZD)</strong></div>
-                      <div className="flex justify-between"><span className="text-[#a69580]">Wilaya Destination :</span><strong className="text-[#fbf7f0]">Alger (16) — Bab Ezzouar</strong></div>
+                      <div className="flex justify-between"><span className="text-[#a69580]">Mode Sélectionné :</span><strong className="text-[#b08468]">Bureau Stop-Desk (-250 DZD)</strong></div>
+                      <div className="flex justify-between"><span className="text-[#a69580]">Wilaya Destination :</span><strong className="text-[#fbf7f0]">Alger (16) - Bab Ezzouar</strong></div>
                       <div className="flex justify-between border-t border-white/5 pt-2"><span className="text-[#a69580]">Total Livraison Incluse :</span><strong className="text-emerald-400 font-mono">4,900 DZD</strong></div>
                     </div>
                   </div>
@@ -351,7 +351,7 @@ export default function FeaturesPage() {
                 {activeTab === 'inventory' && (
                   <div className="space-y-4">
                     <span className="text-xs font-bold text-[#fbf7f0] block">{isAr ? 'مسار عزل الطرود الراجعة' : 'Circuit Quarantaine Colis Refusé'}</span>
-                    <div className="p-3.5 rounded-xl bg-[#221810] border border-[#804d2a]/30 space-y-1.5 text-xs">
+                    <div className="p-3.5 rounded-xl bg-[#221810] border border-[#6b3d24]/30 space-y-1.5 text-xs">
                       <div className="flex items-center gap-2 text-amber-400 font-bold"><Clock className="w-3.5 h-3.5" /><span>En Attente d'Inspection</span></div>
                       <p className="text-[11px] text-[#ded2be]/80">Colis retourné par ZR Express. Contrôle du scellé d'origine requis avant restockage.</p>
                     </div>
@@ -367,7 +367,7 @@ export default function FeaturesPage() {
 
       {/* Bottom CTA */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
-        <div className="rounded-3xl bg-gradient-to-r from-[#24160f] via-[#1a120c] to-[#120e0a] border border-[#804d2a]/40 p-8 sm:p-14 text-center space-y-6 shadow-2xl relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-r from-[#24160f] via-[#1a120c] to-[#120e0a] border border-[#6b3d24]/40 p-8 sm:p-14 text-center space-y-6 shadow-2xl relative overflow-hidden">
           <h2 className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight leading-tight" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
             {isAr ? 'جاهز لحماية أرباحك وتنمية متجرك؟' : 'Prêt à propulser votre commerce ?'}
           </h2>
@@ -375,7 +375,7 @@ export default function FeaturesPage() {
             {isAr ? 'انضم إلى مئات التجار الجزائريين الذين خفضوا نسبة الطرود الراجعة بـ 34% وزادوا أرباحهم الصافية.' : 'Rejoignez des centaines de marchands algériens qui ont réduit leurs retours de 34% et sécurisé leur trésorerie.'}
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-4">
-            <Link to="/register" className="px-8 py-4 rounded-full bg-[#fbf7f0] hover:bg-[#ded2be] text-[#0a0806] font-bold text-sm tracking-wide transition shadow-xl shadow-[#804d2a]/30">
+            <Link to="/register" className="px-8 py-4 rounded-full bg-[#fbf7f0] hover:bg-[#ded2be] text-[#0a0806] font-bold text-sm tracking-wide transition shadow-xl shadow-[#6b3d24]/30">
               {isAr ? 'ابدأ تجربتك المجانية الآن' : 'Créer un compte marchand'}
             </Link>
             <Link to="/pricing" className="px-8 py-4 rounded-full bg-[#18130e] hover:bg-[#221810] text-[#fbf7f0] border border-[rgba(230,185,141,0.2)] font-semibold text-sm transition">

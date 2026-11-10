@@ -27,7 +27,7 @@ export default function StorefrontManagePage() {
     <div className="space-y-8 font-sans">
       <div>
         <div className="flex items-center gap-2">
-          <span className="px-3.5 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+          <span className="px-3.5 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
             <Store className="w-3.5 h-3.5" />
             <span>{isAr ? 'متجر الزبائن العام' : 'Vitrine Publique'}</span>
           </span>
@@ -50,12 +50,12 @@ export default function StorefrontManagePage() {
               <h3 className="text-lg font-bold text-[#fbf7f0] tracking-tight">
                 {isAr ? 'المتجر:' : 'Boutique :'} {user.businessName}
               </h3>
-              <span className="text-xs font-mono text-[#c8864e] block mt-0.5">akira-dz.com/store/{user.storeSlug}</span>
+              <span className="text-xs font-mono text-[#b08468] block mt-0.5">akira-dz.com/store/{user.storeSlug}</span>
             </div>
             <Link
               to={`/store/${user.storeSlug}`}
               target="_blank"
-              className="px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-semibold flex items-center gap-2 shadow-lg shadow-[#804d2a]/20 transition"
+              className="px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-semibold flex items-center gap-2 shadow-lg shadow-[#6b3d24]/20 transition"
             >
               <span>{isAr ? 'زيارة المتجر' : 'Visiter'}</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -69,7 +69,7 @@ export default function StorefrontManagePage() {
                 type="text" 
                 value={storeName} 
                 onChange={(e) => setStoreName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a] transition" 
+                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] outline-none focus:border-[#6b3d24] transition" 
               />
             </div>
 
@@ -79,7 +79,7 @@ export default function StorefrontManagePage() {
                 type="text" 
                 value={slogan} 
                 onChange={(e) => setSlogan(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a] transition" 
+                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] outline-none focus:border-[#6b3d24] transition" 
               />
             </div>
 
@@ -93,7 +93,7 @@ export default function StorefrontManagePage() {
               </div>
               <div className="p-3.5 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)]">
                 <label className="block text-[#a69580] mb-1.5 font-medium">{isAr ? 'طريقة الشراء' : 'Mode de Commande'}</label>
-                <span className="text-[#c8864e] font-semibold block pt-0.5">{isAr ? 'دفع عند الاستلام COD' : 'COD Express + Chargily'}</span>
+                <span className="text-[#b08468] font-semibold block pt-0.5">{isAr ? 'دفع عند الاستلام COD' : 'COD Express + Chargily'}</span>
               </div>
             </div>
 
@@ -107,7 +107,7 @@ export default function StorefrontManagePage() {
 
               <button
                 type="submit"
-                className="px-6 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-semibold text-xs shadow-md shadow-[#804d2a]/30 transition"
+                className="px-6 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-semibold text-xs shadow-md shadow-[#6b3d24]/30 transition"
               >
                 {isAr ? 'حفظ إعدادات المتجر' : 'Sauvegarder les Réglages'}
               </button>
@@ -118,13 +118,13 @@ export default function StorefrontManagePage() {
         {/* Live Mobile Frame Preview */}
         <div className="lg:col-span-5 bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-4 shadow-xl">
           <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.1)] pb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#c8864e] flex items-center gap-1.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#b08468] flex items-center gap-1.5">
               <Smartphone className="w-3.5 h-3.5" />
               <span>{isAr ? 'معاينة شاشة الهاتف للزبون' : 'Aperçu Mobile Client'}</span>
             </span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#0a0806] border border-[#804d2a]/40 space-y-3">
+          <div className="p-4 rounded-2xl bg-[#0a0806] border border-[#6b3d24]/40 space-y-3">
             <div className="text-center space-y-1">
               <div className="text-sm font-bold text-[#fbf7f0]">{storeName}</div>
               <div className="text-[11px] text-[#ded2be]/80">{slogan}</div>

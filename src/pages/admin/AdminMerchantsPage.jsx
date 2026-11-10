@@ -133,7 +133,7 @@ export default function AdminMerchantsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5" />
               Répertoire National des Marchands
             </span>
@@ -157,7 +157,7 @@ export default function AdminMerchantsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher boutique, gérant..."
-            className="w-full pl-9 pr-4 py-2.5 rounded-full bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] text-xs placeholder-[#a69580]/50 outline-none focus:border-[#804d2a] transition"
+            className="w-full pl-9 pr-4 py-2.5 rounded-full bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] text-xs placeholder-[#a69580]/50 outline-none focus:border-[#6b3d24] transition"
           />
         </div>
       </div>
@@ -181,7 +181,7 @@ export default function AdminMerchantsPage() {
             <tbody className="divide-y divide-[rgba(230,185,141,0.06)]">
               {filtered.map((m) => (
                 <tr key={m.id} className="hover:bg-[#18130e]/40 transition-colors">
-                  <td className="py-3.5 px-5 font-mono text-[#c8864e] font-bold">{m.id}</td>
+                  <td className="py-3.5 px-5 font-mono text-[#b08468] font-bold">{m.id}</td>
                   <td className="py-3.5 px-5">
                     <div className="font-semibold text-[#fbf7f0]">{m.businessName}</div>
                     <div className="text-[#a69580] text-[11px]">{m.ownerName} • {m.phone}</div>

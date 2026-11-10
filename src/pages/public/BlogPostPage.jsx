@@ -33,7 +33,7 @@ export default function BlogPostPage() {
   };
 
   return (
-    <div className="blog-post-page font-sans text-[#fbf7f0] min-h-screen">
+    <div className="blog-post-page font-sans text-[#fbf7f0] min-h-dvh">
       
       {/* Top Banner with Halftone Background */}
       <HalftoneWaveBackground
@@ -48,7 +48,7 @@ export default function BlogPostPage() {
           <div className="flex items-center justify-between gap-4 mb-8">
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#c8864e] hover:text-[#fbf7f0] transition"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#b08468] hover:text-[#fbf7f0] transition"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>{isAr ? 'العودة إلى جميع الأدلة' : 'Retour aux articles'}</span>
@@ -65,7 +65,7 @@ export default function BlogPostPage() {
 
           {/* Meta & Category */}
           <div className="flex flex-wrap items-center gap-3 text-xs mb-4">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 font-bold uppercase text-[10px]">
+            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 font-bold uppercase text-[10px]">
               {post.category}
             </span>
             <span className="text-[#a69580] flex items-center gap-1">
@@ -160,7 +160,7 @@ export default function BlogPostPage() {
 
             <Link
               to="/register"
-              className="px-6 py-2.5 rounded-full ak-grad text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#804d2a]/30 transition flex items-center gap-2"
+              className="px-6 py-2.5 rounded-full ak-grad text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#6b3d24]/30 transition flex items-center gap-2"
             >
               <span>{isAr ? 'ابدأ مع أكيرا مجاناً' : 'Démarrer avec Akira'}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
