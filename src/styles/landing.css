@@ -20,7 +20,8 @@
   linear-gradient(90deg, rgba(11,8,7,.86) 0%, rgba(11,8,7,.5) 34%, rgba(11,8,7,0) 58%),
   linear-gradient(0deg, var(--film-ground, #0b0807) 0%, rgba(11,8,7,0) 18%); }
 .lp-film-copy { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: var(--nav-h) var(--gut) 56px; pointer-events: none; }
-.lp-film-copy > * { pointer-events: auto; }
+/* only the hero copy is interactive; chapter text must never cover the hero buttons */
+.lp-film-hero > * { pointer-events: auto; }
 .lp-hero-title { margin: 0; font-size: clamp(2.6rem, 4.7vw, 4.6rem); line-height: 1.02; letter-spacing: -0.05em; }
 @media (min-width: 900px) { .lp-hero-title .lp-line { white-space: nowrap; } }
 .lp-hero-title .is-soft { color: var(--choc-300); }
