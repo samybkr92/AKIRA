@@ -25,7 +25,7 @@ export default function TeamPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5" />
               Collaborateurs &amp; Rôles
             </span>
@@ -33,7 +33,6 @@ export default function TeamPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Équipe Marchande &amp; Gestion des Accès
           </h1>
@@ -44,11 +43,11 @@ export default function TeamPage() {
         
         <div className="flex items-center gap-3">
           <span className="px-4 py-2 rounded-full bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-xs text-[#ded2be]">
-            <strong className="text-[#c8864e] font-mono">{teamMembers.length}</strong> / {currentPlan.teamMembersLimit} membres inclus
+            <strong className="text-[#b08468] font-mono">{teamMembers.length}</strong> / {currentPlan.teamMembersLimit} membres inclus
           </span>
           <button
             onClick={() => setModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition shrink-0 cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#6b3d24]/25 transition shrink-0 cursor-pointer"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>Inviter un Membre</span>
@@ -72,7 +71,7 @@ export default function TeamPage() {
                 <tr key={m.id} className="hover:bg-[#18130e]/40 transition-colors">
                   <td className="py-3.5 px-5 font-semibold text-[#fbf7f0]">{m.name}</td>
                   <td className="py-3.5 px-5 text-[#ded2be] font-mono text-[11px]">{m.email}</td>
-                  <td className="py-3.5 px-5 text-[#c8864e] font-medium">{m.role}</td>
+                  <td className="py-3.5 px-5 text-[#b08468] font-medium">{m.role}</td>
                   <td className="py-3.5 px-5">
                     <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 inline-flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -96,8 +95,8 @@ export default function TeamPage() {
               <X size={20} />
             </button>
             <div>
-              <span className="text-xs text-[#c8864e] font-bold uppercase tracking-wider">Équipe Marchande</span>
-              <h2 className="text-xl font-bold text-[#fbf7f0] mt-1" style={{ fontFamily: 'Syne, sans-serif' }}>
+              <span className="text-xs text-[#b08468] font-bold uppercase tracking-wider">Équipe Marchande</span>
+              <h2 className="text-xl font-bold text-[#fbf7f0] mt-1">
                 Inviter un Nouveau Collaborateur
               </h2>
             </div>
@@ -111,7 +110,7 @@ export default function TeamPage() {
                   value={newMember.name}
                   onChange={(e) => setNewMember({ ...newMember, name: e.target.value })}
                   placeholder="Ex: Bilal Cherif"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] outline-none focus:border-[#6b3d24]"
                 />
               </div>
 
@@ -123,7 +122,7 @@ export default function TeamPage() {
                   value={newMember.email}
                   onChange={(e) => setNewMember({ ...newMember, email: e.target.value })}
                   placeholder="bilal@dzairtech.dz"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] outline-none focus:border-[#6b3d24]"
                 />
               </div>
 
@@ -132,7 +131,7 @@ export default function TeamPage() {
                 <select
                   value={newMember.role}
                   onChange={(e) => setNewMember({ ...newMember, role: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] outline-none focus:border-[#804d2a] cursor-pointer"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] outline-none focus:border-[#6b3d24] cursor-pointer"
                 >
                   <option value="Opérateur Confirmation COD">Opérateur Confirmation COD (Appels &amp; WhatsApp)</option>
                   <option value="Préparateur de Colis">Préparateur de Colis (Bordereaux &amp; Stock)</option>
@@ -151,7 +150,7 @@ export default function TeamPage() {
                 </button>
                 <button
                   type="submit"
-                  className="w-1/2 py-2.5 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition cursor-pointer"
+                  className="w-1/2 py-2.5 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#6b3d24]/25 transition cursor-pointer"
                 >
                   Envoyer Invitation
                 </button>

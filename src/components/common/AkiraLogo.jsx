@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Akira identity: a capital A with one caramel point — the parcel that arrives.
+ * Akira identity: a cream capital A on a chocolate tile.
  */
 export function AkiraMark({ size = 28, className = '' }) {
   return (
@@ -13,15 +13,9 @@ export function AkiraMark({ size = 28, className = '' }) {
       aria-hidden="true"
       style={{ flexShrink: 0, display: 'inline-block' }}
     >
-      <defs>
-        <linearGradient id="akMarkG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffd9ae" />
-          <stop offset=".45" stopColor="#e89c58" />
-          <stop offset="1" stopColor="#8a4f26" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="18" fill="url(#akMarkG)" />
-      <path d="M15 47 29.5 15h5L49 47h-7.6l-2.7-6.6H25.3L22.6 47H15Zm12.8-12.6h8.4L32 24l-4.2 10.4Z" fill="#1a0c04" />
+      <rect width="64" height="64" rx="18" fill="#6b3d24" />
+      <rect x=".75" y=".75" width="62.5" height="62.5" rx="17.25" fill="none" stroke="rgba(214,184,164,.28)" strokeWidth="1.5" />
+      <path d="M15 47 29.5 15h5L49 47h-7.6l-2.7-6.6H25.3L22.6 47H15Zm12.8-12.6h8.4L32 24l-4.2 10.4Z" fill="#f6eee6" />
     </svg>
   );
 }

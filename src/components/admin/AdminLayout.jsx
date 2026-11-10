@@ -34,14 +34,14 @@ export default function AdminLayout() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0a0806] text-[#fbf7f0] flex flex-col font-sans">
+    <div className="min-h-dvh bg-[#0a0806] text-[#fbf7f0] flex flex-col font-sans">
       
       {/* Top Admin Bar */}
       <header className="h-18 bg-[#0e0a07]/95 backdrop-blur-2xl border-b border-[rgba(230,185,141,0.12)] px-6 sm:px-8 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-4">
           <Link to="/" className="flex items-center gap-2">
             <AkiraLogo size={26} />
-            <span className="text-xs font-bold text-[#c8864e] font-mono ml-1 px-2 py-0.5 rounded-full bg-[#804d2a]/20 border border-[#804d2a]/35">ADMIN</span>
+            <span className="text-xs font-bold text-[#b08468] font-mono ml-1 px-2 py-0.5 rounded-full bg-[#6b3d24]/20 border border-[#6b3d24]/35">ADMIN</span>
           </Link>
           <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-[#18130e] text-[#ded2be] text-xs border border-[rgba(230,185,141,0.12)]">
             Super-Admin Control Plane
@@ -54,7 +54,7 @@ export default function AdminLayout() {
             <button
               onClick={() => setLanguage('fr')}
               className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition ${
-                language === 'fr' ? 'bg-[#804d2a] text-[#fbf7f0]' : 'text-[#a69580] hover:text-[#fbf7f0]'
+                language === 'fr' ? 'bg-[#6b3d24] text-[#fbf7f0]' : 'text-[#a69580] hover:text-[#fbf7f0]'
               }`}
             >
               FR
@@ -62,7 +62,7 @@ export default function AdminLayout() {
             <button
               onClick={() => setLanguage('ar')}
               className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition ${
-                language === 'ar' ? 'bg-[#804d2a] text-[#fbf7f0]' : 'text-[#a69580] hover:text-[#fbf7f0]'
+                language === 'ar' ? 'bg-[#6b3d24] text-[#fbf7f0]' : 'text-[#a69580] hover:text-[#fbf7f0]'
               }`}
             >
               عربي
@@ -70,7 +70,7 @@ export default function AdminLayout() {
             <button
               onClick={() => setLanguage('en')}
               className={`px-2 py-0.5 rounded-full text-[10px] font-bold transition ${
-                language === 'en' ? 'bg-[#804d2a] text-[#fbf7f0]' : 'text-[#a69580] hover:text-[#fbf7f0]'
+                language === 'en' ? 'bg-[#6b3d24] text-[#fbf7f0]' : 'text-[#a69580] hover:text-[#fbf7f0]'
               }`}
             >
               EN
@@ -81,7 +81,7 @@ export default function AdminLayout() {
           <button
             onClick={toggleTheme}
             title={theme === 'dark' ? 'Mode Clair' : 'Mode Sombre'}
-            className="w-8 h-8 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] flex items-center justify-center text-[#c8864e] transition cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] flex items-center justify-center text-[#b08468] transition cursor-pointer"
           >
             {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -90,7 +90,7 @@ export default function AdminLayout() {
             to="/dashboard"
             className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] text-xs font-medium transition cursor-pointer"
           >
-            <Store className="w-3.5 h-3.5 text-[#c8864e]" />
+            <Store className="w-3.5 h-3.5 text-[#b08468]" />
             <span>Vue Marchand</span>
           </Link>
 
@@ -117,7 +117,7 @@ export default function AdminLayout() {
               className={({ isActive }) => `
                 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 shrink-0
                 ${isActive 
-                  ? 'ak-grad text-[#fbf7f0] font-semibold shadow-md shadow-[#804d2a]/25' 
+                  ? 'ak-grad text-[#fbf7f0] font-semibold shadow-md shadow-[#6b3d24]/25' 
                   : 'text-[#ded2be] hover:text-[#fbf7f0] hover:bg-[#18130e]'}
               `}
             >

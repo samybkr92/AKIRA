@@ -43,7 +43,7 @@ export default function Footer() {
         <div className="ak-foot-lead">
           <p>{L('Le copilote anti-retour des marchands algériens.', 'The anti-return copilot for Algerian merchants.', 'مساعد التجار الجزائريين ضد المرتجعات.')}</p>
           <Link to="/register" className="ak-foot-cta">
-            {L("Démarrer l'essai gratuit", 'Start the free trial', 'ابدأ التجربة المجانية')} <ArrowUpRight size={22} strokeWidth={1.25} />
+            {L('Essayer gratuitement', 'Start free', 'جرّب مجاناً')} <ArrowUpRight size={22} strokeWidth={1.25} />
           </Link>
         </div>
         {cols.map((col) => (
@@ -56,8 +56,8 @@ export default function Footer() {
       <div className="ak-foot-word" aria-hidden="true" dir="ltr">Akira<i>.</i></div>
       <div className="ak-foot-base">
         <span>© {new Date().getFullYear()} Akira Commerce Technologies</span>
-        <span>{L('58 wilayas · Paiement DZD via Chargily Pay', '58 wilayas · DZD billing via Chargily Pay', '58 ولاية · الدفع بالدينار عبر شارجيلي')}</span>
-        <span>{L('Conçu à Alger', 'Made in Algiers', 'صُنع في الجزائر')} 🇩🇿</span>
+        <span>{L('Paiement en DZD via Chargily Pay', 'DZD billing via Chargily Pay', 'الدفع بالدينار عبر شارجيلي')}</span>
+        <span>{L('Conçu à Alger', 'Made in Algiers', 'صُنع في الجزائر')}</span>
       </div>
     </footer>
   );

@@ -98,13 +98,13 @@ export default function InventoryPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
               <Boxes className="w-3.5 h-3.5" />
               Gestion des Stocks &amp; Quarantaine
             </span>
             <span className="text-xs text-[#a69580]">Multi-Emplacements</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2">
             Inventaire &amp; Contrôle des Retours
           </h1>
           <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
@@ -115,7 +115,7 @@ export default function InventoryPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setPoModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#6b3d24]/25 transition cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Nouveau Bon de Commande</span>
@@ -124,7 +124,7 @@ export default function InventoryPage() {
             onClick={handleExportCSV}
             className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] text-xs font-semibold transition cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-[#c8864e]" />
+            <Download className="w-3.5 h-3.5 text-[#b08468]" />
             <span>Export CSV</span>
           </button>
         </div>
@@ -134,7 +134,7 @@ export default function InventoryPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-1">
           <span className="text-xs text-[#a69580] font-medium">Valeur Marchande du Stock</span>
-          <div className="text-2xl font-black text-[#fbf7f0] tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-[#fbf7f0] tabular-nums tracking-tight">
             {(totalValuationDZD || 0).toLocaleString()} <span className="text-sm font-normal text-[#a69580]">DZD</span>
           </div>
           <span className="text-xs text-[#a69580] block">Coût d'achat HT valorisé</span>
@@ -142,7 +142,7 @@ export default function InventoryPage() {
 
         <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-1">
           <span className="text-xs text-[#a69580] font-medium">Unités Physiques Disponibles</span>
-          <div className="text-2xl font-black text-emerald-400 tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-emerald-400 tabular-nums tracking-tight">
             {totalAvailableUnits} <span className="text-sm font-normal text-emerald-400/70">pièces</span>
           </div>
           <span className="text-xs text-emerald-400/80 font-medium block">Prêtes à être expédiées</span>
@@ -150,15 +150,15 @@ export default function InventoryPage() {
 
         <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-1">
           <span className="text-xs text-[#a69580] font-medium">Réservations COD en Transit</span>
-          <div className="text-2xl font-black text-[#c8864e] tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
-            {totalReservedUnits} <span className="text-sm font-normal text-[#c8864e]/70">unités</span>
+          <div className="text-2xl font-black text-[#b08468] tabular-nums tracking-tight">
+            {totalReservedUnits} <span className="text-sm font-normal text-[#b08468]/70">unités</span>
           </div>
           <span className="text-xs text-[#a69580] block">Colis chez Yalidine &amp; ZR</span>
         </div>
 
         <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-1">
           <span className="text-xs text-[#a69580] font-medium">Alertes Stock Critique</span>
-          <div className="text-2xl font-black text-rose-400 tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-rose-400 tabular-nums tracking-tight">
             {lowStockItems.length} <span className="text-sm font-normal text-rose-400/70">SKUs</span>
           </div>
           <span className="text-xs text-rose-300/80 font-medium block">Réapprovisionnement requis</span>
@@ -178,7 +178,7 @@ export default function InventoryPage() {
             onClick={() => setActiveTab(tab.id)}
             className={`px-5 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
               activeTab === tab.id
-                ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/25'
+                ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#6b3d24]/25'
                 : 'text-[#ded2be] hover:text-[#fbf7f0] hover:bg-[#18130e]'
             }`}
           >
@@ -191,7 +191,7 @@ export default function InventoryPage() {
       {activeTab === 'matrix' && (
         <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(230,185,141,0.1)] pb-4">
-            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight">
               Inventaire Global Multi-SKU
             </h3>
             <div className="relative">
@@ -201,7 +201,7 @@ export default function InventoryPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Rechercher par nom ou SKU..."
-                className="pl-9 pr-4 py-2 rounded-full bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] text-xs placeholder-[#a69580]/50 outline-none focus:border-[#804d2a] transition"
+                className="pl-9 pr-4 py-2 rounded-full bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] text-xs placeholder-[#a69580]/50 outline-none focus:border-[#6b3d24] transition"
               />
             </div>
           </div>
@@ -226,7 +226,7 @@ export default function InventoryPage() {
                   const isLow = p.availableStock <= (p.minThreshold || 10);
                   return (
                     <tr key={p.id} className="hover:bg-[#18130e]/40 transition-colors">
-                      <td className="py-3.5 px-4 font-mono text-[#c8864e] font-bold">{p.sku}</td>
+                      <td className="py-3.5 px-4 font-mono text-[#b08468] font-bold">{p.sku}</td>
                       <td className="py-3.5 px-4">
                         <span className="font-semibold text-[#fbf7f0] block">{p.name}</span>
                         <span className="text-[11px] text-[#a69580]">{p.category}</span>
@@ -262,7 +262,7 @@ export default function InventoryPage() {
       {activeTab === 'quarantine' && (
         <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
           <div className="border-b border-[rgba(230,185,141,0.1)] pb-4">
-            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight">
               Colis Retournés en Quarantaine d'Inspection
             </h3>
             <p className="text-xs text-[#a69580] mt-0.5">Vérifiez l'état du produit avant réintégration en stock vendable ou mise au rebut</p>
@@ -313,7 +313,7 @@ export default function InventoryPage() {
       {activeTab === 'orders' && (
         <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
           <div className="border-b border-[rgba(230,185,141,0.1)] pb-4">
-            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight">
               Bons de Commande Fournisseurs (PO)
             </h3>
             <p className="text-xs text-[#a69580] mt-0.5">Suivi des réceptions d'approvisionnement</p>
@@ -335,13 +335,13 @@ export default function InventoryPage() {
               <tbody className="divide-y divide-[rgba(230,185,141,0.06)]">
                 {purchaseOrders.map((po) => (
                   <tr key={po.id} className="hover:bg-[#18130e]/40 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#c8864e]">{po.id}</td>
+                    <td className="py-3.5 px-4 font-mono font-bold text-[#b08468]">{po.id}</td>
                     <td className="py-3.5 px-4 font-semibold text-[#fbf7f0]">{po.supplierName}</td>
                     <td className="py-3.5 px-4 text-[#ded2be]">{po.productName}</td>
                     <td className="py-3.5 px-4 font-mono text-[#fbf7f0]">{po.quantity} unités</td>
                     <td className="py-3.5 px-4 font-mono font-bold text-emerald-400">{(po.totalCostDZD || 0).toLocaleString()} DZD</td>
                     <td className="py-3.5 px-4">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${po.status === 'Received' ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30'}`}>
+                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${po.status === 'Received' ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30'}`}>
                         {po.status === 'Received' ? 'Réceptionné' : 'En Transit'}
                       </span>
                     </td>
@@ -367,7 +367,7 @@ export default function InventoryPage() {
       {activeTab === 'history' && (
         <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
           <div className="border-b border-[rgba(230,185,141,0.1)] pb-4">
-            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+            <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight">
               Registre des Mouvements de Stock
             </h3>
             <p className="text-xs text-[#a69580] mt-0.5">Audit immuable des variations d'inventaire</p>
@@ -394,7 +394,7 @@ export default function InventoryPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
           <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.2)] rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.1)] pb-4">
-              <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+              <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight">
                 Ajuster le Stock : {adjustModalProduct.name}
               </h3>
               <button onClick={() => setAdjustModalProduct(null)} className="text-[#a69580] hover:text-[#fbf7f0] cursor-pointer">
@@ -405,12 +405,12 @@ export default function InventoryPage() {
             <form onSubmit={handleSaveAdjust} className="space-y-4 text-xs">
               <div>
                 <label className="text-[#ded2be] block mb-1 font-medium">Nouveau Stock Physique Disponible</label>
-                <input type="number" min="0" required value={adjustNewCount} onChange={(e) => setAdjustNewCount(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] font-mono text-sm outline-none focus:border-[#804d2a] transition" />
+                <input type="number" min="0" required value={adjustNewCount} onChange={(e) => setAdjustNewCount(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] font-mono text-sm outline-none focus:border-[#6b3d24] transition" />
               </div>
 
               <div>
                 <label className="text-[#ded2be] block mb-1 font-medium">Motif de la Régularisation</label>
-                <select value={adjustReason} onChange={(e) => setAdjustReason(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] text-xs outline-none focus:border-[#804d2a] transition cursor-pointer">
+                <select value={adjustReason} onChange={(e) => setAdjustReason(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] text-xs outline-none focus:border-[#6b3d24] transition cursor-pointer">
                   <option value="Inventaire physique périodique">Inventaire physique périodique</option>
                   <option value="Casse / perte en entrepôt">Casse / perte en entrepôt</option>
                   <option value="Don commercial ou cadeau">Don commercial ou cadeau</option>
@@ -420,7 +420,7 @@ export default function InventoryPage() {
 
               <div className="flex items-center gap-3 pt-2">
                 <button type="button" onClick={() => setAdjustModalProduct(null)} className="w-1/2 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] text-[#ded2be] text-xs font-semibold transition cursor-pointer">Annuler</button>
-                <button type="submit" className="w-1/2 py-2.5 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition cursor-pointer">Enregistrer</button>
+                <button type="submit" className="w-1/2 py-2.5 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#6b3d24]/25 transition cursor-pointer">Enregistrer</button>
               </div>
             </form>
           </div>
@@ -432,7 +432,7 @@ export default function InventoryPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
           <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.2)] rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.1)] pb-4">
-              <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+              <h3 className="text-base font-bold text-[#fbf7f0] tracking-tight">
                 Bon de Commande Fournisseur (PO)
               </h3>
               <button onClick={() => setPoModalOpen(false)} className="text-[#a69580] hover:text-[#fbf7f0] cursor-pointer">
@@ -443,14 +443,14 @@ export default function InventoryPage() {
             <form onSubmit={handleCreatePoSubmit} className="space-y-4 text-xs">
               <div>
                 <label className="text-[#ded2be] block mb-1 font-medium">Fournisseur Partenaire</label>
-                <select value={newPoData.supplierId} onChange={(e) => setNewPoData({ ...newPoData, supplierId: e.target.value })} className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] text-xs outline-none focus:border-[#804d2a] transition cursor-pointer">
+                <select value={newPoData.supplierId} onChange={(e) => setNewPoData({ ...newPoData, supplierId: e.target.value })} className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] text-xs outline-none focus:border-[#6b3d24] transition cursor-pointer">
                   {suppliers.map(s => (<option key={s.id} value={s.id}>{s.name} ({s.country})</option>))}
                 </select>
               </div>
 
               <div>
                 <label className="text-[#ded2be] block mb-1 font-medium">Produit à Réapprovisionner</label>
-                <select value={newPoData.productId} onChange={(e) => setNewPoData({ ...newPoData, productId: e.target.value })} className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] text-xs outline-none focus:border-[#804d2a] transition cursor-pointer">
+                <select value={newPoData.productId} onChange={(e) => setNewPoData({ ...newPoData, productId: e.target.value })} className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] text-xs outline-none focus:border-[#6b3d24] transition cursor-pointer">
                   {products.map(p => (<option key={p.id} value={p.id}>{p.name} ({p.sku})</option>))}
                 </select>
               </div>
@@ -458,11 +458,11 @@ export default function InventoryPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-[#ded2be] block mb-1 font-medium">Quantité (Unités)</label>
-                  <input type="number" min="1" required value={newPoData.quantity} onChange={(e) => setNewPoData({ ...newPoData, quantity: e.target.value })} className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#804d2a] transition" />
+                  <input type="number" min="1" required value={newPoData.quantity} onChange={(e) => setNewPoData({ ...newPoData, quantity: e.target.value })} className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#6b3d24] transition" />
                 </div>
                 <div>
                   <label className="text-[#ded2be] block mb-1 font-medium">Coût Unitaire (DZD)</label>
-                  <input type="number" min="1" required value={newPoData.unitCostDZD} onChange={(e) => setNewPoData({ ...newPoData, unitCostDZD: e.target.value })} className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#e6b98d]/20 text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#804d2a] transition" />
+                  <input type="number" min="1" required value={newPoData.unitCostDZD} onChange={(e) => setNewPoData({ ...newPoData, unitCostDZD: e.target.value })} className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#6b3d24] transition" />
                 </div>
               </div>
 
@@ -473,7 +473,7 @@ export default function InventoryPage() {
 
               <div className="flex items-center gap-3 pt-2">
                 <button type="button" onClick={() => setPoModalOpen(false)} className="w-1/2 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] text-[#ded2be] text-xs font-semibold transition cursor-pointer">Annuler</button>
-                <button type="submit" className="w-1/2 py-2.5 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition cursor-pointer">Émettre Bon de Commande</button>
+                <button type="submit" className="w-1/2 py-2.5 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#6b3d24]/25 transition cursor-pointer">Émettre Bon de Commande</button>
               </div>
             </form>
           </div>

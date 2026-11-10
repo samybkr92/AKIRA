@@ -72,7 +72,7 @@ export default function WhatsAppPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
               <MessageSquare className="w-3.5 h-3.5" />
               Meta Cloud API Certifiée
             </span>
@@ -80,7 +80,6 @@ export default function WhatsAppPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             WhatsApp Business Automation
           </h1>
@@ -101,7 +100,7 @@ export default function WhatsAppPage() {
       <div className="p-6 sm:p-8 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
         <div className="space-y-1.5">
           <span className="text-xs text-[#a69580] font-medium">Consommation Mensuelle WhatsApp</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#fbf7f0] tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-[#fbf7f0] tracking-tight">
             {usage.whatsappUsed} <span className="text-lg text-[#a69580] font-normal">/ {currentPlan.whatsappLimit.toLocaleString()} messages</span>
           </div>
           <p className="text-xs text-emerald-400 font-medium">
@@ -122,25 +121,25 @@ export default function WhatsAppPage() {
             onClick={() => handleSelectTemplate(tpl)}
             className={`p-6 rounded-3xl border text-left flex flex-col justify-between space-y-4 shadow-xl relative overflow-hidden transition-all duration-300 cursor-pointer ${
               selectedTemplateId === tpl.id
-                ? 'bg-[#18130e] border-[#c8864e] ring-2 ring-[#804d2a]/30'
-                : 'bg-[#140f0b] border-[rgba(230,185,141,0.14)] hover:border-[#804d2a]/40'
+                ? 'bg-[#18130e] border-[#b08468] ring-2 ring-[#6b3d24]/30'
+                : 'bg-[#140f0b] border-[rgba(230,185,141,0.14)] hover:border-[#6b3d24]/40'
             }`}
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[#c8864e] font-mono font-bold bg-[#804d2a]/15 px-2.5 py-0.5 rounded-full border border-[#804d2a]/25 text-[10px]">
+                <span className="text-[#b08468] font-mono font-bold bg-[#6b3d24]/15 px-2.5 py-0.5 rounded-full border border-[#6b3d24]/25 text-[10px]">
                   {tpl.id}
                 </span>
                 <span className="text-[#a69580] text-[11px]">{tpl.lang}</span>
               </div>
-              <h3 className="text-base font-bold text-[#fbf7f0]" style={{ fontFamily: 'Syne, sans-serif' }}>
+              <h3 className="text-base font-bold text-[#fbf7f0]">
                 {tpl.name}
               </h3>
               <p className="p-3 rounded-xl bg-[#100b08] border border-[rgba(230,185,141,0.08)] text-xs text-[#ded2be]/80 leading-relaxed line-clamp-3">
                 "{tpl.text}"
               </p>
             </div>
-            <span className="text-[11px] font-semibold text-[#c8864e] flex items-center gap-1">
+            <span className="text-[11px] font-semibold text-[#b08468] flex items-center gap-1">
               <span>{selectedTemplateId === tpl.id ? 'Modèle Actif' : 'Sélectionner ce modèle'}</span>
             </span>
           </button>
@@ -153,11 +152,11 @@ export default function WhatsAppPage() {
         {/* Left: Customizer & Test Sender (7 cols) */}
         <div className="lg:col-span-7 bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#804d2a]/20 border border-[#804d2a]/30 text-[#c8864e] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[#6b3d24]/20 border border-[#6b3d24]/30 text-[#b08468] flex items-center justify-center">
               <Edit3 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-[#fbf7f0]" style={{ fontFamily: 'Syne, sans-serif' }}>
+              <h3 className="text-lg font-bold text-[#fbf7f0]">
                 Personnalisation du Modèle Actif
               </h3>
               <span className="text-xs text-[#a69580]">Modifiez le texte et prévisualisez en temps réel.</span>
@@ -171,7 +170,7 @@ export default function WhatsAppPage() {
                 rows={4}
                 value={customText}
                 onChange={(e) => setCustomText(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-[#18120c] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] outline-none focus:border-[#804d2a] transition resize-none leading-relaxed"
+                className="w-full px-4 py-3 rounded-xl bg-[#18120c] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] outline-none focus:border-[#6b3d24] transition resize-none leading-relaxed"
               />
             </div>
 
@@ -186,7 +185,7 @@ export default function WhatsAppPage() {
                   value={testNumber}
                   onChange={(e) => setTestNumber(e.target.value)}
                   placeholder="0550123489"
-                  className="flex-1 px-4 py-2.5 rounded-xl bg-[#100b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] font-mono outline-none focus:border-[#804d2a]"
+                  className="flex-1 px-4 py-2.5 rounded-xl bg-[#100b08] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] font-mono outline-none focus:border-[#6b3d24]"
                 />
                 <button
                   type="submit"
@@ -209,7 +208,7 @@ export default function WhatsAppPage() {
             {/* WhatsApp App Header */}
             <div className="bg-[#1f2c34] rounded-t-2xl p-3 flex items-center justify-between text-white text-xs">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#804d2a] flex items-center justify-center font-bold text-xs">
+                <div className="w-8 h-8 rounded-full bg-[#6b3d24] flex items-center justify-center font-bold text-xs">
                   A
                 </div>
                 <div>

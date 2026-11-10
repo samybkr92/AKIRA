@@ -40,7 +40,7 @@ export default function AdminOverviewPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               Pilotage Plateforme SaaS
             </span>
@@ -48,7 +48,6 @@ export default function AdminOverviewPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Vue d'Ensemble &amp; Métriques Commerciales AKIRA
           </h1>
@@ -65,33 +64,33 @@ export default function AdminOverviewPage() {
 
       {/* Primary Financial Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300">
+        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">MRR (Revenu Récurrent Mensuel)</span>
-          <div className="text-2xl sm:text-3xl font-black text-emerald-400 font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-emerald-400 font-mono tabular-nums tracking-tight">
             {stats.mrrDZD.toLocaleString()} <span className="text-sm font-normal text-emerald-400/70">DZD</span>
           </div>
           <span className="text-xs text-emerald-400 font-medium block">+14.8% vs mois précédent</span>
         </div>
 
-        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300">
+        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">ARR (Revenu Annualisé)</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#fbf7f0] font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-[#fbf7f0] font-mono tabular-nums tracking-tight">
             {stats.arrDZD.toLocaleString()} <span className="text-sm font-normal text-[#a69580]">DZD</span>
           </div>
           <span className="text-xs text-[#a69580] block">Base abonnés réels</span>
         </div>
 
-        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300">
+        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">Marchands Payants</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#c8864e] font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-[#b08468] font-mono tabular-nums tracking-tight">
             {stats.payingMerchants} <span className="text-sm font-normal text-[#a69580]">/ {stats.totalMerchants}</span>
           </div>
           <span className="text-xs text-emerald-400 font-medium block">68.4% conversion d'essai</span>
         </div>
 
-        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#804d2a]/40 transition-all duration-300">
+        <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-xl space-y-2 relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300">
           <span className="text-xs text-[#a69580] font-medium">Taux d'Étrition (Churn)</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#e6b98d] font-mono tabular-nums tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl sm:text-3xl font-black text-[#d6b8a4] font-mono tabular-nums tracking-tight">
             {stats.churnRate}
           </div>
           <span className="text-xs text-[#a69580] block">Marge brute SaaS : {stats.grossMargin}</span>
@@ -107,7 +106,6 @@ export default function AdminOverviewPage() {
             <div>
               <h2 
                 className="text-base font-bold text-[#fbf7f0] tracking-tight"
-                style={{ fontFamily: 'Syne, sans-serif' }}
               >
                 Économie Unitaire &amp; Structure des Coûts
               </h2>
@@ -166,7 +164,6 @@ export default function AdminOverviewPage() {
         <div className="lg:col-span-5 bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
           <h2 
             className="text-base font-bold text-[#fbf7f0] tracking-tight border-b border-[rgba(230,185,141,0.1)] pb-4"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Répartition des Abonnements Marchands
           </h2>
@@ -180,9 +177,9 @@ export default function AdminOverviewPage() {
               <span className="font-bold text-[#ded2be] font-mono">186 200 DZD</span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#804d2a]/20 border border-[#804d2a]/35 flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-[#6b3d24]/20 border border-[#6b3d24]/35 flex items-center justify-between">
               <div>
-                <strong className="text-[#c8864e] block font-semibold">Pro (9 900 DZD)</strong>
+                <strong className="text-[#b08468] block font-semibold">Pro (9 900 DZD)</strong>
                 <span className="text-[#a69580] text-[11px]">96 marchands (Forfait Principal)</span>
               </div>
               <span className="font-bold text-emerald-400 font-mono">950 400 DZD</span>
@@ -190,7 +187,7 @@ export default function AdminOverviewPage() {
 
             <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] flex items-center justify-between">
               <div>
-                <strong className="text-[#e6b98d] block font-semibold">Business (21 900 DZD)</strong>
+                <strong className="text-[#d6b8a4] block font-semibold">Business (21 900 DZD)</strong>
                 <span className="text-[#a69580] text-[11px]">24 marchands</span>
               </div>
               <span className="font-bold text-[#ded2be] font-mono">525 600 DZD</span>

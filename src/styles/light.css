@@ -7,19 +7,19 @@ html.light, [data-theme="light"] {
   --text-primary: #18120c;
   --text-secondary: #4a382c;
   --text-muted: #7d6553;
-  --brown: #804d2a;
-  --brown-light: #b06f3b;
+  --brown: #6b3d24;
+  --brown-light: #8a5a3c;
   --brown-dark: #f5ece1;
-  --brown-glow: rgba(128, 77, 42, 0.15);
-  --brown-glow-soft: rgba(128, 77, 42, 0.08);
-  --lime: #804d2a;
+  --brown-glow: rgba(107, 61, 36, 0.15);
+  --brown-glow-soft: rgba(107, 61, 36, 0.08);
+  --lime: #6b3d24;
   --paper: #fcf9f2;
   --paper-light: #ffffff;
   --forest: #f6efe3;
   --ink: #18120c;
-  --line: rgba(128, 77, 42, 0.12);
-  --line-strong: rgba(128, 77, 42, 0.22);
-  --line-highlight: rgba(128, 77, 42, 0.35);
+  --line: rgba(107, 61, 36, 0.12);
+  --line-strong: rgba(107, 61, 36, 0.22);
+  --line-highlight: rgba(107, 61, 36, 0.35);
   background-color: #fcf9f2 !important;
   color: #18120c !important;
 }
@@ -57,8 +57,8 @@ html.light .bg-\[\#140e0a\],
 html.light .bg-\[\#17110c\],
 html.light .bg-\[\#1c140d\] {
   background-color: #ffffff !important;
-  border-color: rgba(128, 77, 42, 0.14) !important;
-  box-shadow: 0 4px 20px rgba(128, 77, 42, 0.06) !important;
+  border-color: rgba(107, 61, 36, 0.14) !important;
+  box-shadow: 0 4px 20px rgba(107, 61, 36, 0.06) !important;
 }
 
 html.light .bg-\[\#18130e\],
@@ -77,7 +77,7 @@ html.light .bg-\[\#241a12\],
 html.light .bg-\[\#24160f\],
 html.light .bg-\[\#251910\] {
   background-color: #f6eee2 !important;
-  border-color: rgba(128, 77, 42, 0.16) !important;
+  border-color: rgba(107, 61, 36, 0.16) !important;
 }
 
 html.light .text-\[\#fbf7f0\],
@@ -102,7 +102,7 @@ html.light select,
 html.light textarea {
   background-color: #ffffff !important;
   color: #18120c !important;
-  border-color: rgba(128, 77, 42, 0.24) !important;
+  border-color: rgba(107, 61, 36, 0.24) !important;
 }
 
 html.light input::placeholder,
@@ -111,7 +111,7 @@ html.light textarea::placeholder {
 }
 
 html.light tr:hover {
-  background-color: rgba(128, 77, 42, 0.04) !important;
+  background-color: rgba(107, 61, 36, 0.04) !important;
 }
 
 /* Public & Marketing Pages in Light Mode */
@@ -126,13 +126,13 @@ html.light .contact-layout {
 
 html.light .site-header {
   background: rgba(252, 249, 242, 0.92) !important;
-  border-bottom-color: rgba(128, 77, 42, 0.14) !important;
+  border-bottom-color: rgba(107, 61, 36, 0.14) !important;
   color: #18120c !important;
 }
 
 html.light .site-footer {
   background-color: #f6efe2 !important;
-  border-top-color: rgba(128, 77, 42, 0.14) !important;
+  border-top-color: rgba(107, 61, 36, 0.14) !important;
   color: #4a382c !important;
 }
 
@@ -149,7 +149,7 @@ html.light .login-link {
 html.light .nav-links a:hover,
 html.light .nav-links a.active,
 html.light .login-link:hover {
-  color: #804d2a !important;
+  color: #6b3d24 !important;
 }
 
 html.light .footer-grid a {
@@ -157,7 +157,7 @@ html.light .footer-grid a {
 }
 
 html.light .footer-grid a:hover {
-  color: #804d2a !important;
+  color: #6b3d24 !important;
 }
 
 html.light .footer-label {
@@ -184,15 +184,15 @@ html.light .result-panel,
 html.light .hero-dark-shell,
 html.light .floating-card {
   background-color: #ffffff !important;
-  border-color: rgba(128, 77, 42, 0.16) !important;
+  border-color: rgba(107, 61, 36, 0.16) !important;
   color: #18120c !important;
-  box-shadow: 0 10px 30px rgba(128, 77, 42, 0.06) !important;
+  box-shadow: 0 10px 30px rgba(107, 61, 36, 0.06) !important;
 }
 
 html.light .price-card.featured {
   background-color: #faf4eb !important;
-  border-color: #804d2a !important;
-  box-shadow: 0 16px 40px rgba(128, 77, 42, 0.15) !important;
+  border-color: #6b3d24 !important;
+  box-shadow: 0 16px 40px rgba(107, 61, 36, 0.15) !important;
 }
 
 html.light .price-card h2,
@@ -220,48 +220,48 @@ html.light .module-card p {
 html.light .feature-nav-btn {
   background: #f7f0e4 !important;
   color: #4a382c !important;
-  border-color: rgba(128, 77, 42, 0.18) !important;
+  border-color: rgba(107, 61, 36, 0.18) !important;
 }
 
 html.light .feature-nav-btn.active {
-  background: #804d2a !important;
+  background: #6b3d24 !important;
   color: #ffffff !important;
-  border-color: #804d2a !important;
+  border-color: #6b3d24 !important;
 }
 
 html.light .billing-toggle {
   background: #f7f0e4 !important;
-  border-color: rgba(128, 77, 42, 0.2) !important;
+  border-color: rgba(107, 61, 36, 0.2) !important;
   color: #4a382c !important;
 }
 
 html.light .billing-toggle button.active {
   background: #ffffff !important;
-  color: #804d2a !important;
-  box-shadow: 0 2px 8px rgba(128, 77, 42, 0.15) !important;
+  color: #6b3d24 !important;
+  box-shadow: 0 2px 8px rgba(107, 61, 36, 0.15) !important;
 }
 
 html.light .form-field-group input,
 html.light .form-field-group select,
 html.light .form-field-group textarea {
   background: #ffffff !important;
-  border-color: rgba(128, 77, 42, 0.22) !important;
+  border-color: rgba(107, 61, 36, 0.22) !important;
   color: #18120c !important;
 }
 
 html.light .proof-band {
   background: #f7f0e4 !important;
-  border-color: rgba(128, 77, 42, 0.14) !important;
+  border-color: rgba(107, 61, 36, 0.14) !important;
 }
 
 html.light .proof-item {
-  border-color: rgba(128, 77, 42, 0.14) !important;
+  border-color: rgba(107, 61, 36, 0.14) !important;
 }
 
 /* Dashboard Sidebar & Topbar in Light Mode */
 html.light aside {
   background: #f7f0e4 !important;
-  border-color: rgba(128, 77, 42, 0.14) !important;
+  border-color: rgba(107, 61, 36, 0.14) !important;
   color: #18120c !important;
 }
 
@@ -280,7 +280,7 @@ html.light aside .text-\[\#a69580\] {
 html.light aside .border-\[rgba\(230\,185\,141\,0\.12\)\],
 html.light aside .border-\[rgba\(230\,185\,141\,0\.1\)\],
 html.light aside .border-\[rgba\(230\,185\,141\,0\.15\)\] {
-  border-color: rgba(128, 77, 42, 0.14) !important;
+  border-color: rgba(107, 61, 36, 0.14) !important;
 }
 
 html.light aside .bg-\[\#0a0705\],
@@ -289,13 +289,13 @@ html.light aside .bg-\[\#18120c\] {
 }
 
 html.light aside .hover\:bg-\[\#201710\]\/70:hover {
-  background-color: rgba(128, 77, 42, 0.08) !important;
+  background-color: rgba(107, 61, 36, 0.08) !important;
 }
 
 html.light header.site-header,
 html.light header.sticky {
   background: rgba(252, 249, 242, 0.92) !important;
-  border-bottom-color: rgba(128, 77, 42, 0.14) !important;
+  border-bottom-color: rgba(107, 61, 36, 0.14) !important;
 }
 
 html.light th {
@@ -304,18 +304,18 @@ html.light th {
 }
 
 html.light td {
-  border-color: rgba(128, 77, 42, 0.1) !important;
+  border-color: rgba(107, 61, 36, 0.1) !important;
 }
 
 html.light .divide-y > * {
-  border-color: rgba(128, 77, 42, 0.1) !important;
+  border-color: rgba(107, 61, 36, 0.1) !important;
 }
 
 html.light .border-b {
-  border-color: rgba(128, 77, 42, 0.12) !important;
+  border-color: rgba(107, 61, 36, 0.12) !important;
 }
 
 html.light .border-t {
-  border-color: rgba(128, 77, 42, 0.12) !important;
+  border-color: rgba(107, 61, 36, 0.12) !important;
 }
 

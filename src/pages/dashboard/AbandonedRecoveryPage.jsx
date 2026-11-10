@@ -57,7 +57,7 @@ export default function AbandonedRecoveryPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5" />
               Récupération Intelligente
             </span>
@@ -65,7 +65,6 @@ export default function AbandonedRecoveryPage() {
           </div>
           <h1 
             className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Syne, sans-serif' }}
           >
             Moteur de Récupération des Paniers Abandonnés
           </h1>
@@ -87,7 +86,7 @@ export default function AbandonedRecoveryPage() {
           }}
           className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] text-xs font-semibold transition shrink-0 self-start sm:self-auto cursor-pointer"
         >
-          <Download className="w-3.5 h-3.5 text-[#c8864e]" />
+          <Download className="w-3.5 h-3.5 text-[#b08468]" />
           <span>Exporter CSV</span>
         </button>
       </div>
@@ -96,7 +95,7 @@ export default function AbandonedRecoveryPage() {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <div className="p-5 rounded-2xl bg-[#140f0b] border border-[rgba(230,185,141,0.12)] shadow-lg space-y-1.5">
           <span className="text-xs text-[#a69580] font-medium">Paniers Détectés</span>
-          <div className="text-2xl font-black text-[#fbf7f0] tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-[#fbf7f0] tabular-nums">
             {campaign.stats.checkouts}
           </div>
           <span className="text-[11px] text-[#ded2be]/60">Avec numéro valide</span>
@@ -104,7 +103,7 @@ export default function AbandonedRecoveryPage() {
 
         <div className="p-5 rounded-2xl bg-[#140f0b] border border-[rgba(230,185,141,0.12)] shadow-lg space-y-1.5">
           <span className="text-xs text-[#a69580] font-medium">Messages Envoyés</span>
-          <div className="text-2xl font-black text-[#c8864e] tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-[#b08468] tabular-nums">
             {campaign.stats.messagesSent}
           </div>
           <span className="text-[11px] text-[#ded2be]/60">Relances WhatsApp</span>
@@ -112,7 +111,7 @@ export default function AbandonedRecoveryPage() {
 
         <div className="p-5 rounded-2xl bg-[#140f0b] border border-[rgba(230,185,141,0.12)] shadow-lg space-y-1.5">
           <span className="text-xs text-[#a69580] font-medium">Messages Délivrés</span>
-          <div className="text-2xl font-black text-emerald-400 tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-emerald-400 tabular-nums">
             {campaign.stats.messagesDelivered}
           </div>
           <span className="text-[11px] text-emerald-400/80 font-medium">97.3% délivrabilité</span>
@@ -120,7 +119,7 @@ export default function AbandonedRecoveryPage() {
 
         <div className="p-5 rounded-2xl bg-[#140f0b] border border-[rgba(230,185,141,0.12)] shadow-lg space-y-1.5">
           <span className="text-xs text-[#a69580] font-medium">Commandes Récupérées</span>
-          <div className="text-2xl font-black text-[#fbf7f0] tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-[#fbf7f0] tabular-nums">
             {campaign.stats.recoveredOrders}
           </div>
           <span className="text-[11px] text-emerald-400 font-semibold">+1 aujourd'hui</span>
@@ -128,15 +127,15 @@ export default function AbandonedRecoveryPage() {
 
         <div className="p-5 rounded-2xl bg-[#140f0b] border border-[rgba(230,185,141,0.12)] shadow-lg space-y-1.5">
           <span className="text-xs text-[#a69580] font-medium">Taux Conversion</span>
-          <div className="text-2xl font-black text-[#c8864e] tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+          <div className="text-2xl font-black text-[#b08468] tabular-nums">
             {campaign.stats.conversionRate}%
           </div>
           <span className="text-[11px] text-[#ded2be]/60">Objectif {'>'} 25%</span>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#140f0b] border border-[#804d2a]/40 shadow-lg space-y-1.5">
-          <span className="text-xs text-[#c8864e] font-semibold">Chiffre Récupéré</span>
-          <div className="text-xl font-black text-emerald-400 tabular-nums" style={{ fontFamily: 'Syne, sans-serif' }}>
+        <div className="p-5 rounded-2xl bg-[#140f0b] border border-[#6b3d24]/40 shadow-lg space-y-1.5">
+          <span className="text-xs text-[#b08468] font-semibold">Chiffre Récupéré</span>
+          <div className="text-xl font-black text-emerald-400 tabular-nums">
             {(campaign.stats.recoveredRevenueDZD || 0).toLocaleString()} <span className="text-[11px] font-medium text-emerald-400/70">DZD</span>
           </div>
           <span className="text-[11px] text-emerald-400 font-semibold">100% Cash-on-Delivery</span>
@@ -149,7 +148,7 @@ export default function AbandonedRecoveryPage() {
           onClick={() => setActiveTab('checkouts')}
           className={`px-5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
             activeTab === 'checkouts'
-              ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/25'
+              ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#6b3d24]/25'
               : 'text-[#ded2be] hover:text-[#fbf7f0] hover:bg-[#18130e]'
           }`}
         >
@@ -160,7 +159,7 @@ export default function AbandonedRecoveryPage() {
           onClick={() => setActiveTab('sequence')}
           className={`px-5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
             activeTab === 'sequence'
-              ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/25'
+              ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#6b3d24]/25'
               : 'text-[#ded2be] hover:text-[#fbf7f0] hover:bg-[#18130e]'
           }`}
         >
@@ -184,7 +183,7 @@ export default function AbandonedRecoveryPage() {
                 onClick={() => setSelectedFilter(f.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
                   selectedFilter === f.id
-                    ? 'bg-[#804d2a]/25 text-[#fbf7f0] border border-[#804d2a]/40 font-bold'
+                    ? 'bg-[#6b3d24]/25 text-[#fbf7f0] border border-[#6b3d24]/40 font-bold'
                     : 'text-[#a69580] hover:text-[#fbf7f0]'
                 }`}
               >
@@ -231,11 +230,11 @@ export default function AbandonedRecoveryPage() {
                           c.status === 'Recovered'
                             ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-400'
                             : c.status === 'In Recovery'
-                            ? 'bg-[#804d2a]/20 border border-[#804d2a]/30 text-[#c8864e]'
+                            ? 'bg-[#6b3d24]/20 border border-[#6b3d24]/30 text-[#b08468]'
                             : 'bg-rose-500/15 border border-rose-500/30 text-rose-400'
                         }`}>
                           <span className={`w-1.5 h-1.5 rounded-full ${
-                            c.status === 'Recovered' ? 'bg-emerald-400' : c.status === 'In Recovery' ? 'bg-[#c8864e]' : 'bg-rose-400'
+                            c.status === 'Recovered' ? 'bg-emerald-400' : c.status === 'In Recovery' ? 'bg-[#b08468]' : 'bg-rose-400'
                           }`} />
                           {c.status === 'Recovered' ? 'Récupéré' : c.status === 'In Recovery' ? 'En Relance' : 'Abandonné'}
                         </span>
@@ -278,7 +277,6 @@ export default function AbandonedRecoveryPage() {
               <div>
                 <h3 
                   className="text-lg font-bold text-[#fbf7f0] tracking-tight"
-                  style={{ fontFamily: 'Syne, sans-serif' }}
                 >
                   Modèles de Relance Automatique (Multi-Étapes)
                 </h3>
@@ -295,15 +293,15 @@ export default function AbandonedRecoveryPage() {
             <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-[#fbf7f0] flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#c8864e]" />
+                  <span className="w-2 h-2 rounded-full bg-[#b08468]" />
                   <span>Relance 1 : Après 30 minutes</span>
                 </span>
-                <span className="text-xs text-[#c8864e] font-medium">Taux conversion : 18.4%</span>
+                <span className="text-xs text-[#b08468] font-medium">Taux conversion : 18.4%</span>
               </div>
               <textarea
                 rows={3}
                 defaultValue={campaign.template1}
-                className="w-full p-3 rounded-xl bg-[#0a0806] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#804d2a] transition"
+                className="w-full p-3 rounded-xl bg-[#0a0806] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#6b3d24] transition"
               />
             </div>
 
@@ -319,7 +317,7 @@ export default function AbandonedRecoveryPage() {
               <textarea
                 rows={3}
                 defaultValue={campaign.template2}
-                className="w-full p-3 rounded-xl bg-[#0a0806] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#804d2a] transition"
+                className="w-full p-3 rounded-xl bg-[#0a0806] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#6b3d24] transition"
               />
             </div>
 
@@ -327,15 +325,15 @@ export default function AbandonedRecoveryPage() {
             <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-[#fbf7f0] flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#e6b98d]" />
+                  <span className="w-2 h-2 rounded-full bg-[#d6b8a4]" />
                   <span>Relance 3 : Après 24 heures (Dernier Rappel)</span>
                 </span>
-                <span className="text-xs text-[#e6b98d] font-medium">Taux conversion : 3.7%</span>
+                <span className="text-xs text-[#d6b8a4] font-medium">Taux conversion : 3.7%</span>
               </div>
               <textarea
                 rows={3}
                 defaultValue={campaign.template3}
-                className="w-full p-3 rounded-xl bg-[#0a0806] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#804d2a] transition"
+                className="w-full p-3 rounded-xl bg-[#0a0806] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#6b3d24] transition"
               />
             </div>
 
@@ -348,7 +346,7 @@ export default function AbandonedRecoveryPage() {
 
             <button
               onClick={handleSaveTemplates}
-              className="w-full py-3 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] font-semibold text-xs shadow-lg shadow-[#804d2a]/25 transition-all duration-200 cursor-pointer"
+              className="w-full py-3 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] font-semibold text-xs shadow-lg shadow-[#6b3d24]/25 transition-all duration-200 cursor-pointer"
             >
               Enregistrer les Modèles de Messages
             </button>
@@ -359,7 +357,6 @@ export default function AbandonedRecoveryPage() {
             <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl">
               <h3 
                 className="text-base font-bold text-[#fbf7f0] tracking-tight flex items-center gap-2"
-                style={{ fontFamily: 'Syne, sans-serif' }}
               >
                 <ShieldCheck className="w-5 h-5 text-emerald-400" />
                 <span>Garde-Fous Opérationnels &amp; Consentement</span>

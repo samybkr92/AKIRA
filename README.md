@@ -1,4 +1,4 @@
-# AKIRA V4.0 — The Algerian Commerce Intelligence Platform
+# AKIRA V4.0 - The Algerian Commerce Intelligence Platform
 
 > **"YOUR ORDERS. OUR INTELLIGENCE."**  
 > Reduce failed deliveries, automate your COD operations, and grow your Algerian commerce business with one intelligent platform.
@@ -68,10 +68,11 @@ npm run build
 
 ## Design System
 
-- **Palette**: black (`#050302`) and molten chocolate — a caramel-to-cocoa gradient (`#ffd9ae → #e89c58 → #8a4f26`) used for primary actions, numbers and light.
-- **Typography**: Bricolage Grotesque (display), Geist (interface), Geist Mono (data), IBM Plex Sans Arabic (RTL). All self-hosted through `@fontsource`.
-- **Surfaces**: glass cards with a warm top highlight, pill controls, floating capsule navigation.
-- **Motion**: GSAP ScrollTrigger + Lenis smooth scrolling. The landing hero is a pre-rendered 3D film (`public/film/*.webp`) scrubbed frame by frame with the scroll position; sections pin, slide horizontally and reveal on scroll. Inside the app, page blocks rise into view and a scroll progress line tracks the page. `prefers-reduced-motion` is respected.
+- **Palette**: off-black (`#0b0807`) and chocolate brown (`#6b3d24`) as the single accent, cocoa (`#b08468`) for accent text, cream (`#f3ece5`) for type. No gold.
+- **Typography**: Geist (titles and interface), Geist Mono (data), IBM Plex Sans Arabic (RTL). Self-hosted through `@fontsource`.
+- **Shape**: interactive elements are pills, containers 20px, inputs 12px.
+- **Motion**: GSAP ScrollTrigger + Lenis. The landing hero is one continuous pre-rendered film (`public/film/*.webp`), Algeria as a chocolate slab with the 58-wilaya network lighting up, scrubbed frame by frame with the scroll. `prefers-reduced-motion` is respected.
+- **Rules**: the landing follows the `design-taste-frontend` skill (see `design-brief.md`): two-line hero, no section labels, one marquee, no em-dashes, real screenshots instead of fake UI.
 
 ## What's new in this redesign
 

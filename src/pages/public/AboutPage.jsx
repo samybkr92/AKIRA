@@ -33,7 +33,7 @@ export default function AboutPage() {
       title: isAr ? 'سيادة وسرية البيانات' : 'Souveraineté des Données',
       description: isAr
         ? 'كل متجر معزول تماماً ومحمي. قوائم زبائنك، هواتفهم، وهوامش ربحك ملك لك وحدك ولن يتم بيعها أو مشاركتها أبداً.'
-        : 'Chaque espace marchand est strictement cloisonné. Vos fichiers clients, numéros et marges vous appartiennent exclusivement — jamais revendus, jamais partagés.'
+        : 'Chaque espace marchand est strictement cloisonné. Vos fichiers clients, numéros et marges vous appartiennent exclusivement - jamais revendus, jamais partagés.'
     },
     {
       icon: HeartHandshake,
@@ -52,7 +52,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="about-page font-sans text-[#fbf7f0] min-h-screen">
+    <div className="about-page font-sans text-[#fbf7f0] min-h-dvh">
       
       {/* Hero Section with Halftone Background */}
       <HalftoneWaveBackground
@@ -63,19 +63,18 @@ export default function AboutPage() {
       >
         <div className="max-w-5xl mx-auto flex flex-col items-center text-center relative z-10">
           
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18130e]/90 border border-[#804d2a]/40 text-[#c8864e] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18130e]/90 border border-[#6b3d24]/40 text-[#b08468] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{isAr ? 'مهمتنا ورؤيتنا' : 'Mission & Raison d\'Être'}</span>
           </div>
 
           <h1 
             className="text-4xl sm:text-6xl md:text-7xl font-black text-[#fbf7f0] tracking-tight leading-[1.08] max-w-4xl"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             {isAr ? (
-              <>نبني البنية التحتية لتجارة <span className="text-[#c8864e]">جزائرية جادة ومربحة</span>.</>
+              <>نبني البنية التحتية لتجارة <span className="text-[#b08468]">جزائرية جادة ومربحة</span>.</>
             ) : (
-              <>Bâtir l'infrastructure du <span className="text-[#c8864e]">commerce sérieux</span> en Algérie.</>
+              <>Bâtir l'infrastructure du <span className="text-[#b08468]">commerce sérieux</span> en Algérie.</>
             )}
           </h1>
 
@@ -99,12 +98,11 @@ export default function AboutPage() {
           {/* Left: Our Story */}
           <div className="lg:col-span-7 bg-[#140f0b] border border-[rgba(230,185,141,0.18)] rounded-3xl p-8 sm:p-12 shadow-2xl flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#c8864e]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#b08468]">
                 {isAr ? 'قصتنا الميدانية' : 'Notre Histoire'}
               </span>
               <h2 
                 className="text-2xl sm:text-4xl font-black text-[#fbf7f0] tracking-tight"
-                style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
               >
                 {isAr ? 'وُلدنا من واقع المعاناة الحقيقية للتاجر الجزائري.' : 'Née des réalités et des luttes du terrain algérien.'}
               </h2>
@@ -123,7 +121,7 @@ export default function AboutPage() {
             <div className="pt-4">
               <Link
                 to="/features"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#804d2a]/30 transition"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#6b3d24]/30 transition"
               >
                 <span>{isAr ? 'استكشف مزايا أكيرا' : 'Découvrir nos fonctionnalités'}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -132,21 +130,20 @@ export default function AboutPage() {
           </div>
 
           {/* Right: The Akira Standard */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-[#1a120c] to-[#120e0a] border border-[#804d2a]/40 rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-5 bg-gradient-to-br from-[#1a120c] to-[#120e0a] border border-[#6b3d24]/40 rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between space-y-6">
             <div>
               <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.15)] pb-4">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#c8864e]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#b08468]">
                     {isAr ? 'ميثاق الجودة' : 'Engagement Qualité'}
                   </span>
                   <h3 
                     className="text-xl font-bold text-[#fbf7f0] mt-1"
-                    style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
                   >
                     {isAr ? 'معايير أكيرا الصارمة' : 'Le Standard Akira'}
                   </h3>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-[#804d2a]/20 text-[#c8864e] border border-[#804d2a]/40 text-[10px] font-bold font-mono">
+                <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/40 text-[10px] font-bold font-mono">
                   DZ // 2026
                 </span>
               </div>
@@ -184,12 +181,11 @@ export default function AboutPage() {
       {/* 4 Pillars Grid */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#c8864e]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#b08468]">
             {isAr ? 'المبادئ التوجيهية' : 'Principes Directeurs'}
           </span>
           <h2 
             className="text-3xl sm:text-4xl font-black text-[#fbf7f0] tracking-tight mt-2"
-            style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
           >
             {isAr ? 'ما يوجه كل سطر برمجي نكتبه.' : 'Ce qui guide chaque ligne de code.'}
           </h2>
@@ -201,15 +197,14 @@ export default function AboutPage() {
             return (
               <div 
                 key={idx}
-                className="bg-[#140f0b] border border-[rgba(230,185,141,0.15)] hover:border-[#804d2a]/50 rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="bg-[#140f0b] border border-[rgba(230,185,141,0.15)] hover:border-[#6b3d24]/50 rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#804d2a]/20 border border-[#804d2a]/30 text-[#c8864e] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-[#6b3d24]/20 border border-[#6b3d24]/30 text-[#b08468] flex items-center justify-center">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 
                     className="text-lg font-bold text-[#fbf7f0] tracking-tight"
-                    style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
                   >
                     {val.title}
                   </h3>

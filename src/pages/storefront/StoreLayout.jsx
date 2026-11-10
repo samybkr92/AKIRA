@@ -8,7 +8,7 @@ export default function StoreLayout() {
   const { storeSlug } = useParams();
 
   return (
-    <div className="min-h-screen bg-[#0a0806] text-[#fbf7f0] flex flex-col font-sans selection:bg-[#c8864e] selection:text-white">
+    <div className="min-h-dvh bg-[#0a0806] text-[#fbf7f0] flex flex-col font-sans selection:bg-[#b08468] selection:text-white">
       
       {/* Top Banner */}
       <div className="ak-grad text-[#fbf7f0] py-2 px-4 text-center text-xs font-medium tracking-wide border-b border-[rgba(230,185,141,0.15)] flex items-center justify-between">
@@ -23,7 +23,7 @@ export default function StoreLayout() {
               <button
                 key={l}
                 onClick={() => setLanguage(l)}
-                className={`px-1.5 py-0.2 rounded-full uppercase font-bold ${language === l ? 'bg-[#c8864e] text-white' : 'text-white/60 hover:text-white'}`}
+                className={`px-1.5 py-0.2 rounded-full uppercase font-bold ${language === l ? 'bg-[#b08468] text-white' : 'text-white/60 hover:text-white'}`}
               >
                 {l}
               </button>
@@ -43,17 +43,16 @@ export default function StoreLayout() {
       {/* Store Header */}
       <header className="sticky top-0 z-40 bg-[#140f0b]/95 backdrop-blur-2xl border-b border-[rgba(230,185,141,0.14)] px-4 sm:px-8 h-18 flex items-center justify-between">
         <Link to={`/store/${storeSlug || 'dzair-tech'}`} className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl ak-grad flex items-center justify-center font-bold text-[#fbf7f0] text-lg shadow-md shadow-[#804d2a]/30" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+          <div className="w-10 h-10 rounded-xl ak-grad flex items-center justify-center font-bold text-[#fbf7f0] text-lg shadow-md shadow-[#6b3d24]/30">
             {user.businessName?.charAt(0) || 'A'}
           </div>
           <div>
             <span 
               className="font-bold text-lg text-[#fbf7f0] tracking-tight block"
-              style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}
             >
               {user.businessName}
             </span>
-            <span className="text-[11px] text-[#e6b98d] flex items-center gap-1 font-medium -mt-0.5">
+            <span className="text-[11px] text-[#d6b8a4] flex items-center gap-1 font-medium -mt-0.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               {t('store.verified', 'Boutique Officielle Certifiée')}
             </span>
@@ -71,7 +70,7 @@ export default function StoreLayout() {
 
           <Link
             to={`/store/${storeSlug || 'dzair-tech'}/checkout`}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-bold shadow-lg shadow-[#804d2a]/25 transition-all duration-200"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-bold shadow-lg shadow-[#6b3d24]/25 transition-all duration-200"
           >
             <ShoppingBag className="w-4 h-4" />
             <span>{t('action.order_now', 'Commander en COD')}</span>
