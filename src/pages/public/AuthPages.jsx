@@ -118,7 +118,7 @@ export function LoginPage() {
 
           <button
             type="submit"
-            className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/30 flex items-center justify-center gap-2 transition cursor-pointer"
+            className="w-full py-3.5 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/30 flex items-center justify-center gap-2 transition cursor-pointer"
           >
             <span>{isAr ? 'دخول لوحة التحكم' : 'Accéder au Dashboard'}</span>
             <ArrowUpRight className="w-4 h-4 rtl:rotate-90" />
@@ -298,7 +298,7 @@ export function RegisterPage() {
 
           <button
             type="submit"
-            className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/30 flex items-center justify-center gap-2 transition cursor-pointer"
+            className="w-full py-4 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/30 flex items-center justify-center gap-2 transition cursor-pointer"
           >
             <span>{isAr ? 'إنشاء الحساب والبدء مجاناً' : 'Lancer mon Espace Marchand'}</span>
             <ArrowUpRight className="w-4 h-4 rtl:rotate-90" />
@@ -376,7 +376,7 @@ export function ForgotPasswordPage() {
             </div>
             <button
               type="submit"
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#804d2a] to-[#b06f3b] text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#804d2a]/30 transition cursor-pointer"
+              className="w-full py-3.5 rounded-2xl ak-grad text-[#fbf7f0] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#804d2a]/30 transition cursor-pointer"
             >
               {isAr ? 'إرسال رابط الاسترجاع' : 'Envoyer le Lien'}
             </button>

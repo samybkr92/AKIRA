@@ -110,7 +110,7 @@ export default function StorefrontHome() {
 
                 <Link
                   to={`/store/${storeSlug || 'dzair-tech'}/checkout?product=${p.id}`}
-                  className="w-full py-3 rounded-full bg-gradient-to-r from-[#804d2a] to-[#c8864e] hover:brightness-110 text-[#fbf7f0] font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-[#804d2a]/20 active:scale-98"
+                  className="w-full py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-[#804d2a]/20 active:scale-98"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Commander en Paiement à la Livraison</span>

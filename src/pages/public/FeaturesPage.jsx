@@ -228,7 +228,7 @@ export default function FeaturesPage() {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
             return (
-              <button key={item.id} onClick={() => setActiveTab(item.id)} className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${isActive ? 'bg-gradient-to-r from-[#804d2a] to-[#b06f3b] text-[#fbf7f0] shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/40' : 'text-[#ded2be]/80 hover:text-[#fbf7f0] hover:bg-[#221810]'}`}>
+              <button key={item.id} onClick={() => setActiveTab(item.id)} className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${isActive ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/30 border border-[#c8864e]/40' : 'text-[#ded2be]/80 hover:text-[#fbf7f0] hover:bg-[#221810]'}`}>
                 <Icon className="w-4 h-4" />
                 <span>{item.title}</span>
               </button>
@@ -268,7 +268,7 @@ export default function FeaturesPage() {
               </div>
 
               <div className="pt-4 flex flex-wrap items-center gap-4">
-                <Link to="/register" className="px-6 py-3 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/30 transition flex items-center gap-2">
+                <Link to="/register" className="px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/30 transition flex items-center gap-2">
                   <span>{isAr ? 'تفعيل الميزة الآن' : 'Activer ce module'}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>

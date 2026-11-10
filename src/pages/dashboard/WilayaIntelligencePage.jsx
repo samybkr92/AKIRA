@@ -145,7 +145,7 @@ export default function WilayaIntelligencePage() {
             onClick={() => setActiveMetric(m.id)}
             className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer ${
               activeMetric === m.id
-                ? 'bg-gradient-to-r from-[#804d2a] to-[#6b3f20] text-[#fbf7f0] font-semibold shadow-md shadow-[#804d2a]/25'
+                ? 'ak-grad text-[#fbf7f0] font-semibold shadow-md shadow-[#804d2a]/25'
                 : 'text-[#ded2be] hover:text-[#fbf7f0] hover:bg-[#18130e]'
             }`}
           >

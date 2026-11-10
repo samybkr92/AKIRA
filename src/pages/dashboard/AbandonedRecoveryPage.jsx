@@ -149,7 +149,7 @@ export default function AbandonedRecoveryPage() {
           onClick={() => setActiveTab('checkouts')}
           className={`px-5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
             activeTab === 'checkouts'
-              ? 'bg-gradient-to-r from-[#804d2a] to-[#6b3f20] text-[#fbf7f0] shadow-md shadow-[#804d2a]/25'
+              ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/25'
               : 'text-[#ded2be] hover:text-[#fbf7f0] hover:bg-[#18130e]'
           }`}
         >
@@ -160,7 +160,7 @@ export default function AbandonedRecoveryPage() {
           onClick={() => setActiveTab('sequence')}
           className={`px-5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
             activeTab === 'sequence'
-              ? 'bg-gradient-to-r from-[#804d2a] to-[#6b3f20] text-[#fbf7f0] shadow-md shadow-[#804d2a]/25'
+              ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/25'
               : 'text-[#ded2be] hover:text-[#fbf7f0] hover:bg-[#18130e]'
           }`}
         >
@@ -348,7 +348,7 @@ export default function AbandonedRecoveryPage() {
 
             <button
               onClick={handleSaveTemplates}
-              className="w-full py-3 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] font-semibold text-xs shadow-lg shadow-[#804d2a]/25 transition-all duration-200 cursor-pointer"
+              className="w-full py-3 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] font-semibold text-xs shadow-lg shadow-[#804d2a]/25 transition-all duration-200 cursor-pointer"
             >
               Enregistrer les Modèles de Messages
             </button>

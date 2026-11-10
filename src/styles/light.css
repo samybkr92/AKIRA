@@ -1,0 +1,321 @@
+/* LIGHT MODE & CREAM THEME SYSTEM */
+html.light, [data-theme="light"] {
+  --bg-dark: #fcf9f2;
+  --bg-surface: #f7f0e4;
+  --bg-card: #ffffff;
+  --bg-card-hover: #faf4eb;
+  --text-primary: #18120c;
+  --text-secondary: #4a382c;
+  --text-muted: #7d6553;
+  --brown: #804d2a;
+  --brown-light: #b06f3b;
+  --brown-dark: #f5ece1;
+  --brown-glow: rgba(128, 77, 42, 0.15);
+  --brown-glow-soft: rgba(128, 77, 42, 0.08);
+  --lime: #804d2a;
+  --paper: #fcf9f2;
+  --paper-light: #ffffff;
+  --forest: #f6efe3;
+  --ink: #18120c;
+  --line: rgba(128, 77, 42, 0.12);
+  --line-strong: rgba(128, 77, 42, 0.22);
+  --line-highlight: rgba(128, 77, 42, 0.35);
+  background-color: #fcf9f2 !important;
+  color: #18120c !important;
+}
+
+html.light body {
+  background-color: #fcf9f2 !important;
+  color: #18120c !important;
+}
+
+html.light .akira-home {
+  background: #fcf9f2 !important;
+  color: #18120c !important;
+}
+
+/* Light mode overrides for coffee dark utility hexes */
+html.light .bg-\[\#070605\],
+html.light .bg-\[\#080604\],
+html.light .bg-\[\#0a0704\],
+html.light .bg-\[\#0a0806\],
+html.light .bg-\[\#0a0705\],
+html.light .bg-\[\#070709\],
+html.light .bg-\[\#0c0907\],
+html.light .bg-\[\#0e0906\] {
+  background-color: #fcf9f2 !important;
+}
+
+html.light .bg-\[\#140f0b\],
+html.light .bg-\[\#16110c\],
+html.light .bg-\[\#100b08\],
+html.light .bg-\[\#0e0a07\],
+html.light .bg-\[\#0f0b08\],
+html.light .bg-\[\#120d09\],
+html.light .bg-\[\#120e0a\],
+html.light .bg-\[\#140e0a\],
+html.light .bg-\[\#17110c\],
+html.light .bg-\[\#1c140d\] {
+  background-color: #ffffff !important;
+  border-color: rgba(128, 77, 42, 0.14) !important;
+  box-shadow: 0 4px 20px rgba(128, 77, 42, 0.06) !important;
+}
+
+html.light .bg-\[\#18130e\],
+html.light .bg-\[\#18120c\],
+html.light .bg-\[\#19110b\],
+html.light .bg-\[\#1b120c\],
+html.light .bg-\[\#1d1611\],
+html.light .bg-\[\#1e150f\],
+html.light .bg-\[\#1f150d\],
+html.light .bg-\[\#201710\],
+html.light .bg-\[\#201610\],
+html.light .bg-\[\#221811\],
+html.light .bg-\[\#221810\],
+html.light .bg-\[\#221711\],
+html.light .bg-\[\#241a12\],
+html.light .bg-\[\#24160f\],
+html.light .bg-\[\#251910\] {
+  background-color: #f6eee2 !important;
+  border-color: rgba(128, 77, 42, 0.16) !important;
+}
+
+html.light .text-\[\#fbf7f0\],
+html.light .text-white {
+  color: #18120c !important;
+}
+
+html.light .text-\[\#ded2be\],
+html.light .text-white\/70,
+html.light .text-white\/80 {
+  color: #4a382c !important;
+}
+
+html.light .text-\[\#a69580\],
+html.light .text-white\/50,
+html.light .text-white\/40 {
+  color: #7d6553 !important;
+}
+
+html.light input,
+html.light select,
+html.light textarea {
+  background-color: #ffffff !important;
+  color: #18120c !important;
+  border-color: rgba(128, 77, 42, 0.24) !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #a69580 !important;
+}
+
+html.light tr:hover {
+  background-color: rgba(128, 77, 42, 0.04) !important;
+}
+
+/* Public & Marketing Pages in Light Mode */
+html.light .pricing-page,
+html.light .page-shell,
+html.light .auth-shell,
+html.light .legal-shell,
+html.light .contact-layout {
+  background-color: #fcf9f2 !important;
+  color: #18120c !important;
+}
+
+html.light .site-header {
+  background: rgba(252, 249, 242, 0.92) !important;
+  border-bottom-color: rgba(128, 77, 42, 0.14) !important;
+  color: #18120c !important;
+}
+
+html.light .site-footer {
+  background-color: #f6efe2 !important;
+  border-top-color: rgba(128, 77, 42, 0.14) !important;
+  color: #4a382c !important;
+}
+
+html.light .site-footer .footer-brand,
+html.light .site-header .brand {
+  color: #18120c !important;
+}
+
+html.light .nav-links a,
+html.light .login-link {
+  color: #4a382c !important;
+}
+
+html.light .nav-links a:hover,
+html.light .nav-links a.active,
+html.light .login-link:hover {
+  color: #804d2a !important;
+}
+
+html.light .footer-grid a {
+  color: #7d6553 !important;
+}
+
+html.light .footer-grid a:hover {
+  color: #804d2a !important;
+}
+
+html.light .footer-label {
+  color: #a69580 !important;
+}
+
+html.light .footer-bottom {
+  color: #7d6553 !important;
+}
+
+html.light .footer-note p {
+  color: #4a382c !important;
+}
+
+html.light .price-card,
+html.light .feature-hero-card,
+html.light .contact-form-card,
+html.light .contact-info-pill,
+html.light .auth-box,
+html.light .legal-warning-box,
+html.light .module-card,
+html.light .simulator-card,
+html.light .result-panel,
+html.light .hero-dark-shell,
+html.light .floating-card {
+  background-color: #ffffff !important;
+  border-color: rgba(128, 77, 42, 0.16) !important;
+  color: #18120c !important;
+  box-shadow: 0 10px 30px rgba(128, 77, 42, 0.06) !important;
+}
+
+html.light .price-card.featured {
+  background-color: #faf4eb !important;
+  border-color: #804d2a !important;
+  box-shadow: 0 16px 40px rgba(128, 77, 42, 0.15) !important;
+}
+
+html.light .price-card h2,
+html.light .price-amount span,
+html.light .page-intro h1,
+html.light .location-banner h2,
+html.light .contact-info-pill strong,
+html.light .auth-header h1,
+html.light .module-card h3,
+html.light .hero-dark-title,
+html.light .big-stat {
+  color: #18120c !important;
+}
+
+html.light .price-tagline,
+html.light .page-intro p,
+html.light .location-banner p,
+html.light .contact-info-pill p,
+html.light .auth-header p,
+html.light .hero-lede,
+html.light .module-card p {
+  color: #4a382c !important;
+}
+
+html.light .feature-nav-btn {
+  background: #f7f0e4 !important;
+  color: #4a382c !important;
+  border-color: rgba(128, 77, 42, 0.18) !important;
+}
+
+html.light .feature-nav-btn.active {
+  background: #804d2a !important;
+  color: #ffffff !important;
+  border-color: #804d2a !important;
+}
+
+html.light .billing-toggle {
+  background: #f7f0e4 !important;
+  border-color: rgba(128, 77, 42, 0.2) !important;
+  color: #4a382c !important;
+}
+
+html.light .billing-toggle button.active {
+  background: #ffffff !important;
+  color: #804d2a !important;
+  box-shadow: 0 2px 8px rgba(128, 77, 42, 0.15) !important;
+}
+
+html.light .form-field-group input,
+html.light .form-field-group select,
+html.light .form-field-group textarea {
+  background: #ffffff !important;
+  border-color: rgba(128, 77, 42, 0.22) !important;
+  color: #18120c !important;
+}
+
+html.light .proof-band {
+  background: #f7f0e4 !important;
+  border-color: rgba(128, 77, 42, 0.14) !important;
+}
+
+html.light .proof-item {
+  border-color: rgba(128, 77, 42, 0.14) !important;
+}
+
+/* Dashboard Sidebar & Topbar in Light Mode */
+html.light aside {
+  background: #f7f0e4 !important;
+  border-color: rgba(128, 77, 42, 0.14) !important;
+  color: #18120c !important;
+}
+
+html.light aside .text-\[\#ded2be\]\/70 {
+  color: #4a382c !important;
+}
+
+html.light aside .text-\[\#ded2be\]\/60 {
+  color: #7d6553 !important;
+}
+
+html.light aside .text-\[\#a69580\] {
+  color: #7d6553 !important;
+}
+
+html.light aside .border-\[rgba\(230\,185\,141\,0\.12\)\],
+html.light aside .border-\[rgba\(230\,185\,141\,0\.1\)\],
+html.light aside .border-\[rgba\(230\,185\,141\,0\.15\)\] {
+  border-color: rgba(128, 77, 42, 0.14) !important;
+}
+
+html.light aside .bg-\[\#0a0705\],
+html.light aside .bg-\[\#18120c\] {
+  background: #ffffff !important;
+}
+
+html.light aside .hover\:bg-\[\#201710\]\/70:hover {
+  background-color: rgba(128, 77, 42, 0.08) !important;
+}
+
+html.light header.site-header,
+html.light header.sticky {
+  background: rgba(252, 249, 242, 0.92) !important;
+  border-bottom-color: rgba(128, 77, 42, 0.14) !important;
+}
+
+html.light th {
+  color: #7d6553 !important;
+  background-color: #f7f0e4 !important;
+}
+
+html.light td {
+  border-color: rgba(128, 77, 42, 0.1) !important;
+}
+
+html.light .divide-y > * {
+  border-color: rgba(128, 77, 42, 0.1) !important;
+}
+
+html.light .border-b {
+  border-color: rgba(128, 77, 42, 0.12) !important;
+}
+
+html.light .border-t {
+  border-color: rgba(128, 77, 42, 0.12) !important;
+}
+

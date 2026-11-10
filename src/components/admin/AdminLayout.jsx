@@ -117,7 +117,7 @@ export default function AdminLayout() {
               className={({ isActive }) => `
                 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 shrink-0
                 ${isActive 
-                  ? 'bg-gradient-to-r from-[#804d2a] to-[#6b3f20] text-[#fbf7f0] font-semibold shadow-md shadow-[#804d2a]/25' 
+                  ? 'ak-grad text-[#fbf7f0] font-semibold shadow-md shadow-[#804d2a]/25' 
                   : 'text-[#ded2be] hover:text-[#fbf7f0] hover:bg-[#18130e]'}
               `}
             >

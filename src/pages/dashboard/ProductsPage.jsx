@@ -84,7 +84,7 @@ export default function ProductsPage() {
 
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] text-xs font-bold shadow-lg shadow-[#804d2a]/25 transition-all duration-200 shrink-0 cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-bold shadow-lg shadow-[#804d2a]/25 transition-all duration-200 shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>{isAr ? 'إضافة منتج جديد' : 'Ajouter un Produit'}</span>
@@ -267,7 +267,7 @@ export default function ProductsPage() {
                 </button>
                 <button 
                   type="submit" 
-                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] text-[#fbf7f0] font-semibold hover:brightness-110 shadow-lg shadow-[#804d2a]/30"
+                  className="px-6 py-2.5 rounded-full ak-grad text-[#fbf7f0] font-semibold hover:brightness-110 shadow-lg shadow-[#804d2a]/30"
                 >
                   {isAr ? 'حفظ المنتج' : 'Enregistrer Produit'}
                 </button>

@@ -36,6 +36,8 @@ import WilayaIntelligencePage from './pages/dashboard/WilayaIntelligencePage'; /
 import InventoryPage from './pages/dashboard/InventoryPage'; // Feature 3
 import BillingSubscriptionPage from './pages/dashboard/BillingSubscriptionPage'; // Feature 4
 import AiAssistantPage from './pages/dashboard/AiAssistantPage'; // Feature 5
+import ReturnsCenterPage from './pages/dashboard/ReturnsCenterPage';
+import ConfirmationQueuePage from './pages/dashboard/ConfirmationQueuePage';
 
 // Platform Owner Control Center Layout & Pages (Section 32 & 34)
 import AdminLayout from './components/admin/AdminLayout';
@@ -89,6 +91,8 @@ export default function App() {
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<OverviewPage />} />
             <Route path="orders" element={<OrdersPage />} />
+            <Route path="confirmation" element={<ConfirmationQueuePage />} />
+            <Route path="returns" element={<ReturnsCenterPage />} />
             <Route path="products" element={<ProductsPage />} />
             <Route path="customers" element={<CustomersPage />} />
             <Route path="storefront" element={<StorefrontManagePage />} />

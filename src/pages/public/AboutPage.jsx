@@ -123,7 +123,7 @@ export default function AboutPage() {
             <div className="pt-4">
               <Link
                 to="/features"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#804d2a]/30 transition"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#804d2a]/30 transition"
               >
                 <span>{isAr ? 'استكشف مزايا أكيرا' : 'Découvrir nos fonctionnalités'}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

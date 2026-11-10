@@ -1,71 +1,63 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import AkiraLogo from './AkiraLogo';
+import { ArrowUpRight } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import { ShieldCheck, Truck, ArrowUpRight } from 'lucide-react';
 
 export default function Footer() {
   const { language } = useAkira();
-  const isAr = language === 'ar';
-  const isEn = language === 'en';
+  const L = (fr, en, ar) => (language === 'ar' ? ar : language === 'en' ? en : fr);
+
+  const cols = [
+    {
+      title: L('Produit', 'Product', 'المنتج'),
+      links: [
+        ['/features', L('Fonctionnalités', 'Features', 'المزايا')],
+        ['/pricing', L('Tarifs', 'Pricing', 'الأسعار')],
+        ['/dashboard', L('Démo du tableau de bord', 'Dashboard demo', 'لوحة التحكم التجريبية')],
+        ['/store/dzair-tech', L('Boutique démo', 'Demo storefront', 'متجر تجريبي')],
+      ],
+    },
+    {
+      title: L('Ressources', 'Resources', 'الموارد'),
+      links: [
+        ['/blog', 'Blog'],
+        ['/faq', 'FAQ'],
+        ['/about', L('À propos', 'About', 'من نحن')],
+        ['/contact', 'Contact'],
+      ],
+    },
+    {
+      title: L('Légal', 'Legal', 'قانوني'),
+      links: [
+        ['/terms', L('Conditions', 'Terms', 'الشروط')],
+        ['/privacy', L('Confidentialité', 'Privacy', 'الخصوصية')],
+        ['/refund-policy', L('Remboursement', 'Refunds', 'الاسترجاع')],
+        ['/cookies', 'Cookies'],
+      ],
+    },
+  ];
 
   return (
-    <footer className="site-footer font-sans">
-      <div className="footer-top">
-        <Link to="/" className="footer-brand" aria-label="Akira Home">
-          <AkiraLogo size={32} tag="V4.0" />
-        </Link>
-        <p className="text-sm text-[#ded2be] max-w-md">
-          {isAr 
-            ? 'منصة الذكاء التجاري وحماية مبيعات الدفع عند الاستلام في الـ 58 ولاية الجزائرية.'
-            : isEn
-            ? 'The Algerian commerce intelligence copilot protecting merchants from failed COD returns across all 58 wilayas.'
-            : 'Le copilote intelligent qui protège les marchands algériens des retours de colis COD sur les 58 wilayas.'}
-        </p>
-        <Link to="/register" className="footer-start">
-          <span>{isAr ? 'إنشاء حساب تاجر مجاني' : isEn ? 'Start free trial' : 'Démarrer gratuitement'}</span>
-          <span>↗</span>
-        </Link>
+    <footer className="ak-foot">
+      <div className="ak-foot-top">
+        <div className="ak-foot-lead">
+          <p>{L('Le copilote anti-retour des marchands algériens.', 'The anti-return copilot for Algerian merchants.', 'مساعد التجار الجزائريين ضد المرتجعات.')}</p>
+          <Link to="/register" className="ak-foot-cta">
+            {L("Démarrer l'essai gratuit", 'Start the free trial', 'ابدأ التجربة المجانية')} <ArrowUpRight size={22} strokeWidth={1.25} />
+          </Link>
+        </div>
+        {cols.map((col) => (
+          <div className="ak-foot-col" key={col.title}>
+            <span>{col.title}</span>
+            {col.links.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
+          </div>
+        ))}
       </div>
-
-      <div className="footer-grid">
-        <div>
-          <span className="footer-label">{isAr ? 'المنصة' : 'Plateforme'}</span>
-          <Link to="/features">{isAr ? 'المميزات' : 'Fonctionnalités'}</Link>
-          <Link to="/pricing">{isAr ? 'الأسعار والخطط' : 'Tarifs & Abonnements'}</Link>
-          <Link to="/dashboard">{isAr ? 'لوحة التحكم' : 'Tableau de Bord'}</Link>
-          <Link to="/store/dzair-tech" target="_blank">{isAr ? 'معاينة متجر تجريبي' : 'Storefront Démo'}</Link>
-        </div>
-
-        <div>
-          <span className="footer-label">{isAr ? 'الموارد والمعلومات' : 'Ressources'}</span>
-          <Link to="/about">{isAr ? 'عن أكيرا' : 'À Propos'}</Link>
-          <Link to="/blog">{isAr ? 'المدونة ودراسات الحالة' : 'Blog & Études de Cas'}</Link>
-          <Link to="/faq">{isAr ? 'الأسئلة الشائعة' : 'FAQ Marchands'}</Link>
-          <Link to="/contact">{isAr ? 'اتصل بالدعم' : 'Contact Support'}</Link>
-        </div>
-
-        <div>
-          <span className="footer-label">{isAr ? 'شركاء الشحن والـ 58 ولاية' : 'Transport & 58 Wilayas'}</span>
-          <Link to="/features">{isAr ? 'ربط يليدين إكسبريس' : 'API Yalidine Express'}</Link>
-          <Link to="/features">{isAr ? 'ربط زر إكسبريس' : 'API ZR Express'}</Link>
-          <Link to="/features">{isAr ? 'بوالص الشحن الحرارية A6' : 'Bordereaux Thermiques A6'}</Link>
-          <Link to="/features">{isAr ? 'تأكيد واتساب بالدارجة' : 'Relances WhatsApp Darija'}</Link>
-        </div>
-
-        <div className="footer-note">
-          <span className="footer-label">{isAr ? 'مصمم للواقع الميداني الجزائري' : 'Conçu pour le Terrain Algérien'}</span>
-          <p className="text-xs text-[#ded2be] leading-relaxed">
-            {isAr 
-              ? '58 ولاية كاملة • حسابات أسعار المكاتب والمنازل • دفع آمن بالبطاقة الذهبية و CIB عبر شارجيلي باي.'
-              : '58 Wilayas connectées • Calcul Stop-Desk vs Domicile • Règlements officiels DZD par carte Edahabia & CIB via Chargily Pay.'}
-          </p>
-        </div>
-      </div>
-
-      <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Akira Commerce Technologies. {isAr ? 'كافة الحقوق محفوظة.' : 'Tous droits réservés.'}</span>
-        <span>{isAr ? 'صُنع بدقة واحترافية للتجار في الجزائر 🇩🇿' : 'Fait avec fierté pour les marchands en Algérie 🇩🇿'}</span>
+      <div className="ak-foot-word" aria-hidden="true" dir="ltr">Akira<i>.</i></div>
+      <div className="ak-foot-base">
+        <span>© {new Date().getFullYear()} Akira Commerce Technologies</span>
+        <span>{L('58 wilayas · Paiement DZD via Chargily Pay', '58 wilayas · DZD billing via Chargily Pay', '58 ولاية · الدفع بالدينار عبر شارجيلي')}</span>
+        <span>{L('Conçu à Alger', 'Made in Algiers', 'صُنع في الجزائر')} 🇩🇿</span>
       </div>
     </footer>
   );

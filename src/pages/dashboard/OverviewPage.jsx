@@ -86,7 +86,7 @@ export default function OverviewPage() {
             </Link>
             <Link
               to="/dashboard/antiretour"
-              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold transition-all text-xs flex items-center gap-2 shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/40"
+              className="px-5 py-3 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold transition-all text-xs flex items-center gap-2 shadow-lg shadow-[#804d2a]/30 border border-[#c8864e]/40"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>{isAr ? 'كشف الاحتيال' : 'Anti-Retour IA'}</span>
@@ -202,7 +202,7 @@ export default function OverviewPage() {
               </thead>
               <tbody className="divide-y divide-[#e6b98d]/08">
                 {orders.slice(0, 6).map((order) => {
-                  const isSafe = (order.riskScore || 85) >= 70;
+                  const isSafe = (order.antiRetourScore ?? 85) >= 70;
                   return (
                     <tr key={order.id} className="hover:bg-[#221810]/50 transition-colors">
                       <td className="py-3.5 px-3 font-mono font-semibold text-[#c8864e]">{order.id}</td>
@@ -220,7 +220,7 @@ export default function OverviewPage() {
                             ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' 
                             : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
                         }`}>
-                          {order.riskScore || 88}/100
+                          {order.antiRetourScore ?? 88}/100
                         </span>
                       </td>
                       <td className="py-3.5 px-3">

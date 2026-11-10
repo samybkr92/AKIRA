@@ -196,7 +196,7 @@ export default function StorefrontCheckout() {
 
             <button
               type="submit"
-              className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#804d2a] to-[#b06f3b] hover:brightness-110 text-[#fbf7f0] font-bold text-sm shadow-xl shadow-[#804d2a]/30 border border-[#c8864e]/40 transition cursor-pointer"
+              className="w-full py-4 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-sm shadow-xl shadow-[#804d2a]/30 border border-[#c8864e]/40 transition cursor-pointer"
             >
               {isAr ? 'تأكيد الطلبية والدفع عند الاستلام' : 'Confirmer la Commande & Payer à la Livraison'}
             </button>

@@ -11,7 +11,7 @@ export default function StoreLayout() {
     <div className="min-h-screen bg-[#0a0806] text-[#fbf7f0] flex flex-col font-sans selection:bg-[#c8864e] selection:text-white">
       
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-[#804d2a] via-[#6b3f20] to-[#3a2012] text-[#fbf7f0] py-2 px-4 text-center text-xs font-medium tracking-wide border-b border-[rgba(230,185,141,0.15)] flex items-center justify-between">
+      <div className="ak-grad text-[#fbf7f0] py-2 px-4 text-center text-xs font-medium tracking-wide border-b border-[rgba(230,185,141,0.15)] flex items-center justify-between">
         <div className="hidden sm:block w-24"></div>
         <p className="flex-1 text-center m-0">
           {t('store.banner', "🚚 Livraison Express COD sur les 58 Wilayas d'Algérie • Paiement sécurisé à la réception ou en Stop-Desk")}
@@ -43,7 +43,7 @@ export default function StoreLayout() {
       {/* Store Header */}
       <header className="sticky top-0 z-40 bg-[#140f0b]/95 backdrop-blur-2xl border-b border-[rgba(230,185,141,0.14)] px-4 sm:px-8 h-18 flex items-center justify-between">
         <Link to={`/store/${storeSlug || 'dzair-tech'}`} className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#804d2a] to-[#c8864e] flex items-center justify-center font-bold text-[#fbf7f0] text-lg shadow-md shadow-[#804d2a]/30" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
+          <div className="w-10 h-10 rounded-xl ak-grad flex items-center justify-center font-bold text-[#fbf7f0] text-lg shadow-md shadow-[#804d2a]/30" style={{ fontFamily: 'Cabinet Grotesk, Syne, sans-serif' }}>
             {user.businessName?.charAt(0) || 'A'}
           </div>
           <div>
@@ -71,7 +71,7 @@ export default function StoreLayout() {
 
           <Link
             to={`/store/${storeSlug || 'dzair-tech'}/checkout`}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#c8864e] hover:brightness-110 text-[#fbf7f0] text-xs font-bold shadow-lg shadow-[#804d2a]/25 transition-all duration-200"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-bold shadow-lg shadow-[#804d2a]/25 transition-all duration-200"
           >
             <ShoppingBag className="w-4 h-4" />
             <span>{t('action.order_now', 'Commander en COD')}</span>

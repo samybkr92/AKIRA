@@ -115,7 +115,7 @@ export default function InventoryPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setPoModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Nouveau Bon de Commande</span>
@@ -178,7 +178,7 @@ export default function InventoryPage() {
             onClick={() => setActiveTab(tab.id)}
             className={`px-5 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
               activeTab === tab.id
-                ? 'bg-gradient-to-r from-[#804d2a] to-[#6b3f20] text-[#fbf7f0] shadow-md shadow-[#804d2a]/25'
+                ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#804d2a]/25'
                 : 'text-[#ded2be] hover:text-[#fbf7f0] hover:bg-[#18130e]'
             }`}
           >
@@ -420,7 +420,7 @@ export default function InventoryPage() {
 
               <div className="flex items-center gap-3 pt-2">
                 <button type="button" onClick={() => setAdjustModalProduct(null)} className="w-1/2 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] text-[#ded2be] text-xs font-semibold transition cursor-pointer">Annuler</button>
-                <button type="submit" className="w-1/2 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition cursor-pointer">Enregistrer</button>
+                <button type="submit" className="w-1/2 py-2.5 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition cursor-pointer">Enregistrer</button>
               </div>
             </form>
           </div>
@@ -473,7 +473,7 @@ export default function InventoryPage() {
 
               <div className="flex items-center gap-3 pt-2">
                 <button type="button" onClick={() => setPoModalOpen(false)} className="w-1/2 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] text-[#ded2be] text-xs font-semibold transition cursor-pointer">Annuler</button>
-                <button type="submit" className="w-1/2 py-2.5 rounded-full bg-gradient-to-r from-[#804d2a] to-[#6b3f20] hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition cursor-pointer">Émettre Bon de Commande</button>
+                <button type="submit" className="w-1/2 py-2.5 rounded-full ak-grad hover:from-[#b06f3b] hover:to-[#804d2a] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#804d2a]/25 transition cursor-pointer">Émettre Bon de Commande</button>
               </div>
             </form>
           </div>
