@@ -1,323 +1,182 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { Search, Download, MessageCircle, Phone, Ban, Users } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import { 
-  Users, 
-  Phone, 
-  MapPin, 
-  Search, 
-  ShieldCheck, 
-  ShoppingCart, 
-  Sparkles, 
-  Download, 
-  X, 
-  ExternalLink,
-  MessageCircle,
-  AlertTriangle,
-  UserCheck
-} from 'lucide-react';
+import {
+  PageHeader, Panel, Tabs, Status, Risk, Drawer, Empty, fmt, fmtDZD, dateShort, pick, downloadCSV,
+} from '../../components/ui/kit';
+
+/** Customers are built from the orders themselves (one per phone number), so every figure matches the rest of the app. */
+function buildCustomers(orders, blacklist) {
+  const map = new Map();
+  orders.forEach((o) => {
+    const c = map.get(o.phone) || { phone: o.phone, name: o.customerName, wilayaCode: o.wilayaCode, wilayaName: o.wilayaName, commune: o.commune, address: o.address, orders: [] };
+    c.orders.push(o);
+    map.set(o.phone, c);
+  });
+  return [...map.values()].map((c) => {
+    const delivered = c.orders.filter((o) => o.status === 'Delivered');
+    const returned = c.orders.filter((o) => o.status === 'Returned' || o.wasReturned);
+    const last = c.orders.reduce((a, o) => (new Date(o.createdAt) > new Date(a) ? o.createdAt : a), c.orders[0].createdAt);
+    const score = Math.round(c.orders.reduce((s, o) => s + (o.antiRetourScore || 0), 0) / c.orders.length);
+    return {
+      ...c,
+      count: c.orders.length,
+      delivered: delivered.length,
+      returned: returned.length,
+      collected: delivered.reduce((s, o) => s + (o.total || 0), 0),
+      score,
+      last,
+      blocked: blacklist.some((b) => b.phone === c.phone),
+      orders: [...c.orders].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)),
+    };
+  }).sort((a, b) => new Date(b.last) - new Date(a.last));
+}
 
 export default function CustomersPage() {
-  const { orders, addBlacklistPhone, addNotification } = useAkira();
-  const [search, setSearch] = useState('');
-  const [selectedCustomer, setSelectedCustomer] = useState(null);
+  const { orders, blacklist, addBlacklistPhone, addNotification, language } = useAkira();
+  const L = (fr, en, ar) => pick(language, fr, en, ar);
+  const [tab, setTab] = useState('all');
+  const [query, setQuery] = useState('');
+  const [openPhone, setOpenPhone] = useState(null);
 
-  const customers = [
-    { 
-      id: "cust-01",
-      name: "Mohamed Amine Benali", 
-      phone: "0550123489", 
-      wilaya: "Alger (16)", 
-      commune: "Bab Ezzouar",
-      ordersCount: 3, 
-      totalSpent: 21900, 
-      trustScore: 94, 
-      status: "Vérifié VIP",
-      history: [
-        { id: "ORD-9912", date: "02 Nov 2026", amount: 7300, status: "Livré", courier: "Yalidine" },
-        { id: "ORD-8840", date: "15 Oct 2026", amount: 9800, status: "Livré", courier: "Yalidine" },
-        { id: "ORD-7612", date: "28 Sep 2026", amount: 4800, status: "Livré", courier: "ZR Express" }
-      ]
-    },
-    { 
-      id: "cust-02",
-      name: "Karim Hadjadj", 
-      phone: "0770984512", 
-      wilaya: "Oran (31)", 
-      commune: "Bir El Djir",
-      ordersCount: 2, 
-      totalSpent: 23900, 
-      trustScore: 89, 
-      status: "Vérifié",
-      history: [
-        { id: "ORD-9884", date: "03 Nov 2026", amount: 11950, status: "Livré", courier: "Yalidine" },
-        { id: "ORD-8921", date: "22 Oct 2026", amount: 11950, status: "Livré", courier: "Yalidine" }
-      ]
-    },
-    { 
-      id: "cust-03",
-      name: "Imene Zerrouki", 
-      phone: "0661448210", 
-      wilaya: "Constantine (25)", 
-      commune: "El Khroub",
-      ordersCount: 1, 
-      totalSpent: 19550, 
-      trustScore: 82, 
-      status: "Fiable",
-      history: [
-        { id: "ORD-9751", date: "29 Oct 2026", amount: 19550, status: "Livré", courier: "ZR Express" }
-      ]
-    },
-    { 
-      id: "cust-04",
-      name: "Walid Saidi", 
-      phone: "0549231876", 
-      wilaya: "Sétif (19)", 
-      commune: "El Eulma",
-      ordersCount: 2, 
-      totalSpent: 14500, 
-      trustScore: 91, 
-      status: "Vérifié",
-      history: [
-        { id: "ORD-9610", date: "25 Oct 2026", amount: 8900, status: "Livré", courier: "Yalidine" },
-        { id: "ORD-9120", date: "10 Oct 2026", amount: 5600, status: "Livré", courier: "Yalidine" }
-      ]
-    },
-    { 
-      id: "cust-05",
-      name: "Djamel Mansouri", 
-      phone: "0672119934", 
-      wilaya: "Béchar (08)", 
-      commune: "Béchar Centre",
-      ordersCount: 1, 
-      totalSpent: 0, 
-      trustScore: 38, 
-      status: "Refus / Risque",
-      history: [
-        { id: "ORD-9845", date: "01 Nov 2026", amount: 8200, status: "Retourné", courier: "ZR Express" }
-      ]
-    },
-    { 
-      id: "cust-06",
-      name: "Nadia Bouzid", 
-      phone: "0554902188", 
-      wilaya: "Blida (09)", 
-      commune: "Boufarik",
-      ordersCount: 1, 
-      totalSpent: 5600, 
-      trustScore: 78, 
-      status: "Nouveau",
-      history: [
-        { id: "ORD-9930", date: "04 Nov 2026", amount: 5600, status: "Livré", courier: "Yalidine" }
-      ]
-    },
-  ];
-
-  const filtered = customers.filter(c => 
-    c.name.toLowerCase().includes(search.toLowerCase()) || 
-    c.phone.includes(search) || 
-    c.wilaya.toLowerCase().includes(search.toLowerCase())
-  );
-
-  const handleExportCSV = () => {
-    const headers = "Nom,Telephone,Wilaya,Commune,Commandes,TotalDepenseDZD,ScoreConfiance,Statut\n";
-    const rows = filtered.map(c => `"${c.name}",${c.phone},"${c.wilaya}","${c.commune}",${c.ordersCount},${c.totalSpent},${c.trustScore},"${c.status}"`).join("\n");
-    const blob = new Blob([headers + rows], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `akira-acheteurs-${new Date().toISOString().slice(0,10)}.csv`;
-    a.click();
+  const customers = useMemo(() => buildCustomers(orders, blacklist), [orders, blacklist]);
+  const groups = {
+    all: customers,
+    loyal: customers.filter((c) => c.delivered >= 2),
+    risk: customers.filter((c) => !c.blocked && (c.returned > 0 || c.score < 50)),
+    blocked: customers.filter((c) => c.blocked),
   };
+  const q = query.trim().toLowerCase();
+  const shown = groups[tab].filter((c) => !q || c.name.toLowerCase().includes(q) || c.phone.includes(q) || (c.wilayaName || '').toLowerCase().includes(q));
+  const open = customers.find((c) => c.phone === openPhone);
 
-  const handleBlockCustomer = (c) => {
-    addBlacklistPhone(c.phone, `Blocage manuel fiche client: ${c.name}`);
-    addNotification('Acheteur Bloqué', `${c.name} (${c.phone}) a été ajouté à la liste noire anti-retour.`, 'warning');
-    setSelectedCustomer(null);
+  const repeat = customers.length ? groups.loyal.length / customers.length : 0;
+  const collected = customers.reduce((s, c) => s + c.collected, 0);
+
+  const exportCsv = () => downloadCSV('akira-clients.csv', [
+    ['nom', 'telephone', 'wilaya', 'commune', 'commandes', 'livrees', 'retours', 'encaisse_dzd', 'score', 'derniere_commande', 'bloque'],
+    ...shown.map((c) => [c.name, c.phone, `${c.wilayaCode} ${c.wilayaName}`, c.commune, c.count, c.delivered, c.returned, c.collected, c.score, c.last.slice(0, 10), c.blocked ? 'oui' : 'non']),
+  ]);
+
+  const block = (c) => {
+    addBlacklistPhone(c.phone, L(`Bloqué depuis la fiche client : ${c.name}`, `Blocked from the customer page: ${c.name}`, `حُظر من صفحة الزبون: ${c.name}`));
+    addNotification(L('Numéro bloqué', 'Number blocked', 'تم حظر الرقم'), L(`${c.name} ne pourra plus commander en COD.`, `${c.name} can no longer order cash on delivery.`, `لن يتمكن ${c.name} من الطلب بالدفع عند الاستلام.`), 'warning');
   };
 
   return (
-    <div className="space-y-8 font-sans">
-      
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
-              <Users className="w-3.5 h-3.5" />
-              Base Acheteurs Nationaux
-            </span>
-            <span className="text-xs text-[#8e9891]">{customers.length} Profils Actifs</span>
-          </div>
-          <h1 
-            className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
-          >
-            Répertoire des Acheteurs &amp; Profils COD
-          </h1>
-          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
-            Historique consolidé des achats, taux de réception effective et profil de solvabilité sur les 69 wilayas.
-          </p>
+    <div className="ui-page">
+      <PageHeader
+        title={L('Clients', 'Customers', 'الزبائن')}
+        sub={L('Chaque acheteur, ses commandes, ce qu\'il a payé et son risque de retour.', 'Every buyer, their orders, what they paid and their return risk.', 'كل مشترٍ، طلبياته، ما دفعه ونسبة خطر الإرجاع.')}
+        actions={<button type="button" className="ui-btn" onClick={exportCsv}><Download size={15} />{L('Exporter', 'Export', 'تصدير')}</button>}
+      />
+
+      <section className="ui-kpis" aria-label={L('Indicateurs', 'Key figures', 'المؤشرات')}>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Clients', 'Customers', 'الزبائن')}</span><span className="ui-kpi-value">{fmt(customers.length)}</span><span className="ui-kpi-note">{L('numéros uniques', 'unique numbers', 'أرقام فريدة')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Clients fidèles', 'Repeat customers', 'زبائن أوفياء')}</span><span className="ui-kpi-value"><span dir="ltr">{fmt(repeat * 100)} %</span></span><span className="ui-kpi-note">{L('2 livraisons ou plus', '2 deliveries or more', 'تسليمان أو أكثر')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Encaissé par client', 'Collected per customer', 'المحصّل لكل زبون')}</span><span className="ui-kpi-value"><span dir="ltr">{fmt(customers.length ? collected / customers.length : 0)}<small>DZD</small></span></span><span className="ui-kpi-note">{L('commandes livrées', 'delivered orders', 'طلبيات مُسلّمة')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('À surveiller', 'At risk', 'تحت المراقبة')}</span><span className="ui-kpi-value">{fmt(groups.risk.length)}</span><span className="ui-kpi-note">{L('retour ou score sous 50', 'a return or a score under 50', 'مرتجع أو تقييم أقل من 50')}</span></div>
+      </section>
+
+      <Panel flush>
+        <div className="cu-bar">
+          <Tabs
+            value={tab}
+            onChange={setTab}
+            items={[
+              { id: 'all', label: L('Tous', 'All', 'الكل'), count: groups.all.length },
+              { id: 'loyal', label: L('Fidèles', 'Repeat', 'أوفياء'), count: groups.loyal.length },
+              { id: 'risk', label: L('À surveiller', 'At risk', 'تحت المراقبة'), count: groups.risk.length },
+              { id: 'blocked', label: L('Bloqués', 'Blocked', 'محظورون'), count: groups.blocked.length },
+            ]}
+          />
+          <label className="ui-input cu-search"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={L('Nom, téléphone, wilaya', 'Name, phone, wilaya', 'الاسم، الهاتف، الولاية')} aria-label={L('Rechercher un client', 'Search customers', 'ابحث عن زبون')} /></label>
         </div>
-
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#8e9891] absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher nom, tél, wilaya..."
-              className="pl-9 pr-4 py-2.5 rounded-full bg-[#101312] border border-[#7fe7ff]/15 text-[#f5f6f5] text-xs placeholder-[#8e9891]/60 outline-none focus:border-[#d2ff3a] transition w-56 sm:w-64"
-            />
-          </div>
-
-          <button
-            onClick={handleExportCSV}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#101312] hover:bg-[#161a18] border border-[rgba(226,240,232,0.2)] text-[#f5f6f5] text-xs font-semibold transition shrink-0 cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5 text-[#d2ff3a]" />
-            <span className="hidden sm:inline">Exporter CSV</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Table */}
-      <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl overflow-hidden shadow-xl">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead>
-              <tr className="border-b border-[rgba(226,240,232,0.1)] text-[#8e9891] text-xs font-semibold uppercase tracking-wider bg-[#101312]/60">
-                <th className="py-3.5 px-5">Client</th>
-                <th className="py-3.5 px-5">Téléphone</th>
-                <th className="py-3.5 px-5">Wilaya</th>
-                <th className="py-3.5 px-5">Commandes</th>
-                <th className="py-3.5 px-5">Total Encaissé</th>
-                <th className="py-3.5 px-5">Score de Confiance</th>
-                <th className="py-3.5 px-5">Statut</th>
-                <th className="py-3.5 px-5 text-right">Détails</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[rgba(226,240,232,0.06)]">
-              {filtered.map((c) => (
-                <tr 
-                  key={c.id} 
-                  onClick={() => setSelectedCustomer(c)}
-                  className="hover:bg-[#101312]/70 transition-colors cursor-pointer"
-                >
-                  <td className="py-3.5 px-5 font-semibold text-[#f5f6f5]">{c.name}</td>
-                  <td className="py-3.5 px-5 font-mono text-[#d2ff3a]">{c.phone}</td>
-                  <td className="py-3.5 px-5 text-[#ccd0cd]">{c.wilaya}</td>
-                  <td className="py-3.5 px-5 font-mono font-bold text-[#f5f6f5]">{c.ordersCount}</td>
-                  <td className="py-3.5 px-5 font-mono font-bold text-emerald-400 tabular-nums">{(c.totalSpent || 0).toLocaleString()} DZD</td>
-                  <td className="py-3.5 px-5">
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 ${
-                      c.trustScore > 80 
-                        ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-400' 
-                        : c.trustScore > 50 
-                        ? 'bg-[#d2ff3a]/10 border border-[#d2ff3a]/20 text-[#d2ff3a]' 
-                        : 'bg-rose-500/15 border border-rose-500/30 text-rose-400'
-                    }`}>
-                      <span className={`w-1.5 h-1.5 rounded-full ${
-                        c.trustScore > 80 ? 'bg-emerald-400' : c.trustScore > 50 ? 'bg-[#d2ff3a]' : 'bg-rose-400'
-                      }`} />
-                      {c.trustScore} / 100
-                    </span>
-                  </td>
-                  <td className="py-3.5 px-5 text-[#8e9891]">{c.status}</td>
-                  <td className="py-3.5 px-5 text-right">
-                    <span className="text-[#d2ff3a] font-bold text-xs hover:underline">Voir ↗</span>
-                  </td>
+        {shown.length === 0 ? (
+          <Empty icon={Users} title={L('Aucun client ici.', 'No customers here.', 'لا يوجد زبائن هنا.')} text={L('Changez de filtre ou de recherche.', 'Try another filter or search.', 'جرّب فلتراً أو بحثاً آخر.')} />
+        ) : (
+          <div className="ui-table-wrap">
+            <table className="ui-table">
+              <thead>
+                <tr>
+                  <th>{L('Client', 'Customer', 'الزبون')}</th>
+                  <th>{L('Wilaya', 'Wilaya', 'الولاية')}</th>
+                  <th className="is-num">{L('Commandes', 'Orders', 'الطلبيات')}</th>
+                  <th className="is-num">{L('Livrées / retours', 'Delivered / returned', 'مُسلّمة / مرتجعة')}</th>
+                  <th className="is-num">{L('Encaissé', 'Collected', 'المحصّل')}</th>
+                  <th>{L('Risque', 'Risk', 'الخطر')}</th>
+                  <th>{L('Dernière commande', 'Last order', 'آخر طلبية')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Customer Detail Drawer / Modal */}
-      {selectedCustomer && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#101211] border border-[#d2ff3a]/20 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-[#f5f6f5]">
-            <button
-              onClick={() => setSelectedCustomer(null)}
-              className="absolute top-5 right-5 text-[#8e9891] hover:text-white"
-            >
-              <X size={20} />
-            </button>
-
-            <div className="space-y-1">
-              <span className="text-xs uppercase font-bold text-[#d2ff3a]">Profil Acheteur Vérifié</span>
-              <h3 className="text-2xl font-bold text-[#f5f6f5]">
-                {selectedCustomer.name}
-              </h3>
-              <div className="flex items-center gap-3 text-xs text-[#ccd0cd] pt-1">
-                <span className="font-mono text-[#d2ff3a]">{selectedCustomer.phone}</span>
-                <span>•</span>
-                <span>{selectedCustomer.wilaya} ({selectedCustomer.commune})</span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-2xl bg-[#0d100f] border border-white/10">
-                <span className="text-[#8e9891] block text-[10px] uppercase">Total Dépensé</span>
-                <strong className="text-lg font-mono text-emerald-400">
-                  {selectedCustomer.totalSpent.toLocaleString()} DZD
-                </strong>
-              </div>
-              <div className="p-3.5 rounded-2xl bg-[#0d100f] border border-white/10">
-                <span className="text-[#8e9891] block text-[10px] uppercase">Score Anti-Retour</span>
-                <strong className={`text-lg font-mono ${selectedCustomer.trustScore > 80 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                  {selectedCustomer.trustScore}/100
-                </strong>
-              </div>
-            </div>
-
-            {/* Order History */}
-            <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#8e9891]">
-                Historique des Commandes ({selectedCustomer.history.length})
-              </span>
-              <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
-                {selectedCustomer.history.map((h, i) => (
-                  <div key={i} className="p-3 rounded-xl bg-[#0d100f] border border-white/5 flex items-center justify-between text-xs">
-                    <div>
-                      <div className="font-mono font-bold text-[#f5f6f5]">{h.id}</div>
-                      <div className="text-[10px] text-[#8e9891]">{h.date} • {h.courier}</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-mono font-bold text-emerald-400">{h.amount.toLocaleString()} DZD</div>
-                      <span className={`text-[10px] font-semibold ${h.status === 'Livré' ? 'text-emerald-400' : 'text-rose-400'}`}>
-                        {h.status}
+              </thead>
+              <tbody>
+                {shown.map((c) => (
+                  <tr key={c.phone} onClick={() => setOpenPhone(c.phone)} className={openPhone === c.phone ? 'is-selected' : ''}>
+                    <td>
+                      <span className="ui-cell">
+                        <b>{c.name}{c.blocked && <span className="cu-flag">{L('bloqué', 'blocked', 'محظور')}</span>}</b>
+                        <small className="ui-mono" dir="ltr">{c.phone}</small>
                       </span>
-                    </div>
+                    </td>
+                    <td>{c.wilayaCode} {c.wilayaName}</td>
+                    <td className="is-num">{c.count}</td>
+                    <td className="is-num"><span dir="ltr">{c.delivered} / <span className={c.returned ? 'cu-bad' : ''}>{c.returned}</span></span></td>
+                    <td className="is-num"><span dir="ltr">{fmtDZD(c.collected)}</span></td>
+                    <td><Risk score={c.score} /></td>
+                    <td>{dateShort(c.last, language)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Panel>
+
+      <Drawer
+        open={!!open}
+        onClose={() => setOpenPhone(null)}
+        title={open ? open.name : ''}
+        sub={open ? `${open.wilayaCode} ${open.wilayaName} · ${open.commune}` : ''}
+        footer={open && (
+          <>
+            <a className="ui-btn ui-btn--primary" href={`https://wa.me/213${open.phone.replace(/^0/, '')}`} target="_blank" rel="noreferrer"><MessageCircle size={15} />WhatsApp</a>
+            <a className="ui-btn" href={`tel:${open.phone}`}><Phone size={15} />{L('Appeler', 'Call', 'اتصال')}</a>
+            <button type="button" className="ui-btn ui-btn--quiet ui-btn--danger" disabled={open.blocked} onClick={() => block(open)}>
+              <Ban size={15} />{open.blocked ? L('Numéro bloqué', 'Number blocked', 'الرقم محظور') : L('Bloquer le numéro', 'Block number', 'حظر الرقم')}
+            </button>
+          </>
+        )}
+      >
+        {open && (
+          <>
+            <section className="cu-stats">
+              <div><span>{L('Commandes', 'Orders', 'الطلبيات')}</span><b>{open.count}</b></div>
+              <div><span>{L('Livrées', 'Delivered', 'مُسلّمة')}</span><b>{open.delivered}</b></div>
+              <div><span>{L('Retours', 'Returns', 'مرتجعة')}</span><b className={open.returned ? 'cu-bad' : ''}>{open.returned}</b></div>
+              <div><span>{L('Encaissé', 'Collected', 'المحصّل')}</span><b dir="ltr">{fmtDZD(open.collected)}</b></div>
+            </section>
+            <section>
+              <h3 className="ui-sec-title">{L('Coordonnées', 'Contact', 'معلومات الاتصال')}</h3>
+              <dl className="ui-dl">
+                <dt>{L('Téléphone', 'Phone', 'الهاتف')}</dt><dd className="ui-mono" dir="ltr" style={{ textAlign: 'start' }}>{open.phone}</dd>
+                <dt>{L('Adresse', 'Address', 'العنوان')}</dt><dd>{open.address || '·'}</dd>
+                <dt>{L('Score moyen', 'Average score', 'متوسط التقييم')}</dt><dd><Risk score={open.score} /></dd>
+              </dl>
+            </section>
+            <section>
+              <h3 className="ui-sec-title">{L('Commandes', 'Orders', 'الطلبيات')}</h3>
+              <div className="cu-orders">
+                {open.orders.map((o) => (
+                  <div key={o.id}>
+                    <span className="ui-cell"><b className="ui-mono">{o.id}</b><small>{dateShort(o.createdAt, language)} · {o.courier || '·'}</small></span>
+                    <Status status={o.status} lang={language} />
+                    <b dir="ltr">{fmtDZD(o.total)}</b>
                   </div>
                 ))}
               </div>
-            </div>
-
-            {/* Actions */}
-            <div className="flex gap-3 pt-2">
-              <a
-                href={`https://wa.me/213${selectedCustomer.phone.replace(/^0/, '')}`}
-                target="_blank"
-                rel="noreferrer"
-                className="flex-1 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp</span>
-              </a>
-
-              <button
-                onClick={() => handleBlockCustomer(selectedCustomer)}
-                className="px-4 py-3 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 font-bold text-xs flex items-center gap-1.5 transition"
-              >
-                <AlertTriangle className="w-4 h-4" />
-                <span>Bloquer</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
+            </section>
+          </>
+        )}
+      </Drawer>
     </div>
   );
 }

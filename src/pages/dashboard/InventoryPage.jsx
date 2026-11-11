@@ -1,484 +1,244 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Download, Plus, Search, PackageCheck, SlidersHorizontal, RotateCcw, Boxes } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import { 
-  Boxes, 
-  AlertTriangle, 
-  Plus, 
-  Download, 
-  Search, 
-  CheckCircle2, 
-  ShieldAlert, 
-  Package, 
-  X 
-} from 'lucide-react';
+import { PageHeader, Panel, Tabs, Drawer, Empty, fmt, fmtDZD, dateShort, pick, downloadCSV } from '../../components/ui/kit';
+import { margin } from './ProductsPage';
+
+const REASONS = [
+  ['count', 'Inventaire physique', 'Stock count', 'جرد فعلي'],
+  ['damage', 'Casse ou perte', 'Damage or loss', 'تلف أو فقدان'],
+  ['gift', 'Cadeau ou échantillon', 'Gift or sample', 'هدية أو عينة'],
+  ['fix', 'Correction d\'erreur', 'Error correction', 'تصحيح خطأ'],
+];
+const MOVE = {
+  'Order Reserve': ['Réservé pour une commande', 'Reserved for an order', 'محجوز لطلبية'],
+  'PO Received': ['Bon de commande reçu', 'Purchase order received', 'استلام أمر شراء'],
+  'Returned (Quarantine)': ['Retour en quarantaine', 'Return in quarantine', 'مرتجع في الحجر'],
+};
+const PO_STATUS = {
+  'In Transit': ['info', 'En route', 'In transit', 'في الطريق'],
+  Confirmed: ['warn', 'Confirmé', 'Confirmed', 'مؤكد'],
+  Received: ['ok', 'Reçu', 'Received', 'مستلم'],
+};
 
 export default function InventoryPage() {
-  const { 
-    products, 
-    orders, 
-    suppliers, 
-    purchaseOrders, 
-    stockHistory,
-    adjustStock, 
-    processReturnInspection, 
-    createPurchaseOrder, 
-    receivePurchaseOrder 
-  } = useAkira();
+  const { products, orders, suppliers, purchaseOrders, stockHistory, adjustStock, createPurchaseOrder, receivePurchaseOrder, language } = useAkira();
+  const L = (fr, en, ar) => pick(language, fr, en, ar);
+  const li = language === 'ar' ? 2 : language === 'en' ? 1 : 0;
+  const [tab, setTab] = useState('stock');
+  const [query, setQuery] = useState('');
+  const [adjust, setAdjust] = useState(null); // { id, count, reason }
+  const [poOpen, setPoOpen] = useState(false);
+  const [po, setPo] = useState({ supplierId: suppliers[0]?.id || '', productId: products[0]?.id || '', quantity: 100, unitCostDZD: products[0]?.costPrice || 3000 });
 
-  const [activeTab, setActiveTab] = useState('matrix');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [adjustModalProduct, setAdjustModalProduct] = useState(null);
-  const [adjustNewCount, setAdjustNewCount] = useState(0);
-  const [adjustReason, setAdjustReason] = useState('Inventaire physique périodique');
+  const value = products.reduce((s, p) => s + p.availableStock * (p.costPrice || 0), 0);
+  const units = products.reduce((s, p) => s + p.availableStock, 0);
+  const reserved = products.reduce((s, p) => s + (p.reservedStock || 0), 0);
+  const low = products.filter((p) => p.availableStock <= (p.minThreshold || 0));
+  const quarantine = orders.filter((o) => o.status === 'Returned' && !o.returnClosed).length;
+  const openPo = purchaseOrders.filter((x) => x.status !== 'Received');
 
-  const [poModalOpen, setPoModalOpen] = useState(false);
-  const [newPoData, setNewPoData] = useState({
-    supplierId: suppliers[0]?.id || 'sup-01',
-    productId: products[0]?.id || 'prod-001',
-    quantity: 100,
-    unitCostDZD: 3000,
-  });
+  const q = query.trim().toLowerCase();
+  const shown = products.filter((p) => !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q));
+  const adjProd = adjust && products.find((p) => p.id === adjust.id);
 
-  const totalValuationDZD = products.reduce((sum, p) => sum + (p.availableStock * (p.costPrice || 2500)), 0);
-  const totalAvailableUnits = products.reduce((sum, p) => sum + p.availableStock, 0);
-  const totalReservedUnits = products.reduce((sum, p) => sum + p.reservedStock, 0);
-  const lowStockItems = products.filter(p => p.availableStock <= (p.minThreshold || 10));
-  const quarantinedOrders = orders.filter(o => o.status === 'Returned' && o.restockStatus === 'Quarantined');
-
-  const filteredProducts = products.filter(p => 
-    p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-    p.sku.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  const handleOpenAdjust = (prod) => {
-    setAdjustModalProduct(prod);
-    setAdjustNewCount(prod.availableStock);
-  };
-
-  const handleSaveAdjust = (e) => {
+  const exportCsv = () => downloadCSV('akira-stock.csv', [
+    ['sku', 'produit', 'disponible', 'reserve', 'en_arrivage', 'seuil', 'cout_unitaire_dzd', 'valeur_dzd'],
+    ...products.map((p) => [p.sku, p.name, p.availableStock, p.reservedStock || 0, p.incomingStock || 0, p.minThreshold || 0, p.costPrice || 0, p.availableStock * (p.costPrice || 0)]),
+  ]);
+  const saveAdjust = (e) => {
     e.preventDefault();
-    if (adjustModalProduct) {
-      adjustStock(adjustModalProduct.id, parseInt(adjustNewCount, 10), adjustReason);
-      setAdjustModalProduct(null);
-    }
+    const reason = REASONS.find((r) => r[0] === adjust.reason) || REASONS[0];
+    adjustStock(adjust.id, Math.max(0, parseInt(adjust.count, 10) || 0), reason[li + 1]);
+    setAdjust(null);
   };
-
-  const handleCreatePoSubmit = (e) => {
+  const savePo = (e) => {
     e.preventDefault();
-    const sup = suppliers.find(s => s.id === newPoData.supplierId);
-    const prod = products.find(p => p.id === newPoData.productId);
+    const sup = suppliers.find((s) => s.id === po.supplierId);
+    const prod = products.find((p) => p.id === po.productId);
+    const quantity = Math.max(1, parseInt(po.quantity, 10) || 1);
+    const unit = Math.max(0, Number(po.unitCostDZD) || 0);
     createPurchaseOrder({
-      ...newPoData,
-      supplierName: sup?.name || "Fournisseur",
-      productName: prod?.name || "Produit",
-      totalCostDZD: newPoData.quantity * newPoData.unitCostDZD,
+      supplierId: po.supplierId, productId: po.productId, quantity, unitCostDZD: unit,
+      supplierName: sup?.name || '·', productName: prod?.name || '·', totalCostDZD: quantity * unit,
       expectedArrival: new Date(Date.now() + 7 * 86400000).toISOString(),
-      trackingNumber: `DZCARGO-${Math.floor(100000 + Math.random() * 900000)}`
+      trackingNumber: `DZCARGO-${Math.floor(100000 + Math.random() * 900000)}`,
     });
-    setPoModalOpen(false);
-  };
-
-  const handleExportCSV = () => {
-    const headers = "SKU,Nom,Categorie,Disponible,Reserve,PrixVenteDZD,MargeBrutePct\n";
-    const rows = products.map(p => {
-      const margin = (((p.price - p.costPrice) / (p.price || 1)) * 100).toFixed(1);
-      return `${p.sku},"${p.name}",${p.category},${p.availableStock},${p.reservedStock},${p.price},${margin}%`;
-    }).join("\n");
-    const blob = new Blob([headers + rows], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `akira-inventaire-${new Date().toISOString().slice(0,10)}.csv`;
-    a.click();
+    setPoOpen(false);
+    setTab('po');
   };
 
   return (
-    <div className="space-y-8 font-sans">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
-              <Boxes className="w-3.5 h-3.5" />
-              Gestion des Stocks &amp; Quarantaine
-            </span>
-            <span className="text-xs text-[#8e9891]">Multi-Emplacements</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2">
-            Inventaire &amp; Contrôle des Retours
-          </h1>
-          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
-            Réservation automatique COD, workflow d'inspection des retours transporteurs et réapprovisionnements.
-          </p>
+    <div className="ui-page">
+      <PageHeader
+        title={L('Stock', 'Inventory', 'المخزون')}
+        sub={L('Ce que vous avez, ce qui est réservé par les commandes COD et ce qui arrive.', 'What you have, what COD orders have reserved, and what is on its way.', 'ما لديك، ما حجزته طلبيات الدفع عند الاستلام، وما هو في الطريق.')}
+        actions={(
+          <>
+            <button type="button" className="ui-btn" onClick={exportCsv}><Download size={15} />{L('Exporter', 'Export', 'تصدير')}</button>
+            <button type="button" className="ui-btn ui-btn--primary" onClick={() => setPoOpen(true)}><Plus size={15} />{L('Bon de commande', 'Purchase order', 'أمر شراء')}</button>
+          </>
+        )}
+      />
+
+      <section className="ui-kpis" aria-label={L('Indicateurs', 'Key figures', 'المؤشرات')}>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Valeur du stock', 'Stock value', 'قيمة المخزون')}</span><span className="ui-kpi-value"><span dir="ltr">{fmt(value)}<small>DZD</small></span></span><span className="ui-kpi-note">{L('au coût d\'achat', 'at unit cost', 'بسعر التكلفة')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Unités disponibles', 'Units available', 'الوحدات المتوفرة')}</span><span className="ui-kpi-value">{fmt(units)}</span><span className="ui-kpi-note">{L('prêtes à partir', 'ready to ship', 'جاهزة للشحن')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Réservées', 'Reserved', 'محجوزة')}</span><span className="ui-kpi-value">{fmt(reserved)}</span><span className="ui-kpi-note">{L('par des commandes en cours', 'by orders in progress', 'بطلبيات جارية')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Sous le seuil', 'Below threshold', 'تحت الحد')}</span><span className={`ui-kpi-value${low.length ? ' pd-warn' : ''}`}>{low.length}</span><span className="ui-kpi-note">{L('à réapprovisionner', 'to restock', 'لإعادة التموين')}</span></div>
+      </section>
+
+      {quarantine > 0 && (
+        <Link to="/dashboard/returns" className="iv-note"><RotateCcw size={16} /><span>{L(`${quarantine} colis retournés attendent un contrôle avant de revenir en stock.`, `${quarantine} returned parcels are waiting to be inspected before going back into stock.`, `${quarantine} طرود مرتجعة تنتظر الفحص قبل إعادتها إلى المخزون.`)}</span><b>{L('Ouvrir', 'Open', 'فتح')} →</b></Link>
+      )}
+
+      <Panel flush>
+        <div className="cu-bar">
+          <Tabs value={tab} onChange={setTab} items={[
+            { id: 'stock', label: L('Stock', 'Stock', 'المخزون'), count: products.length },
+            { id: 'po', label: L('Bons de commande', 'Purchase orders', 'أوامر الشراء'), count: openPo.length },
+            { id: 'moves', label: L('Mouvements', 'Movements', 'الحركات'), count: stockHistory.length },
+          ]} />
+          {tab === 'stock' && <label className="ui-input cu-search"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={L('Nom ou référence', 'Name or SKU', 'الاسم أو المرجع')} aria-label={L('Rechercher', 'Search', 'بحث')} /></label>}
         </div>
 
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setPoModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:from-[#b9e62f] hover:to-[#d2ff3a] text-[#f5f6f5] text-xs font-semibold shadow-lg shadow-[#d2ff3a]/10 transition cursor-pointer"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Nouveau Bon de Commande</span>
-          </button>
-          <button
-            onClick={handleExportCSV}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#101312] hover:bg-[#161a18] border border-[rgba(226,240,232,0.2)] text-[#f5f6f5] text-xs font-semibold transition cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5 text-[#d2ff3a]" />
-            <span>Export CSV</span>
-          </button>
-        </div>
-      </div>
-
-      {/* 4 Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="p-6 rounded-3xl bg-[#0d100f] border border-[rgba(226,240,232,0.14)] shadow-xl space-y-1">
-          <span className="text-xs text-[#8e9891] font-medium">Valeur Marchande du Stock</span>
-          <div className="text-2xl font-black text-[#f5f6f5] tabular-nums tracking-tight">
-            {(totalValuationDZD || 0).toLocaleString()} <span className="text-sm font-normal text-[#8e9891]">DZD</span>
-          </div>
-          <span className="text-xs text-[#8e9891] block">Coût d'achat HT valorisé</span>
-        </div>
-
-        <div className="p-6 rounded-3xl bg-[#0d100f] border border-[rgba(226,240,232,0.14)] shadow-xl space-y-1">
-          <span className="text-xs text-[#8e9891] font-medium">Unités Physiques Disponibles</span>
-          <div className="text-2xl font-black text-emerald-400 tabular-nums tracking-tight">
-            {totalAvailableUnits} <span className="text-sm font-normal text-emerald-400/70">pièces</span>
-          </div>
-          <span className="text-xs text-emerald-400/80 font-medium block">Prêtes à être expédiées</span>
-        </div>
-
-        <div className="p-6 rounded-3xl bg-[#0d100f] border border-[rgba(226,240,232,0.14)] shadow-xl space-y-1">
-          <span className="text-xs text-[#8e9891] font-medium">Réservations COD en Transit</span>
-          <div className="text-2xl font-black text-[#d2ff3a] tabular-nums tracking-tight">
-            {totalReservedUnits} <span className="text-sm font-normal text-[#d2ff3a]/70">unités</span>
-          </div>
-          <span className="text-xs text-[#8e9891] block">Colis chez Yalidine &amp; ZR</span>
-        </div>
-
-        <div className="p-6 rounded-3xl bg-[#0d100f] border border-[rgba(226,240,232,0.14)] shadow-xl space-y-1">
-          <span className="text-xs text-[#8e9891] font-medium">Alertes Stock Critique</span>
-          <div className="text-2xl font-black text-rose-400 tabular-nums tracking-tight">
-            {lowStockItems.length} <span className="text-sm font-normal text-rose-400/70">SKUs</span>
-          </div>
-          <span className="text-xs text-rose-300/80 font-medium block">Réapprovisionnement requis</span>
-        </div>
-      </div>
-
-      {/* Navigation Tabs */}
-      <div className="flex gap-2 border-b border-[rgba(226,240,232,0.1)] pb-3">
-        {[
-          { id: 'matrix', label: `Matrice des Stocks (${products.length})` },
-          { id: 'quarantine', label: `Quarantaine Retours (${quarantinedOrders.length})` },
-          { id: 'orders', label: `Bons Fournisseurs (${purchaseOrders.length})` },
-          { id: 'history', label: 'Historique des Mouvements' }
-        ].map(tab => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`px-5 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
-              activeTab === tab.id
-                ? 'ak-grad text-[#f5f6f5] shadow-md shadow-[#d2ff3a]/10'
-                : 'text-[#ccd0cd] hover:text-[#f5f6f5] hover:bg-[#101312]'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Tab: Matrix */}
-      {activeTab === 'matrix' && (
-        <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(226,240,232,0.1)] pb-4">
-            <h3 className="text-base font-bold text-[#f5f6f5] tracking-tight">
-              Inventaire Global Multi-SKU
-            </h3>
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#8e9891] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Rechercher par nom ou SKU..."
-                className="pl-9 pr-4 py-2 rounded-full bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] text-xs placeholder-[#8e9891]/50 outline-none focus:border-[#d2ff3a] transition"
-              />
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-[rgba(226,240,232,0.1)] text-[#8e9891] text-xs font-semibold uppercase tracking-wider bg-[#101312]/60">
-                  <th className="py-3 px-4">SKU</th>
-                  <th className="py-3 px-4">Article</th>
-                  <th className="py-3 px-4">Disponible</th>
-                  <th className="py-3 px-4">Réservé COD</th>
-                  <th className="py-3 px-4">Arrivage</th>
-                  <th className="py-3 px-4">Prix Vente</th>
-                  <th className="py-3 px-4">Marge</th>
-                  <th className="py-3 px-4 text-right">Ajustement</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[rgba(226,240,232,0.06)]">
-                {filteredProducts.map((p) => {
-                  const margin = (((p.price - p.costPrice) / (p.price || 1)) * 100).toFixed(1);
-                  const isLow = p.availableStock <= (p.minThreshold || 10);
+        {tab === 'stock' && (shown.length === 0 ? <Empty icon={Boxes} title={L('Aucun produit.', 'No products.', 'لا توجد منتجات.')} /> : (
+          <div className="ui-table-wrap">
+            <table className="ui-table">
+              <thead><tr>
+                <th>{L('Produit', 'Product', 'المنتج')}</th>
+                <th>{L('Disponible', 'Available', 'المتوفر')}</th>
+                <th className="is-num">{L('Réservé', 'Reserved', 'محجوز')}</th>
+                <th className="is-num">{L('En arrivage', 'Incoming', 'قيد الوصول')}</th>
+                <th className="is-num">{L('Marge', 'Margin', 'الهامش')}</th>
+                <th className="is-tight" />
+              </tr></thead>
+              <tbody>
+                {shown.map((p) => {
+                  const isLow = p.availableStock <= (p.minThreshold || 0);
+                  const fill = Math.min(1, p.availableStock / Math.max(1, (p.minThreshold || 1) * 4));
                   return (
-                    <tr key={p.id} className="hover:bg-[#101312]/40 transition-colors">
-                      <td className="py-3.5 px-4 font-mono text-[#d2ff3a] font-bold">{p.sku}</td>
-                      <td className="py-3.5 px-4">
-                        <span className="font-semibold text-[#f5f6f5] block">{p.name}</span>
-                        <span className="text-[11px] text-[#8e9891]">{p.category}</span>
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <span className={`font-mono font-bold text-sm ${isLow ? 'text-rose-400' : 'text-emerald-400'}`}>
-                          {p.availableStock}
+                    <tr key={p.id} onClick={() => setAdjust({ id: p.id, count: p.availableStock, reason: 'count' })}>
+                      <td><span className="ui-cell"><b>{p.name}</b><small className="ui-mono">{p.sku}</small></span></td>
+                      <td>
+                        <span className={`iv-level${isLow ? ' is-low' : ''}`}>
+                          <b>{fmt(p.availableStock)}</b>
+                          <i><em style={{ width: `${fill * 100}%` }} /></i>
+                          <small>{isLow ? L('sous le seuil', 'below threshold', 'تحت الحد') : `${L('seuil', 'threshold', 'الحد')} ${p.minThreshold || 0}`}</small>
                         </span>
-                        {isLow && <span className="text-[10px] text-rose-400 block font-semibold">Seuil bas</span>}
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-[#ccd0cd]">{p.reservedStock}</td>
-                      <td className="py-3.5 px-4 font-mono text-[#8e9891]">+{p.incomingStock}</td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#f5f6f5]">{(p.price || 0).toLocaleString()} DZD</td>
-                      <td className="py-3.5 px-4 font-mono text-emerald-400 font-semibold">{margin}%</td>
-                      <td className="py-3.5 px-4 text-right">
-                        <button
-                          onClick={() => handleOpenAdjust(p)}
-                          className="px-4 py-1.5 rounded-full bg-[#101312] hover:bg-[#161a18] border border-[rgba(226,240,232,0.2)] text-[#f5f6f5] text-xs font-medium transition cursor-pointer"
-                        >
-                          Ajuster
-                        </button>
-                      </td>
+                      <td className="is-num">{fmt(p.reservedStock || 0)}</td>
+                      <td className="is-num">{p.incomingStock ? <span className="pd-good">+{fmt(p.incomingStock)}</span> : '·'}</td>
+                      <td className="is-num"><span dir="ltr">{fmt(margin(p) * 100, 1)} %</span></td>
+                      <td className="is-tight"><button type="button" className="ui-icon-btn" aria-label={L('Ajuster', 'Adjust', 'تعديل')} title={L('Ajuster', 'Adjust', 'تعديل')} onClick={(e) => { e.stopPropagation(); setAdjust({ id: p.id, count: p.availableStock, reason: 'count' }); }}><SlidersHorizontal size={15} /></button></td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
           </div>
-        </div>
-      )}
+        ))}
 
-      {/* Tab: Quarantine */}
-      {activeTab === 'quarantine' && (
-        <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
-          <div className="border-b border-[rgba(226,240,232,0.1)] pb-4">
-            <h3 className="text-base font-bold text-[#f5f6f5] tracking-tight">
-              Colis Retournés en Quarantaine d'Inspection
-            </h3>
-            <p className="text-xs text-[#8e9891] mt-0.5">Vérifiez l'état du produit avant réintégration en stock vendable ou mise au rebut</p>
-          </div>
-
-          {quarantinedOrders.length === 0 ? (
-            <div className="p-8 text-center text-[#8e9891] text-xs">
-              Aucun colis en quarantaine d'inspection pour le moment.
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {quarantinedOrders.map(o => (
-                <div key={o.id} className="p-5 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-[#f5f6f5]">{o.id}</span>
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] bg-rose-500/15 text-rose-400 font-semibold border border-rose-500/30">
-                        Retour Transporteur
-                      </span>
-                    </div>
-                    <div className="text-xs text-[#ccd0cd]">
-                      {o.customerName} • {o.wilayaName} • Montant : {(o.total || 0).toLocaleString()} DZD
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => processReturnInspection(o.id, 'restock')}
-                      className="px-4 py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs font-semibold transition cursor-pointer"
-                    >
-                      Remettre en Vente (Parfait État)
-                    </button>
-                    <button
-                      onClick={() => processReturnInspection(o.id, 'damaged')}
-                      className="px-4 py-2 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 text-xs font-semibold transition cursor-pointer"
-                    >
-                      Classer Endommagé
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Tab: Purchase Orders */}
-      {activeTab === 'orders' && (
-        <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
-          <div className="border-b border-[rgba(226,240,232,0.1)] pb-4">
-            <h3 className="text-base font-bold text-[#f5f6f5] tracking-tight">
-              Bons de Commande Fournisseurs (PO)
-            </h3>
-            <p className="text-xs text-[#8e9891] mt-0.5">Suivi des réceptions d'approvisionnement</p>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-[rgba(226,240,232,0.1)] text-[#8e9891] text-xs font-semibold uppercase tracking-wider bg-[#101312]/60">
-                  <th className="py-3 px-4">Référence</th>
-                  <th className="py-3 px-4">Fournisseur</th>
-                  <th className="py-3 px-4">Article</th>
-                  <th className="py-3 px-4">Quantité</th>
-                  <th className="py-3 px-4">Coût Total</th>
-                  <th className="py-3 px-4">Statut</th>
-                  <th className="py-3 px-4 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[rgba(226,240,232,0.06)]">
-                {purchaseOrders.map((po) => (
-                  <tr key={po.id} className="hover:bg-[#101312]/40 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-bold text-[#d2ff3a]">{po.id}</td>
-                    <td className="py-3.5 px-4 font-semibold text-[#f5f6f5]">{po.supplierName}</td>
-                    <td className="py-3.5 px-4 text-[#ccd0cd]">{po.productName}</td>
-                    <td className="py-3.5 px-4 font-mono text-[#f5f6f5]">{po.quantity} unités</td>
-                    <td className="py-3.5 px-4 font-mono font-bold text-emerald-400">{(po.totalCostDZD || 0).toLocaleString()} DZD</td>
-                    <td className="py-3.5 px-4">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${po.status === 'Received' ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15'}`}>
-                        {po.status === 'Received' ? 'Réceptionné' : 'En Transit'}
-                      </span>
-                    </td>
-                    <td className="py-3.5 px-4 text-right">
-                      {po.status !== 'Received' && (
-                        <button
-                          onClick={() => receivePurchaseOrder(po.id)}
-                          className="px-3.5 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs font-semibold transition cursor-pointer"
-                        >
-                          Valider Réception
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                ))}
+        {tab === 'po' && (purchaseOrders.length === 0 ? <Empty icon={PackageCheck} title={L('Aucun bon de commande.', 'No purchase orders.', 'لا توجد أوامر شراء.')} /> : (
+          <div className="ui-table-wrap">
+            <table className="ui-table">
+              <thead><tr>
+                <th>{L('Bon', 'Order', 'الأمر')}</th>
+                <th>{L('Produit', 'Product', 'المنتج')}</th>
+                <th className="is-num">{L('Quantité', 'Quantity', 'الكمية')}</th>
+                <th className="is-num">{L('Montant', 'Amount', 'المبلغ')}</th>
+                <th>{L('Arrivée prévue', 'Expected', 'الوصول المتوقع')}</th>
+                <th>{L('Statut', 'Status', 'الحالة')}</th>
+                <th />
+              </tr></thead>
+              <tbody>
+                {purchaseOrders.map((x) => {
+                  const st = PO_STATUS[x.status] || PO_STATUS.Confirmed;
+                  return (
+                    <tr key={x.id} style={{ cursor: 'default' }}>
+                      <td><span className="ui-cell"><b className="ui-mono">{x.id}</b><small>{x.supplierName}</small></span></td>
+                      <td>{x.productName}</td>
+                      <td className="is-num">{fmt(x.quantity)}</td>
+                      <td className="is-num"><span dir="ltr">{fmtDZD(x.totalCostDZD || 0)}</span></td>
+                      <td>{x.expectedArrival ? dateShort(x.expectedArrival, language) : '·'}</td>
+                      <td><span className={`ui-status is-${st[0]}`}><i />{st[li + 1]}</span></td>
+                      <td>{x.status !== 'Received' && <button type="button" className="ui-btn ui-btn--quiet" onClick={() => receivePurchaseOrder(x.id)}><PackageCheck size={15} />{L('Réceptionner', 'Receive', 'استلام')}</button>}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
-        </div>
-      )}
+        ))}
 
-      {/* Tab: History */}
-      {activeTab === 'history' && (
-        <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
-          <div className="border-b border-[rgba(226,240,232,0.1)] pb-4">
-            <h3 className="text-base font-bold text-[#f5f6f5] tracking-tight">
-              Registre des Mouvements de Stock
-            </h3>
-            <p className="text-xs text-[#8e9891] mt-0.5">Audit immuable des variations d'inventaire</p>
+        {tab === 'moves' && (
+          <div className="ui-table-wrap">
+            <table className="ui-table">
+              <thead><tr>
+                <th>{L('Date', 'Date', 'التاريخ')}</th>
+                <th>{L('Produit', 'Product', 'المنتج')}</th>
+                <th className="is-num">{L('Variation', 'Change', 'التغيير')}</th>
+                <th>{L('Motif', 'Reason', 'السبب')}</th>
+                <th>{L('Référence', 'Reference', 'المرجع')}</th>
+                <th>{L('Par', 'By', 'بواسطة')}</th>
+              </tr></thead>
+              <tbody>
+                {stockHistory.map((m) => {
+                  const t = MOVE[m.type];
+                  const label = t ? t[li] : m.type.replace(/^Manual Adjust: /, `${L('Ajustement', 'Adjustment', 'تعديل')} · `);
+                  return (
+                    <tr key={m.id} style={{ cursor: 'default' }}>
+                      <td className="ui-mono">{m.date}</td>
+                      <td className="ui-mono">{m.sku}</td>
+                      <td className="is-num"><b dir="ltr" className={m.change > 0 ? 'pd-good' : m.change < 0 ? 'cu-bad' : ''}>{m.change > 0 ? '+' : ''}{m.change}</b></td>
+                      <td>{label}</td>
+                      <td className="ui-mono">{m.reference}</td>
+                      <td>{m.user === 'System' ? L('Système', 'System', 'النظام') : m.user}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
+        )}
+      </Panel>
 
-          <div className="space-y-3">
-            {stockHistory.slice(0, 10).map((h) => (
-              <div key={h.id} className="p-4 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.08)] flex items-center justify-between text-xs">
-                <div>
-                  <span className="font-semibold text-[#f5f6f5] block">{h.productName} ({h.sku})</span>
-                  <span className="text-[#8e9891]">{h.reason} • {new Date(h.timestamp).toLocaleString()}</span>
-                </div>
-                <div className={`font-mono font-bold text-sm ${h.delta > 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                  {h.delta > 0 ? `+${h.delta}` : h.delta}
-                </div>
-              </div>
-            ))}
+      {/* adjust stock */}
+      <Drawer
+        open={!!adjProd}
+        onClose={() => setAdjust(null)}
+        title={adjProd ? adjProd.name : ''}
+        sub={adjProd ? `${adjProd.sku} · ${L('stock actuel', 'current stock', 'المخزون الحالي')} ${adjProd.availableStock}` : ''}
+        footer={<button type="submit" form="iv-adjust" className="ui-btn ui-btn--primary"><SlidersHorizontal size={15} />{L('Enregistrer', 'Save', 'حفظ')}</button>}
+      >
+        {adjProd && (
+          <form id="iv-adjust" className="pd-form" onSubmit={saveAdjust}>
+            <label className="ui-field">{L('Nouvelle quantité disponible', 'New available quantity', 'الكمية المتوفرة الجديدة')}<span className="ui-input"><input type="number" min="0" value={adjust.count} onChange={(e) => setAdjust({ ...adjust, count: e.target.value })} dir="ltr" autoFocus /></span></label>
+            <p className="pd-preview">{L('Variation', 'Change', 'التغيير')} : <b dir="ltr">{(parseInt(adjust.count, 10) || 0) - adjProd.availableStock > 0 ? '+' : ''}{(parseInt(adjust.count, 10) || 0) - adjProd.availableStock}</b></p>
+            <label className="ui-field">{L('Motif', 'Reason', 'السبب')}<select className="ui-select" value={adjust.reason} onChange={(e) => setAdjust({ ...adjust, reason: e.target.value })}>{REASONS.map((r) => <option key={r[0]} value={r[0]}>{r[li + 1]}</option>)}</select></label>
+          </form>
+        )}
+      </Drawer>
+
+      {/* purchase order */}
+      <Drawer
+        open={poOpen}
+        onClose={() => setPoOpen(false)}
+        title={L('Nouveau bon de commande', 'New purchase order', 'أمر شراء جديد')}
+        sub={L('Les quantités passent "en arrivage" jusqu\'à la réception.', 'Quantities show as incoming until you receive them.', 'تظهر الكميات كـ"قيد الوصول" حتى الاستلام.')}
+        footer={<button type="submit" form="iv-po" className="ui-btn ui-btn--primary"><Plus size={15} />{L('Envoyer au fournisseur', 'Send to supplier', 'إرسال للمورّد')}</button>}
+      >
+        <form id="iv-po" className="pd-form" onSubmit={savePo}>
+          <label className="ui-field">{L('Fournisseur', 'Supplier', 'المورّد')}<select className="ui-select" value={po.supplierId} onChange={(e) => setPo({ ...po, supplierId: e.target.value })}>{suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+          <label className="ui-field">{L('Produit', 'Product', 'المنتج')}<select className="ui-select" value={po.productId} onChange={(e) => { const p = products.find((x) => x.id === e.target.value); setPo({ ...po, productId: e.target.value, unitCostDZD: p?.costPrice || po.unitCostDZD }); }}>{products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
+          <div className="pd-row">
+            <label className="ui-field">{L('Quantité', 'Quantity', 'الكمية')}<span className="ui-input"><input type="number" min="1" value={po.quantity} onChange={(e) => setPo({ ...po, quantity: e.target.value })} dir="ltr" /></span></label>
+            <label className="ui-field">{L('Coût unitaire (DZD)', 'Unit cost (DZD)', 'تكلفة الوحدة (دج)')}<span className="ui-input"><input type="number" min="0" value={po.unitCostDZD} onChange={(e) => setPo({ ...po, unitCostDZD: e.target.value })} dir="ltr" /></span></label>
           </div>
-        </div>
-      )}
-
-      {/* Manual Stock Adjust Modal */}
-      {adjustModalProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.2)] rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[rgba(226,240,232,0.1)] pb-4">
-              <h3 className="text-base font-bold text-[#f5f6f5] tracking-tight">
-                Ajuster le Stock : {adjustModalProduct.name}
-              </h3>
-              <button onClick={() => setAdjustModalProduct(null)} className="text-[#8e9891] hover:text-[#f5f6f5] cursor-pointer">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveAdjust} className="space-y-4 text-xs">
-              <div>
-                <label className="text-[#ccd0cd] block mb-1 font-medium">Nouveau Stock Physique Disponible</label>
-                <input type="number" min="0" required value={adjustNewCount} onChange={(e) => setAdjustNewCount(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] font-mono text-sm outline-none focus:border-[#d2ff3a] transition" />
-              </div>
-
-              <div>
-                <label className="text-[#ccd0cd] block mb-1 font-medium">Motif de la Régularisation</label>
-                <select value={adjustReason} onChange={(e) => setAdjustReason(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] text-xs outline-none focus:border-[#d2ff3a] transition cursor-pointer">
-                  <option value="Inventaire physique périodique">Inventaire physique périodique</option>
-                  <option value="Casse / perte en entrepôt">Casse / perte en entrepôt</option>
-                  <option value="Don commercial ou cadeau">Don commercial ou cadeau</option>
-                  <option value="Correction d'erreur de saisie">Correction d'erreur de saisie</option>
-                </select>
-              </div>
-
-              <div className="flex items-center gap-3 pt-2">
-                <button type="button" onClick={() => setAdjustModalProduct(null)} className="w-1/2 py-2.5 rounded-full bg-[#101312] hover:bg-[#161a18] text-[#ccd0cd] text-xs font-semibold transition cursor-pointer">Annuler</button>
-                <button type="submit" className="w-1/2 py-2.5 rounded-full ak-grad hover:from-[#b9e62f] hover:to-[#d2ff3a] text-[#f5f6f5] text-xs font-semibold shadow-lg shadow-[#d2ff3a]/10 transition cursor-pointer">Enregistrer</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Create PO Modal */}
-      {poModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.2)] rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[rgba(226,240,232,0.1)] pb-4">
-              <h3 className="text-base font-bold text-[#f5f6f5] tracking-tight">
-                Bon de Commande Fournisseur (PO)
-              </h3>
-              <button onClick={() => setPoModalOpen(false)} className="text-[#8e9891] hover:text-[#f5f6f5] cursor-pointer">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleCreatePoSubmit} className="space-y-4 text-xs">
-              <div>
-                <label className="text-[#ccd0cd] block mb-1 font-medium">Fournisseur Partenaire</label>
-                <select value={newPoData.supplierId} onChange={(e) => setNewPoData({ ...newPoData, supplierId: e.target.value })} className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] text-xs outline-none focus:border-[#d2ff3a] transition cursor-pointer">
-                  {suppliers.map(s => (<option key={s.id} value={s.id}>{s.name} ({s.country})</option>))}
-                </select>
-              </div>
-
-              <div>
-                <label className="text-[#ccd0cd] block mb-1 font-medium">Produit à Réapprovisionner</label>
-                <select value={newPoData.productId} onChange={(e) => setNewPoData({ ...newPoData, productId: e.target.value })} className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] text-xs outline-none focus:border-[#d2ff3a] transition cursor-pointer">
-                  {products.map(p => (<option key={p.id} value={p.id}>{p.name} ({p.sku})</option>))}
-                </select>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-[#ccd0cd] block mb-1 font-medium">Quantité (Unités)</label>
-                  <input type="number" min="1" required value={newPoData.quantity} onChange={(e) => setNewPoData({ ...newPoData, quantity: e.target.value })} className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] font-mono text-xs outline-none focus:border-[#d2ff3a] transition" />
-                </div>
-                <div>
-                  <label className="text-[#ccd0cd] block mb-1 font-medium">Coût Unitaire (DZD)</label>
-                  <input type="number" min="1" required value={newPoData.unitCostDZD} onChange={(e) => setNewPoData({ ...newPoData, unitCostDZD: e.target.value })} className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] font-mono text-xs outline-none focus:border-[#d2ff3a] transition" />
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] flex justify-between items-center text-xs">
-                <span className="text-[#ccd0cd]">Total Estimé :</span>
-                <span className="text-base font-bold text-emerald-400 font-mono">{(newPoData.quantity * newPoData.unitCostDZD).toLocaleString()} DZD</span>
-              </div>
-
-              <div className="flex items-center gap-3 pt-2">
-                <button type="button" onClick={() => setPoModalOpen(false)} className="w-1/2 py-2.5 rounded-full bg-[#101312] hover:bg-[#161a18] text-[#ccd0cd] text-xs font-semibold transition cursor-pointer">Annuler</button>
-                <button type="submit" className="w-1/2 py-2.5 rounded-full ak-grad hover:from-[#b9e62f] hover:to-[#d2ff3a] text-[#f5f6f5] text-xs font-semibold shadow-lg shadow-[#d2ff3a]/10 transition cursor-pointer">Émettre Bon de Commande</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+          <p className="pd-preview">{L('Total', 'Total', 'المجموع')} : <b dir="ltr">{fmtDZD((parseInt(po.quantity, 10) || 0) * (Number(po.unitCostDZD) || 0))}</b></p>
+        </form>
+      </Drawer>
     </div>
   );
 }
