@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#060807"/>
-  <path d="M11 51 27 14h10l16 37h-9.8L32 24.8 20.8 51H11Z" fill="#d2ff3a"/>
-  <rect x="27.6" y="39.4" width="8.8" height="8.8" rx="1.6" fill="#f1f5f2"/>
-</svg>
+<defs><radialGradient id="t" cx="30%" cy="15%" r="95%"><stop offset="0" stop-color="#161d1a"/><stop offset="1" stop-color="#050606"/></radialGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#t)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#fff" stroke-opacity=".07"/>
+<g transform="translate(7.039999999999999 7.039999999999999) scale(0.78)">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecff9a"/><stop offset="1" stop-color="#c2f224"/></linearGradient></defs>
+  <path d="M32 2.5 43.6 22.6H36.9L32 14 27.1 22.6H20.4Z" fill="url(#g)"/>
+  <path d="M32 2.5 43.6 22.6H36.9L32 14 27.1 22.6H20.4Z" fill="#d2ff3a" opacity="0.42" transform="rotate(90 32 32)"/>
+  <path d="M32 2.5 43.6 22.6H36.9L32 14 27.1 22.6H20.4Z" fill="#d2ff3a" opacity="0.24" transform="rotate(180 32 32)"/>
+  <path d="M32 2.5 43.6 22.6H36.9L32 14 27.1 22.6H20.4Z" fill="#d2ff3a" opacity="0.42" transform="rotate(270 32 32)"/>
+  <path d="M32 24.2 39.8 32 32 39.8 24.2 32Z" fill="#f4f7f5"/>
+  <path d="M28.1 28.1 35.9 35.9" stroke="#d2ff3a" stroke-width="1.8"/></g></svg>

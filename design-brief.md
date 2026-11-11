@@ -28,6 +28,7 @@
 ## 2026-11 website rebuild (current)
 
 - **Type:** Panchang (display) + General Sans (text), JetBrains Mono for numbers, IBM Plex Sans Arabic for Arabic. Fontshare ITF Free Font License, self-hosted in `public/fonts`. Clash Display is kept only for the logo wordmark.
+- **Logo, "Boussole":** four A chevrons in a compass star around a white parcel (north chevron solid lime, east/west 42 %, south 24 %), lime tape across the parcel. Wordmark "akira" in Clash Display 600 with the dot of the i drawn as a lime parcel (diamond). Source of truth: `src/components/common/AkiraLogo.jsx` (`MARK` paths, `tone="light"` for light backgrounds); favicons in `public/icons`, `public/favicon.ico`, `public/apple-touch-icon.png`; the film draws the same paths in `src/film/textures.js`.
 - **Palette:** graphite `#050606`, volt lime `#d2ff3a`; courier states cyan `#5fe3ff` and yellow `#ffe45c`, risk coral `#ff6b5e`.
 - **Landing:** one long scroll film in real-time 3D (`src/film`): phone and score, UI layers, WhatsApp, label onto a parcel, flight over the 69 wilayas, risk shield, dashboard screens, night map. UI is drawn in code and rendered in a second pass without bloom, so text stays sharp. Phones get a lighter render path.
 - **Experience layer (`src/site/experience.jsx`):** preloader, custom cursor (fine pointers only), word-masked letter reveals (Arabic by word, never by letter), scramble labels, magnetic buttons. Everything rests under `prefers-reduced-motion`.

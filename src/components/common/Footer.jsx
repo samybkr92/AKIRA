@@ -53,7 +53,7 @@ export default function Footer() {
           ))}
         </div>
       </div>
-      <div className="sf-word" aria-hidden="true" dir="ltr">akira</div>
+      <div className="sf-word" aria-hidden="true" dir="ltr">ak<span className="sf-word-i">ı<i /></span>ra</div>
       <div className="sf-base">
         <span>© {new Date().getFullYear()} Akira Commerce Technologies</span>
         <span>{L('Carte : © contributeurs OpenStreetMap (ODbL)', 'Map: © OpenStreetMap contributors (ODbL)', 'الخريطة: © مساهمو OpenStreetMap (ODbL)')}</span>

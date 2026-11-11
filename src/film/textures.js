@@ -57,12 +57,29 @@ function check(g, cx, cy, s, color) {
 }
 
 function mark(g, x, y, s) {
-  // the Akira mark: an A whose crossbar is a parcel
+  // the Akira mark, "Boussole": four A chevrons around a parcel (same paths as AkiraLogo.jsx)
+  const chev = new Path2D('M32 2.5 43.6 22.6H36.9L32 14 27.1 22.6H20.4Z');
   g.save(); g.translate(x, y); g.scale(s / 64, s / 64);
-  g.fillStyle = INK.lime;
-  g.beginPath(); g.moveTo(5, 56); g.lineTo(25.5, 9); g.lineTo(38.5, 9); g.lineTo(59, 56); g.lineTo(46.4, 56); g.lineTo(32, 22.6); g.lineTo(17.6, 56); g.closePath(); g.fill();
-  g.fillStyle = '#f1f5f2'; rr(g, 26.5, 41, 11, 11, 2); g.fill();
+  const grad = g.createLinearGradient(0, 2.5, 0, 22.6);
+  grad.addColorStop(0, '#ecff9a'); grad.addColorStop(1, '#c2f224');
+  [[0, 1, grad], [90, 0.42, INK.lime], [180, 0.24, INK.lime], [270, 0.42, INK.lime]].forEach(([deg, a, fill]) => {
+    g.save(); g.translate(32, 32); g.rotate((deg * Math.PI) / 180); g.translate(-32, -32);
+    g.globalAlpha = a; g.fillStyle = fill; g.fill(chev); g.restore();
+  });
+  g.fillStyle = '#f4f7f5'; g.fill(new Path2D('M32 24.2 39.8 32 32 39.8 24.2 32Z'));
+  g.strokeStyle = INK.lime; g.lineWidth = 1.8; g.beginPath(); g.moveTo(28.1, 28.1); g.lineTo(35.9, 35.9); g.stroke();
   g.restore();
+}
+
+/** "akira" with the dot of the i drawn as a lime parcel, like the site's wordmark. */
+function wordmark(g, x, y, size) {
+  g.font = `600 ${size}px ${LOGO}`; g.fillStyle = INK.text; g.textAlign = 'left'; g.direction = 'ltr';
+  g.fillText('ak\u0131ra', x, y);
+  const before = g.measureText('ak').width;
+  const iw = g.measureText('\u0131').width;
+  const d = size * 0.19;
+  g.save(); g.translate(x + before + iw / 2, y - size * 0.80); g.rotate(Math.PI / 4);
+  g.fillStyle = INK.lime; g.fillRect(-d / 2, -d / 2, d, d); g.restore();
 }
 
 /* ---------------------------------------------------------------- the phone screen */
@@ -78,8 +95,7 @@ export function drawPhone(g, W, H, { score, s, rtl }) {
   g.fillStyle = '#000'; rr(g, 38 * u, 3 * u, 24 * u, 6 * u, 3 * u); g.fill(); // camera island
   // header
   mark(g, 8 * u, 13 * u, 8 * u);
-  g.font = `600 ${5.4 * u}px ${LOGO}`; g.fillStyle = INK.text; g.textAlign = 'left'; g.direction = 'ltr';
-  g.fillText('akira', 17.5 * u, 19.6 * u);
+  wordmark(g, 17.5 * u, 19.6 * u, 5.4 * u);
   g.fillStyle = INK.card2; g.beginPath(); g.arc(87 * u, 16.4 * u, 4.4 * u, 0, Math.PI * 2); g.fill();
   g.font = `600 ${3 * u}px ${SANS}`; g.fillStyle = INK.text; g.textAlign = 'center'; g.fillText('MB', 87 * u, 17.5 * u);
 
