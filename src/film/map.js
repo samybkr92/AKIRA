@@ -48,16 +48,28 @@ const FLOOR_VERT = /* glsl */ `
   varying vec3 vW;
   void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }
 `;
+/* The ground: topographic contour lines, like a terrain map of the Sahara, fading with distance. */
 const FLOOR_FRAG = /* glsl */ `
   uniform float uStep; uniform float uFade;
   varying vec3 vW;
+  float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float noise(vec2 p) {
+    vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+  }
+  float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * noise(p); p = p * 2.07 + 13.1; a *= 0.5; } return s; }
+  float iso(float c) { float w = fwidth(c); return 1.0 - smoothstep(0.0, w * 1.3, abs(fract(c + 0.5) - 0.5)); }
   void main() {
-    vec2 g = abs(fract(vW.xz / uStep - 0.5) - 0.5) / fwidth(vW.xz / uStep);
-    float line = 1.0 - min(min(g.x, g.y), 1.0);
+    vec2 q = vW.xz * 0.22;
+    float h = fbm(q + vec2(3.7, 1.9));
+    float c = h * 18.0;
+    float line = iso(c);
+    float index = iso(c / 5.0);
     float d = length(vW.xz) / 14.0;
-    float fade = 1.0 - smoothstep(0.2, 1.0, d);
-    vec3 col = mix(vec3(0.016, 0.02, 0.019), vec3(0.06, 0.08, 0.07), line * 0.65);
-    gl_FragColor = vec4(col, fade * (0.55 + line * 0.45) * uFade);
+    float fade = 1.0 - smoothstep(0.15, 1.0, d);
+    vec3 base = vec3(0.010, 0.013, 0.012);
+    vec3 col = base + vec3(0.026, 0.038, 0.017) * line + vec3(0.045, 0.066, 0.022) * index;
+    gl_FragColor = vec4(col, fade * (0.6 + max(line, index) * 0.4) * uFade);
   }
 `;
 
