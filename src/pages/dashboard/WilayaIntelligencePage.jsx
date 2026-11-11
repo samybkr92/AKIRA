@@ -89,7 +89,7 @@ export default function WilayaIntelligencePage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `akira-wilaya-intelligence-58-${new Date().toISOString().slice(0,10)}.csv`;
+    a.download = `akira-wilaya-intelligence-69-${new Date().toISOString().slice(0,10)}.csv`;
     a.click();
   };
 
@@ -100,34 +100,34 @@ export default function WilayaIntelligencePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5" />
-              Couverture Géographique 58 Wilayas
+              Couverture Géographique 69 Wilayas
             </span>
-            <span className="text-xs text-[#a69580]">Yalidine &amp; ZR Express</span>
+            <span className="text-xs text-[#8e9891]">Yalidine &amp; ZR Express</span>
           </div>
           <h1 
-            className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
+            className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
           >
             Wilaya Intelligence &amp; Répartition Spatiale
           </h1>
-          <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
+          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
             Analytique prédictive des taux de livraison, frais de port réels et performance comparée par région.
           </p>
         </div>
 
         <button
           onClick={handleExportCSV}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] text-xs font-semibold transition shrink-0 self-start sm:self-auto cursor-pointer"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#101312] hover:bg-[#161a18] border border-[rgba(226,240,232,0.2)] text-[#f5f6f5] text-xs font-semibold transition shrink-0 self-start sm:self-auto cursor-pointer"
         >
-          <Download className="w-3.5 h-3.5 text-[#b08468]" />
-          <span>Exporter CSV (58 Wilayas)</span>
+          <Download className="w-3.5 h-3.5 text-[#d2ff3a]" />
+          <span>Exporter CSV (69 Wilayas)</span>
         </button>
       </div>
 
       {/* Metric Switcher Toolbar */}
-      <div className="p-2 rounded-2xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] shadow-lg flex flex-wrap items-center gap-1.5">
-        <span className="text-[#a69580] px-3 text-xs font-medium">
+      <div className="p-2 rounded-2xl bg-[#0d100f] border border-[rgba(226,240,232,0.14)] shadow-lg flex flex-wrap items-center gap-1.5">
+        <span className="text-[#8e9891] px-3 text-xs font-medium">
           Métrique :
         </span>
         {[
@@ -144,8 +144,8 @@ export default function WilayaIntelligencePage() {
             onClick={() => setActiveMetric(m.id)}
             className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer ${
               activeMetric === m.id
-                ? 'ak-grad text-[#fbf7f0] font-semibold shadow-md shadow-[#6b3d24]/25'
-                : 'text-[#ded2be] hover:text-[#fbf7f0] hover:bg-[#18130e]'
+                ? 'ak-grad text-[#f5f6f5] font-semibold shadow-md shadow-[#d2ff3a]/10'
+                : 'text-[#ccd0cd] hover:text-[#f5f6f5] hover:bg-[#101312]'
             }`}
           >
             {m.label}
@@ -157,29 +157,29 @@ export default function WilayaIntelligencePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Interactive Map */}
-        <div className="lg:col-span-7 bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl">
-          <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.1)] pb-4">
+        <div className="lg:col-span-7 bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl">
+          <div className="flex items-center justify-between border-b border-[rgba(226,240,232,0.1)] pb-4">
             <div>
               <h2 
-                className="text-base font-bold text-[#fbf7f0] tracking-tight"
+                className="text-base font-bold text-[#f5f6f5] tracking-tight"
               >
-                Cartographie Interactive des 58 Wilayas
+                Cartographie Interactive des 69 Wilayas
               </h2>
-              <span className="text-xs text-[#a69580]">Cliquez sur un nœud pour afficher le diagnostic territorial</span>
+              <span className="text-xs text-[#8e9891]">Cliquez sur un nœud pour afficher le diagnostic territorial</span>
             </div>
-            <div className="flex items-center gap-2 text-xs text-[#ded2be]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#b08468]" />
+            <div className="flex items-center gap-2 text-xs text-[#ccd0cd]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#d2ff3a]" />
               <span>Pôle Actif</span>
             </div>
           </div>
 
-          <div className="relative w-full h-[460px] bg-[#0c0907] rounded-2xl border border-[rgba(230,185,141,0.08)] flex items-center justify-center p-2">
+          <div className="relative w-full h-[460px] bg-[#080a09] rounded-2xl border border-[rgba(226,240,232,0.08)] flex items-center justify-center p-2">
             <svg viewBox="0 0 700 920" className="w-full h-full max-h-[440px]">
               {/* Country outline */}
               <path
                 d="M 230,120 L 320,110 L 410,90 L 520,95 L 600,105 L 630,130 L 600,200 L 590,320 L 640,540 L 650,710 L 520,860 L 460,910 L 410,880 L 340,820 L 260,780 L 160,540 L 40,550 L 160,340 L 220,240 Z"
-                fill="#140f0b"
-                stroke="rgba(230, 185, 141, 0.2)"
+                fill="#0d100f"
+                stroke="rgba(226, 240, 232, 0.2)"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
@@ -189,11 +189,11 @@ export default function WilayaIntelligencePage() {
                 const isSelected = selectedWilayaCode === w.code;
                 const size = w.code === '16' || w.code === '31' || w.code === '25' || w.code === '19' ? 14 : 9;
                 
-                let fillColor = "#18130e";
+                let fillColor = "#101312";
                 if (activeMetric === 'deliveryRate') {
-                  fillColor = data.successRate > 90 ? "#b08468" : data.successRate > 80 ? "#6b3d24" : "#E11D48";
+                  fillColor = data.successRate > 90 ? "#d2ff3a" : data.successRate > 80 ? "#d2ff3a" : "#e11d48";
                 } else {
-                  fillColor = data.totalOrders > 200 ? "#b08468" : data.totalOrders > 100 ? "#6b3d24" : "#221811";
+                  fillColor = data.totalOrders > 200 ? "#d2ff3a" : data.totalOrders > 100 ? "#d2ff3a" : "#161a18";
                 }
 
                 return (
@@ -207,7 +207,7 @@ export default function WilayaIntelligencePage() {
                       <circle
                         r={size + 8}
                         fill="none"
-                        stroke="#b08468"
+                        stroke="#d2ff3a"
                         strokeWidth="2"
                         className="animate-ping opacity-75"
                       />
@@ -216,7 +216,7 @@ export default function WilayaIntelligencePage() {
                     <circle
                       r={size}
                       fill={fillColor}
-                      stroke={isSelected ? "#fbf7f0" : "#6b3d24"}
+                      stroke={isSelected ? "#f5f6f5" : "#d2ff3a"}
                       strokeWidth={isSelected ? "2.5" : "1"}
                       className="transition-all duration-200 group-hover:scale-125"
                     />
@@ -224,7 +224,7 @@ export default function WilayaIntelligencePage() {
                     <text
                       y={size + 11}
                       textAnchor="middle"
-                      fill={isSelected ? "#fbf7f0" : "#a69580"}
+                      fill={isSelected ? "#f5f6f5" : "#8e9891"}
                       fontSize="9"
                       fontWeight={isSelected ? "bold" : "normal"}
                     >
@@ -239,18 +239,18 @@ export default function WilayaIntelligencePage() {
 
         {/* Selected Wilaya Detail */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
-            <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.1)] pb-4">
+          <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
+            <div className="flex items-center justify-between border-b border-[rgba(226,240,232,0.1)] pb-4">
               <div>
                 <div className="flex items-baseline gap-2.5">
                   <h3 
-                    className="text-2xl font-bold text-[#fbf7f0] tracking-tight"
+                    className="text-2xl font-bold text-[#f5f6f5] tracking-tight"
                   >
                     {selectedWilaya.name}
                   </h3>
-                  <span className="text-lg text-[#b08468] font-serif">{selectedWilaya.ar}</span>
+                  <span className="text-lg text-[#d2ff3a] font-serif">{selectedWilaya.ar}</span>
                 </div>
-                <span className="text-xs text-[#a69580] block mt-0.5">Wilaya {selectedWilaya.code} • Zone {selectedWilaya.zone}</span>
+                <span className="text-xs text-[#8e9891] block mt-0.5">Wilaya {selectedWilaya.code} • Zone {selectedWilaya.zone}</span>
               </div>
               <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold text-xs flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -259,55 +259,55 @@ export default function WilayaIntelligencePage() {
             </div>
 
             <div className="grid grid-cols-2 gap-3.5">
-              <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] space-y-1">
-                <span className="text-[#a69580] text-xs font-medium">Commandes Totales</span>
-                <div className="text-2xl font-black text-[#fbf7f0] tabular-nums">
+              <div className="p-4 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] space-y-1">
+                <span className="text-[#8e9891] text-xs font-medium">Commandes Totales</span>
+                <div className="text-2xl font-black text-[#f5f6f5] tabular-nums">
                   {selectedWilaya.totalOrders}
                 </div>
                 <span className="text-xs text-emerald-400 font-medium block">{selectedWilaya.delivered} livrés / {selectedWilaya.returned} retours</span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] space-y-1">
-                <span className="text-[#a69580] text-xs font-medium">Revenu Net Encaissé</span>
+              <div className="p-4 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] space-y-1">
+                <span className="text-[#8e9891] text-xs font-medium">Revenu Net Encaissé</span>
                 <div className="text-2xl font-black text-emerald-400 tabular-nums">
                   {(selectedWilaya.netRevenue || 0).toLocaleString()} <span className="text-xs text-emerald-400/70 font-normal">DZD</span>
                 </div>
-                <span className="text-xs text-[#a69580] block">Hors retours</span>
+                <span className="text-xs text-[#8e9891] block">Hors retours</span>
               </div>
             </div>
 
             {/* Courier Breakdown */}
-            <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] space-y-3">
-              <span className="text-xs font-semibold text-[#ded2be] block">
+            <div className="p-4 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] space-y-3">
+              <span className="text-xs font-semibold text-[#ccd0cd] block">
                 Comparatif Transporteurs sur {selectedWilaya.name}
               </span>
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-[#0a0806]/60 border border-[rgba(230,185,141,0.1)]">
-                  <div className="flex justify-between items-center text-[#fbf7f0] font-semibold text-xs">
+                <div className="p-3 rounded-xl bg-[#070808]/60 border border-[rgba(226,240,232,0.1)]">
+                  <div className="flex justify-between items-center text-[#f5f6f5] font-semibold text-xs">
                     <span>Yalidine</span>
-                    <span className="text-[#b08468] font-bold">{selectedWilaya.yalidineSuccessRate}%</span>
+                    <span className="text-[#d2ff3a] font-bold">{selectedWilaya.yalidineSuccessRate}%</span>
                   </div>
-                  <span className="text-[11px] text-[#a69580] block mt-1">{selectedWilaya.yalidineOrders} colis traités</span>
+                  <span className="text-[11px] text-[#8e9891] block mt-1">{selectedWilaya.yalidineOrders} colis traités</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#0a0806]/60 border border-[rgba(230,185,141,0.1)]">
-                  <div className="flex justify-between items-center text-[#fbf7f0] font-semibold text-xs">
+                <div className="p-3 rounded-xl bg-[#070808]/60 border border-[rgba(226,240,232,0.1)]">
+                  <div className="flex justify-between items-center text-[#f5f6f5] font-semibold text-xs">
                     <span>ZR Express</span>
                     <span className="text-emerald-400 font-bold">{selectedWilaya.zrSuccessRate}%</span>
                   </div>
-                  <span className="text-[11px] text-[#a69580] block mt-1">{selectedWilaya.zrOrders} colis traités</span>
+                  <span className="text-[11px] text-[#8e9891] block mt-1">{selectedWilaya.zrOrders} colis traités</span>
                 </div>
               </div>
             </div>
 
             {/* Commune Analysis */}
             <div className="space-y-2.5">
-              <span className="text-xs font-semibold text-[#ded2be] block">
+              <span className="text-xs font-semibold text-[#ccd0cd] block">
                 Taux de Livraison par Commune
               </span>
               <div className="space-y-1.5 max-h-44 overflow-y-auto scrollbar-thin">
                 {communesForSelected.map((c, i) => (
-                  <div key={i} className="flex justify-between items-center p-2.5 rounded-xl bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.08)] text-xs transition-colors">
-                    <span className="text-[#fbf7f0] font-medium">{c.name}</span>
+                  <div key={i} className="flex justify-between items-center p-2.5 rounded-xl bg-[#101312] hover:bg-[#161a18] border border-[rgba(226,240,232,0.08)] text-xs transition-colors">
+                    <span className="text-[#f5f6f5] font-medium">{c.name}</span>
                     <span className="font-bold text-emerald-400">{c.deliveryRate}%</span>
                   </div>
                 ))}
@@ -320,32 +320,32 @@ export default function WilayaIntelligencePage() {
       </div>
 
       {/* Ranked Table */}
-      <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(230,185,141,0.1)] pb-4">
+      <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(226,240,232,0.1)] pb-4">
           <div>
             <h3 
-              className="text-lg font-bold text-[#fbf7f0] tracking-tight"
+              className="text-lg font-bold text-[#f5f6f5] tracking-tight"
             >
-              Classement Exhaustif des 58 Wilayas
+              Classement Exhaustif des 69 Wilayas
             </h3>
-            <p className="text-xs text-[#a69580] mt-0.5">Données synchronisées en temps réel avec les plateformes de tri</p>
+            <p className="text-xs text-[#8e9891] mt-0.5">Données synchronisées en temps réel avec les plateformes de tri</p>
           </div>
 
           <div className="flex items-center gap-3">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#a69580] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#8e9891] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Rechercher wilaya..."
-                className="pl-9 pr-4 py-2 rounded-full bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] text-xs placeholder-[#a69580]/50 outline-none focus:border-[#6b3d24] transition"
+                className="pl-9 pr-4 py-2 rounded-full bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] text-xs placeholder-[#8e9891]/50 outline-none focus:border-[#d2ff3a] transition"
               />
             </div>
             <select
               value={zoneFilter}
               onChange={(e) => setZoneFilter(e.target.value)}
-              className="px-4 py-2 rounded-full bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] text-xs outline-none focus:border-[#6b3d24] transition cursor-pointer"
+              className="px-4 py-2 rounded-full bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] text-xs outline-none focus:border-[#d2ff3a] transition cursor-pointer"
             >
               <option value="all">Toutes les Zones</option>
               <option value="Capital">Grand Alger</option>
@@ -361,7 +361,7 @@ export default function WilayaIntelligencePage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[rgba(230,185,141,0.1)] text-[#a69580] text-xs font-semibold uppercase tracking-wider">
+              <tr className="border-b border-[rgba(226,240,232,0.1)] text-[#8e9891] text-xs font-semibold uppercase tracking-wider">
                 <th className="py-3 px-4">Rang</th>
                 <th className="py-3 px-4">Code</th>
                 <th className="py-3 px-4">Wilaya</th>
@@ -372,25 +372,25 @@ export default function WilayaIntelligencePage() {
                 <th className="py-3 px-4 text-right">Revenu Net</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[rgba(230,185,141,0.06)]">
+            <tbody className="divide-y divide-[rgba(226,240,232,0.06)]">
               {filteredWilayas.map((w, idx) => (
                 <tr 
                   key={w.code}
                   onClick={() => setSelectedWilayaCode(w.code)}
                   className={`cursor-pointer transition-colors ${
-                    selectedWilayaCode === w.code ? 'bg-[#6b3d24]/20 text-[#fbf7f0]' : 'hover:bg-[#18130e]/40'
+                    selectedWilayaCode === w.code ? 'bg-[#d2ff3a]/10 text-[#f5f6f5]' : 'hover:bg-[#101312]/40'
                   }`}
                 >
-                  <td className="py-3 px-4 text-[#a69580] font-mono">#{idx + 1}</td>
-                  <td className="py-3 px-4 text-[#b08468] font-bold font-mono">{w.code}</td>
-                  <td className="py-3 px-4 text-[#fbf7f0] font-medium">
-                    {w.name} <span className="text-[#a69580] font-serif font-normal ml-1">({w.ar})</span>
+                  <td className="py-3 px-4 text-[#8e9891] font-mono">#{idx + 1}</td>
+                  <td className="py-3 px-4 text-[#d2ff3a] font-bold font-mono">{w.code}</td>
+                  <td className="py-3 px-4 text-[#f5f6f5] font-medium">
+                    {w.name} <span className="text-[#8e9891] font-serif font-normal ml-1">({w.ar})</span>
                   </td>
-                  <td className="py-3 px-4 text-[#ded2be]">{w.zone}</td>
-                  <td className="py-3 px-4 text-[#fbf7f0] font-semibold font-mono tabular-nums">{w.totalOrders}</td>
+                  <td className="py-3 px-4 text-[#ccd0cd]">{w.zone}</td>
+                  <td className="py-3 px-4 text-[#f5f6f5] font-semibold font-mono tabular-nums">{w.totalOrders}</td>
                   <td className="py-3 px-4 font-bold text-emerald-400 font-mono tabular-nums">{w.successRate}%</td>
-                  <td className="py-3 px-4 text-[#ded2be] font-mono tabular-nums">{w.stopDeskCost} DZD</td>
-                  <td className="py-3 px-4 text-right font-bold text-[#fbf7f0] font-mono tabular-nums">{(w.netRevenue || 0).toLocaleString()} DZD</td>
+                  <td className="py-3 px-4 text-[#ccd0cd] font-mono tabular-nums">{w.stopDeskCost} DZD</td>
+                  <td className="py-3 px-4 text-right font-bold text-[#f5f6f5] font-mono tabular-nums">{(w.netRevenue || 0).toLocaleString()} DZD</td>
                 </tr>
               ))}
             </tbody>

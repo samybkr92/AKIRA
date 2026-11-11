@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, CornerDownLeft, ShoppingCart, Sun, Globe, Store } from 'lucide-react';
+import { Search, CornerDownLeft, ShoppingCart, Globe, Store } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
 import { getAppNav } from '../../data/appNav';
 
 /** ⌘K palette: jump to any page, find an order by ref / name / phone, run quick actions. */
 export default function CommandPalette({ open, onClose }) {
-  const { orders, language, setLanguage, toggleTheme, user } = useAkira();
+  const { orders, language, setLanguage, user } = useAkira();
   const L = (fr, en, ar) => (language === 'ar' ? ar : language === 'en' ? en : fr);
   const navigate = useNavigate();
   const [q, setQ] = useState('');
@@ -24,7 +24,6 @@ export default function CommandPalette({ open, onClose }) {
       id: i.path, icon: i.icon, label: i.label, hint: s.title, group: L('Pages', 'Pages', 'الصفحات'), run: () => navigate(i.path),
     })));
     const actions = [
-      { id: 'a-theme', icon: Sun, label: L('Basculer clair / sombre', 'Toggle light / dark', 'تبديل الوضع'), run: toggleTheme },
       { id: 'a-fr', icon: Globe, label: 'Français', run: () => setLanguage('fr') },
       { id: 'a-ar', icon: Globe, label: 'العربية', run: () => setLanguage('ar') },
       { id: 'a-en', icon: Globe, label: 'English', run: () => setLanguage('en') },

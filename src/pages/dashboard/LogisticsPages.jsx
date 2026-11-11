@@ -11,28 +11,28 @@ export function ShipmentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
               <Truck className="w-3.5 h-3.5" />
               Transit National
             </span>
-            <span className="text-xs text-[#a69580]">Colis en Route</span>
+            <span className="text-xs text-[#8e9891]">Colis en Route</span>
           </div>
           <h1 
-            className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
+            className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
           >
             Expéditions &amp; Envois en Cours
           </h1>
-          <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
+          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
             Suivi consolidé de l'ensemble des colis en phase d'acheminement et de livraison finale.
           </p>
         </div>
       </div>
 
-      <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl overflow-hidden shadow-xl">
+      <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[rgba(230,185,141,0.1)] text-[#a69580] text-xs font-semibold uppercase tracking-wider bg-[#18130e]/60">
+              <tr className="border-b border-[rgba(226,240,232,0.1)] text-[#8e9891] text-xs font-semibold uppercase tracking-wider bg-[#101312]/60">
                 <th className="py-3.5 px-5">Commande</th>
                 <th className="py-3.5 px-5">Transporteur</th>
                 <th className="py-3.5 px-5">N° de Suivi</th>
@@ -42,14 +42,14 @@ export function ShipmentsPage() {
                 <th className="py-3.5 px-5">Statut</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[rgba(230,185,141,0.06)]">
+            <tbody className="divide-y divide-[rgba(226,240,232,0.06)]">
               {shippedOrders.map(o => (
-                <tr key={o.id} className="hover:bg-[#18130e]/40 transition-colors">
-                  <td className="py-3.5 px-5 font-bold text-[#fbf7f0] font-mono">{o.id}</td>
-                  <td className="py-3.5 px-5 text-[#b08468] font-semibold">{o.courier}</td>
-                  <td className="py-3.5 px-5 text-[#ded2be] font-mono">{o.trackingId}</td>
-                  <td className="py-3.5 px-5 text-[#ded2be]">{o.wilayaName} <span className="text-[#a69580] font-normal">({o.commune})</span></td>
-                  <td className="py-3.5 px-5 text-[#a69580]">{o.deliveryType === 'Stop-Desk' ? 'Agence' : 'Domicile'}</td>
+                <tr key={o.id} className="hover:bg-[#101312]/40 transition-colors">
+                  <td className="py-3.5 px-5 font-bold text-[#f5f6f5] font-mono">{o.id}</td>
+                  <td className="py-3.5 px-5 text-[#d2ff3a] font-semibold">{o.courier}</td>
+                  <td className="py-3.5 px-5 text-[#ccd0cd] font-mono">{o.trackingId}</td>
+                  <td className="py-3.5 px-5 text-[#ccd0cd]">{o.wilayaName} <span className="text-[#8e9891] font-normal">({o.commune})</span></td>
+                  <td className="py-3.5 px-5 text-[#8e9891]">{o.deliveryType === 'Stop-Desk' ? 'Agence' : 'Domicile'}</td>
                   <td className="py-3.5 px-5 text-emerald-400 font-bold font-mono tabular-nums">{(o.total || 0).toLocaleString()} DZD</td>
                   <td className="py-3.5 px-5">
                     <span className="px-3 py-1 rounded-full text-xs bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-semibold inline-flex items-center gap-1">
@@ -75,24 +75,24 @@ export function ShippingLabelsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
               <Tag className="w-3.5 h-3.5" />
               Impression Thermique
             </span>
-            <span className="text-xs text-[#a69580]">100x150mm &amp; A4</span>
+            <span className="text-xs text-[#8e9891]">100x150mm &amp; A4</span>
           </div>
           <h1 
-            className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
+            className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
           >
             Génération des Bordereaux d'Envoi
           </h1>
-          <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
+          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
             Impression thermique rapide et bordereaux normalisés certifiés Yalidine Express et ZR Express.
           </p>
         </div>
         <button
           onClick={() => { window.print(); }}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] text-xs font-semibold shadow-lg shadow-[#6b3d24]/25 transition-all duration-200 shrink-0 self-start sm:self-auto cursor-pointer"
+          className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:from-[#b9e62f] hover:to-[#d2ff3a] text-[#f5f6f5] text-xs font-semibold shadow-lg shadow-[#d2ff3a]/10 transition-all duration-200 shrink-0 self-start sm:self-auto cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           <span>Imprimer Tous les Bordereaux</span>
@@ -103,33 +103,33 @@ export function ShippingLabelsPage() {
         {orders.slice(0, 4).map(o => (
           <div 
             key={o.id} 
-            className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-4 shadow-xl relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300"
+            className="p-6 rounded-3xl bg-[#0d100f] border border-[rgba(226,240,232,0.14)] space-y-4 shadow-xl relative overflow-hidden group hover:border-[#d2ff3a]/20 transition-all duration-300"
           >
-            <div className="flex justify-between items-center border-b border-[rgba(230,185,141,0.1)] pb-3">
+            <div className="flex justify-between items-center border-b border-[rgba(226,240,232,0.1)] pb-3">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#b08468]" />
-                <span className="font-bold text-[#fbf7f0] text-sm">
+                <span className="w-2 h-2 rounded-full bg-[#d2ff3a]" />
+                <span className="font-bold text-[#f5f6f5] text-sm">
                   {o.courier} EXPRESS
                 </span>
               </div>
-              <span className="text-[#b08468] font-mono font-bold text-xs bg-[#6b3d24]/20 px-2.5 py-1 rounded-full border border-[#6b3d24]/30">
+              <span className="text-[#d2ff3a] font-mono font-bold text-xs bg-[#d2ff3a]/10 px-2.5 py-1 rounded-full border border-[#d2ff3a]/15">
                 {o.trackingId}
               </span>
             </div>
             
-            <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] space-y-1.5 text-xs">
-              <div className="text-[#fbf7f0] font-semibold flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] space-y-1.5 text-xs">
+              <div className="text-[#f5f6f5] font-semibold flex items-center justify-between">
                 <span>Destinataire : {o.customerName}</span>
                 <span className="text-emerald-400 font-mono">{o.phone}</span>
               </div>
-              <div className="text-[#ded2be] flex items-center gap-1.5 pt-1">
-                <MapPin className="w-3.5 h-3.5 text-[#b08468] shrink-0" />
+              <div className="text-[#ccd0cd] flex items-center gap-1.5 pt-1">
+                <MapPin className="w-3.5 h-3.5 text-[#d2ff3a] shrink-0" />
                 <span>{o.address}, {o.commune}, {o.wilayaName} ({o.wilayaCode})</span>
               </div>
             </div>
 
-            <div className="border-t border-[rgba(230,185,141,0.1)] pt-3 flex justify-between items-center">
-              <span className="text-xs text-[#a69580] font-medium">Montant COD à Encaisser :</span>
+            <div className="border-t border-[rgba(226,240,232,0.1)] pt-3 flex justify-between items-center">
+              <span className="text-xs text-[#8e9891] font-medium">Montant COD à Encaisser :</span>
               <span className="text-lg font-black text-emerald-400 font-mono tabular-nums">{(o.total || 0).toLocaleString()} DZD</span>
             </div>
           </div>
@@ -158,36 +158,36 @@ export function TrackingPage() {
     <div className="space-y-8 max-w-2xl font-sans">
       <div>
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
             <Truck className="w-3.5 h-3.5" />
             Suivi Centralisé
           </span>
-          <span className="text-xs text-[#a69580]">Multi-Opérateurs</span>
+          <span className="text-xs text-[#8e9891]">Multi-Opérateurs</span>
         </div>
         <h1 
-          className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
+          className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
         >
           Suivi Multi-Transporteurs
         </h1>
-        <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
+        <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
           Renseignez n'importe quel numéro de suivi pour interroger l'état d'avancement du colis.
         </p>
       </div>
 
-      <div className="p-6 sm:p-8 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-6 shadow-xl">
+      <div className="p-6 sm:p-8 rounded-3xl bg-[#0d100f] border border-[rgba(226,240,232,0.14)] space-y-6 shadow-xl">
         <div className="flex gap-3">
           <input
             type="text"
             value={trackingNumber}
             onChange={(e) => setTrackingNumber(e.target.value)}
-            className="flex-1 px-4 py-3 rounded-full bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] font-mono text-xs placeholder-[#a69580]/50 outline-none focus:border-[#6b3d24] transition"
+            className="flex-1 px-4 py-3 rounded-full bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] font-mono text-xs placeholder-[#8e9891]/50 outline-none focus:border-[#d2ff3a] transition"
           />
           <button
             onClick={() => {
               setTrackAlert(true);
               setTimeout(() => setTrackAlert(false), 3000);
             }}
-            className="px-6 py-3 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#6b3d24]/25 transition-all duration-200 cursor-pointer"
+            className="px-6 py-3 rounded-full ak-grad hover:from-[#b9e62f] hover:to-[#d2ff3a] text-[#f5f6f5] text-xs font-semibold shadow-md shadow-[#d2ff3a]/10 transition-all duration-200 cursor-pointer"
           >
             Vérifier
           </button>
@@ -200,8 +200,8 @@ export function TrackingPage() {
           </div>
         )}
 
-        <div className="pt-5 border-t border-[rgba(230,185,141,0.1)] space-y-5">
-          <div className="flex justify-between items-center text-[#fbf7f0]">
+        <div className="pt-5 border-t border-[rgba(226,240,232,0.1)] space-y-5">
+          <div className="flex justify-between items-center text-[#f5f6f5]">
             <span className="font-bold text-sm">
               {trackResult.carrier}
             </span>
@@ -218,8 +218,8 @@ export function TrackingPage() {
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <div className="text-[#fbf7f0] text-xs font-semibold">{st.title}</div>
-                  <div className="text-[11px] text-[#a69580] mt-0.5 font-mono">{st.date}</div>
+                  <div className="text-[#f5f6f5] text-xs font-semibold">{st.title}</div>
+                  <div className="text-[11px] text-[#8e9891] mt-0.5 font-mono">{st.date}</div>
                 </div>
               </div>
             ))}
@@ -237,42 +237,42 @@ export function CampaignsPage() {
     <div className="space-y-8 font-sans">
       <div>
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" />
             Automations &amp; Relances
           </span>
-          <span className="text-xs text-[#a69580]">Performance Commerciale</span>
+          <span className="text-xs text-[#8e9891]">Performance Commerciale</span>
         </div>
         <h1 
-          className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
+          className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
         >
           Campagnes &amp; Automatisations Commerciales
         </h1>
-        <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
+        <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
           Déclencheurs automatisés de relance des paniers et flux promotionnels récurrents.
         </p>
       </div>
 
-      <div className="p-6 sm:p-8 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.14)] space-y-5 shadow-xl">
+      <div className="p-6 sm:p-8 rounded-3xl bg-[#0d100f] border border-[rgba(226,240,232,0.14)] space-y-5 shadow-xl">
         <h3 
-          className="text-base font-bold text-[#fbf7f0] tracking-tight"
+          className="text-base font-bold text-[#f5f6f5] tracking-tight"
         >
           Campagnes Actives en Production
         </h3>
         {recoveryCampaigns.map(camp => (
           <div 
             key={camp.id} 
-            className="p-5 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] hover:border-[#6b3d24]/30 flex items-center justify-between text-xs transition-colors"
+            className="p-5 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] hover:border-[#d2ff3a]/15 flex items-center justify-between text-xs transition-colors"
           >
             <div>
-              <strong className="text-[#fbf7f0] block text-sm font-semibold">{camp.name}</strong>
-              <span className="text-[#a69580] text-xs block mt-1">Déclencheurs : 30 min • 6h • 24h</span>
+              <strong className="text-[#f5f6f5] block text-sm font-semibold">{camp.name}</strong>
+              <span className="text-[#8e9891] text-xs block mt-1">Déclencheurs : 30 min • 6h • 24h</span>
             </div>
             <div className="text-right">
               <span className="text-emerald-400 font-bold text-base block font-mono">
                 +{(camp.stats?.recoveredRevenueDZD || 0).toLocaleString()} DZD
               </span>
-              <span className="text-[11px] text-[#ded2be]">{camp.stats?.recoveredOrders || 0} commandes récupérées</span>
+              <span className="text-[11px] text-[#ccd0cd]">{camp.stats?.recoveredOrders || 0} commandes récupérées</span>
             </div>
           </div>
         ))}

@@ -18,7 +18,7 @@ export const TRANSLATIONS = {
     'nav.language': 'Langue',
 
     // Hero
-    'hero.badge': '✨ LE COPILOTE DES MARCHANDS COD EN ALGÉRIE • 58 WILAYAS',
+    'hero.badge': '✨ LE COPILOTE DES MARCHANDS COD EN ALGÉRIE • 69 WILAYAS',
     'hero.title_part1': 'Imaginez un commerce',
     'hero.title_part2': 'sans colis retournés.',
     'hero.subtitle': "Rencontrez Akira, le robot fennec intelligent qui veille sur votre boutique. Fini les faux numéros et les frais de retour inutiles : scoring instantané, relance WhatsApp automatisée et synchronisation directe Yalidine & ZR Express.",
@@ -26,7 +26,7 @@ export const TRANSLATIONS = {
     'hero.cta_secondary': 'Explorer la Boutique Démo →',
     'hero.trust_trial': '14 jours gratuits',
     'hero.trust_nocard': 'Sans carte bancaire',
-    'hero.trust_wilayas': '58 wilayas calibrées',
+    'hero.trust_wilayas': '69 wilayas calibrées',
     'hero.trust_couriers': 'API Yalidine & ZR Express',
 
     // Dashboard Menu
@@ -38,7 +38,7 @@ export const TRANSLATIONS = {
     'menu.storefront': 'Storefront Boutique',
     'menu.antiretour': 'Anti-Retour Scoring',
     'menu.ai': 'Assistant IA Marchand',
-    'menu.wilayas': 'Wilaya Intelligence 58',
+    'menu.wilayas': 'Wilaya Intelligence 69',
     'menu.whatsapp': 'WhatsApp COD',
     'menu.recovery': 'Paniers Abandonnés',
     'menu.campaigns': 'Campagnes Marketing',
@@ -53,7 +53,7 @@ export const TRANSLATIONS = {
     'menu.admin': 'Centre Admin',
 
     // Topbar & Actions
-    'topbar.live': 'Système Opérationnel • 58 Wilayas Connectées',
+    'topbar.live': 'Système Opérationnel • 69 Wilayas Connectées',
     'topbar.notifications': 'Notifications',
     'topbar.profile': 'Mon Profil',
     'topbar.logout': 'Déconnexion',
@@ -70,7 +70,7 @@ export const TRANSLATIONS = {
     'action.simulate': 'Tester Simulation',
 
     // Storefront & Checkout
-    'store.banner': "🚚 Livraison Express COD sur les 58 Wilayas d'Algérie • Paiement à la réception à domicile ou en Stop-Desk",
+    'store.banner': "🚚 Livraison Express COD sur les 69 Wilayas d'Algérie • Paiement à la réception à domicile ou en Stop-Desk",
     'store.verified': 'Boutique Officielle Certifiée',
     'store.checkout_title': 'Formulaire de Livraison COD Rapide',
     'store.name': 'Nom et Prénom *',
@@ -105,7 +105,7 @@ export const TRANSLATIONS = {
     'nav.language': 'اللغة',
 
     // Hero
-    'hero.badge': '✨ المساعد الذكي لتجار الدفع عند الاستلام في الجزائر • 58 ولاية',
+    'hero.badge': '✨ المساعد الذكي لتجار الدفع عند الاستلام في الجزائر • 69 ولاية',
     'hero.title_part1': 'تخيّل تجارة إلكترونية',
     'hero.title_part2': 'بدون طرود مرتجعة.',
     'hero.subtitle': 'تعرّف على أكيرا، الروبوت الذكي الذي يحمي متجرك ويضمن أرباحك. وداعاً للهواتف الوهمية وخسائر الطرود: فحص آني، تأكيد واتساب آلي، وربط مباشر مع يليدين وزر إكسبريس.',
@@ -113,7 +113,7 @@ export const TRANSLATIONS = {
     'hero.cta_secondary': 'معاينة المتجر التجريبي ←',
     'hero.trust_trial': '14 يوماً تجربة مجانية',
     'hero.trust_nocard': 'بدون بطاقة بنكية',
-    'hero.trust_wilayas': 'مهيأ لكافة الـ 58 ولاية',
+    'hero.trust_wilayas': 'مهيأ لكافة الـ 69 ولاية',
     'hero.trust_couriers': 'ربط مباشر مع يليدين وزر إكسبريس',
 
     // Dashboard Menu
@@ -125,7 +125,7 @@ export const TRANSLATIONS = {
     'menu.storefront': 'إدارة المتجر',
     'menu.antiretour': 'نظام مكافحة الرد',
     'menu.ai': 'المساعد الذكي للتاجر',
-    'menu.wilayas': 'ذكاء الـ 58 ولاية',
+    'menu.wilayas': 'ذكاء الـ 69 ولاية',
     'menu.whatsapp': 'تأكيد واتساب COD',
     'menu.recovery': 'استرجاع السلات المهجورة',
     'menu.campaigns': 'الحملات التسويقية',
@@ -140,7 +140,7 @@ export const TRANSLATIONS = {
     'menu.admin': 'إدارة المنصة',
 
     // Topbar & Actions
-    'topbar.live': 'النظام يعمل بكفاءة • 58 ولاية متصلة في الوقت الفعلي',
+    'topbar.live': 'النظام يعمل بكفاءة • 69 ولاية متصلة في الوقت الفعلي',
     'topbar.notifications': 'الإشعارات',
     'topbar.profile': 'ملفي الشخصي',
     'topbar.logout': 'تسجيل الخروج',
@@ -157,7 +157,7 @@ export const TRANSLATIONS = {
     'action.simulate': 'تجربة المحاكي',
 
     // Storefront & Checkout
-    'store.banner': '🚚 توصيل سريع لجميع الـ 58 ولاية في الجزائر • الدفع عند الاستلام للمنزل أو المكتب',
+    'store.banner': '🚚 توصيل سريع لجميع الـ 69 ولاية في الجزائر • الدفع عند الاستلام للمنزل أو المكتب',
     'store.verified': 'متجر رسمي معتمد وموثق',
     'store.checkout_title': 'استمارة الطلب السريع والدفع عند الاستلام',
     'store.name': 'الاسم واللقب *',
@@ -192,7 +192,7 @@ export const TRANSLATIONS = {
     'nav.language': 'Language',
 
     // Hero
-    'hero.badge': '✨ THE AI COPILOT FOR ALGERIAN COD MERCHANTS • 58 WILAYAS',
+    'hero.badge': '✨ THE AI COPILOT FOR ALGERIAN COD MERCHANTS • 69 WILAYAS',
     'hero.title_part1': 'Imagine a commerce',
     'hero.title_part2': 'with zero failed returns.',
     'hero.subtitle': 'Meet Akira, the intelligent robot companion protecting your store. Eliminate fake phone numbers and costly return fees with real-time scoring, automated WhatsApp confirmations, and direct Yalidine & ZR Express dispatch.',
@@ -200,7 +200,7 @@ export const TRANSLATIONS = {
     'hero.cta_secondary': 'See live store demo →',
     'hero.trust_trial': '14-day free trial',
     'hero.trust_nocard': 'No card required',
-    'hero.trust_wilayas': '58 wilayas calibrated',
+    'hero.trust_wilayas': '69 wilayas calibrated',
     'hero.trust_couriers': 'Yalidine & ZR Express direct API',
 
     // Dashboard Menu
@@ -212,7 +212,7 @@ export const TRANSLATIONS = {
     'menu.storefront': 'Storefront Management',
     'menu.antiretour': 'Anti-Retour Scoring',
     'menu.ai': 'AI Merchant Assistant',
-    'menu.wilayas': '58 Wilayas Intelligence',
+    'menu.wilayas': '69 Wilayas Intelligence',
     'menu.whatsapp': 'WhatsApp COD',
     'menu.recovery': 'Abandoned Cart Recovery',
     'menu.campaigns': 'Marketing Campaigns',
@@ -227,7 +227,7 @@ export const TRANSLATIONS = {
     'menu.admin': 'Platform Admin',
 
     // Topbar & Actions
-    'topbar.live': 'Operational System • 58 Wilayas Connected in Real Time',
+    'topbar.live': 'Operational System • 69 Wilayas Connected in Real Time',
     'topbar.notifications': 'Notifications',
     'topbar.profile': 'My Profile',
     'topbar.logout': 'Log Out',
@@ -244,7 +244,7 @@ export const TRANSLATIONS = {
     'action.simulate': 'Test Simulation',
 
     // Storefront & Checkout
-    'store.banner': '🚚 Express COD Delivery across Algeria 58 Wilayas • Pay upon delivery at home or Stop-Desk',
+    'store.banner': '🚚 Express COD Delivery across Algeria 69 Wilayas • Pay upon delivery at home or Stop-Desk',
     'store.verified': 'Certified Official Store',
     'store.checkout_title': 'Rapid COD Checkout Form',
     'store.name': 'Full Name *',

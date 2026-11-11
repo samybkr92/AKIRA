@@ -15,10 +15,9 @@ import { ALGERIA_WILAYAS, SAMPLE_COMMUNES } from '../data/algeriaWilayas';
 const AkiraContext = createContext(null);
 
 export function AkiraProvider({ children }) {
-  // Theme state ('dark' | 'light')
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('akira_theme') || 'dark';
-  });
+  // Dark only: the light theme was removed. The names stay so older pages keep working.
+  const theme = 'dark';
+  const setTheme = () => {};
 
   // Language state ('fr' | 'ar' | 'en')
   const [language, setLanguageState] = useState(() => {
@@ -32,19 +31,14 @@ export function AkiraProvider({ children }) {
     return localStorage.getItem('akira_lang') || 'fr';
   });
 
-  // Apply theme & language to DOM document
+  // Apply the (single) theme & language to the document
   useEffect(() => {
-    localStorage.setItem('akira_theme', theme);
+    localStorage.removeItem('akira_theme');
     const root = document.documentElement;
-    root.setAttribute('data-theme', theme);
-    if (theme === 'light') {
-      root.classList.remove('dark');
-      root.classList.add('light');
-    } else {
-      root.classList.remove('light');
-      root.classList.add('dark');
-    }
-  }, [theme]);
+    root.setAttribute('data-theme', 'dark');
+    root.classList.remove('light');
+    root.classList.add('dark');
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('akira_lang', language);
@@ -53,9 +47,7 @@ export function AkiraProvider({ children }) {
     root.setAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
   }, [language]);
 
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
-  };
+  const toggleTheme = () => {};
 
   const setLanguage = (lang) => {
     setLanguageState(lang);
@@ -165,7 +157,7 @@ export function AkiraProvider({ children }) {
       {
         id: "msg-01",
         sender: "assistant",
-        text: "Salam Mohamed ! Je suis votre assistant commercial AKIRA. J'analyse vos commandes en temps réel sur les 58 wilayas, vos stocks critiques et vos transporteurs (Yalidine & ZR Express). Que souhaitez-vous optimiser aujourd'hui ?",
+        text: "Salam Mohamed ! Je suis votre assistant commercial AKIRA. J'analyse vos commandes en temps réel sur les 69 wilayas, vos stocks critiques et vos transporteurs (Yalidine & ZR Express). Que souhaitez-vous optimiser aujourd'hui ?",
         timestamp: "2026-11-05T19:00:00Z",
         verifiedFacts: ["Boutique : DzAir Tech Store", "Période active : Novembre 2026", "Taux de livraison actuel : 88.4%"],
       }

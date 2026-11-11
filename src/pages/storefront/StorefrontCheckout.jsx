@@ -62,8 +62,8 @@ export default function StorefrontCheckout() {
   if (!product) {
     return (
       <div className="text-center py-16 space-y-4">
-        <p className="text-[#ded2be]">{isAr ? 'لا توجد منتجات محددة.' : 'Aucun produit sélectionné ou catalogue en cours de synchronisation.'}</p>
-        <Link to={`/store/${storeSlug || 'dzair-tech'}`} className="px-5 py-2.5 rounded-xl bg-[#6b3d24] text-[#fbf7f0] text-xs font-bold">
+        <p className="text-[#ccd0cd]">{isAr ? 'لا توجد منتجات محددة.' : 'Aucun produit sélectionné ou catalogue en cours de synchronisation.'}</p>
+        <Link to={`/store/${storeSlug || 'dzair-tech'}`} className="px-5 py-2.5 rounded-xl ak-fill text-[#f5f6f5] text-xs font-bold">
           {isAr ? 'العودة للمتجر' : 'Retour à la boutique'}
         </Link>
       </div>
@@ -76,7 +76,7 @@ export default function StorefrontCheckout() {
       <div className="flex items-center justify-between">
         <Link
           to={`/store/${storeSlug || 'dzair-tech'}`}
-          className="text-xs text-[#a69580] hover:text-[#fbf7f0] flex items-center gap-1.5 transition"
+          className="text-xs text-[#8e9891] hover:text-[#f5f6f5] flex items-center gap-1.5 transition"
         >
           <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
           <span>{isAr ? 'مواصلة التسوق' : 'Continuer mes achats'}</span>
@@ -90,26 +90,26 @@ export default function StorefrontCheckout() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         {/* Left: Rapid Algerian COD Checkout Form */}
-        <form onSubmit={handleSubmitOrder} className="lg:col-span-7 bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
-          <h2 className="text-xl font-bold text-[#fbf7f0] tracking-tight">
+        <form onSubmit={handleSubmitOrder} className="lg:col-span-7 bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
+          <h2 className="text-xl font-bold text-[#f5f6f5] tracking-tight">
             {isAr ? 'استمارة تأكيد الطلبية (الدفع عند الاستلام)' : 'Formulaire de Livraison COD'}
           </h2>
 
           <div className="space-y-4 text-xs">
             <div>
-              <label className="block text-[#ded2be] mb-1.5 font-medium">{isAr ? 'الاسم واللقب *' : 'Nom et Prénom *'}</label>
+              <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'الاسم واللقب *' : 'Nom et Prénom *'}</label>
               <input
                 type="text"
                 required
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Ex. Mohamed Amine Benali"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] placeholder-[#a69580] text-xs outline-none focus:border-[#b08468] transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.15)] text-[#f5f6f5] placeholder-[#8e9891] text-xs outline-none focus:border-[#d2ff3a] transition"
               />
             </div>
 
             <div>
-              <label className="block text-[#ded2be] mb-1.5 font-medium">
+              <label className="block text-[#ccd0cd] mb-1.5 font-medium">
                 {isAr ? 'رقم الهاتف المحمول (الجزائر) *' : 'Numéro de Téléphone Mobile (Algérie) *'}
               </label>
               <input
@@ -119,23 +119,23 @@ export default function StorefrontCheckout() {
                 onBlur={handlePhoneBlur}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="0550 12 34 89"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] font-mono text-xs outline-none focus:border-[#b08468] transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.15)] text-[#f5f6f5] font-mono text-xs outline-none focus:border-[#d2ff3a] transition"
               />
-              <span className="text-[11px] text-[#a69580] mt-1 block">
+              <span className="text-[11px] text-[#8e9891] mt-1 block">
                 {isAr ? 'سيتصل بك موزع شركة التوصيل قبل الحضور لعنوانك.' : 'Le livreur vous appellera avant de se présenter à votre adresse.'}
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-[#ded2be] mb-1.5 font-medium">{isAr ? 'الولاية *' : 'Wilaya de Destination *'}</label>
+                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'الولاية *' : 'Wilaya de Destination *'}</label>
                 <select
                   value={wilayaCode}
                   onChange={(e) => setWilayaCode(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition cursor-pointer"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.15)] text-[#f5f6f5] text-xs outline-none focus:border-[#d2ff3a] transition cursor-pointer"
                 >
                   {ALGERIA_WILAYAS.map((w) => (
-                    <option key={w.code} value={w.code} className="bg-[#18130e] text-[#fbf7f0]">
+                    <option key={w.code} value={w.code} className="bg-[#101312] text-[#f5f6f5]">
                       {w.code} - {isAr ? w.ar : w.name} ({isAr ? w.name : w.ar})
                     </option>
                   ))}
@@ -143,60 +143,60 @@ export default function StorefrontCheckout() {
               </div>
 
               <div>
-                <label className="block text-[#ded2be] mb-1.5 font-medium">{isAr ? 'البلدية / المدينة *' : 'Commune / Ville *'}</label>
+                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'البلدية / المدينة *' : 'Commune / Ville *'}</label>
                 <input
                   type="text"
                   required
                   value={commune}
                   onChange={(e) => setCommune(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.15)] text-[#f5f6f5] text-xs outline-none focus:border-[#d2ff3a] transition"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[#ded2be] mb-1.5 font-medium">{isAr ? 'طريقة الاستلام' : 'Mode de Livraison'}</label>
+              <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'طريقة الاستلام' : 'Mode de Livraison'}</label>
               <div className="grid grid-cols-2 gap-3">
                 <div
                   onClick={() => setDeliveryType('Home')}
                   className={`p-3.5 rounded-2xl border cursor-pointer transition-all duration-200 ${
                     deliveryType === 'Home'
-                      ? 'bg-[#6b3d24]/20 border-[#b08468] text-[#fbf7f0] shadow-md shadow-[#6b3d24]/20'
-                      : 'bg-[#18130e] border-[rgba(230,185,141,0.1)] text-[#ded2be] hover:border-[#b08468]/40'
+                      ? 'bg-[#d2ff3a]/10 border-[#d2ff3a] text-[#f5f6f5] shadow-md shadow-[#d2ff3a]/10'
+                      : 'bg-[#101312] border-[rgba(226,240,232,0.1)] text-[#ccd0cd] hover:border-[#d2ff3a]/20'
                   }`}
                 >
-                  <strong className="block text-xs font-semibold text-[#fbf7f0]">{isAr ? 'توصيل للمنزل' : 'À Domicile'}</strong>
-                  <span className="text-xs text-[#b08468] font-mono mt-0.5 block">+{(selectedWilaya.homeCost || 0).toLocaleString()} DZD</span>
+                  <strong className="block text-xs font-semibold text-[#f5f6f5]">{isAr ? 'توصيل للمنزل' : 'À Domicile'}</strong>
+                  <span className="text-xs text-[#d2ff3a] font-mono mt-0.5 block">+{(selectedWilaya.homeCost || 0).toLocaleString()} DZD</span>
                 </div>
 
                 <div
                   onClick={() => setDeliveryType('Stop-Desk')}
                   className={`p-3.5 rounded-2xl border cursor-pointer transition-all duration-200 ${
                     deliveryType === 'Stop-Desk'
-                      ? 'bg-[#6b3d24]/20 border-[#b08468] text-[#fbf7f0] shadow-md shadow-[#6b3d24]/20'
-                      : 'bg-[#18130e] border-[rgba(230,185,141,0.1)] text-[#ded2be] hover:border-[#b08468]/40'
+                      ? 'bg-[#d2ff3a]/10 border-[#d2ff3a] text-[#f5f6f5] shadow-md shadow-[#d2ff3a]/10'
+                      : 'bg-[#101312] border-[rgba(226,240,232,0.1)] text-[#ccd0cd] hover:border-[#d2ff3a]/20'
                   }`}
                 >
-                  <strong className="block text-xs font-semibold text-[#fbf7f0]">{isAr ? 'استلام من المكتب (Stop-Desk)' : 'Stop-Desk (Agence)'}</strong>
-                  <span className="text-xs text-[#b08468] font-mono mt-0.5 block">+{(selectedWilaya.stopDeskCost || 0).toLocaleString()} DZD</span>
+                  <strong className="block text-xs font-semibold text-[#f5f6f5]">{isAr ? 'استلام من المكتب (Stop-Desk)' : 'Stop-Desk (Agence)'}</strong>
+                  <span className="text-xs text-[#d2ff3a] font-mono mt-0.5 block">+{(selectedWilaya.stopDeskCost || 0).toLocaleString()} DZD</span>
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-[#ded2be] mb-1.5 font-medium">{isAr ? 'العنوان بالتفصيل' : 'Adresse Détaillée'}</label>
+              <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'العنوان بالتفصيل' : 'Adresse Détaillée'}</label>
               <input
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Ex. Rue de la Liberté, Bâtiment 4"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#fbf7f0] text-xs outline-none focus:border-[#b08468] transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.15)] text-[#f5f6f5] text-xs outline-none focus:border-[#d2ff3a] transition"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-4 rounded-2xl ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-sm shadow-xl shadow-[#6b3d24]/30 border border-[#b08468]/40 transition cursor-pointer"
+              className="w-full py-4 rounded-2xl ak-grad hover:brightness-110 text-[#f5f6f5] font-bold text-sm shadow-xl shadow-[#d2ff3a]/15 border border-[#d2ff3a]/20 transition cursor-pointer"
             >
               {isAr ? 'تأكيد الطلبية والدفع عند الاستلام' : 'Confirmer la Commande & Payer à la Livraison'}
             </button>
@@ -204,23 +204,23 @@ export default function StorefrontCheckout() {
         </form>
 
         {/* Right: Order Summary */}
-        <div className="lg:col-span-5 bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl text-xs">
-          <h3 className="text-lg font-bold text-[#fbf7f0]">
+        <div className="lg:col-span-5 bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl text-xs">
+          <h3 className="text-lg font-bold text-[#f5f6f5]">
             {isAr ? 'ملخص الطلبية' : 'Récapitulatif de Commande'}
           </h3>
 
-          <div className="p-4 rounded-2xl bg-[#18120c] border border-[rgba(230,185,141,0.1)] space-y-3">
-            <div className="flex justify-between items-center text-[#fbf7f0]">
+          <div className="p-4 rounded-2xl bg-[#101211] border border-[rgba(226,240,232,0.1)] space-y-3">
+            <div className="flex justify-between items-center text-[#f5f6f5]">
               <span className="font-semibold">{product.name}</span>
-              <span className="font-mono font-bold text-[#b08468]">{(product.price || 0).toLocaleString()} DZD</span>
+              <span className="font-mono font-bold text-[#d2ff3a]">{(product.price || 0).toLocaleString()} DZD</span>
             </div>
-            <div className="flex justify-between items-center text-[#ded2be]">
+            <div className="flex justify-between items-center text-[#ccd0cd]">
               <span>{isAr ? 'الكمية' : 'Quantité'}</span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="w-6 h-6 rounded bg-[#241a12] text-[#fbf7f0] font-bold"
+                  className="w-6 h-6 rounded bg-[#171b19] text-[#f5f6f5] font-bold"
                 >
                   -
                 </button>
@@ -228,7 +228,7 @@ export default function StorefrontCheckout() {
                 <button
                   type="button"
                   onClick={() => setQuantity(quantity + 1)}
-                  className="w-6 h-6 rounded bg-[#241a12] text-[#fbf7f0] font-bold"
+                  className="w-6 h-6 rounded bg-[#171b19] text-[#f5f6f5] font-bold"
                 >
                   +
                 </button>
@@ -236,18 +236,18 @@ export default function StorefrontCheckout() {
             </div>
           </div>
 
-          <div className="space-y-2 border-t border-[rgba(230,185,141,0.1)] pt-4 text-[#ded2be]">
+          <div className="space-y-2 border-t border-[rgba(226,240,232,0.1)] pt-4 text-[#ccd0cd]">
             <div className="flex justify-between">
               <span>{isAr ? 'المجموع الفرعي:' : 'Sous-total :'}</span>
-              <span className="font-mono font-semibold text-[#fbf7f0]">{subtotal.toLocaleString()} DZD</span>
+              <span className="font-mono font-semibold text-[#f5f6f5]">{subtotal.toLocaleString()} DZD</span>
             </div>
             <div className="flex justify-between">
               <span>{isAr ? 'مصاريف التوصيل:' : 'Frais de port :'}</span>
-              <span className="font-mono font-semibold text-[#b08468]">{shippingCost.toLocaleString()} DZD</span>
+              <span className="font-mono font-semibold text-[#d2ff3a]">{shippingCost.toLocaleString()} DZD</span>
             </div>
-            <div className="flex justify-between text-base font-bold text-[#fbf7f0] border-t border-[rgba(230,185,141,0.1)] pt-3">
+            <div className="flex justify-between text-base font-bold text-[#f5f6f5] border-t border-[rgba(226,240,232,0.1)] pt-3">
               <span>{isAr ? 'المجموع الإجمالي عند الاستلام:' : 'Total à Payer (COD) :'}</span>
-              <span className="font-mono text-[#b08468]">{total.toLocaleString()} DZD</span>
+              <span className="font-mono text-[#d2ff3a]">{total.toLocaleString()} DZD</span>
             </div>
           </div>
         </div>

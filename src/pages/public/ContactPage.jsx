@@ -35,33 +35,33 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="contact-page font-sans text-[#fbf7f0] min-h-dvh">
+    <div className="contact-page font-sans text-[#f5f6f5] min-h-dvh">
       
       {/* Hero Header */}
       <HalftoneWaveBackground
         className="pt-28 pb-16 px-6 sm:px-12 relative overflow-hidden"
-        bgColor="#0a0806"
+        bgColor="#070808"
         dotColor="245, 239, 230"
         accentColor="200, 134, 78"
       >
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center relative z-10">
           
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18130e]/90 border border-[#6b3d24]/40 text-[#b08468] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#101312]/90 border border-[#d2ff3a]/20 text-[#d2ff3a] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{isAr ? 'فريق الدعم والمبيعات' : 'Équipe Support & Partenariats'}</span>
           </div>
 
           <h1 
-            className="text-4xl sm:text-6xl font-black text-[#fbf7f0] tracking-tight leading-[1.08] max-w-3xl"
+            className="text-4xl sm:text-6xl font-black text-[#f5f6f5] tracking-tight leading-[1.08] max-w-3xl"
           >
             {isAr ? (
-              <>تحدث مباشرة مع فريق <span className="text-[#b08468]">أكيرا الجزائر</span>.</>
+              <>تحدث مباشرة مع فريق <span className="text-[#d2ff3a]">أكيرا الجزائر</span>.</>
             ) : (
-              <>Échangez directement avec l'équipe <span className="text-[#b08468]">Akira Algérie</span>.</>
+              <>Échangez directement avec l'équipe <span className="text-[#d2ff3a]">Akira Algérie</span>.</>
             )}
           </h1>
 
-          <p className="mt-4 text-base sm:text-lg text-[#ded2be] max-w-2xl leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#ccd0cd] max-w-2xl leading-relaxed">
             {isAr
               ? 'لديك استفسار حول الربط مع يليدين، إعدادات الدفع عبر شارجيلي، أو خطط الشركات الكبرى؟ خبراؤنا في الجزائر العاصمة يجيبونك خلال ساعتين.'
               : 'Une question sur les quotas, l\'intégration de vos clés API Yalidine ou ZR Express, ou le déploiement sur-mesure ? Notre équipe d\'Alger vous répond sous 2h.'}
@@ -75,7 +75,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           
           {/* Left: Contact Form (7 cols) */}
-          <div className="lg:col-span-7 bg-[#140f0b] border border-[rgba(230,185,141,0.18)] rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6">
+          <div className="lg:col-span-7 bg-[#0d100f] border border-[rgba(226,240,232,0.18)] rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6">
             
             {submitted ? (
               <div className="text-center py-12 space-y-4">
@@ -83,11 +83,11 @@ export default function ContactPage() {
                   <Check className="w-8 h-8 stroke-[3]" />
                 </div>
                 <h3 
-                  className="text-2xl font-bold text-[#fbf7f0]"
+                  className="text-2xl font-bold text-[#f5f6f5]"
                 >
                   {isAr ? 'تم استلام رسالتك بنجاح !' : 'Message reçu avec succès !'}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#ded2be] max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#ccd0cd] max-w-md mx-auto leading-relaxed">
                   {isAr
                     ? 'شكراً لتواصلك. سيقوم أحد مستشارينا بالاطلاع على طلبك ومراسلتك عبر الواتساب أو البريد الإلكتروني خلال أوقات العمل.'
                     : 'Merci pour votre message. Un spécialiste produit va examiner votre demande et vous recontacter par WhatsApp ou email dans les plus brefs délais.'}
@@ -95,7 +95,7 @@ export default function ContactPage() {
                 <div className="pt-4">
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="px-6 py-2.5 rounded-full bg-[#18120c] hover:bg-[#221810] border border-[rgba(230,185,141,0.2)] text-xs font-semibold text-[#fbf7f0] transition cursor-pointer"
+                    className="px-6 py-2.5 rounded-full bg-[#101211] hover:bg-[#161917] border border-[rgba(226,240,232,0.2)] text-xs font-semibold text-[#f5f6f5] transition cursor-pointer"
                   >
                     {isAr ? 'إرسال رسالة أخرى' : 'Envoyer un autre message'}
                   </button>
@@ -105,18 +105,18 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <h3 
-                    className="text-xl sm:text-2xl font-bold text-[#fbf7f0]"
+                    className="text-xl sm:text-2xl font-bold text-[#f5f6f5]"
                   >
                     {isAr ? 'أرسل لنا استفسارك' : 'Formulaire de Contact'}
                   </h3>
-                  <p className="text-xs text-[#a69580] mt-1">
+                  <p className="text-xs text-[#8e9891] mt-1">
                     {isAr ? 'املأ الحقول التالية وسنتواصل معك فوراً.' : 'Renseignez vos coordonnées pour être contacté en priorité.'}
                   </p>
                 </div>
 
                 <div className="space-y-4 text-xs">
                   <div>
-                    <label className="block text-[#ded2be] mb-1.5 font-medium">
+                    <label className="block text-[#ccd0cd] mb-1.5 font-medium">
                       {isAr ? 'الاسم واللقب / اسم المتجر' : 'Nom Complet & Nom de Boutique'}
                     </label>
                     <input
@@ -125,13 +125,13 @@ export default function ContactPage() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder={isAr ? 'مثال: محمد أمين - متجر دزاد' : 'ex: Mohamed Amine (DzAir Tech)'}
-                      className="w-full px-4 py-3 rounded-xl bg-[#18120c] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] outline-none focus:border-[#6b3d24] transition"
+                      className="w-full px-4 py-3 rounded-xl bg-[#101211] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] outline-none focus:border-[#d2ff3a] transition"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[#ded2be] mb-1.5 font-medium">
+                      <label className="block text-[#ccd0cd] mb-1.5 font-medium">
                         {isAr ? 'البريد الإلكتروني' : 'Email Professionnel'}
                       </label>
                       <input
@@ -140,11 +140,11 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="contact@boutique.dz"
-                        className="w-full px-4 py-3 rounded-xl bg-[#18120c] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] outline-none focus:border-[#6b3d24] transition"
+                        className="w-full px-4 py-3 rounded-xl bg-[#101211] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] outline-none focus:border-[#d2ff3a] transition"
                       />
                     </div>
                     <div>
-                      <label className="block text-[#ded2be] mb-1.5 font-medium">
+                      <label className="block text-[#ccd0cd] mb-1.5 font-medium">
                         {isAr ? 'رقم الهاتف الجزائري' : 'Numéro Mobile Algérien'}
                       </label>
                       <input
@@ -153,19 +153,19 @@ export default function ContactPage() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="0550 12 34 89"
-                        className="w-full px-4 py-3 rounded-xl bg-[#18120c] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] font-mono outline-none focus:border-[#6b3d24] transition"
+                        className="w-full px-4 py-3 rounded-xl bg-[#101211] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] font-mono outline-none focus:border-[#d2ff3a] transition"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[#ded2be] mb-1.5 font-medium">
+                    <label className="block text-[#ccd0cd] mb-1.5 font-medium">
                       {isAr ? 'موضوع الاستفسار' : 'Objet de la demande'}
                     </label>
                     <select
                       value={formData.topic}
                       onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#18120c] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] outline-none focus:border-[#6b3d24] transition"
+                      className="w-full px-4 py-3 rounded-xl bg-[#101211] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] outline-none focus:border-[#d2ff3a] transition"
                     >
                       <option value="sales">{isAr ? 'طلب استعراض تجريبي للمنصة' : 'Démonstration personnalisée'}</option>
                       <option value="couriers">{isAr ? 'ربط مفاتيح API يليدين وزر إكسبريس' : 'Connecteurs API Yalidine & ZR Express'}</option>
@@ -176,7 +176,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[#ded2be] mb-1.5 font-medium">
+                    <label className="block text-[#ccd0cd] mb-1.5 font-medium">
                       {isAr ? 'نص الرسالة' : 'Votre message'}
                     </label>
                     <textarea
@@ -185,14 +185,14 @@ export default function ContactPage() {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder={isAr ? 'أخبرنا عن نشاطك وحجم طلبياتك الشهرية...' : 'Précisez votre volume mensuel estimé ou vos questions...'}
-                      className="w-full px-4 py-3 rounded-xl bg-[#18120c] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] outline-none focus:border-[#6b3d24] transition resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-[#101211] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] outline-none focus:border-[#d2ff3a] transition resize-none"
                     />
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs tracking-wide shadow-xl shadow-[#6b3d24]/30 transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 rounded-full ak-grad hover:brightness-110 text-[#f5f6f5] font-bold text-xs tracking-wide shadow-xl shadow-[#d2ff3a]/15 transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>{isAr ? 'إرسال الرسالة إلى الفريق' : 'Envoyer la demande'}</span>
@@ -206,18 +206,18 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Akira Mascot Card */}
-            <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.18)] rounded-3xl p-6 sm:p-8 shadow-xl flex items-center gap-5">
+            <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.18)] rounded-3xl p-6 sm:p-8 shadow-xl flex items-center gap-5">
               <AkiraMascot size={75} mood="winking" showGlow={true} />
               <div className="space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#b08468]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#d2ff3a]">
                   {isAr ? 'رد فوري عبر واتساب' : 'Réponse Prioritaire'}
                 </span>
                 <h4 
-                  className="text-base font-bold text-[#fbf7f0]"
+                  className="text-base font-bold text-[#f5f6f5]"
                 >
                   {isAr ? 'هل تحتاج إجابة عاجلة؟' : 'Besoin d\'une réponse rapide ?'}
                 </h4>
-                <p className="text-xs text-[#ded2be]/80 leading-snug">
+                <p className="text-xs text-[#ccd0cd]/80 leading-snug">
                   {isAr
                     ? 'يمكنك مراسلتنا مباشرة على واتساب لتسريع تفعيل حسابك.'
                     : 'Notre équipe est également joignable sur WhatsApp pour les urgences.'}
@@ -239,7 +239,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className="text-[10px] font-bold uppercase text-emerald-400 tracking-wider">WhatsApp Direct</span>
-                    <div className="text-sm font-bold text-[#fbf7f0] font-mono">+213 550 12 34 56</div>
+                    <div className="text-sm font-bold text-[#f5f6f5] font-mono">+213 550 12 34 56</div>
                   </div>
                 </div>
                 <ArrowUpRight className="w-5 h-5 text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -250,34 +250,34 @@ export default function ContactPage() {
             </a>
 
             {/* Direct Email Card */}
-            <div className="p-6 rounded-3xl bg-[#140f0b] border border-[rgba(230,185,141,0.18)] shadow-xl space-y-4">
+            <div className="p-6 rounded-3xl bg-[#0d100f] border border-[rgba(226,240,232,0.18)] shadow-xl space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#6b3d24]/20 text-[#b08468] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-2xl bg-[#d2ff3a]/10 text-[#d2ff3a] flex items-center justify-center">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#a69580] tracking-wider">Email Officiel</span>
-                  <div className="text-sm font-bold text-[#fbf7f0]">contact@akira.dz</div>
+                  <span className="text-[10px] font-bold uppercase text-[#8e9891] tracking-wider">Email Officiel</span>
+                  <div className="text-sm font-bold text-[#f5f6f5]">contact@akira.dz</div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 pt-2 border-t border-[rgba(230,185,141,0.1)]">
-                <div className="w-10 h-10 rounded-2xl bg-[#6b3d24]/20 text-[#b08468] flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3 pt-2 border-t border-[rgba(226,240,232,0.1)]">
+                <div className="w-10 h-10 rounded-2xl bg-[#d2ff3a]/10 text-[#d2ff3a] flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#a69580] tracking-wider">Siège Opérationnel</span>
-                  <div className="text-xs text-[#ded2be]">Cyberpark de Sidi Abdellah &amp; Bab Ezzouar, Alger</div>
+                  <span className="text-[10px] font-bold uppercase text-[#8e9891] tracking-wider">Siège Opérationnel</span>
+                  <div className="text-xs text-[#ccd0cd]">Cyberpark de Sidi Abdellah &amp; Bab Ezzouar, Alger</div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 pt-2 border-t border-[rgba(230,185,141,0.1)]">
-                <div className="w-10 h-10 rounded-2xl bg-[#6b3d24]/20 text-[#b08468] flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3 pt-2 border-t border-[rgba(226,240,232,0.1)]">
+                <div className="w-10 h-10 rounded-2xl bg-[#d2ff3a]/10 text-[#d2ff3a] flex items-center justify-center shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#a69580] tracking-wider">Horaires de Permanence</span>
-                  <div className="text-xs text-[#ded2be]">Dimanche au Jeudi : 08h30 - 17h30</div>
+                  <span className="text-[10px] font-bold uppercase text-[#8e9891] tracking-wider">Horaires de Permanence</span>
+                  <div className="text-xs text-[#ccd0cd]">Dimanche au Jeudi : 08h30 - 17h30</div>
                 </div>
               </div>
             </div>

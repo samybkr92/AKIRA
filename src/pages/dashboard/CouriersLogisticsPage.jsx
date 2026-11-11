@@ -72,8 +72,8 @@ export default function CouriersLogisticsPage() {
   };
 
   const getCourierCoverage = (id) => {
-    if (id === 'yalidine') return isAr ? '58 ولاية (توصيل منزلي واستلام من المكتب)' : isEn ? '58 Wilayas (Stop-Desk & Home)' : '58 Wilayas (Stop-Desk & Domicile)';
-    if (id === 'zr_express') return isAr ? '58 ولاية (شبكة وكالات ومكاتب سريعة)' : isEn ? '58 Wilayas (Agency Network)' : '58 Wilayas (Spécialiste Agences)';
+    if (id === 'yalidine') return isAr ? '69 ولاية (توصيل منزلي واستلام من المكتب)' : isEn ? '69 Wilayas (Stop-Desk & Home)' : '69 Wilayas (Stop-Desk & Domicile)';
+    if (id === 'zr_express') return isAr ? '69 ولاية (شبكة وكالات ومكاتب سريعة)' : isEn ? '69 Wilayas (Agency Network)' : '69 Wilayas (Spécialiste Agences)';
     if (id === 'maystro') return isAr ? 'الجزائر الكبرى والمدن الكبرى' : isEn ? 'Algiers Metro & Major Cities' : 'Grand Alger & Métropoles';
     return isAr ? 'الشبكة الوطنية' : isEn ? 'National Network' : 'Réseau National';
   };
@@ -120,16 +120,16 @@ export default function CouriersLogisticsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3.5 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3.5 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
               <Truck className="w-3.5 h-3.5" />
               <span>{isAr ? 'شبكة شركات التوصيل المعتمدة' : 'Réseau Transporteurs Certifiés'}</span>
             </span>
-            <span className="text-xs text-[#a69580]">{isAr ? '58 ولاية متصلة' : '58 Wilayas Connectées'}</span>
+            <span className="text-xs text-[#8e9891]">{isAr ? '69 ولاية متصلة' : '69 Wilayas Connectées'}</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-black text-[#fbf7f0] tracking-tight mt-2">
+          <h1 className="text-2xl sm:text-4xl font-black text-[#f5f6f5] tracking-tight mt-2">
             {isAr ? 'حسابات شركات التوصيل وربط API' : 'Comptes Transporteurs & Connecteurs API'}
           </h1>
-          <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
+          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
             {isAr 
               ? 'الربط المباشر مع يليدين، زر إكسبريس ومايسترو لطباعة بوالص الشحن وتتبع الطرود في الوقت الحقيقي.' 
               : 'Intégration directe aux APIs Yalidine, ZR Express, Maystro et Procolis pour l\'édition instantanée des bordereaux et la synchronisation du tracking.'}
@@ -145,7 +145,7 @@ export default function CouriersLogisticsPage() {
       )}
 
       {saveToast && (
-        <div className="p-4 rounded-2xl bg-[#221810] border border-[#6b3d24]/40 text-[#b08468] text-xs flex items-center gap-2 shadow-lg">
+        <div className="p-4 rounded-2xl bg-[#161917] border border-[#d2ff3a]/20 text-[#d2ff3a] text-xs flex items-center gap-2 shadow-lg">
           <CheckCircle2 size={18} />
           <span>{saveToast}</span>
         </div>
@@ -156,17 +156,17 @@ export default function CouriersLogisticsPage() {
         {couriers.map((c) => (
           <div 
             key={c.id} 
-            className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden group hover:border-[#6b3d24]/40 transition-all duration-300"
+            className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden group hover:border-[#d2ff3a]/20 transition-all duration-300"
           >
             <div className="flex items-start justify-between">
               <div>
-                <h3 className="text-xl font-bold text-[#fbf7f0] flex items-center gap-2.5 tracking-tight">
-                  <div className="p-2.5 rounded-xl bg-[#6b3d24]/20 border border-[#6b3d24]/30 text-[#b08468]">
+                <h3 className="text-xl font-bold text-[#f5f6f5] flex items-center gap-2.5 tracking-tight">
+                  <div className="p-2.5 rounded-xl bg-[#d2ff3a]/10 border border-[#d2ff3a]/15 text-[#d2ff3a]">
                     <Truck className="w-5 h-5" />
                   </div>
                   <span>{c.name}</span>
                 </h3>
-                <span className="text-xs text-[#a69580] block mt-1">{getCourierCoverage(c.id)}</span>
+                <span className="text-xs text-[#8e9891] block mt-1">{getCourierCoverage(c.id)}</span>
               </div>
               <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -175,26 +175,26 @@ export default function CouriersLogisticsPage() {
             </div>
 
             {/* Courier Metrics & Keys */}
-            <div className="p-4 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] space-y-2.5 text-xs">
+            <div className="p-4 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] space-y-2.5 text-xs">
               <div className="flex justify-between items-center">
-                <span className="text-[#a69580]">{isAr ? 'مفتاح API العام:' : isEn ? 'Public API Key:' : 'Clé API Publique :'}</span>
-                <span className="font-mono text-[#b08468] font-semibold">{c.apiKey}</span>
+                <span className="text-[#8e9891]">{isAr ? 'مفتاح API العام:' : isEn ? 'Public API Key:' : 'Clé API Publique :'}</span>
+                <span className="font-mono text-[#d2ff3a] font-semibold">{c.apiKey}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#a69580]">{isAr ? 'رمز المصادقة:' : isEn ? 'Secret Token:' : "Token d'Authentification :"}</span>
-                <span className="font-mono text-[#ded2be]">{c.apiToken}</span>
+                <span className="text-[#8e9891]">{isAr ? 'رمز المصادقة:' : isEn ? 'Secret Token:' : "Token d'Authentification :"}</span>
+                <span className="font-mono text-[#ccd0cd]">{c.apiToken}</span>
               </div>
-              <div className="flex justify-between items-center border-t border-[rgba(230,185,141,0.1)] pt-2.5">
-                <span className="text-[#a69580]">{isAr ? 'الشحنات النشطة:' : isEn ? 'Active Shipments:' : 'Expéditions Actives :'}</span>
-                <strong className="text-[#fbf7f0] font-semibold">{c.activeShipments} {isAr ? 'طرد جاري' : isEn ? 'active parcels' : 'colis en cours'}</strong>
+              <div className="flex justify-between items-center border-t border-[rgba(226,240,232,0.1)] pt-2.5">
+                <span className="text-[#8e9891]">{isAr ? 'الشحنات النشطة:' : isEn ? 'Active Shipments:' : 'Expéditions Actives :'}</span>
+                <strong className="text-[#f5f6f5] font-semibold">{c.activeShipments} {isAr ? 'طرد جاري' : isEn ? 'active parcels' : 'colis en cours'}</strong>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#a69580]">{isAr ? 'معدل نجاح التوصيل:' : isEn ? 'Avg Delivery Rate:' : 'Taux de Livraison Moyen :'}</span>
+                <span className="text-[#8e9891]">{isAr ? 'معدل نجاح التوصيل:' : isEn ? 'Avg Delivery Rate:' : 'Taux de Livraison Moyen :'}</span>
                 <strong className="text-emerald-400 font-bold">{c.avgDeliveryRate}</strong>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#a69580]">{isAr ? 'متوسط مدة التوصيل:' : isEn ? 'Avg Lead Time:' : 'Délai Moyen Constaté :'}</span>
-                <strong className="text-[#ded2be] font-medium">{c.speed}</strong>
+                <span className="text-[#8e9891]">{isAr ? 'متوسط مدة التوصيل:' : isEn ? 'Avg Lead Time:' : 'Délai Moyen Constaté :'}</span>
+                <strong className="text-[#ccd0cd] font-medium">{c.speed}</strong>
               </div>
             </div>
 
@@ -203,15 +203,15 @@ export default function CouriersLogisticsPage() {
               <button
                 onClick={() => handleTestConnection(c.name)}
                 disabled={testingId === c.name}
-                className="px-4 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] text-xs text-[#fbf7f0] font-medium transition flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 rounded-full bg-[#101312] hover:bg-[#161a18] border border-[rgba(226,240,232,0.2)] text-xs text-[#f5f6f5] font-medium transition flex items-center gap-2 cursor-pointer"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${testingId === c.name ? 'animate-spin text-[#b08468]' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${testingId === c.name ? 'animate-spin text-[#d2ff3a]' : ''}`} />
                 <span>{isAr ? 'فحص الاتصال بـ API' : isEn ? 'Test API Link' : 'Tester la Connexion API'}</span>
               </button>
 
               <button
                 onClick={() => handleOpenEdit(c)}
-                className="px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] text-xs font-semibold shadow-md shadow-[#6b3d24]/25 transition-all duration-200 cursor-pointer flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#f5f6f5] text-xs font-semibold shadow-md shadow-[#d2ff3a]/10 transition-all duration-200 cursor-pointer flex items-center gap-1.5"
               >
                 <Edit2 className="w-3.5 h-3.5" />
                 <span>{isAr ? 'تعديل المفاتيح' : isEn ? 'Edit Keys' : 'Modifier Clés'}</span>
@@ -224,22 +224,22 @@ export default function CouriersLogisticsPage() {
       {/* Edit Credentials Modal */}
       {editModalCourier && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.25)] rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative text-[#fbf7f0]">
-            <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.12)] pb-4">
+          <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.25)] rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative text-[#f5f6f5]">
+            <div className="flex items-center justify-between border-b border-[rgba(226,240,232,0.12)] pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#6b3d24]/20 border border-[#6b3d24]/30 text-[#b08468] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-2xl bg-[#d2ff3a]/10 border border-[#d2ff3a]/15 text-[#d2ff3a] flex items-center justify-center">
                   <Key className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#fbf7f0]">
+                  <h3 className="text-lg font-bold text-[#f5f6f5]">
                     {isAr ? `إعدادات API - ${editModalCourier.name}` : `Paramètres API - ${editModalCourier.name}`}
                   </h3>
-                  <span className="text-xs text-[#a69580]">{isAr ? 'تحديث المفاتيح السرية' : 'Mise à jour des identifiants marchands'}</span>
+                  <span className="text-xs text-[#8e9891]">{isAr ? 'تحديث المفاتيح السرية' : 'Mise à jour des identifiants marchands'}</span>
                 </div>
               </div>
               <button 
                 onClick={() => setEditModalCourier(null)}
-                className="w-8 h-8 rounded-full bg-[#18130e] hover:bg-[#221810] text-[#a69580] hover:text-[#fbf7f0] flex items-center justify-center transition"
+                className="w-8 h-8 rounded-full bg-[#101312] hover:bg-[#161917] text-[#8e9891] hover:text-[#f5f6f5] flex items-center justify-center transition"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -247,28 +247,28 @@ export default function CouriersLogisticsPage() {
 
             <form onSubmit={handleSaveCourierKeys} className="space-y-4 text-xs">
               <div>
-                <label className="block text-[#ded2be] mb-1.5 font-medium">{isAr ? 'مفتاح API العام' : 'Clé API Publique (API Key)'}</label>
+                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'مفتاح API العام' : 'Clé API Publique (API Key)'}</label>
                 <input
                   required
                   type="text"
                   value={editApiKey}
                   onChange={(e) => setEditApiKey(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] font-mono outline-none focus:border-[#6b3d24]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.2)] text-[#f5f6f5] font-mono outline-none focus:border-[#d2ff3a]"
                 />
               </div>
 
               <div>
-                <label className="block text-[#ded2be] mb-1.5 font-medium">{isAr ? 'الرمز السري الخاص (Token Secret)' : 'Token Secret / API Secret Token'}</label>
+                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'الرمز السري الخاص (Token Secret)' : 'Token Secret / API Secret Token'}</label>
                 <input
                   required
                   type="password"
                   value={editApiToken}
                   onChange={(e) => setEditApiToken(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] font-mono outline-none focus:border-[#6b3d24]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.2)] text-[#f5f6f5] font-mono outline-none focus:border-[#d2ff3a]"
                 />
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#18130e] border border-[rgba(230,185,141,0.1)] text-[#ded2be]/80 text-[11px] leading-relaxed">
+              <div className="p-3.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.1)] text-[#ccd0cd]/80 text-[11px] leading-relaxed">
                 {isAr ? 'يتم تشفير كافة المفاتيح بتشفير AES-256 البنكي لضمان حماية بيانات متجرك وحساباتك.' : 'Les clés sont chiffrées selon la norme AES-256. Akira utilise ces identifiants uniquement pour créer des bordereaux et récupérer le statut des colis.'}
               </div>
 
@@ -276,13 +276,13 @@ export default function CouriersLogisticsPage() {
                 <button
                   type="button"
                   onClick={() => setEditModalCourier(null)}
-                  className="px-4 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221810] text-[#ded2be] font-medium"
+                  className="px-4 py-2.5 rounded-full bg-[#101312] hover:bg-[#161917] text-[#ccd0cd] font-medium"
                 >
                   {isAr ? 'إلغاء' : 'Annuler'}
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold shadow-md shadow-[#6b3d24]/30 cursor-pointer"
+                  className="px-6 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#f5f6f5] font-bold shadow-md shadow-[#d2ff3a]/15 cursor-pointer"
                 >
                   {isAr ? 'حفظ وتفعيل المفاتيح' : 'Enregistrer les Clés'}
                 </button>

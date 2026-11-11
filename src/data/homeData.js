@@ -35,7 +35,7 @@ export const getTestimonials = (isAr, isEn) => [
     quote: isAr 
       ? "المطابقة المالية بالدينار الجزائري جعلتنا نعرف بدقة أرباحنا الصافية بعد خصم مصاريف التوصيل والراجع."
       : isEn
-      ? "DZD cash reconciliation helped us track real profits after courier deductions and delivery costs across 58 wilayas."
+      ? "DZD cash reconciliation helped us track real profits after courier deductions and delivery costs across 69 wilayas."
       : "La réconciliation financière DZD nous a permis de voir nos vraies marges nettes après déduction des frais de livraison."
   }
 ];
@@ -51,7 +51,7 @@ export const getFaqs = (isAr, isEn) => [
   },
   {
     q: isAr ? 'هل أحتاج لبطاقة بنكية لبدء التجربة المجانية؟' : isEn ? 'Do I need a credit card for the free trial?' : 'Faut-il une carte bancaire pour démarrer l\'essai ?',
-    a: isAr ? 'لا على الإطلاق. تفتح حسابك في أقل من دقيقة وتستفيد من 14 يوماً وصول كامل لكافة المميزات بدون أي بطاقة بنكية.' : isEn ? 'No card required. You get 14 days of full access to all features across 58 wilayas.' : 'Aucune carte bancaire requise. Vous disposez de 14 jours d\'accès complet pour tester la plateforme sur vos commandes réelles.'
+    a: isAr ? 'لا على الإطلاق. تفتح حسابك في أقل من دقيقة وتستفيد من 14 يوماً وصول كامل لكافة المميزات بدون أي بطاقة بنكية.' : isEn ? 'No card required. You get 14 days of full access to all features across 69 wilayas.' : 'Aucune carte bancaire requise. Vous disposez de 14 jours d\'accès complet pour tester la plateforme sur vos commandes réelles.'
   },
   {
     q: isAr ? 'هل الدفع والاشتراك متوافق مع الدينار الجزائري DZD؟' : isEn ? 'Are subscription plans billed in Algerian Dinars?' : 'Les tarifs sont-ils en Dinars Algériens (DZD) ?',

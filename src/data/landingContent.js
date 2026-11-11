@@ -1,19 +1,43 @@
-// Landing copy in three languages. Rules followed here (design-taste-frontend + ux-copy):
+// Landing copy in three languages. Rules followed (design-taste-frontend + ux-copy):
 // headline <= 8 words, supporting line <= 25 words, one label per CTA intent, no em-dashes,
-// no invented performance stats.
+// no invented performance stats or testimonials.
 
 const fr = {
-  cta: { start: 'Essayer gratuitement', demo: 'Voir la démo', contact: 'Nous contacter', plans: 'Voir tous les tarifs' },
+  cta: { start: 'Essayer gratuitement', demo: 'Voir la démo', plans: 'Voir tous les tarifs', all: 'Toutes les fonctionnalités' },
   hero: {
-    title: ['Livrez les 58 wilayas.', 'Sans les retours.'],
+    title: ['Livrez les 69 wilayas.', 'Sans les retours.'],
     sub: "Akira note chaque commande, fait confirmer le client sur WhatsApp et choisit le bon transporteur, avant l'expédition.",
   },
   beats: [
     { t: 'Chaque commande reçoit une note.', d: "Numéro, adresse, historique, wilaya. Les commandes à risque s'arrêtent ici, pas chez le livreur." },
     { t: 'Le client confirme sur WhatsApp.', d: "Un message en darija, une réponse, une adresse corrigée. Sans réponse, la commande passe à votre équipe d'appel." },
     { t: 'À chaque wilaya, son transporteur.', d: 'Yalidine, ZR Express ou Maystro : le colis part avec celui qui livre le mieux là-bas.' },
+    { t: 'Livré. Encaissé. Rapproché.', d: 'Chaque colis est suivi jusqu’au client et chaque dinar encaissé est rapproché de son bordereau.' },
   ],
+  hud: {
+    live: 'En direct', order: 'Nouvelle commande', score: 'Note de fiabilité',
+    checks: ['Numéro Djezzy valide', '4 livraisons réussies', 'Commune vérifiée', 'Stop-desk conseillé'],
+    chat: ['Salam Karim, commande ta3ek UltraWatch b 11 950 DA. Nconfirmiw ?', 'Wah, stop-desk Bir El Djir', 'Confirmée. Bordereau ZR-EXP-440129 prêt'],
+    couriers: 'Transporteur par wilaya', wilayas: 'wilayas',
+    delivered: 'Livré et encaissé', route: 'Alger vers Oran, 26 h',
+    rate: 'Taux de livraison', demo: 'Données de démonstration',
+  },
   statement: "Un colis refusé se paie deux fois : l'aller, puis le retour. Akira agit avant l'expédition, quand il est encore temps de confirmer, corriger ou annuler.",
+  modulesTitle: ['Six outils.', 'Un seul flux de commande.'],
+  modules: [
+    { t: 'Score anti-retour', d: 'Une note sur 100 avant chaque expédition. Vous fixez le seuil, la liste noire bloque les numéros signalés.', tags: ['Liste noire', 'Faux numéros', 'Seuil réglable'] },
+    { t: 'Confirmation WhatsApp', d: 'Un message en darija, français ou arabe. Le client confirme, corrige son adresse ou choisit le stop-desk.', tags: ['Darija', 'Paniers abandonnés', 'Consentement'] },
+    { t: "File d'appel", d: 'Les commandes sans réponse arrivent chez votre équipe, triées par risque, avec le script et les tentatives.', tags: ['Script guidé', '3 tentatives', 'Statut en un clic'] },
+    { t: 'Bordereaux et suivi', d: 'Yalidine, ZR Express, Maystro : impression thermique A6 en lot et suivi wilaya par wilaya.', tags: ['Impression en lot', 'Routage', 'Suivi'] },
+    { t: 'Centre de retours', d: 'Motif, coût réel, remise en stock ou seconde tentative. Aucun colis ne se perd au dépôt.', tags: ['Motifs', 'Seconde tentative', 'Quarantaine'] },
+    { t: 'Finance en dinars', d: 'Encaissements, frais de livraison et frais de retour rapprochés : votre marge nette réelle.', tags: ['Rapprochement', 'Marge nette', 'Export'] },
+  ],
+  facts: [
+    { v: 69, l: 'wilayas couvertes' },
+    { v: 1541, l: 'communes dans le référentiel' },
+    { v: 3, l: 'transporteurs connectés' },
+    { v: 3, l: 'langues : français, arabe, darija' },
+  ],
   tourTitle: 'Ce que vous voyez chaque matin.',
   tour: [
     { t: 'Le risque, avant le bordereau', d: 'Chaque commande est notée sur 100. Vous fixez le seuil, la liste noire bloque les numéros déjà signalés.', img: 'antiretour', to: '/dashboard/antiretour' },
@@ -21,7 +45,6 @@ const fr = {
     { t: 'Les retours ne se perdent plus', d: 'Motif, coût réel, remise en stock ou seconde tentative : chaque colis revenu est traité.', img: 'returns', to: '/dashboard/returns' },
     { t: 'Votre marge, au dinar près', d: 'Encaissements des transporteurs, frais de livraison et frais de retour : ce qui vous reste vraiment.', img: 'finance', to: '/dashboard/finance' },
   ],
-  tourLink: 'Ouvrir cet écran',
   simTitle: 'Testez un numéro, tout de suite.',
   simSub: "Le même calcul que dans l'application, sur le numéro de votre choix.",
   sim: {
@@ -52,17 +75,42 @@ const fr = {
 };
 
 const en = {
-  cta: { start: 'Start free', demo: 'See the demo', contact: 'Contact us', plans: 'See all plans' },
+  ...fr,
+  cta: { start: 'Start free', demo: 'See the demo', plans: 'See all plans', all: 'All features' },
   hero: {
-    title: ['Deliver all 58 wilayas.', 'Without the returns.'],
+    title: ['Deliver all 69 wilayas.', 'Without the returns.'],
     sub: 'Akira scores every order, gets the customer to confirm on WhatsApp and picks the right courier, before anything ships.',
   },
   beats: [
     { t: 'Every order gets a score.', d: 'Phone, address, history, wilaya. Risky orders stop here, not at the courier.' },
     { t: 'The customer confirms on WhatsApp.', d: 'One message in Darija, one reply, one corrected address. No reply sends the order to your call team.' },
     { t: 'Each wilaya, its best courier.', d: 'Yalidine, ZR Express or Maystro: the parcel leaves with whoever delivers best there.' },
+    { t: 'Delivered. Cashed. Reconciled.', d: 'Every parcel is tracked to the customer and every dinar collected is matched to its label.' },
   ],
+  hud: {
+    live: 'Live', order: 'New order', score: 'Reliability score',
+    checks: ['Valid Djezzy number', '4 successful deliveries', 'Commune verified', 'Stop-desk advised'],
+    chat: ['Salam Karim, your UltraWatch order is 11,950 DA. Shall we confirm?', 'Yes, stop-desk Bir El Djir', 'Confirmed. Label ZR-EXP-440129 ready'],
+    couriers: 'Courier per wilaya', wilayas: 'wilayas',
+    delivered: 'Delivered and cashed', route: 'Algiers to Oran, 26 h',
+    rate: 'Delivery rate', demo: 'Demo data',
+  },
   statement: 'A refused parcel is paid for twice: the trip out, then the trip back. Akira acts before shipping, while there is still time to confirm, correct or cancel.',
+  modulesTitle: ['Six tools.', 'One order flow.'],
+  modules: [
+    { t: 'Anti-return score', d: 'A score out of 100 before every shipment. You set the threshold, the blacklist blocks reported numbers.', tags: ['Blacklist', 'Fake numbers', 'Threshold'] },
+    { t: 'WhatsApp confirmation', d: 'One message in Darija, French or Arabic. The customer confirms, fixes the address or picks stop-desk.', tags: ['Darija', 'Abandoned carts', 'Consent'] },
+    { t: 'Call queue', d: 'Unanswered orders reach your team, sorted by risk, with the script and attempt count.', tags: ['Guided script', '3 attempts', 'One-click status'] },
+    { t: 'Labels and tracking', d: 'Yalidine, ZR Express, Maystro: batch A6 thermal printing and tracking wilaya by wilaya.', tags: ['Batch printing', 'Routing', 'Tracking'] },
+    { t: 'Returns center', d: 'Reason, real cost, restock or second attempt. No parcel gets lost in the warehouse.', tags: ['Reasons', 'Second attempt', 'Quarantine'] },
+    { t: 'Finance in dinars', d: 'Collections, delivery fees and return fees reconciled: your real net margin.', tags: ['Reconciliation', 'Net margin', 'Export'] },
+  ],
+  facts: [
+    { v: 69, l: 'wilayas covered' },
+    { v: 1541, l: 'communes in the reference data' },
+    { v: 3, l: 'couriers connected' },
+    { v: 3, l: 'languages: French, Arabic, Darija' },
+  ],
   tourTitle: 'What you see every morning.',
   tour: [
     { t: 'The risk, before the label', d: 'Every order is scored out of 100. You set the threshold, the blacklist blocks numbers already reported.', img: 'antiretour', to: '/dashboard/antiretour' },
@@ -70,7 +118,6 @@ const en = {
     { t: 'Returns stop getting lost', d: 'Reason, real cost, restock or second attempt: every returned parcel is handled.', img: 'returns', to: '/dashboard/returns' },
     { t: 'Your margin, to the dinar', d: 'Courier remittances, delivery fees and return fees: what you actually keep.', img: 'finance', to: '/dashboard/finance' },
   ],
-  tourLink: 'Open this screen',
   simTitle: 'Test a number right now.',
   simSub: 'The same calculation as in the app, on a number you choose.',
   sim: {
@@ -101,17 +148,42 @@ const en = {
 };
 
 const ar = {
-  cta: { start: 'جرّب مجاناً', demo: 'شاهد العرض', contact: 'تواصل معنا', plans: 'كل الأسعار' },
+  ...fr,
+  cta: { start: 'جرّب مجاناً', demo: 'شاهد العرض', plans: 'كل الأسعار', all: 'كل المزايا' },
   hero: {
-    title: ['وصّل إلى 58 ولاية.', 'بلا مرتجعات.'],
+    title: ['وصّل إلى 69 ولاية.', 'بلا مرتجعات.'],
     sub: 'أكيرا يقيّم كل طلبية، يؤكدها مع الزبون عبر واتساب ويختار أفضل موزّع، قبل الشحن.',
   },
   beats: [
     { t: 'كل طلبية تحصل على نقطة.', d: 'الرقم، العنوان، السجل، الولاية. الطلبيات الخطرة تتوقف هنا، لا عند الموزّع.' },
     { t: 'الزبون يؤكد عبر واتساب.', d: 'رسالة بالدارجة، رد واحد، عنوان مصحّح. بلا رد تنتقل الطلبية إلى فريق الاتصال.' },
     { t: 'لكل ولاية أفضل موزّع.', d: 'يليدين، زر إكسبريس أو مايسترو: الطرد يخرج مع من يوصل أفضل هناك.' },
+    { t: 'تم التسليم. تم التحصيل. تمت المطابقة.', d: 'كل طرد يُتتبّع حتى الزبون وكل دينار محصّل يُطابق مع بوليصته.' },
   ],
+  hud: {
+    live: 'مباشر', order: 'طلبية جديدة', score: 'نقطة الموثوقية',
+    checks: ['رقم جيزي صحيح', '4 توصيلات ناجحة', 'البلدية مؤكدة', 'يُنصح بالمكتب'],
+    chat: ['سلام كريم، طلبيتك UltraWatch بـ 11 950 دج. نأكدو؟', 'نعم، مكتب بئر الجير', 'تم التأكيد. البوليصة ZR-EXP-440129 جاهزة'],
+    couriers: 'الموزّع حسب الولاية', wilayas: 'ولاية',
+    delivered: 'تم التسليم والتحصيل', route: 'الجزائر نحو وهران، 26 سا',
+    rate: 'نسبة التوصيل', demo: 'بيانات تجريبية',
+  },
   statement: 'الطرد المرفوض يُدفع ثمنه مرتين: الذهاب ثم العودة. أكيرا يتدخل قبل الشحن، حين ما زال الوقت متاحاً للتأكيد أو التصحيح أو الإلغاء.',
+  modulesTitle: ['ست أدوات.', 'مسار طلبيات واحد.'],
+  modules: [
+    { t: 'نقطة مكافحة المرتجعات', d: 'نقطة من 100 قبل كل شحنة. أنت تحدد العتبة والقائمة السوداء تحجب الأرقام المبلّغ عنها.', tags: ['قائمة سوداء', 'أرقام وهمية', 'عتبة'] },
+    { t: 'تأكيد واتساب', d: 'رسالة بالدارجة أو الفرنسية أو العربية. الزبون يؤكد أو يصحح عنوانه أو يختار المكتب.', tags: ['دارجة', 'سلات متروكة', 'موافقة'] },
+    { t: 'قائمة الاتصال', d: 'الطلبيات بلا رد تصل لفريقك مرتبة حسب الخطر، مع النص وعدد المحاولات.', tags: ['نص موجّه', '3 محاولات', 'حالة بنقرة'] },
+    { t: 'البوالص والتتبع', d: 'يليدين، زر إكسبريس، مايسترو: طباعة حرارية بالجملة وتتبع ولاية بولاية.', tags: ['طباعة بالجملة', 'توجيه', 'تتبع'] },
+    { t: 'مركز المرتجعات', d: 'السبب، التكلفة الحقيقية، الإرجاع للمخزون أو محاولة ثانية. لا طرد يضيع في المستودع.', tags: ['الأسباب', 'محاولة ثانية', 'حجر'] },
+    { t: 'المالية بالدينار', d: 'التحصيلات ومصاريف التوصيل والمرتجعات مطابقة: هامشك الصافي الحقيقي.', tags: ['مطابقة', 'هامش صافٍ', 'تصدير'] },
+  ],
+  facts: [
+    { v: 69, l: 'ولاية مغطاة' },
+    { v: 1541, l: 'بلدية في المرجع' },
+    { v: 3, l: 'شركات توصيل مربوطة' },
+    { v: 3, l: 'لغات: الفرنسية، العربية، الدارجة' },
+  ],
   tourTitle: 'ما تراه كل صباح.',
   tour: [
     { t: 'الخطر قبل البوليصة', d: 'كل طلبية تُقيَّم من 100. أنت تحدد العتبة، والقائمة السوداء تحجب الأرقام المبلّغ عنها.', img: 'antiretour', to: '/dashboard/antiretour' },
@@ -119,7 +191,6 @@ const ar = {
     { t: 'المرتجعات لا تضيع', d: 'السبب، التكلفة الحقيقية، الإرجاع للمخزون أو محاولة ثانية: كل طرد راجع يُعالج.', img: 'returns', to: '/dashboard/returns' },
     { t: 'هامشك بالدينار', d: 'تحصيلات الموزّعين، مصاريف التوصيل والمرتجعات: ما يبقى لك فعلاً.', img: 'finance', to: '/dashboard/finance' },
   ],
-  tourLink: 'افتح هذه الشاشة',
   simTitle: 'اختبر رقماً الآن.',
   simSub: 'نفس الحساب الموجود في التطبيق، على رقم تختاره.',
   sim: {
