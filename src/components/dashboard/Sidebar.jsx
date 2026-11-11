@@ -20,7 +20,7 @@ export default function Sidebar({ isOpen, onClose }) {
       <div className={`app-scrim${isOpen ? ' is-on' : ''}`} onClick={onClose} />
       <aside className={`app-side${isOpen ? ' is-open' : ''}`}>
         <div className="app-side-top">
-          <Link to="/" aria-label="Akira"><AkiraLogo size={28} /></Link>
+          <Link to="/" aria-label="Akira"><AkiraLogo size={32} /></Link>
           <span className="app-plan">{currentPlan.name}</span>
         </div>
 
@@ -30,7 +30,7 @@ export default function Sidebar({ isOpen, onClose }) {
             <b>{user.businessName}</b>
             <small>akira.dz/{user.storeSlug}</small>
           </span>
-          <ExternalLink size={14} />
+          <ExternalLink size={16} />
         </Link>
 
         <nav className="app-side-nav">
@@ -42,7 +42,7 @@ export default function Sidebar({ isOpen, onClose }) {
                 const n = it.count ? counts[it.count] : 0;
                 return (
                   <NavLink key={it.path} to={it.path} end={it.end} onClick={onClose} className="app-link">
-                    <Icon size={17} strokeWidth={1.8} />
+                    <Icon size={20} strokeWidth={1.8} />
                     <span>{it.label}</span>
                     {it.badge && <em>{it.badge}</em>}
                     {n > 0 && <i>{n}</i>}
