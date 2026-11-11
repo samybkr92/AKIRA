@@ -1,297 +1,115 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { Plug, KeyRound, RefreshCw, CheckCircle2, Truck } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import { 
-  Truck, 
-  CheckCircle2, 
-  RefreshCw, 
-  Key, 
-  Check,
-  Edit2,
-  X,
-  Sparkles
-} from 'lucide-react';
+import { PageHeader, Panel, Drawer, fmt, pct, pick } from '../../components/ui/kit';
+import { COURIERS } from '../../data/analytics';
+
+/** Carriers the store can use. Performance comes from the analytics model and the live orders. */
+const CARRIERS = [
+  { id: 'yalidine', name: 'Yalidine', order: 'Yalidine', key: 'yal_live_8918239019284', connected: true, cover: [58, 'Stop-desk + domicile', 'Stop-desk + home', 'مكتب + منزل'] },
+  { id: 'zr', name: 'ZR Express', order: 'ZR Express', key: 'zr_live_99410294101', connected: true, cover: [58, 'Réseau d\'agences', 'Agency network', 'شبكة وكالات'] },
+  { id: 'maystro', name: 'Maystro', order: 'Maystro', key: 'may_live_109284102', connected: true, cover: [12, 'Grandes villes du nord', 'Northern cities', 'مدن الشمال الكبرى'] },
+  { id: 'procolis', name: 'Procolis', order: 'Procolis', key: '', connected: false, cover: [48, 'National', 'Nationwide', 'وطني'], rate: 0.885, days: 2.6 },
+];
+const mask = (k) => (k ? `${k.slice(0, 9)}••••${k.slice(-4)}` : '');
 
 export default function CouriersLogisticsPage() {
-  const { language } = useAkira();
-  const isAr = language === 'ar';
-  const isEn = language === 'en';
+  const { orders, addNotification, language } = useAkira();
+  const L = (fr, en, ar) => pick(language, fr, en, ar);
+  const li = language === 'ar' ? 2 : language === 'en' ? 1 : 0;
+  const [carriers, setCarriers] = useState(CARRIERS);
+  const [testing, setTesting] = useState(null);
+  const [tested, setTested] = useState({});
+  const [editId, setEditId] = useState(null);
+  const [keyDraft, setKeyDraft] = useState('');
 
-  const [couriers, setCouriers] = useState([
-    {
-      id: "yalidine",
-      name: "Yalidine Express",
-      statusKey: "connected",
-      apiKey: "yal_live_8918239019284",
-      apiToken: "••••••••••••••••",
-      activeShipments: 14,
-      avgDeliveryRate: "91.2%",
-      speed: "24h - 48h",
-    },
-    {
-      id: "zr_express",
-      name: "ZR Express",
-      statusKey: "connected",
-      apiKey: "zr_live_99410294101",
-      apiToken: "••••••••••••••••",
-      activeShipments: 8,
-      avgDeliveryRate: "89.6%",
-      speed: "24h - 48h",
-    },
-    {
-      id: "maystro",
-      name: "Maystro Delivery",
-      statusKey: "configured",
-      apiKey: "may_live_109284102",
-      apiToken: "••••••••••••••••",
-      activeShipments: 0,
-      avgDeliveryRate: "88.0%",
-      speed: "Same-Day / 24h",
-    },
-    {
-      id: "procolis",
-      name: "Procolis",
-      statusKey: "configured",
-      apiKey: "pro_live_771920491",
-      apiToken: "••••••••••••••••",
-      activeShipments: 0,
-      avgDeliveryRate: "87.5%",
-      speed: "48h - 72h",
-    }
-  ]);
+  const rows = useMemo(() => carriers.map((c) => {
+    const model = COURIERS.find((m) => m.id === c.id) || {};
+    const mine = orders.filter((o) => o.courier === c.order);
+    const delivered = mine.filter((o) => o.status === 'Delivered').length;
+    const returned = mine.filter((o) => o.status === 'Returned' || o.wasReturned).length;
+    return {
+      ...c,
+      rate: model.rate ?? c.rate ?? 0,
+      days: model.days ?? c.days ?? 0,
+      share: model.share ?? 0,
+      active: mine.filter((o) => o.status === 'Shipped' || o.status === 'In Transit').length,
+      delivered, returned,
+    };
+  }), [carriers, orders]);
+  const best = [...rows].filter((r) => r.connected).sort((a, b) => b.rate - a.rate)[0];
+  const editing = carriers.find((c) => c.id === editId);
 
-  const [testingId, setTestingId] = useState(null);
-  const [testResult, setTestResult] = useState(null);
-  const [editModalCourier, setEditModalCourier] = useState(null);
-  const [editApiKey, setEditApiKey] = useState('');
-  const [editApiToken, setEditApiToken] = useState('');
-  const [saveToast, setSaveToast] = useState(null);
-
-  const getCourierStatus = (c) => {
-    if (c.statusKey === 'connected') return isAr ? 'متصل' : isEn ? 'Connected' : 'Connecté';
-    return isAr ? 'مهيأ' : isEn ? 'Configured' : 'Configuré';
+  const test = (id) => {
+    setTesting(id);
+    setTimeout(() => { setTesting(null); setTested((t) => ({ ...t, [id]: Date.now() })); }, 1100);
   };
-
-  const getCourierCoverage = (id) => {
-    if (id === 'yalidine') return isAr ? '69 ولاية (توصيل منزلي واستلام من المكتب)' : isEn ? '69 Wilayas (Stop-Desk & Home)' : '69 Wilayas (Stop-Desk & Domicile)';
-    if (id === 'zr_express') return isAr ? '69 ولاية (شبكة وكالات ومكاتب سريعة)' : isEn ? '69 Wilayas (Agency Network)' : '69 Wilayas (Spécialiste Agences)';
-    if (id === 'maystro') return isAr ? 'الجزائر الكبرى والمدن الكبرى' : isEn ? 'Algiers Metro & Major Cities' : 'Grand Alger & Métropoles';
-    return isAr ? 'الشبكة الوطنية' : isEn ? 'National Network' : 'Réseau National';
-  };
-
-  const handleTestConnection = (name) => {
-    setTestingId(name);
-    setTimeout(() => {
-      setTestingId(null);
-      setTestResult(isAr ? `تم التحقق بنجاح من الربط مع ${name}! الرمز 200 OK.` : `Connexion API avec ${name} vérifiée avec succès ! Statut HTTP 200 OK.`);
-      setTimeout(() => setTestResult(null), 4000);
-    }, 700);
-  };
-
-  const handleOpenEdit = (c) => {
-    setEditModalCourier(c);
-    setEditApiKey(c.apiKey);
-    setEditApiToken('sec_token_' + Math.random().toString(36).substring(2, 10));
-  };
-
-  const handleSaveCourierKeys = (e) => {
+  const saveKey = (e) => {
     e.preventDefault();
-    if (!editModalCourier) return;
-    setCouriers(prev => prev.map(c => {
-      if (c.id === editModalCourier.id) {
-        return {
-          ...c,
-          apiKey: editApiKey,
-          apiToken: '••••••••••••••••',
-          statusKey: 'connected'
-        };
-      }
-      return c;
-    }));
-    const name = editModalCourier.name;
-    setEditModalCourier(null);
-    setSaveToast(isAr ? `تم حفظ وتفعيل مفاتيح API لشركة ${name} بنجاح.` : `Clés d'API pour ${name} enregistrées et validées avec succès.`);
-    setTimeout(() => setSaveToast(null), 3500);
+    if (!keyDraft.trim()) return;
+    setCarriers((cs) => cs.map((c) => (c.id === editId ? { ...c, key: keyDraft.trim(), connected: true } : c)));
+    addNotification(L('Transporteur connecté', 'Courier connected', 'تم ربط شركة التوصيل'), L(`${editing.name} est prêt : les bordereaux et le suivi passent par son API.`, `${editing.name} is ready: labels and tracking go through its API.`, `${editing.name} جاهز: البوالص والتتبع عبر واجهته.`), 'success');
+    setEditId(null);
   };
 
   return (
-    <div className="space-y-8 font-sans">
-      
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-3.5 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
-              <Truck className="w-3.5 h-3.5" />
-              <span>{isAr ? 'شبكة شركات التوصيل المعتمدة' : 'Réseau Transporteurs Certifiés'}</span>
-            </span>
-            <span className="text-xs text-[#8e9891]">{isAr ? '69 ولاية متصلة' : '69 Wilayas Connectées'}</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black text-[#f5f6f5] tracking-tight mt-2">
-            {isAr ? 'حسابات شركات التوصيل وربط API' : 'Comptes Transporteurs & Connecteurs API'}
-          </h1>
-          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
-            {isAr 
-              ? 'الربط المباشر مع يليدين، زر إكسبريس ومايسترو لطباعة بوالص الشحن وتتبع الطرود في الوقت الحقيقي.' 
-              : 'Intégration directe aux APIs Yalidine, ZR Express, Maystro et Procolis pour l\'édition instantanée des bordereaux et la synchronisation du tracking.'}
-          </p>
-        </div>
-      </div>
+    <div className="ui-page">
+      <PageHeader
+        title={L('Transporteurs', 'Couriers', 'شركات التوصيل')}
+        sub={L('Vos comptes transporteurs, leur performance et les colis en route.', 'Your courier accounts, how they perform and the parcels on the road.', 'حسابات شركات التوصيل، أداؤها والطرود في الطريق.')}
+      />
 
-      {testResult && (
-        <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2 shadow-lg">
-          <Check size={18} />
-          <span>{testResult}</span>
-        </div>
-      )}
+      <section className="ui-kpis" aria-label={L('Indicateurs', 'Key figures', 'المؤشرات')}>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Connectés', 'Connected', 'مربوطة')}</span><span className="ui-kpi-value">{rows.filter((r) => r.connected).length}<small>/ {rows.length}</small></span><span className="ui-kpi-note">{L('comptes API actifs', 'active API accounts', 'حسابات API نشطة')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Colis en route', 'Parcels on the road', 'طرود في الطريق')}</span><span className="ui-kpi-value">{rows.reduce((s, r) => s + r.active, 0)}</span><span className="ui-kpi-note">{L('expédiés, pas encore livrés', 'shipped, not delivered yet', 'مشحونة ولم تُسلّم بعد')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Meilleur taux', 'Best delivery rate', 'أفضل نسبة تسليم')}</span><span className="ui-kpi-value"><span dir="ltr">{best ? pct(best.rate) : '·'}</span></span><span className="ui-kpi-note">{best?.name}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Délai le plus court', 'Fastest', 'الأسرع')}</span><span className="ui-kpi-value"><span dir="ltr">{fmt(Math.min(...rows.filter((r) => r.connected).map((r) => r.days)), 1)}</span><small>{L('j', 'd', 'يوم')}</small></span><span className="ui-kpi-note">{[...rows].filter((r) => r.connected).sort((a, b) => a.days - b.days)[0]?.name}</span></div>
+      </section>
 
-      {saveToast && (
-        <div className="p-4 rounded-2xl bg-[#161917] border border-[#d2ff3a]/20 text-[#d2ff3a] text-xs flex items-center gap-2 shadow-lg">
-          <CheckCircle2 size={18} />
-          <span>{saveToast}</span>
-        </div>
-      )}
-
-      {/* Courier Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {couriers.map((c) => (
-          <div 
-            key={c.id} 
-            className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden group hover:border-[#d2ff3a]/20 transition-all duration-300"
-          >
-            <div className="flex items-start justify-between">
+      <div className="cr-grid">
+        {rows.map((c) => (
+          <Panel key={c.id} className={`cr-card${c.connected ? '' : ' is-off'}`}>
+            <div className="cr-head">
+              <span className="cr-ic"><Truck size={18} /></span>
               <div>
-                <h3 className="text-xl font-bold text-[#f5f6f5] flex items-center gap-2.5 tracking-tight">
-                  <div className="p-2.5 rounded-xl bg-[#d2ff3a]/10 border border-[#d2ff3a]/15 text-[#d2ff3a]">
-                    <Truck className="w-5 h-5" />
-                  </div>
-                  <span>{c.name}</span>
-                </h3>
-                <span className="text-xs text-[#8e9891] block mt-1">{getCourierCoverage(c.id)}</span>
+                <h2>{c.name}</h2>
+                <p>{c.cover[li + 1]} · {c.cover[0]} {L('wilayas', 'wilayas', 'ولاية')}</p>
               </div>
-              <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>{getCourierStatus(c)}</span>
-              </span>
+              <span className={`ui-status ${c.connected ? 'is-ok' : 'is-off'}`}><i />{c.connected ? L('Connecté', 'Connected', 'مربوط') : L('Non connecté', 'Not connected', 'غير مربوط')}</span>
             </div>
-
-            {/* Courier Metrics & Keys */}
-            <div className="p-4 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] space-y-2.5 text-xs">
-              <div className="flex justify-between items-center">
-                <span className="text-[#8e9891]">{isAr ? 'مفتاح API العام:' : isEn ? 'Public API Key:' : 'Clé API Publique :'}</span>
-                <span className="font-mono text-[#d2ff3a] font-semibold">{c.apiKey}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-[#8e9891]">{isAr ? 'رمز المصادقة:' : isEn ? 'Secret Token:' : "Token d'Authentification :"}</span>
-                <span className="font-mono text-[#ccd0cd]">{c.apiToken}</span>
-              </div>
-              <div className="flex justify-between items-center border-t border-[rgba(226,240,232,0.1)] pt-2.5">
-                <span className="text-[#8e9891]">{isAr ? 'الشحنات النشطة:' : isEn ? 'Active Shipments:' : 'Expéditions Actives :'}</span>
-                <strong className="text-[#f5f6f5] font-semibold">{c.activeShipments} {isAr ? 'طرد جاري' : isEn ? 'active parcels' : 'colis en cours'}</strong>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-[#8e9891]">{isAr ? 'معدل نجاح التوصيل:' : isEn ? 'Avg Delivery Rate:' : 'Taux de Livraison Moyen :'}</span>
-                <strong className="text-emerald-400 font-bold">{c.avgDeliveryRate}</strong>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-[#8e9891]">{isAr ? 'متوسط مدة التوصيل:' : isEn ? 'Avg Lead Time:' : 'Délai Moyen Constaté :'}</span>
-                <strong className="text-[#ccd0cd] font-medium">{c.speed}</strong>
-              </div>
+            <div className="cr-stats">
+              <div><span>{L('Livraison', 'Delivery', 'التسليم')}</span><b dir="ltr">{pct(c.rate)}</b><i><em style={{ width: `${((c.rate - 0.8) / 0.2) * 100}%` }} /></i></div>
+              <div><span>{L('Délai moyen', 'Average time', 'متوسط المدة')}</span><b><span dir="ltr">{fmt(c.days, 1)}</span> {L('j', 'd', 'يوم')}</b></div>
+              <div><span>{L('Part des colis', 'Share of parcels', 'حصة الطرود')}</span><b dir="ltr">{fmt(c.share * 100)} %</b></div>
+              <div><span>{L('En route', 'On the road', 'في الطريق')}</span><b>{c.active}</b></div>
             </div>
-
-            {/* Action Buttons */}
-            <div className="flex items-center justify-between pt-1 gap-3">
-              <button
-                onClick={() => handleTestConnection(c.name)}
-                disabled={testingId === c.name}
-                className="px-4 py-2.5 rounded-full bg-[#101312] hover:bg-[#161a18] border border-[rgba(226,240,232,0.2)] text-xs text-[#f5f6f5] font-medium transition flex items-center gap-2 cursor-pointer"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${testingId === c.name ? 'animate-spin text-[#d2ff3a]' : ''}`} />
-                <span>{isAr ? 'فحص الاتصال بـ API' : isEn ? 'Test API Link' : 'Tester la Connexion API'}</span>
-              </button>
-
-              <button
-                onClick={() => handleOpenEdit(c)}
-                className="px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#f5f6f5] text-xs font-semibold shadow-md shadow-[#d2ff3a]/10 transition-all duration-200 cursor-pointer flex items-center gap-1.5"
-              >
-                <Edit2 className="w-3.5 h-3.5" />
-                <span>{isAr ? 'تعديل المفاتيح' : isEn ? 'Edit Keys' : 'Modifier Clés'}</span>
+            <div className="cr-key">
+              <KeyRound size={14} />
+              {c.connected ? <span className="ui-mono" dir="ltr">{mask(c.key)}</span> : <span>{L('Aucune clé API', 'No API key', 'لا يوجد مفتاح API')}</span>}
+              {tested[c.id] && <span className="cr-ok"><CheckCircle2 size={14} />{L('Connexion OK', 'Connection OK', 'الاتصال يعمل')}</span>}
+            </div>
+            <div className="cr-actions">
+              {c.connected && <button type="button" className="ui-btn" onClick={() => test(c.id)} disabled={testing === c.id}><RefreshCw size={15} className={testing === c.id ? 'cr-spin' : ''} />{testing === c.id ? L('Test…', 'Testing…', 'جارٍ الاختبار…') : L('Tester', 'Test', 'اختبار')}</button>}
+              <button type="button" className={`ui-btn${c.connected ? ' ui-btn--quiet' : ' ui-btn--primary'}`} onClick={() => { setEditId(c.id); setKeyDraft(c.key); }}>
+                <Plug size={15} />{c.connected ? L('Modifier la clé', 'Edit key', 'تعديل المفتاح') : L('Connecter', 'Connect', 'ربط')}
               </button>
             </div>
-          </div>
+          </Panel>
         ))}
       </div>
 
-      {/* Edit Credentials Modal */}
-      {editModalCourier && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.25)] rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl relative text-[#f5f6f5]">
-            <div className="flex items-center justify-between border-b border-[rgba(226,240,232,0.12)] pb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#d2ff3a]/10 border border-[#d2ff3a]/15 text-[#d2ff3a] flex items-center justify-center">
-                  <Key className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-[#f5f6f5]">
-                    {isAr ? `إعدادات API - ${editModalCourier.name}` : `Paramètres API - ${editModalCourier.name}`}
-                  </h3>
-                  <span className="text-xs text-[#8e9891]">{isAr ? 'تحديث المفاتيح السرية' : 'Mise à jour des identifiants marchands'}</span>
-                </div>
-              </div>
-              <button 
-                onClick={() => setEditModalCourier(null)}
-                className="w-8 h-8 rounded-full bg-[#101312] hover:bg-[#161917] text-[#8e9891] hover:text-[#f5f6f5] flex items-center justify-center transition"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveCourierKeys} className="space-y-4 text-xs">
-              <div>
-                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'مفتاح API العام' : 'Clé API Publique (API Key)'}</label>
-                <input
-                  required
-                  type="text"
-                  value={editApiKey}
-                  onChange={(e) => setEditApiKey(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.2)] text-[#f5f6f5] font-mono outline-none focus:border-[#d2ff3a]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'الرمز السري الخاص (Token Secret)' : 'Token Secret / API Secret Token'}</label>
-                <input
-                  required
-                  type="password"
-                  value={editApiToken}
-                  onChange={(e) => setEditApiToken(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.2)] text-[#f5f6f5] font-mono outline-none focus:border-[#d2ff3a]"
-                />
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.1)] text-[#ccd0cd]/80 text-[11px] leading-relaxed">
-                {isAr ? 'يتم تشفير كافة المفاتيح بتشفير AES-256 البنكي لضمان حماية بيانات متجرك وحساباتك.' : 'Les clés sont chiffrées selon la norme AES-256. Akira utilise ces identifiants uniquement pour créer des bordereaux et récupérer le statut des colis.'}
-              </div>
-
-              <div className="pt-3 flex items-center justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setEditModalCourier(null)}
-                  className="px-4 py-2.5 rounded-full bg-[#101312] hover:bg-[#161917] text-[#ccd0cd] font-medium"
-                >
-                  {isAr ? 'إلغاء' : 'Annuler'}
-                </button>
-                <button
-                  type="submit"
-                  className="px-6 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#f5f6f5] font-bold shadow-md shadow-[#d2ff3a]/15 cursor-pointer"
-                >
-                  {isAr ? 'حفظ وتفعيل المفاتيح' : 'Enregistrer les Clés'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
+      <Drawer
+        open={!!editing}
+        onClose={() => setEditId(null)}
+        title={editing ? editing.name : ''}
+        sub={L('La clé reste chiffrée et ne sert qu\'aux bordereaux et au suivi.', 'The key stays encrypted and is only used for labels and tracking.', 'يبقى المفتاح مشفّراً ويُستخدم للبوالص والتتبع فقط.')}
+        footer={<button type="submit" form="cr-form" className="ui-btn ui-btn--primary"><Plug size={15} />{L('Enregistrer', 'Save', 'حفظ')}</button>}
+      >
+        <form id="cr-form" className="pd-form" onSubmit={saveKey}>
+          <label className="ui-field">{L('Clé API', 'API key', 'مفتاح API')}<span className="ui-input"><input value={keyDraft} onChange={(e) => setKeyDraft(e.target.value)} placeholder="live_…" dir="ltr" autoFocus /></span></label>
+          <p className="pd-preview">{L('Vous la trouvez dans votre espace transporteur, rubrique API ou Développeurs.', 'You find it in your courier account, under API or Developers.', 'تجده في حسابك لدى شركة التوصيل، قسم API أو المطورين.')}</p>
+        </form>
+      </Drawer>
     </div>
   );
 }
