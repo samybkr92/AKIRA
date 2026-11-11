@@ -1,0 +1,89 @@
+/* Cinematic scroll film - page styles. Rename tokens to your design system. */
+:root {
+  --film-bg: #050606; --film-text: #eef2ef; --film-text-2: #a9b2ad; --film-text-3: #6f7a74;
+  --film-accent: #d2ff3a; --film-line: rgba(255, 255, 255, .08); --film-pad: clamp(20px, 4vw, 60px);
+  --film-ease: cubic-bezier(.2, .8, .2, 1);
+  --font-display: 'Your Display', system-ui, sans-serif; --font-mono: 'Your Mono', ui-monospace, monospace;
+}
+body { background: var(--film-bg); }
+
+/* layers */
+.film-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; z-index: 0; }
+.film-still { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.film-shade { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(5,6,6,.78) 0%, rgba(5,6,6,.35) 34%, rgba(5,6,6,0) 55%), radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(5,6,6,.7) 100%); }
+[dir='rtl'] .film-shade { background: linear-gradient(270deg, rgba(5,6,6,.78) 0%, rgba(5,6,6,.35) 34%, rgba(5,6,6,0) 55%), radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(5,6,6,.7) 100%); }
+
+/* the scroll track and its sticky stage */
+.film-track { position: relative; z-index: 2; height: 1250vh; }
+.film-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; pointer-events: none; }
+.film-stage :is(a, button) { pointer-events: auto; }
+.film-after { position: relative; z-index: 2; background: var(--film-bg); }
+
+/* chapters */
+.film-ch { position: absolute; inset-inline-start: var(--film-pad); bottom: clamp(56px, 12vh, 140px); width: min(720px, 50vw); opacity: 0; transition: opacity .35s; }
+.film-ch.is-in { opacity: 1; transition-duration: .6s; }
+.film-ch h2 { margin: 20px 0 0; font: 700 clamp(1.8rem, 3.1vw, 3.3rem)/.98 var(--font-display); letter-spacing: -0.05em; color: var(--film-text); }
+.film-ch h2 .st-line:last-child { color: var(--film-accent); }
+.film-ch p { margin: 22px 0 0; max-width: 44ch; font-size: clamp(15.5px, 1.15vw, 18px); line-height: 1.6; color: var(--film-text-2); }
+.rise { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--d, 0ms), transform .8s var(--film-ease) var(--d, 0ms); }
+.is-in .rise { opacity: 1; transform: none; }
+
+/* split text */
+.st-line { display: block; }
+.st-w { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.st-ch { display: inline-block; transform: translateY(105%); transition: transform .9s var(--film-ease); transition-delay: calc(var(--st-d, 0ms) + var(--i) * var(--st-s, 16ms)); }
+.st.is-in .st-ch { transform: none; }
+
+/* chapter rail */
+.film-rail { position: absolute; inset-inline-end: var(--film-pad); top: 50%; transform: translateY(-50%); display: grid; gap: 4px; }
+.film-rail button { display: flex; align-items: center; justify-content: flex-end; gap: 12px; height: 26px; border: 0; background: none; padding: 0; color: var(--film-text-3); font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.film-rail button span { opacity: 0; transform: translateX(8px); transition: opacity .5s, transform .6s var(--film-ease); }
+.film-rail button i { width: 18px; height: 1px; background: var(--film-line); transition: width .6s var(--film-ease), background-color .4s; }
+.film-rail button:hover span, .film-rail button.is-on span { opacity: 1; transform: none; }
+.film-rail button.is-on { color: var(--film-text); }
+.film-rail button.is-on i { width: 42px; background: var(--film-accent); }
+[dir='rtl'] .film-rail button { flex-direction: row-reverse; }
+
+/* progress */
+.film-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--film-line); }
+.film-progress i { display: block; height: 100%; background: var(--film-accent); transform-origin: left; transform: scaleX(0); box-shadow: 0 0 12px var(--film-accent); }
+[dir='rtl'] .film-progress i { transform-origin: right; }
+
+/* autoplay player */
+.film-player { position: absolute; left: 50%; bottom: 26px; z-index: 6; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; width: min(400px, calc(100vw - 40px)); padding: 8px 10px 8px 8px; border-radius: 99px; background: rgba(12,15,14,.72); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 20px 50px -20px #000; opacity: 0; transform: translate(-50%, 16px); transition: opacity .5s, transform .7s var(--film-ease); pointer-events: none; }
+.film-player.is-on { opacity: 1; transform: translate(-50%, 0); }
+.film-stage .film-player:not(.is-on) :is(a, button) { pointer-events: none; }
+.film-player-pp { width: 42px; height: 42px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--film-accent); color: #0a0f05; cursor: pointer; }
+.film-player-meta { display: grid; gap: 4px; min-width: 0; }
+.film-player-meta span { font: 500 10.5px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--film-text-3); }
+.film-player-meta b { font-size: 14px; font-weight: 600; color: var(--film-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.film-player-meta i { display: block; height: 2px; border-radius: 2px; background: rgba(255,255,255,.1); overflow: hidden; }
+.film-player-meta em { display: block; height: 100%; background: var(--film-accent); transform-origin: left; transform: scaleX(0); }
+[dir='rtl'] .film-player-meta em { transform-origin: right; }
+.film-player-x { width: 34px; height: 34px; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: var(--film-text-2); cursor: pointer; }
+.film-player button:focus-visible { outline: 2px solid var(--film-accent); outline-offset: 2px; }
+
+/* preloader */
+.pl { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--film-bg); clip-path: inset(0 0 0 0); }
+.pl-inner { display: grid; justify-items: center; gap: 28px; }
+.pl-row { display: flex; align-items: center; gap: 16px; font: 500 13px var(--font-mono); color: var(--film-text-2); }
+.pl-bar { width: 160px; height: 1px; background: var(--film-line); overflow: hidden; }
+.pl-bar i { display: block; height: 100%; background: var(--film-text); transform-origin: left; transform: scaleX(0); }
+
+/* Arabic / Hebrew: no tracking, no mono */
+[dir='rtl'] :is(.film-rail button, .film-player-meta span, .pl-row) { letter-spacing: 0; font-family: inherit; }
+
+/* portrait: subject on top, words along the bottom */
+@media (max-width: 760px), (max-width: 1180px) and (orientation: portrait) {
+  .film-shade, [dir='rtl'] .film-shade { background: linear-gradient(180deg, rgba(5,6,6,.2) 0%, rgba(5,6,6,0) 30%, rgba(5,6,6,.55) 55%, rgba(5,6,6,.94) 82%); }
+  .film-ch { width: auto; inset-inline: 20px; bottom: 34px; }
+  .film-rail { display: none; }
+}
+@media (max-width: 760px) {
+  .film-track { height: 1050vh; }
+  .film-player { bottom: auto; top: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-ch, .rise { transition: none !important; transform: none !important; opacity: 1 !important; }
+}
