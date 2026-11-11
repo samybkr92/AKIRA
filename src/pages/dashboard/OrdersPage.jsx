@@ -1,283 +1,326 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Search, Download, Phone, Ban, Check, Truck, RotateCcw, X, PackageCheck, Inbox } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import { 
-  ShoppingCart, 
-  Search, 
-  Download, 
-  Eye, 
-  Truck, 
-  Phone, 
-  MapPin, 
-  ShieldCheck, 
-  CheckCircle2, 
-  AlertTriangle,
-  RotateCcw,
-  Sparkles
-} from 'lucide-react';
+import {
+  PageHeader, Panel, Tabs, Status, Risk, Drawer, Empty,
+  fmt, fmtDZD, dateTime, pick, riskTier, statusLabel, downloadCSV,
+} from '../../components/ui/kit';
+
+const TAB_STATUS = {
+  all: null,
+  pending: ['Pending'],
+  transit: ['Shipped', 'In Transit'],
+  delivered: ['Delivered'],
+  returned: ['Returned'],
+  cancelled: ['Cancelled'],
+};
 
 export default function OrdersPage() {
-  const { orders, updateOrderStatus, language } = useAkira();
-  const isAr = language === 'ar';
-  const [statusFilter, setStatusFilter] = useState('all');
-  const [searchQuery, setSearchQuery] = useState(() => new URLSearchParams(window.location.search).get('q') || '');
-  const [selectedOrderModal, setSelectedOrderModal] = useState(null);
+  const { orders, updateOrderStatus, updateOrder, addBlacklistPhone, blacklist, language } = useAkira();
+  const STAMP = { Shipped: 'shippedAt', Delivered: 'deliveredAt', Returned: 'returnedAt', Cancelled: 'cancelledAt' };
+  const setStatus = (id, status) => {
+    updateOrderStatus(id, status);
+    if (STAMP[status]) updateOrder(id, { [STAMP[status]]: new Date().toISOString() });
+  };
+  const L = (fr, en, ar) => pick(language, fr, en, ar);
+  const [params, setParams] = useSearchParams();
+  const [tab, setTab] = useState('all');
+  const [q, setQ] = useState(params.get('q') || '');
+  const [wilaya, setWilaya] = useState('');
+  const [courier, setCourier] = useState('');
+  const [selected, setSelected] = useState(() => new Set());
+  const [openId, setOpenId] = useState(null);
 
-  const filteredOrders = orders.filter(o => {
-    const matchStatus = statusFilter === 'all' || o.status === statusFilter;
-    const matchSearch = o.id.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                        o.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                        o.phone.includes(searchQuery) ||
-                        o.wilayaName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                        (o.trackingId && o.trackingId.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchStatus && matchSearch;
+  // deep link from the command palette (?q=ORD-1234) opens that order directly
+  useEffect(() => {
+    const fromUrl = params.get('q');
+    if (!fromUrl) return;
+    setQ(fromUrl);
+    const hit = orders.find((o) => o.id.toLowerCase() === fromUrl.toLowerCase());
+    if (hit) setOpenId(hit.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params]);
+
+  const sorted = useMemo(() => [...orders].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)), [orders]);
+  const counts = useMemo(() => {
+    const c = {};
+    Object.entries(TAB_STATUS).forEach(([id, st]) => { c[id] = st ? sorted.filter((o) => st.includes(o.status)).length : sorted.length; });
+    return c;
+  }, [sorted]);
+
+  const wilayaOptions = useMemo(() => {
+    const m = new Map();
+    sorted.forEach((o) => m.set(o.wilayaCode, o.wilayaName));
+    return [...m.entries()].sort((a, b) => Number(a[0]) - Number(b[0]));
+  }, [sorted]);
+  const courierOptions = useMemo(() => [...new Set(sorted.map((o) => o.courier).filter(Boolean))], [sorted]);
+
+  const rows = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    const st = TAB_STATUS[tab];
+    return sorted.filter((o) => {
+      if (st && !st.includes(o.status)) return false;
+      if (wilaya && o.wilayaCode !== wilaya) return false;
+      if (courier && o.courier !== courier) return false;
+      if (!needle) return true;
+      return [o.id, o.customerName, o.phone, o.trackingId, o.wilayaName, o.commune].some((v) => String(v || '').toLowerCase().includes(needle));
+    });
+  }, [sorted, tab, q, wilaya, courier]);
+
+  const total = rows.reduce((s, o) => s + (o.total || 0), 0);
+  const allOn = rows.length > 0 && rows.every((o) => selected.has(o.id));
+  const toggle = (id) => setSelected((prev) => {
+    const n = new Set(prev);
+    if (n.has(id)) n.delete(id); else n.add(id);
+    return n;
   });
+  const toggleAll = () => setSelected(allOn ? new Set() : new Set(rows.map((o) => o.id)));
+  const chosen = sorted.filter((o) => selected.has(o.id));
 
-  const handleExportCSV = () => {
-    const headers = "ID,Client,Telephone,Wilaya,Commune,Montant,FraisPort,Total,Transporteur,Suivi,AntiRetourScore,Statut\n";
-    const rows = filteredOrders.map(o => 
-      `${o.id},"${o.customerName}",${o.phone},"${o.wilayaName}","${o.commune}",${o.subtotal},${o.shippingCost},${o.total},${o.courier},${o.trackingId},${o.antiRetourScore},${o.status}`
-    ).join("\n");
-
-    const blob = new Blob([headers + rows], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `akira-commandes-${new Date().toISOString().slice(0,10)}.csv`;
-    a.click();
+  const bulk = (status) => {
+    chosen.forEach((o) => {
+      if (status === 'Shipped' && o.status !== 'Pending') return;
+      if (status === 'Cancelled' && !['Pending'].includes(o.status)) return;
+      setStatus(o.id, status);
+    });
+    setSelected(new Set());
   };
 
-  const filterTabs = [
-    { id: 'all', label: isAr ? 'جميع الطلبيات' : 'Toutes les Commandes' },
-    { id: 'Pending', label: isAr ? 'قيد الانتظار' : 'En Attente' },
-    { id: 'Shipped', label: isAr ? 'تم الشحن' : 'Expédiées' },
-    { id: 'Delivered', label: isAr ? 'تم التسليم' : 'Livrées' },
-    { id: 'Returned', label: isAr ? 'مرتجعة' : 'Retournées' }
-  ];
+  const exportRows = (list) => downloadCSV(`akira-commandes-${new Date().toISOString().slice(0, 10)}.csv`, [
+    ['commande', 'date', 'client', 'telephone', 'wilaya', 'commune', 'adresse', 'livraison', 'montant_dzd', 'transporteur', 'suivi', 'score', 'statut'],
+    ...list.map((o) => [o.id, o.createdAt, o.customerName, o.phone, `${o.wilayaCode} ${o.wilayaName}`, o.commune, o.address, o.deliveryType, o.total, o.courier, o.trackingId, o.antiRetourScore, statusLabel(o.status, 'fr')]),
+  ]);
+
+  const clearSearch = () => {
+    setQ('');
+    if (params.get('q')) { params.delete('q'); setParams(params, { replace: true }); }
+  };
+
+  const open = sorted.find((o) => o.id === openId) || null;
+  const filtersOn = q || wilaya || courier;
 
   return (
-    <div className="space-y-8 font-sans">
-      
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d2ff3a]/10 border border-[#d2ff3a]/20 text-[#7fe7ff] text-xs font-bold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-[#d2ff3a]" />
-            <span>{isAr ? 'إدارة التجارة والدفع عند الاستلام' : 'Flux Commercial Algérie'}</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-[#f5f6f5] tracking-tight">
-            {isAr ? 'طلبيات الدفع عند الاستلام (COD)' : 'Gestion des Commandes COD'}
-          </h1>
-          <p className="text-sm text-[#ccd0cd] mt-1">
-            {isAr 
-              ? 'متابعة شحنات الزبائن، المزامنة المباشرة مع يليدين وزر إكسبريس، وفحص أمان كل طلبية.' 
-              : "Suivi des flux d'encaissement à la livraison, synchronisation Yalidine / ZR Express et scoring anti-retour."}
-          </p>
-        </div>
+    <div className="ui-page">
+      <PageHeader
+        title={L('Commandes', 'Orders', 'الطلبيات')}
+        sub={L(
+          `${fmt(rows.length)} commandes · ${fmtDZD(total)} en contre-remboursement`,
+          `${fmt(rows.length)} orders · ${fmtDZD(total)} cash on delivery`,
+          `${fmt(rows.length)} طلبية · ${fmtDZD(total)} دفع عند الاستلام`,
+        )}
+        actions={
+          <>
+            <Link to="/dashboard/confirmation" className="ui-btn"><Phone size={15} />{L("File d'appel", 'Call queue', 'قائمة الاتصال')}</Link>
+            <button type="button" className="ui-btn" onClick={() => exportRows(rows)}><Download size={15} />{L('Exporter', 'Export', 'تصدير')}</button>
+          </>
+        }
+      >
+        <Tabs
+          value={tab}
+          onChange={(v) => { setTab(v); setSelected(new Set()); }}
+          items={[
+            { id: 'all', label: L('Toutes', 'All', 'الكل'), count: counts.all },
+            { id: 'pending', label: L('À confirmer', 'To confirm', 'للتأكيد'), count: counts.pending },
+            { id: 'transit', label: L('En transit', 'In transit', 'في الطريق'), count: counts.transit },
+            { id: 'delivered', label: L('Livrées', 'Delivered', 'مُسلّمة'), count: counts.delivered },
+            { id: 'returned', label: L('Retournées', 'Returned', 'مرتجعة'), count: counts.returned },
+            { id: 'cancelled', label: L('Annulées', 'Cancelled', 'ملغاة'), count: counts.cancelled },
+          ]}
+        />
+      </PageHeader>
 
-        <button
-          onClick={handleExportCSV}
-          className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#101211] hover:bg-[#161917] border border-[#7fe7ff]/16 text-xs font-semibold text-[#f5f6f5] transition shadow-sm shrink-0"
-        >
-          <Download className="w-4 h-4 text-[#d2ff3a]" />
-          <span>{isAr ? 'تصدير كملف CSV' : 'Exporter CSV'}</span>
-        </button>
-      </div>
-
-      {/* Filter and Search Bar */}
-      <div className="bg-[#0f1110] border border-[#7fe7ff]/12 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xl">
-        
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          {filterTabs.map((st) => (
-            <button
-              key={st.id}
-              onClick={() => setStatusFilter(st.id)}
-              className={`px-4 py-2 rounded-xl font-semibold transition-all duration-200 ${
-                statusFilter === st.id
-                  ? 'ak-grad text-[#f5f6f5] shadow-md shadow-[#d2ff3a]/15 border border-[#d2ff3a]/15'
-                  : 'bg-[#101211] text-[#ccd0cd] hover:text-[#f5f6f5] hover:bg-[#161917] border border-[#7fe7ff]/08'
-              }`}
-            >
-              {st.label}
+      <Panel flush>
+        <div className="ui-toolbar">
+          <label className="ui-input">
+            <Search size={15} />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder={L('Numéro, client, téléphone, suivi…', 'Order, customer, phone, tracking…', 'رقم، زبون، هاتف، تتبع…')}
+              aria-label={L('Rechercher', 'Search', 'بحث')}
+            />
+            {q && <button type="button" className="ui-icon-btn" style={{ width: 24, height: 24 }} onClick={clearSearch} aria-label={L('Effacer', 'Clear', 'مسح')}><X size={14} /></button>}
+          </label>
+          <select className="ui-select" value={wilaya} onChange={(e) => setWilaya(e.target.value)} aria-label="Wilaya">
+            <option value="">{L('Toutes les wilayas', 'All wilayas', 'كل الولايات')}</option>
+            {wilayaOptions.map(([c, n]) => <option key={c} value={c}>{c} {n}</option>)}
+          </select>
+          <select className="ui-select" value={courier} onChange={(e) => setCourier(e.target.value)} aria-label={L('Transporteur', 'Courier', 'الناقل')}>
+            <option value="">{L('Tous les transporteurs', 'All couriers', 'كل الناقلين')}</option>
+            {courierOptions.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+          {filtersOn && (
+            <button type="button" className="ui-btn ui-btn--quiet" onClick={() => { clearSearch(); setWilaya(''); setCourier(''); }}>
+              {L('Réinitialiser', 'Reset', 'إعادة الضبط')}
             </button>
-          ))}
+          )}
         </div>
 
-        <div className="relative max-w-xs w-full">
-          <Search className="w-4 h-4 text-[#8e9891] absolute left-3.5 rtl:left-auto rtl:right-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={isAr ? 'ابحث بالرقم، الزبون، الولاية...' : 'Rechercher réf, client, wilaya...'}
-            className="w-full pl-10 pr-4 rtl:pr-10 rtl:pl-4 py-2.5 rounded-xl bg-[#0a0c0b] border border-[#7fe7ff]/14 text-[#f5f6f5] text-xs outline-none focus:border-[#d2ff3a] transition"
+        {rows.length === 0 ? (
+          <Empty
+            icon={Inbox}
+            title={L('Aucune commande ici', 'No orders here', 'لا توجد طلبيات')}
+            text={filtersOn ? L('Aucun résultat pour ces filtres.', 'Nothing matches these filters.', 'لا نتائج لهذه المرشحات.') : L('Les nouvelles commandes de votre boutique apparaîtront ici.', 'New orders from your store will show up here.', 'ستظهر هنا طلبيات متجرك الجديدة.')}
           />
-        </div>
-
-      </div>
-
-      {/* Orders Table */}
-      <div className="bg-[#0f1110] border border-[#7fe7ff]/12 rounded-3xl overflow-hidden shadow-2xl">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left rtl:text-right text-xs">
-            <thead>
-              <tr className="border-b border-[#7fe7ff]/10 text-[#8e9891] uppercase tracking-wider text-[11px] bg-[#0a0c0b]">
-                <th className="py-4 px-4 font-bold">{isAr ? 'الرقم' : 'Réf'}</th>
-                <th className="py-4 px-4 font-bold">{isAr ? 'الزبون / الهاتف' : 'Client / Téléphone'}</th>
-                <th className="py-4 px-4 font-bold">{isAr ? 'الولاية / البلدية' : 'Wilaya / Commune'}</th>
-                <th className="py-4 px-4 font-bold">{isAr ? 'المنتجات' : 'Articles'}</th>
-                <th className="py-4 px-4 font-bold">{isAr ? 'إجمالي الدفع' : 'Total COD'}</th>
-                <th className="py-4 px-4 font-bold">{isAr ? 'الناقل والرقم' : 'Transporteur & Suivi'}</th>
-                <th className="py-4 px-4 font-bold">{isAr ? 'درجة الأمان' : 'Score Risque'}</th>
-                <th className="py-4 px-4 font-bold">{isAr ? 'الحالة' : 'Statut'}</th>
-                <th className="py-4 px-4 text-right rtl:text-left font-bold">{isAr ? 'معاينة' : 'Action'}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#7fe7ff]/08">
-              {filteredOrders.map((o) => {
-                const isSafe = (o.antiRetourScore || 85) >= 70;
-                return (
-                  <tr key={o.id} className="hover:bg-[#161917]/50 transition-colors">
-                    <td className="py-4 px-4 font-mono font-bold text-[#d2ff3a]">{o.id}</td>
-                    <td className="py-4 px-4">
-                      <div className="font-semibold text-[#f5f6f5]">{o.customerName}</div>
-                      <div className="text-[#8e9891] text-[11px] font-mono mt-0.5">{o.phone}</div>
+        ) : (
+          <div className="ui-table-wrap">
+            <table className="ui-table">
+              <thead>
+                <tr>
+                  <th className="is-tight"><input type="checkbox" className="ui-check" checked={allOn} onChange={toggleAll} aria-label={L('Tout sélectionner', 'Select all', 'تحديد الكل')} /></th>
+                  <th>{L('Commande', 'Order', 'الطلبية')}</th>
+                  <th>{L('Client', 'Customer', 'الزبون')}</th>
+                  <th>{L('Destination', 'Destination', 'الوجهة')}</th>
+                  <th className="is-num">{L('Montant', 'Amount', 'المبلغ')}</th>
+                  <th>{L('Transporteur', 'Courier', 'الناقل')}</th>
+                  <th>{L('Score', 'Score', 'التقييم')}</th>
+                  <th>{L('Statut', 'Status', 'الحالة')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((o) => (
+                  <tr key={o.id} className={selected.has(o.id) ? 'is-selected' : ''} onClick={() => setOpenId(o.id)}>
+                    <td className="is-tight" onClick={(e) => e.stopPropagation()}>
+                      <input type="checkbox" className="ui-check" checked={selected.has(o.id)} onChange={() => toggle(o.id)} aria-label={o.id} />
                     </td>
-                    <td className="py-4 px-4 text-[#ccd0cd]">
-                      <div className="font-medium text-[#f5f6f5]">{o.wilayaName}</div>
-                      <div className="text-[11px] text-[#8e9891]">{o.commune}</div>
-                    </td>
-                    <td className="py-4 px-4 text-[#ccd0cd]">
-                      {o.items?.map(it => it.name).join(', ') || (isAr ? 'منتجات المتجر' : 'Articles boutique')}
-                    </td>
-                    <td className="py-4 px-4 font-mono font-bold text-[#f5f6f5]">
-                      {(o.total || o.totalAmountDZD || 0).toLocaleString()} DZD
-                    </td>
-                    <td className="py-4 px-4">
-                      <div className="font-medium text-[#f5f6f5]">{o.courier}</div>
-                      {o.trackingId && (
-                        <div className="text-[10px] font-mono text-[#d2ff3a] mt-0.5">{o.trackingId}</div>
-                      )}
-                    </td>
-                    <td className="py-4 px-4">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold font-mono ${
-                        isSafe 
-                          ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' 
-                          : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
-                      }`}>
-                        {o.antiRetourScore || 88}/100
-                      </span>
-                    </td>
-                    <td className="py-4 px-4">
-                      <span className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold ${
-                        o.status === 'Delivered' ? 'bg-emerald-500/15 text-emerald-400' :
-                        o.status === 'Shipped' || o.status === 'In Transit' ? 'bg-[#d2ff3a]/10 text-[#7fe7ff]' :
-                        o.status === 'Returned' ? 'bg-rose-500/15 text-rose-400' :
-                        'bg-[#161917] text-[#ccd0cd]'
-                      }`}>
-                        {isAr ? (
-                          o.status === 'Delivered' ? 'تم التسليم' :
-                          o.status === 'Shipped' || o.status === 'In Transit' ? 'في الطريق' :
-                          o.status === 'Returned' ? 'مرتجع' : o.status === 'Cancelled' ? 'ملغاة' : 'قيد الانتظار'
-                        ) : o.status}
-                      </span>
-                    </td>
-                    <td className="py-4 px-4 text-right rtl:text-left">
-                      <button
-                        onClick={() => setSelectedOrderModal(o)}
-                        className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-[#ccd0cd] hover:text-[#f5f6f5] transition inline-flex items-center gap-1 text-xs"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                      </button>
-                    </td>
+                    <td><span className="ui-cell"><b className="ui-mono">{o.id}</b><small>{dateTime(o.createdAt, language)}</small></span></td>
+                    <td><span className="ui-cell"><b>{o.customerName}</b><small className="ui-mono" dir="ltr">{o.phone}</small></span></td>
+                    <td><span className="ui-cell"><b>{o.wilayaCode} {o.wilayaName}</b><small>{o.commune} · {o.deliveryType === 'Stop-Desk' ? 'Stop-desk' : L('Domicile', 'Home', 'المنزل')}</small></span></td>
+                    <td className="is-num"><span className="ui-cell"><b>{fmtDZD(o.total)}</b><small>{o.items.reduce((s, i) => s + i.qty, 0)} {L('article(s)', 'item(s)', 'منتج')}</small></span></td>
+                    <td><span className="ui-cell"><b>{o.courier || '·'}</b><small className="ui-mono">{o.trackingId || L('non expédiée', 'not shipped', 'لم تُشحن')}</small></span></td>
+                    <td><Risk score={o.antiRetourScore} /></td>
+                    <td><Status status={o.status} lang={language} /></td>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <div className="ui-table-foot">
+          <span>{L(`${rows.length} sur ${sorted.length}`, `${rows.length} of ${sorted.length}`, `${rows.length} من ${sorted.length}`)}</span>
+          <span>{L('Cliquez une ligne pour ouvrir la commande', 'Click a row to open the order', 'انقر على سطر لفتح الطلبية')}</span>
         </div>
+      </Panel>
+
+      <div className={`ui-bulk${chosen.length ? ' is-on' : ''}`} role="toolbar" aria-label={L('Actions groupées', 'Bulk actions', 'إجراءات جماعية')}>
+        <span>{L(`${chosen.length} sélectionnée(s)`, `${chosen.length} selected`, `${chosen.length} محددة`)}</span>
+        <button type="button" className="ui-btn ui-btn--primary" onClick={() => bulk('Shipped')}><Check size={15} />{L('Confirmer et expédier', 'Confirm and ship', 'تأكيد وشحن')}</button>
+        <button type="button" className="ui-btn" onClick={() => exportRows(chosen)}><Download size={15} />CSV</button>
+        <button type="button" className="ui-btn ui-btn--danger" onClick={() => bulk('Cancelled')}><Ban size={15} />{L('Annuler', 'Cancel', 'إلغاء')}</button>
+        <button type="button" className="ui-icon-btn" onClick={() => setSelected(new Set())} aria-label={L('Désélectionner', 'Clear selection', 'إلغاء التحديد')}><X size={16} /></button>
       </div>
 
-      {/* Order Detail Modal */}
-      {selectedOrderModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#0f1110] border border-[#7fe7ff]/14 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-[#f5f6f5]">
-            <div className="flex justify-between items-start border-b border-[#7fe7ff]/10 pb-4">
-              <div>
-                <span className="text-xs uppercase font-bold tracking-wider text-[#d2ff3a]">
-                  {isAr ? 'تفاصيل الطلبية' : 'Fiche Commande'}
-                </span>
-                <h3 className="text-2xl font-bold text-[#f5f6f5] mt-1">
-                  {selectedOrderModal.id}
-                </h3>
-              </div>
-              <button 
-                onClick={() => setSelectedOrderModal(null)}
-                className="p-2 rounded-full bg-white/[0.04] hover:bg-white/[0.1] text-[#8e9891] hover:text-[#f5f6f5]"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="space-y-4 text-xs">
-              <div className="p-4 rounded-2xl bg-[#141716] border border-[#7fe7ff]/10 space-y-2">
-                <div className="text-[#8e9891] uppercase text-[10px] font-bold">{isAr ? 'الزبون' : 'Client'}</div>
-                <div className="text-sm font-bold text-[#f5f6f5]">{selectedOrderModal.customerName}</div>
-                <div className="text-[#ccd0cd] font-mono">{selectedOrderModal.phone}</div>
-                <div className="text-[#ccd0cd]">{selectedOrderModal.wilayaName} ({selectedOrderModal.commune})</div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#161a18] border border-[#d2ff3a]/20 space-y-2">
-                <div className="flex justify-between items-center">
-                  <span className="text-[#7fe7ff] uppercase text-[10px] font-bold">{isAr ? 'درجة أمان الطلبية' : 'Score Anti-Retour'}</span>
-                  <span className="font-mono font-bold text-base text-[#f5f6f5]">{selectedOrderModal.antiRetourScore || 88}/100</span>
-                </div>
-                <p className="text-[11px] text-[#ccd0cd] leading-relaxed">
-                  {isAr ? 'رقم الهاتف مؤكد مع شبكات الاتصال الجزائرية. نسبة تسليم تاريخية ممتازة في هذه البلدية.' : 'Numéro vérifié auprès des opérateurs algériens. Taux de succès historique élevé dans cette commune.'}
-                </p>
-              </div>
-
-              <div className="flex justify-between items-center pt-2 text-sm font-bold border-t border-[#7fe7ff]/10">
-                <span>{isAr ? 'المبلغ المستحق للدفع نقداً' : 'Total à Encaisser (COD)'}</span>
-                <span className="font-mono text-base text-[#d2ff3a]">{(selectedOrderModal.total || selectedOrderModal.totalAmountDZD || 0).toLocaleString()} DZD</span>
-              </div>
-
-              {/* Status Update Controls */}
-              <div className="space-y-2 pt-2 border-t border-[#7fe7ff]/10">
-                <div className="text-[#8e9891] uppercase text-[10px] font-bold">{isAr ? 'تحديث حالة الطلب' : 'Changer le Statut Opérationnel'}</div>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { key: 'Pending', label: isAr ? 'قيد الانتظار' : 'En Attente', color: 'bg-amber-500/15 text-amber-400 border-amber-500/30' },
-                    { key: 'Shipped', label: isAr ? 'تم الشحن' : 'Expédiée', color: 'bg-[#d2ff3a]/10 text-[#7fe7ff] border-[#d2ff3a]/20' },
-                    { key: 'Delivered', label: isAr ? 'تم التسليم وقبض المبلغ' : 'Livrée & Encaissée', color: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' },
-                    { key: 'Returned', label: isAr ? 'مرتجع (RTS)' : 'Retournée (RTS)', color: 'bg-rose-500/15 text-rose-400 border-rose-500/30' }
-                  ].map(st => (
-                    <button
-                      key={st.key}
-                      onClick={() => {
-                        updateOrderStatus(selectedOrderModal.id, st.key);
-                        setSelectedOrderModal(prev => ({ ...prev, status: st.key }));
-                      }}
-                      className={`p-2.5 rounded-xl text-xs font-semibold border transition text-center ${
-                        selectedOrderModal.status === st.key ? `${st.color} ring-1 ring-white/20` : 'bg-white/[0.03] text-[#ccd0cd] border-white/[0.08] hover:bg-white/[0.08]'
-                      }`}
-                    >
-                      {st.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <button
-              onClick={() => setSelectedOrderModal(null)}
-              className="w-full py-3.5 rounded-2xl ak-grad text-[#f5f6f5] font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#d2ff3a]/15 border border-[#d2ff3a]/15"
-            >
-              {isAr ? 'إغلاق النافذة' : 'Fermer la Fiche'}
-            </button>
-          </div>
-        </div>
-      )}
-
+      <OrderDrawer
+        order={open}
+        onClose={() => setOpenId(null)}
+        L={L}
+        language={language}
+        blocked={open ? blacklist.some((b) => b.phone === open.phone.replace(/\s/g, '')) : false}
+        onStatus={(s) => open && setStatus(open.id, s)}
+        onBlock={() => open && addBlacklistPhone(open.phone, L(`Signalé depuis la commande ${open.id}`, `Reported from order ${open.id}`, `بلاغ من الطلبية ${open.id}`))}
+      />
     </div>
+  );
+}
+
+function OrderDrawer({ order, onClose, L, language, blocked, onStatus, onBlock }) {
+  // keep the last order rendered while the panel slides out
+  const [shown, setShown] = useState(order);
+  useEffect(() => { if (order) setShown(order); }, [order]);
+  const o = order || shown;
+  if (!o) return <Drawer open={false} onClose={onClose} title="" />;
+
+  const tier = riskTier(o.antiRetourScore);
+  const steps = [
+    { done: true, label: L('Commande reçue', 'Order received', 'استلام الطلبية'), at: o.createdAt },
+    { done: o.status !== 'Pending' && o.status !== 'Cancelled', label: L('Confirmée et expédiée', 'Confirmed and shipped', 'تأكيد وشحن'), at: o.shippedAt },
+    o.status === 'Returned'
+      ? { done: true, bad: true, label: L('Retournée au vendeur', 'Returned to seller', 'أُرجعت للبائع'), at: o.returnedAt }
+      : o.status === 'Cancelled'
+        ? { done: true, bad: true, label: L('Annulée', 'Cancelled', 'ملغاة'), at: o.cancelledAt }
+        : { done: o.status === 'Delivered', label: L('Livrée et encaissée', 'Delivered and paid', 'سُلّمت وحُصّلت'), at: o.deliveredAt },
+  ];
+
+  const actions = {
+    Pending: (
+      <>
+        <button type="button" className="ui-btn ui-btn--primary" onClick={() => onStatus('Shipped')}><Truck size={15} />{L('Confirmer et expédier', 'Confirm and ship', 'تأكيد وشحن')}</button>
+        <button type="button" className="ui-btn ui-btn--danger" onClick={() => onStatus('Cancelled')}><Ban size={15} />{L('Annuler', 'Cancel', 'إلغاء')}</button>
+      </>
+    ),
+    Shipped: (
+      <>
+        <button type="button" className="ui-btn ui-btn--primary" onClick={() => onStatus('Delivered')}><PackageCheck size={15} />{L('Marquer livrée', 'Mark delivered', 'تم التسليم')}</button>
+        <button type="button" className="ui-btn" onClick={() => onStatus('Returned')}><RotateCcw size={15} />{L('Marquer retournée', 'Mark returned', 'مرتجعة')}</button>
+      </>
+    ),
+    Returned: <Link to="/dashboard/returns" className="ui-btn ui-btn--primary"><RotateCcw size={15} />{L('Contrôler le retour', 'Inspect the return', 'فحص المرتجع')}</Link>,
+  };
+
+  return (
+    <Drawer
+      open={!!order}
+      onClose={onClose}
+      title={<span style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}><b className="ui-mono" style={{ fontSize: 16, color: 'var(--t1)' }}>{o.id}</b><Status status={o.status} lang={language} /></span>}
+      sub={dateTime(o.createdAt, language)}
+      footer={
+        <>
+          {actions[o.status] || actions[o.status === 'In Transit' ? 'Shipped' : '']}
+          <a className="ui-btn" href={`tel:${o.phone}`}><Phone size={15} />{L('Appeler', 'Call', 'اتصال')}</a>
+          <button type="button" className="ui-btn ui-btn--quiet ui-btn--danger" disabled={blocked} onClick={onBlock}>
+            <Ban size={15} />{blocked ? L('Numéro bloqué', 'Number blocked', 'الرقم محظور') : L('Bloquer le numéro', 'Block number', 'حظر الرقم')}
+          </button>
+        </>
+      }
+    >
+      <section>
+        <h3 className="ui-sec-title">{L('Client', 'Customer', 'الزبون')}</h3>
+        <dl className="ui-dl">
+          <dt>{L('Nom', 'Name', 'الاسم')}</dt><dd>{o.customerName}</dd>
+          <dt>{L('Téléphone', 'Phone', 'الهاتف')}</dt><dd className="ui-mono" dir="ltr" style={{ textAlign: 'start' }}>{o.phone}</dd>
+          <dt>{L('Adresse', 'Address', 'العنوان')}</dt><dd>{o.address}</dd>
+          <dt>{L('Commune', 'Commune', 'البلدية')}</dt><dd>{o.commune}, {o.wilayaCode} {o.wilayaName}</dd>
+          <dt>{L('Livraison', 'Delivery', 'التوصيل')}</dt><dd>{o.deliveryType === 'Stop-Desk' ? 'Stop-desk' : L('À domicile', 'Home delivery', 'إلى المنزل')} · {o.courier || '·'}</dd>
+          {o.trackingId && (<><dt>{L('Suivi', 'Tracking', 'التتبع')}</dt><dd className="ui-mono">{o.trackingId}</dd></>)}
+        </dl>
+      </section>
+
+      <section>
+        <h3 className="ui-sec-title">{L('Articles', 'Items', 'المنتجات')}</h3>
+        <div className="ui-lines">
+          {o.items.map((i) => (
+            <div key={i.productId + i.name}><span>{i.qty} × {i.name}</span><b>{fmtDZD(i.price * i.qty)}</b></div>
+          ))}
+          <div><span>{L('Livraison', 'Shipping', 'التوصيل')}</span><b>{fmtDZD(o.shippingCost || 0)}</b></div>
+          <div className="is-total"><span>{L('À encaisser', 'To collect', 'المبلغ المستحق')}</span><b>{fmtDZD(o.total)}</b></div>
+        </div>
+      </section>
+
+      <section>
+        <h3 className="ui-sec-title">{L('Score anti-retour', 'Anti-return score', 'تقييم مكافحة المرتجعات')}</h3>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+          <Risk score={o.antiRetourScore} />
+          <span style={{ fontSize: 13.5, color: 'var(--t2)' }}>
+            {tier === 'ok' && L('Fiable : expédition directe possible.', 'Reliable: can ship straight away.', 'موثوق: يمكن الشحن مباشرة.')}
+            {tier === 'warn' && L('À vérifier : un appel de confirmation est conseillé.', 'Check: a confirmation call is advised.', 'للتحقق: يُنصح بمكالمة تأكيد.')}
+            {tier === 'bad' && L('Risqué : confirmez par appel avant toute expédition.', 'Risky: confirm by phone before shipping.', 'خطر: أكّد بالهاتف قبل الشحن.')}
+          </span>
+        </div>
+      </section>
+
+      <section>
+        <h3 className="ui-sec-title">{L('Historique', 'Timeline', 'السجل')}</h3>
+        <ol className="ui-timeline">
+          {steps.map((s) => (
+            <li key={s.label} className={s.done ? (s.bad ? 'is-bad' : 'is-done') : ''}>
+              <i />
+              <span style={{ color: s.done ? 'var(--t1)' : 'var(--t3)' }}>{s.label}</span>
+              <small>{s.at ? dateTime(s.at, language) : s.done ? '' : L('en attente', 'pending', 'قيد الانتظار')}</small>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </Drawer>
   );
 }

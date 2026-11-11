@@ -4,6 +4,7 @@ import Header from './Header';
 import Footer from './Footer';
 import { useSmoothScroll, scrollToTop, useReveal } from '../../lib/motion';
 import { useAkira } from '../../context/AkiraContext';
+import { Cursor } from '../../site/experience';
 
 export default function PublicLayout() {
   const { pathname } = useLocation();
@@ -14,11 +15,11 @@ export default function PublicLayout() {
   useEffect(() => { scrollToTop(); }, [pathname]);
 
   // Inner pages: blocks rise into place as they scroll into view (the landing runs its own choreography).
-  useReveal(main, ':scope > :not(.lp) > *, :scope > :not(.lp) > * > section', [pathname, language]);
+  useReveal(main, ':scope > :not(.fl):not(.pg-site) > *, :scope > :not(.fl):not(.pg-site) > * > section', [pathname, language]);
 
   return (
     <div className="ak-public">
-      <div className="ak-grain" />
+      <Cursor />
       <Header />
       <main ref={main}>
         <Outlet />

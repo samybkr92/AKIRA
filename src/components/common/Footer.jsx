@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
+import { AkiraMark } from './AkiraLogo';
+import { LangSwitch, Arrow } from './Header';
+import { Magnetic, Scramble } from '../../site/experience';
 
 export default function Footer() {
   const { language } = useAkira();
@@ -19,12 +21,7 @@ export default function Footer() {
     },
     {
       title: L('Ressources', 'Resources', 'الموارد'),
-      links: [
-        ['/blog', 'Blog'],
-        ['/faq', 'FAQ'],
-        ['/about', L('À propos', 'About', 'من نحن')],
-        ['/contact', 'Contact'],
-      ],
+      links: [['/blog', 'Blog'], ['/faq', 'FAQ'], ['/about', L('À propos', 'About', 'من نحن')], ['/contact', 'Contact']],
     },
     {
       title: L('Légal', 'Legal', 'قانوني'),
@@ -38,26 +35,29 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="ak-foot">
-      <div className="ak-foot-top">
-        <div className="ak-foot-lead">
-          <p>{L('Le copilote anti-retour des marchands algériens.', 'The anti-return copilot for Algerian merchants.', 'مساعد التجار الجزائريين ضد المرتجعات.')}</p>
-          <Link to="/register" className="ak-foot-cta">
-            {L('Essayer gratuitement', 'Start free', 'جرّب مجاناً')} <ArrowUpRight size={22} strokeWidth={1.25} />
-          </Link>
+    <footer className="sf">
+      <div className="sf-top">
+        <div className="sf-lead">
+          <span className="sf-kicker"><AkiraMark size={18} /> {L('Anti-retour pour le COD algérien', 'Return control for Algerian COD', 'مكافحة المرتجعات للدفع عند الاستلام')}</span>
+          <p>{L('Expédiez moins de colis qui reviennent.', 'Ship fewer parcels that come back.', 'اشحن طروداً أقل تعود إليك.')}</p>
+          <Magnetic>
+            <Link to="/register" className="sbtn" data-cursor="link"><span>{L('Essayer gratuitement', 'Start free', 'جرّب مجاناً')}</span><i><Arrow /></i></Link>
+          </Magnetic>
         </div>
-        {cols.map((col) => (
-          <div className="ak-foot-col" key={col.title}>
-            <span>{col.title}</span>
-            {col.links.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
-          </div>
-        ))}
+        <div className="sf-cols">
+          {cols.map((col) => (
+            <div className="sf-col" key={col.title}>
+              <span>{col.title}</span>
+              {col.links.map(([to, label]) => <Link key={to} to={to}><Scramble text={label} /></Link>)}
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="ak-foot-word" aria-hidden="true" dir="ltr">akira</div>
-      <div className="ak-foot-base">
+      <div className="sf-word" aria-hidden="true" dir="ltr">akira</div>
+      <div className="sf-base">
         <span>© {new Date().getFullYear()} Akira Commerce Technologies</span>
         <span>{L('Carte : © contributeurs OpenStreetMap (ODbL)', 'Map: © OpenStreetMap contributors (ODbL)', 'الخريطة: © مساهمو OpenStreetMap (ODbL)')}</span>
-        <span>{L('Conçu à Alger', 'Made in Algiers', 'صُنع في الجزائر')}</span>
+        <LangSwitch />
       </div>
     </footer>
   );

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, ChevronUp, Search, ArrowUpRight, Sparkles, HelpCircle } from 'lucide-react';
-import HalftoneWaveBackground from '../../components/common/HalftoneWaveBackground';
-import AkiraMascot from '../../components/common/AkiraMascot';
+import { PageHero, Reveal, CtaBand } from '../../site/page';
+import { Magnetic } from '../../site/experience';
+import { Arrow } from '../../components/common/Header';
 import { useAkira } from '../../context/AkiraContext';
 
 export default function FaqPage() {
@@ -96,143 +96,40 @@ export default function FaqPage() {
   });
 
   return (
-    <div className="faq-page font-sans text-[#f5f6f5] min-h-dvh">
-      
-      {/* Hero Header */}
-      <HalftoneWaveBackground
-        className="pt-28 pb-16 px-6 sm:px-12 relative overflow-hidden"
-        bgColor="#070808"
-        dotColor="245, 239, 230"
-        accentColor="200, 134, 78"
-      >
-        <div className="max-w-4xl mx-auto flex flex-col items-center text-center relative z-10">
-          
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#101312]/90 border border-[#d2ff3a]/20 text-[#d2ff3a] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>{isAr ? 'مركز المساعدة والإجابات' : 'Centre d\'Aide & FAQ'}</span>
+    <div className="pg-site">
+      <PageHero
+        kicker="FAQ"
+        title={isAr ? ['أسئلة،', 'وأجوبة واضحة.'] : language === 'en' ? ['Questions,', 'plain answers.'] : ['Questions,', 'réponses claires.']}
+        sub={isAr ? 'ابحث عن سؤالك أو تصفح حسب الموضوع.' : language === 'en' ? 'Search for your question or browse by topic.' : 'Cherchez votre question ou parcourez par thème.'}
+        lang={language} compact
+      />
+      <section className="sw faq-wrap">
+        <div className="faq-tools">
+          <div className="sfield faq-search">
+            <label htmlFor="faq-q">{isAr ? 'بحث' : language === 'en' ? 'Search' : 'Rechercher'}</label>
+            <input id="faq-q" value={searchTerm} onChange={(e) => { setSearchTerm(e.target.value); setOpenIndex(0); }} placeholder={isAr ? 'مثال: يليدين' : 'ex : Yalidine, Chargily'} />
           </div>
-
-          <h1 
-            className="text-4xl sm:text-6xl font-black text-[#f5f6f5] tracking-tight leading-[1.08] max-w-3xl"
-          >
-            {isAr ? (
-              <>كل ما تحتاج معرفته عن <span className="text-[#d2ff3a]">أكيرا الجزائر</span>.</>
-            ) : (
-              <>Toutes les réponses à vos questions sur <span className="text-[#d2ff3a]">Akira V4.0</span>.</>
-            )}
-          </h1>
-
-          <p className="mt-4 text-base sm:text-lg text-[#ccd0cd] max-w-2xl leading-relaxed">
-            {isAr
-              ? 'إجابات مباشرة ودقيقة حول ربط شركات الشحن، الفوترة بالدينار، حماية أرباحك من الطرود الراجعة، وكيفية إطلاق متجرك.'
-              : 'Des réponses claires et détaillées sur les intégrations logistiques, la facturation en Dinars, la prévention des retours et la sécurité de vos données.'}
-          </p>
-
-          {/* Search Input */}
-          <div className="w-full max-w-md mt-8 relative">
-            <Search className="w-4 h-4 text-[#8e9891] absolute left-4 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder={isAr ? 'ابحث في الأسئلة الشائعة...' : 'Rechercher une question (ex: Yalidine, Chargily)...'}
-              className="w-full pl-11 pr-4 py-3.5 rounded-full bg-[#0d100f]/90 border border-[rgba(226,240,232,0.25)] text-[#f5f6f5] text-xs placeholder-[#8e9891] outline-none focus:border-[#d2ff3a] shadow-xl backdrop-blur-md transition"
-            />
+          <div className="faq-cats" role="tablist">
+            {categories.map((c) => (
+              <button key={c.id} type="button" role="tab" aria-selected={selectedCategory === c.id} className={selectedCategory === c.id ? 'is-on' : ''} onClick={() => { setSelectedCategory(c.id); setOpenIndex(0); }}>{c.label}</button>
+            ))}
           </div>
-
         </div>
-      </HalftoneWaveBackground>
-
-      {/* Category Filter Pills */}
-      <div className="max-w-5xl mx-auto px-6 -mt-4 relative z-20">
-        <div className="flex flex-wrap gap-2 justify-center">
-          {categories.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => setSelectedCategory(c.id)}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
-                selectedCategory === c.id
-                  ? 'ak-grad text-[#f5f6f5] shadow-md shadow-[#d2ff3a]/15 border border-[#d2ff3a]/15'
-                  : 'bg-[#101312] hover:bg-[#161917] text-[#ccd0cd] border border-[rgba(226,240,232,0.15)]'
-              }`}
-            >
-              {c.label}
-            </button>
+        <div className="fl-faq-list faq-list">
+          {filtered.length === 0 && <p className="muted2">{isAr ? 'لا نتيجة. جرّب كلمة أخرى.' : language === 'en' ? 'No result. Try another word.' : 'Aucun résultat. Essayez un autre mot.'}</p>}
+          {filtered.map((item, i) => (
+            <Reveal key={item.q} delay={Math.min(i, 6) * 50} className={`fl-q${openIndex === i ? ' is-open' : ''}`}>
+              <button type="button" onClick={() => setOpenIndex(openIndex === i ? -1 : i)} aria-expanded={openIndex === i} data-cursor="link">
+                <span><small className="faq-cat">{(categories.find((c) => c.id === item.category) || {}).label}</small>{item.q}</span><b aria-hidden="true">+</b>
+              </button>
+              <div><p>{item.a}</p></div>
+            </Reveal>
           ))}
         </div>
-      </div>
-
-      {/* Accordion List */}
-      <section className="max-w-4xl mx-auto px-6 py-14 space-y-4">
-        {filtered.length === 0 ? (
-          <div className="text-center py-12 bg-[#0d100f] rounded-3xl border border-[rgba(226,240,232,0.15)] p-8">
-            <p className="text-sm text-[#ccd0cd]">
-              {isAr ? 'لم نجد أي سؤال يطابق بحثك. جرب كلمة أخرى.' : 'Aucune question ne correspond à votre recherche.'}
-            </p>
-          </div>
-        ) : (
-          filtered.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={idx}
-                className="bg-[#0d100f] border border-[rgba(226,240,232,0.15)] hover:border-[#d2ff3a]/20 rounded-2xl overflow-hidden transition-all duration-200 shadow-lg"
-              >
-                <button
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full p-5 sm:p-6 text-left sm:text-start flex items-center justify-between gap-4 cursor-pointer"
-                >
-                  <span 
-                    className="text-base sm:text-lg font-bold text-[#f5f6f5] tracking-tight"
-                  >
-                    {item.q}
-                  </span>
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                    isOpen ? 'ak-fill text-[#f5f6f5]' : 'bg-[#101312] text-[#8e9891]'
-                  }`}>
-                    {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                  </div>
-                </button>
-
-                {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#ccd0cd] leading-relaxed border-t border-[rgba(226,240,232,0.1)]">
-                    {item.a}
-                  </div>
-                )}
-              </div>
-            );
-          })
-        )}
       </section>
-
-      {/* Akira Help Mascot Bottom Banner */}
-      <section className="max-w-4xl mx-auto px-6 pb-20">
-        <div className="bg-[#101312] border border-[rgba(226,240,232,0.2)] rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
-          <div className="flex items-center gap-5 text-center sm:text-start">
-            <AkiraMascot size={70} mood="happy" showGlow={true} />
-            <div className="space-y-1">
-              <h4 
-                className="text-lg font-bold text-[#f5f6f5]"
-              >
-                {isAr ? 'هل لديك سؤال غير موجود هنا؟' : 'Vous avez une question spécifique ?'}
-              </h4>
-              <p className="text-xs text-[#ccd0cd]/80">
-                {isAr
-                  ? 'تواصل مع فريقنا في الجزائر العاصمة وسنكون سعداء بمساعدتك.'
-                  : 'Notre équipe à Alger vous répond sous 2h par WhatsApp ou email.'}
-              </p>
-            </div>
-          </div>
-          <Link
-            to="/contact"
-            className="px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#f5f6f5] font-bold text-xs shadow-lg shadow-[#d2ff3a]/15 transition shrink-0 flex items-center gap-2"
-          >
-            <span>{isAr ? 'تواصل معنا الآن' : 'Contacter le support'}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </section>
-
+      <CtaBand title={isAr ? ['سؤال آخر؟', 'اكتب لنا.'] : language === 'en' ? ['Another question?', 'Write to us.'] : ['Une autre question ?', 'Écrivez-nous.']} lang={language}>
+        <Magnetic><Link to="/contact" className="sbtn" data-cursor="link"><span>{isAr ? 'اتصل بنا' : language === 'en' ? 'Contact us' : 'Nous contacter'}</span><i><Arrow /></i></Link></Magnetic>
+      </CtaBand>
     </div>
   );
 }

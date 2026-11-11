@@ -39,7 +39,7 @@ export default function Topbar({ onToggleSidebar, onOpenPalette, scrolled }) {
       </button>
 
       <div className="app-top-actions">
-        <LangSwitch className="app-hide-sm" />
+        <LangSwitch className="ak-lang app-hide-sm" />
         <Link to={`/store/${user.storeSlug}`} target="_blank" className="ak-icon-btn app-hide-sm" title={L('Voir ma boutique', 'View storefront', 'عرض المتجر')}><Store size={15} /></Link>
         <button
           type="button"

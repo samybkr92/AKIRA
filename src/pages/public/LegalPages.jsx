@@ -1,44 +1,25 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { AlertTriangle, ArrowUpRight } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { PageHero } from '../../site/page';
 
 
-export function LegalLayout({ title, subtitle, lastUpdated = "4 Novembre 2026", children }) {
+export function LegalLayout({ title, subtitle, lastUpdated = '4 Novembre 2026', children }) {
+  const { pathname } = useLocation();
+  const docs = [['/terms', 'Terms of Service'], ['/privacy', 'Privacy Policy'], ['/cookies', 'Cookie Policy'], ['/acceptable-use', 'Acceptable Use'], ['/refund-policy', 'Subscriptions & Refunds']];
   return (
-    <div className="page-shell">
-      <section className="page-intro" style={{ marginBottom: 36 }}>
-        <div className="page-kicker">
-          <i /> Contractual Framework • Algeria
+    <div className="pg-site">
+      <PageHero kicker="Legal" title={[title]} sub={`${subtitle}. Last revised: ${lastUpdated}.`} compact />
+      <section className="sw lg">
+        <nav className="lg-nav" aria-label="Legal documents">
+          {docs.map(([to, label]) => <Link key={to} to={to} className={pathname === to ? 'is-on' : ''}>{label}</Link>)}
+        </nav>
+        <div>
+          <div className="lg-note">
+            <strong>Notice before commercial launch.</strong> This document is a standard SaaS and COD commerce framework for Algeria. It must be reviewed by an Algerian lawyer before the platform goes live.
+          </div>
+          <article className="art-body lg-body">{children}</article>
         </div>
-        <h1>{title}</h1>
-        <p>{subtitle} • Last revised: {lastUpdated}</p>
       </section>
-
-      <div className="legal-shell">
-        {/* Legal Warning Notice */}
-        <div className="legal-warning-box">
-          <strong>Mandatory Notice Prior to Commercial Launch</strong>
-          This document represents standard contractual SaaS &amp; COD commerce architecture for Algeria. In accordance with the Akira commercial specification, all terms must be formally reviewed and approved by a qualified attorney registered with the Algiers Bar prior to mass commercial roll-out.
-        </div>
-
-        {/* Content */}
-        <div className="legal-doc-content">
-          {children}
-        </div>
-
-        {/* Legal links footer */}
-        <div style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid rgba(226, 240, 232, 0.15)', display: 'flex', flexWrap: 'wrap', gap: 18, fontSize: 12, color: '#8e9891' }}>
-          <Link to="/terms" style={{ color: '#f5f6f5', fontWeight: 700 }}>Terms of Service</Link>
-          <span>•</span>
-          <Link to="/privacy" style={{ color: '#f5f6f5', fontWeight: 700 }}>Privacy Policy</Link>
-          <span>•</span>
-          <Link to="/cookies" style={{ color: '#f5f6f5', fontWeight: 700 }}>Cookie Policy</Link>
-          <span>•</span>
-          <Link to="/acceptable-use" style={{ color: '#f5f6f5', fontWeight: 700 }}>Acceptable Use</Link>
-          <span>•</span>
-          <Link to="/refund-policy" style={{ color: '#f5f6f5', fontWeight: 700 }}>Subscriptions &amp; Refunds</Link>
-        </div>
-      </div>
     </div>
   );
 }
