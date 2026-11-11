@@ -41,7 +41,7 @@ const [BX, BZ] = proj(-2.22, 31.62); // Bechar
 const KEYS = [
   [0.0, [0.8, 3.55, 4.6], [0.2, 3.4, 1.2], -0.2],
   [0.1, [0.55, 3.5, 4.1], [0.2, 3.4, 1.2], -0.18],
-  [0.2, [0.3, 3.42, 3.3], [0.2, 3.4, 1.2], -0.16],
+  [0.2, [0.32, 3.42, 3.45], [0.2, 3.4, 1.2], -0.2],
   [0.3, [0.0, 3.6, 4.75], [0.3, 3.4, 1.6], -0.2],
   [0.4, [0.3, 3.4, 4.35], [0.4, 3.3, 1.75], -0.17],
   [0.49, [0.5, 3.05, 3.45], [0.3, 2.5, 1.25], -0.17],
@@ -320,7 +320,7 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
 
     // the layers leave the screen, hold for the confirmation, then make way for the parcel
     const out = sstep(p, 0.2, 0.3);
-    const gone = sstep(p, 0.41, 0.47);
+    const gone = sstep(p, 0.39, 0.44);
     const from = fromV.copy(phone.position).add(V(0, 0, 0.06));
     const drift = gone * 0.5;
     place(score, from.clone(), V(-0.95, 3.78 + drift, 1.62), out, { rotY0: 0, rotY1: 0.2, op: out * (1 - gone) });
@@ -330,10 +330,10 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
     // the label prints in its own chapter (rises into view), then flies onto the parcel's lid
     const print = sstep(p, 0.37, 0.43);
     const toBox = sstep(p, 0.43, 0.49);
-    const lp = V(0.95, mix(2.25, 3.0, print), 1.5).lerp(tmp.copy(PP).add(V(0, 0.22, 0)), toBox);
+    const lp = V(0.5, mix(2.3, 2.98, print), 0.85).lerp(tmp.copy(PP).add(V(0, 0.22, 0)), toBox);
     place(label, lp, lp, 1, { rotY1: -0.14 * (1 - toBox), op: print * (1 - sstep(p, 0.485, 0.5)) });
     label.mesh.rotation.x = -Math.PI / 2 * toBox;
-    label.mesh.scale.setScalar(mix(mix(0.82, 1, print), 0.4, toBox));
+    label.mesh.scale.setScalar(mix(mix(0.62, 0.78, print), 0.4, toBox));
     label.shadow.visible = label.shadow.visible && toBox < 0.5;
 
     // parcel: builds, carries the label, flies down to Ouargla
