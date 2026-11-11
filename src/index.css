@@ -123,6 +123,9 @@ html.lenis, html.lenis body { height: auto; }
 /* logo */
 .ak-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--cream); }
 .ak-logo-word { font-family: 'Clash Display', system-ui, sans-serif; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.ak-logo-i { position: relative; display: inline-block; }
+.ak-logo-i i { position: absolute; left: 50%; top: .03em; width: .19em; height: .19em; border-radius: 1.5px; background: #d2ff3a; transform: translateX(-50%) rotate(45deg); }
+.ak-logo-word.is-light .ak-logo-i i { background: #6f9a0c; }
 .ak-logo-tag { font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); padding: 3px 6px; border-radius: 99px; font-weight: 700; }
 
 /* sigil (replaces the retired mascot) */
