@@ -60,6 +60,10 @@ export default function HomePage() {
   const [openQ, setOpenQ] = useState(0);
   const [closeIn, setCloseIn] = useState(false);
   const closeRef = useRef(null);
+  const [play, setPlay] = useState('off'); // off | on | paused: "watch the film" plays every chapter by itself
+  const playBarRef = useRef(null);
+  const playRun = useRef(0);
+  const lastCh = useRef('score');
 
   // the film: one WebGL scene, built once per language
   useEffect(() => {
@@ -115,6 +119,7 @@ export default function HomePage() {
         const p = self.progress;
         if (sceneRef.current) sceneRef.current.state.pt = p;
         if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
+        if (playBarRef.current) playBarRef.current.style.transform = `scaleX(${p})`;
         const hit = WINDOWS.find(([, a, b]) => p >= a && p <= b);
         const id = hit ? hit[0] : '';
         if (id !== current) { current = id; setActive(id); }
@@ -146,13 +151,83 @@ export default function HomePage() {
     }
   };
 
-  const scrollToP = (p) => {
+  const yOf = (p) => {
     const el = trackRef.current;
-    const y = el.offsetTop + p * (el.offsetHeight - window.innerHeight);
+    return el.offsetTop + p * (el.offsetHeight - window.innerHeight);
+  };
+  const pNow = () => {
+    const el = trackRef.current;
+    return Math.min(1, Math.max(0, (window.scrollY - el.offsetTop) / (el.offsetHeight - window.innerHeight)));
+  };
+  const jumpTo = (p) => {
     const l = getLenis();
-    if (l) l.scrollTo(y, { duration: 2.2, easing: (t) => 1 - Math.pow(1 - t, 4) }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    if (l) l.scrollTo(yOf(p), { immediate: true, force: true }); else window.scrollTo(0, yOf(p));
+  };
+  const scrollToP = (p) => {
+    playRun.current += 1; // a chapter picked by hand stops the autoplay
+    if (play === 'on') setPlay('paused');
+    const l = getLenis();
+    if (l) l.scrollTo(yOf(p), { duration: 2.2, easing: (t) => 1 - Math.pow(1 - t, 4) }); else window.scrollTo({ top: yOf(p), behavior: 'smooth' });
   };
 
+  /* Autoplay: travel to each chapter, hold while its words are read, move on, stop at the end of the film.
+     Built from wherever the page is, so pause and resume simply start a new run. */
+  const startPlay = () => {
+    const run = ++playRun.current;
+    setPlay('on');
+    const reduced = prefersReducedMotion();
+    const stops = WINDOWS.slice(1).map(([id, a, b]) => ({ p: (a + b) / 2, hold: id === 'route' ? 3800 : 3200 }));
+    stops.push({ p: 1, hold: 0 });
+    const queue = stops.filter((x) => x.p > pNow() + 0.004);
+    const ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+    const step = () => {
+      if (run !== playRun.current) return;
+      const next = queue.shift();
+      if (!next) { setPlay('off'); return; }
+      const p0 = pNow();
+      const dur = reduced ? 0 : Math.max(1400, Math.abs(next.p - p0) * 17000);
+      const t0 = performance.now();
+      const travel = (now) => {
+        if (run !== playRun.current) return;
+        const k = dur ? Math.min(1, (now - t0) / dur) : 1;
+        jumpTo(p0 + (next.p - p0) * ease(k));
+        if (k < 1) requestAnimationFrame(travel);
+        else if (!queue.length) setPlay('off');
+        else setTimeout(step, reduced ? next.hold + 800 : next.hold);
+      };
+      requestAnimationFrame(travel);
+    };
+    step();
+  };
+  const pausePlay = () => { playRun.current += 1; setPlay('paused'); };
+  const stopPlay = () => { playRun.current += 1; setPlay('off'); };
+
+  // any scroll, swipe or key from the visitor hands control back to them
+  useEffect(() => {
+    if (play !== 'on') return undefined;
+    const take = (e) => {
+      if (e.type === 'keydown' && !['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) return;
+      if (e.target && e.target.closest && e.target.closest('.fl-player')) return;
+      pausePlay();
+    };
+    window.addEventListener('wheel', take, { passive: true });
+    window.addEventListener('touchstart', take, { passive: true });
+    window.addEventListener('keydown', take);
+    return () => {
+      window.removeEventListener('wheel', take);
+      window.removeEventListener('touchstart', take);
+      window.removeEventListener('keydown', take);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [play]);
+  useEffect(() => () => { playRun.current += 1; }, []);
+  if (active && active !== 'hero') lastCh.current = active;
+
+  const PL = isAr
+    ? { play: 'متابعة الفيلم', pause: 'إيقاف مؤقت', close: 'إغلاق', playing: 'الفيلم يعمل', paused: 'متوقف مؤقتاً' }
+    : language === 'en'
+      ? { play: 'Resume the film', pause: 'Pause', close: 'Close', playing: 'Now playing', paused: 'Paused' }
+      : { play: 'Reprendre le film', pause: 'Pause', close: 'Fermer', playing: 'Lecture', paused: 'En pause' };
   const on = (id) => ready && active === id;
   const w = tip ? ALGERIA_WILAYAS.find((x) => Number(x.code) === Number(tip.code)) : null;
   const cta = c.cta.start;
@@ -173,7 +248,7 @@ export default function HomePage() {
             <p className="rise" style={{ '--d': '700ms' }}>{f.heroSub}</p>
             <div className="fl-cta rise" style={{ '--d': '850ms' }}>
               <Magnetic><Link to="/register" className="sbtn" data-cursor="link"><span>{cta}</span><i><Arrow /></i></Link></Magnetic>
-              <button type="button" className="fl-watch" onClick={() => scrollToP(0.16)} data-cursor="link">
+              <button type="button" className="fl-watch" onClick={startPlay} data-cursor="link">
                 <b><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor" /></svg></b>
                 <Scramble text={f.watch} />
               </button>
@@ -211,6 +286,22 @@ export default function HomePage() {
             {!w && <span>{f.hoverHint}</span>}
           </div>
           <div className="fl-progress"><i ref={barRef} /></div>
+
+          <div className={`fl-player${play !== 'off' ? ' is-on' : ''}`} role="group" aria-label={f.watch} aria-hidden={play === 'off'}>
+            <button type="button" className="fl-player-pp" onClick={play === 'on' ? pausePlay : startPlay} aria-label={play === 'on' ? PL.pause : PL.play} tabIndex={play === 'off' ? -1 : 0} data-cursor="link">
+              {play === 'on'
+                ? <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor" /></svg>
+                : <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor" /></svg>}
+            </button>
+            <div className="fl-player-meta">
+              <span>{play === 'on' ? PL.playing : PL.paused}</span>
+              <b>{(() => { const i = f.chapters.findIndex((x) => x.id === lastCh.current); const ch = f.chapters[Math.max(0, i)]; return `${ch.n} · ${ch.label}`; })()}</b>
+              <i><em ref={playBarRef} /></i>
+            </div>
+            <button type="button" className="fl-player-x" onClick={stopPlay} aria-label={PL.close} tabIndex={play === 'off' ? -1 : 0} data-cursor="link">
+              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+            </button>
+          </div>
         </div>
       </section>
 

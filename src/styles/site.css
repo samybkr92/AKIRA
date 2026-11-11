@@ -201,6 +201,22 @@ html.sn-locked { overflow: hidden; }
 .fl-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--s-line); }
 .fl-progress i { display: block; height: 100%; background: var(--s-lime); transform-origin: left; transform: scaleX(0); box-shadow: 0 0 12px var(--s-lime); }
 [dir='rtl'] .fl-progress i { transform-origin: right; }
+/* the film player, shown while "watch the film" plays */
+.fl-player { position: absolute; left: 50%; bottom: 26px; z-index: 6; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; width: min(400px, calc(100vw - 40px)); padding: 8px 10px 8px 8px; border-radius: 99px; background: rgba(12, 15, 14, .72); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 20px 50px -20px #000; opacity: 0; transform: translate(-50%, 16px); transition: opacity .5s, transform .7s var(--s-ease); pointer-events: none; }
+.fl-player.is-on { opacity: 1; transform: translate(-50%, 0); }
+.fl-stage .fl-player:not(.is-on) :is(a, button) { pointer-events: none; }
+.fl-player-pp { width: 42px; height: 42px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--s-lime); color: #0a0f05; cursor: pointer; transition: transform .3s var(--s-ease); }
+.fl-player-pp:hover { transform: scale(1.06); }
+.fl-player-meta { display: grid; gap: 4px; min-width: 0; }
+.fl-player-meta span { font: 500 10.5px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--s-text-3); }
+.fl-player-meta b { font-size: 14px; font-weight: 600; color: var(--s-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fl-player-meta i { display: block; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.fl-player-meta em { display: block; height: 100%; background: var(--s-lime); transform-origin: left; transform: scaleX(0); }
+[dir='rtl'] .fl-player-meta em { transform-origin: right; }
+[dir='rtl'] .fl-player { padding: 8px 8px 8px 10px; }
+.fl-player-x { width: 34px; height: 34px; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: var(--s-text-2); cursor: pointer; transition: background-color .2s, color .2s; }
+.fl-player-x:hover { background: rgba(255, 255, 255, .08); color: var(--s-text); }
+.fl-player button:focus-visible { outline: 2px solid var(--s-lime); outline-offset: 2px; }
 .fl-tip { position: absolute; inset-inline-end: var(--s-pad); bottom: 40px; padding: 12px 16px; border-radius: 14px; background: rgba(11, 14, 13, .82); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--s-line-2); display: grid; gap: 4px; min-width: 210px; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .6s var(--s-ease); }
 .fl-tip.is-on { opacity: 1; transform: none; }
 .fl-tip b { font: 600 15px var(--font-sans); }
@@ -261,6 +277,7 @@ html.sn-locked { overflow: hidden; }
   .fl-ch h2 { font-size: clamp(1.9rem, 9vw, 2.8rem) !important; }
   .fl-ch p { font-size: 15px; margin-top: 14px; }
   .fl-rail, .fl-scroll, .fl-tip { display: none; }
+  .fl-player { bottom: auto; top: 76px; }
   .fl-grain { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -560,3 +577,7 @@ a.spc:hover, .spc.is-lift:hover { transform: translateY(-6px); }
 .lg-note strong { color: #ffe45c; }
 .lg-body h2:first-child { margin-top: 0; }
 @media (max-width: 900px) { .lg { grid-template-columns: 1fr; } .lg-nav { position: static; display: flex; flex-wrap: wrap; } }
+
+/* Arabic letters join: in RTL the tracked mono labels drop their letter-spacing, which would pull the letters apart */
+[dir='rtl'] :is(.cur-ring span, .pl-num, .sn-menu nav small, .sf-kicker, .sf-col > span:first-child, .sf-base, .fl-kicker, .fl-ch-n, .fl-stats span, .fl-rail button, .fl-scroll, .fl-player-meta span, .fl-tip span, .fl-label, .fl-plan em, .ph-kicker, .sh-label, .sfield label, .fx-n, .fx-count, .fx-also .spc span, .bill-save, .bill-switch button em, .pr-top em, .pr-note, .smodal-label, .ab-facts span, .ct-side span, .faq-cat, .bl-meta, .art-by, .au-sep) { letter-spacing: 0; }
+[dir='rtl'] .fl-player-meta span { font-size: 11.5px; }
