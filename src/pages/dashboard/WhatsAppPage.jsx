@@ -1,267 +1,120 @@
 import React, { useState } from 'react';
+import { Send, Check, CheckCheck, MessageCircle } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import { 
-  MessageSquare, 
-  CheckCircle2, 
-  Send, 
-  Clock, 
-  Phone, 
-  Globe, 
-  ShieldCheck, 
-  Sparkles, 
-  Check,
-  Smartphone,
-  Edit3
-} from 'lucide-react';
+import { PageHeader, Panel, Toggle, fmt, pick } from '../../components/ui/kit';
+
+/** The automatic messages, in the three languages the store sells in. Variables are filled in the preview. */
+const TEMPLATES = [
+  {
+    id: 'confirm',
+    name: ['Confirmation de commande', 'Order confirmation', 'تأكيد الطلبية'],
+    when: ['Dès qu\'une commande arrive', 'As soon as an order comes in', 'فور وصول الطلبية'],
+    text: [
+      'Salam {name} 👋 Votre commande {order} chez {store} ({amount}) est prête. Confirmez pour qu\'on l\'expédie aujourd\'hui.',
+      'Hi {name} 👋 Your order {order} from {store} ({amount}) is ready. Confirm and we ship it today.',
+      'السلام {name} 👋 طلبيتك {order} من {store} ({amount}) جاهزة. أكّد ونشحنها اليوم.',
+    ],
+    buttons: [['Confirmer', 'Annuler'], ['Confirm', 'Cancel'], ['تأكيد', 'إلغاء']],
+    rate: 0.78,
+  },
+  {
+    id: 'shipped',
+    name: ['Colis expédié', 'Parcel shipped', 'تم شحن الطرد'],
+    when: ['Quand le bordereau est créé', 'When the label is created', 'عند إنشاء البوليصة'],
+    text: [
+      'Votre colis est parti avec {courier} 🚚 Suivi : {tracking}. Préparez {amount} à la livraison.',
+      'Your parcel is on its way with {courier} 🚚 Tracking: {tracking}. Have {amount} ready on delivery.',
+      'طردك في الطريق مع {courier} 🚚 رقم التتبع: {tracking}. جهّز {amount} عند الاستلام.',
+    ],
+    buttons: [['Suivre mon colis'], ['Track my parcel'], ['تتبع طردي']],
+    rate: 0.64,
+  },
+  {
+    id: 'desk',
+    name: ['Arrivé au stop-desk', 'Ready at the stop-desk', 'وصل إلى المكتب'],
+    when: ['Quand le colis arrive en agence', 'When the parcel reaches the agency', 'عند وصول الطرد للوكالة'],
+    text: [
+      'Salam {name}, votre colis vous attend à l\'agence {courier} de {wilaya} (8h30 - 17h). Montant : {amount}.',
+      'Hi {name}, your parcel is waiting at the {courier} agency in {wilaya} (8:30 am - 5 pm). Amount: {amount}.',
+      'السلام {name}، طردك ينتظرك في وكالة {courier} بـ{wilaya} (8:30 - 17:00). المبلغ: {amount}.',
+    ],
+    buttons: [['J\'arrive aujourd\'hui', 'Demain'], ['Coming today', 'Tomorrow'], ['آتي اليوم', 'غداً']],
+    rate: 0.71,
+  },
+];
+const fill = (t, L) => t
+  .replace('{name}', 'Mohamed')
+  .replace('{order}', 'ORD-9849')
+  .replace('{store}', 'DzAir Tech')
+  .replace(/\{amount\}/g, '7 250 DA')
+  .replace(/\{courier\}/g, 'Yalidine')
+  .replace('{tracking}', 'YAL-DZ-991823')
+  .replace('{wilaya}', L('Alger', 'Algiers', 'الجزائر'));
 
 export default function WhatsAppPage() {
-  const { usage, currentPlan, addNotification } = useAkira();
-  const [testNumber, setTestNumber] = useState('0550123489');
-  const [selectedTemplateId, setSelectedTemplateId] = useState('CONFIRM_COD');
-  const [customText, setCustomText] = useState("Salam Mohamed ! Votre commande #AK-8921 sur DzAir Tech d'un montant de 7,300 DZD est prête. Merci de cliquer sur [Confirmer l'expédition] pour recevoir votre colis sous 24h.");
-  const [sentToast, setSentToast] = useState(false);
-  const [simulatedButtonState, setSimulatedButtonState] = useState(null);
+  const { usage, currentPlan, addNotification, language } = useAkira();
+  const L = (fr, en, ar) => pick(language, fr, en, ar);
+  const li = language === 'ar' ? 2 : language === 'en' ? 1 : 0;
+  const [sel, setSel] = useState('confirm');
+  const [on, setOn] = useState({ confirm: true, shipped: true, desk: true });
+  const [testNum, setTestNum] = useState('0550 12 34 89');
+  const [sent, setSent] = useState(false);
+  const tpl = TEMPLATES.find((t) => t.id === sel);
 
-  const templates = [
-    {
-      id: "CONFIRM_COD",
-      name: "Confirmation Commande Interactive",
-      lang: "Français & Darija",
-      text: "Salam {{client_name}}, votre commande #{{order_id}} sur {{store_name}} d'un montant de {{amount}} DZD est prête. Merci de cliquer sur [Confirmer l'expédition] pour recevoir votre colis sous 24h/48h.",
-    },
-    {
-      id: "TRACKING_DISPATCH",
-      name: "Notification d'Expédition & Numéro de Suivi",
-      lang: "Français",
-      text: "Votre colis a été remis au transporteur {{courier}} ! Suivez votre livraison en direct avec le code : {{tracking_code}}.",
-    },
-    {
-      id: "STOP_DESK_READY",
-      name: "Avis d'Arrivée en Agence Stop-Desk",
-      lang: "Darija & Français",
-      text: "Salam {{client_name}}, votre colis vous attend à l'agence {{courier}} de {{wilaya}}. Horaires d'ouverture : 08h30 - 17h00. Montant à régler : {{amount}} DZD.",
-    }
-  ];
-
-  const handleSelectTemplate = (tpl) => {
-    setSelectedTemplateId(tpl.id);
-    let sample = tpl.text
-      .replace('{{client_name}}', 'Mohamed Amine')
-      .replace('{{order_id}}', 'AK-8921')
-      .replace('{{store_name}}', 'DzAir Tech')
-      .replace('{{amount}}', '7,300')
-      .replace('{{courier}}', 'Yalidine Express')
-      .replace('{{tracking_code}}', 'YAL-DZ-991823')
-      .replace('{{wilaya}}', 'Alger (Bab Ezzouar)');
-    setCustomText(sample);
-  };
-
-  const handleSendTestMessage = (e) => {
+  const sendTest = (e) => {
     e.preventDefault();
-    if (addNotification) {
-      addNotification('Test WhatsApp Envoyé', `Message délivré avec succès au ${testNumber}.`, 'success');
-    }
-    setSentToast(true);
-    setTimeout(() => setSentToast(false), 3500);
+    setSent(true);
+    addNotification(L('Message de test envoyé', 'Test message sent', 'تم إرسال رسالة تجريبية'), L(`« ${tpl.name[0]} » envoyé au ${testNum}.`, `"${tpl.name[1]}" sent to ${testNum}.`, `«${tpl.name[2]}» أُرسلت إلى ${testNum}.`), 'success');
+    setTimeout(() => setSent(false), 2500);
   };
 
   return (
-    <div className="space-y-8 font-sans">
-      
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
-              <MessageSquare className="w-3.5 h-3.5" />
-              Meta Cloud API Certifiée
-            </span>
-            <span className="text-xs text-[#8e9891]">Délivrabilité 99.4%</span>
-          </div>
-          <h1 
-            className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
-          >
-            WhatsApp Business Automation
-          </h1>
-          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
-            Validation interactive bilingue (Français &amp; Darija) pour sécuriser l'intention d'achat réelle avant expédition.
-          </p>
-        </div>
-      </div>
+    <div className="ui-page">
+      <PageHeader
+        title="WhatsApp"
+        sub={L('Les messages automatiques que vos clients reçoivent, de la confirmation au stop-desk.', 'The automatic messages your customers receive, from confirmation to the stop-desk.', 'الرسائل التلقائية التي يتلقاها زبائنك، من التأكيد إلى المكتب.')}
+      />
 
-      {sentToast && (
-        <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2 shadow-lg">
-          <Check size={18} />
-          <span>Message WhatsApp de test expédié avec succès au {testNumber} ! Statut délivré.</span>
-        </div>
-      )}
+      <section className="ui-kpis" aria-label={L('Indicateurs', 'Key figures', 'المؤشرات')}>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Messages ce mois', 'Messages this month', 'رسائل هذا الشهر')}</span><span className="ui-kpi-value"><span dir="ltr">{fmt(usage.whatsappUsed)}<small>/ {fmt(currentPlan.whatsappLimit)}</small></span></span><span className="ui-kpi-note">{L('inclus dans votre forfait', 'included in your plan', 'ضمن باقتك')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Réponse à la confirmation', 'Confirmation replies', 'الرد على التأكيد')}</span><span className="ui-kpi-value"><span dir="ltr">78 %</span></span><span className="ui-kpi-note">{L('répondent en moins d\'une heure', 'reply within an hour', 'يردّون خلال ساعة')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Messages actifs', 'Active messages', 'الرسائل المفعّلة')}</span><span className="ui-kpi-value">{Object.values(on).filter(Boolean).length}<small>/ {TEMPLATES.length}</small></span><span className="ui-kpi-note">{L('envoyés automatiquement', 'sent automatically', 'تُرسل تلقائياً')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Numéro expéditeur', 'Sender number', 'رقم المرسل')}</span><span className="ui-kpi-value wa-num" dir="ltr">+213 550 12 34 89</span><span className="ui-kpi-note"><span className="ui-status is-ok"><i />{L('Vérifié par Meta', 'Verified by Meta', 'موثّق من Meta')}</span></span></div>
+      </section>
 
-      {/* Quota Banner */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-[#0d100f] border border-[rgba(226,240,232,0.14)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
-        <div className="space-y-1.5">
-          <span className="text-xs text-[#8e9891] font-medium">Consommation Mensuelle WhatsApp</span>
-          <div className="text-2xl sm:text-3xl font-black text-[#f5f6f5] tracking-tight">
-            {usage.whatsappUsed} <span className="text-lg text-[#8e9891] font-normal">/ {currentPlan.whatsappLimit.toLocaleString()} messages</span>
-          </div>
-          <p className="text-xs text-emerald-400 font-medium">
-            Routage haute priorité vérifié sur Mobilis, Djezzy et Ooredoo.
-          </p>
-        </div>
-        <span className="px-4 py-2 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-semibold border border-emerald-500/30 self-start sm:self-auto flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          Passerelle 100% Opérationnelle
-        </span>
-      </div>
-
-      {/* Templates Selector Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {templates.map((tpl) => (
-          <button 
-            key={tpl.id}
-            onClick={() => handleSelectTemplate(tpl)}
-            className={`p-6 rounded-3xl border text-left flex flex-col justify-between space-y-4 shadow-xl relative overflow-hidden transition-all duration-300 cursor-pointer ${
-              selectedTemplateId === tpl.id
-                ? 'bg-[#101312] border-[#d2ff3a] ring-2 ring-[#d2ff3a]/15'
-                : 'bg-[#0d100f] border-[rgba(226,240,232,0.14)] hover:border-[#d2ff3a]/20'
-            }`}
-          >
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[#d2ff3a] font-mono font-bold bg-[#d2ff3a]/10 px-2.5 py-0.5 rounded-full border border-[#d2ff3a]/10 text-[10px]">
-                  {tpl.id}
-                </span>
-                <span className="text-[#8e9891] text-[11px]">{tpl.lang}</span>
-              </div>
-              <h3 className="text-base font-bold text-[#f5f6f5]">
-                {tpl.name}
-              </h3>
-              <p className="p-3 rounded-xl bg-[#0a0c0b] border border-[rgba(226,240,232,0.08)] text-xs text-[#ccd0cd]/80 leading-relaxed line-clamp-3">
-                "{tpl.text}"
-              </p>
-            </div>
-            <span className="text-[11px] font-semibold text-[#d2ff3a] flex items-center gap-1">
-              <span>{selectedTemplateId === tpl.id ? 'Modèle Actif' : 'Sélectionner ce modèle'}</span>
-            </span>
-          </button>
-        ))}
-      </div>
-
-      {/* Live WhatsApp Smartphone Simulator Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        {/* Left: Customizer & Test Sender (7 cols) */}
-        <div className="lg:col-span-7 bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#d2ff3a]/10 border border-[#d2ff3a]/15 text-[#d2ff3a] flex items-center justify-center">
-              <Edit3 className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-[#f5f6f5]">
-                Personnalisation du Modèle Actif
-              </h3>
-              <span className="text-xs text-[#8e9891]">Modifiez le texte et prévisualisez en temps réel.</span>
-            </div>
-          </div>
-
-          <div className="space-y-4 text-xs">
-            <div>
-              <label className="block text-[#ccd0cd] mb-1.5 font-medium">Contenu du Message</label>
-              <textarea
-                rows={4}
-                value={customText}
-                onChange={(e) => setCustomText(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-[#101211] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] outline-none focus:border-[#d2ff3a] transition resize-none leading-relaxed"
-              />
-            </div>
-
-            {/* Test Send Form */}
-            <form onSubmit={handleSendTestMessage} className="p-4 rounded-2xl bg-[#101211] border border-[rgba(226,240,232,0.12)] space-y-3">
-              <label className="block text-[#ccd0cd] font-semibold">
-                Tester l'envoi vers un numéro mobile algérien
-              </label>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  type="tel"
-                  value={testNumber}
-                  onChange={(e) => setTestNumber(e.target.value)}
-                  placeholder="0550123489"
-                  className="flex-1 px-4 py-2.5 rounded-xl bg-[#0a0c0b] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] font-mono outline-none focus:border-[#d2ff3a]"
-                />
-                <button
-                  type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:brightness-110 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md shrink-0"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>Envoyer Test</span>
+      <div className="ui-grid-2b">
+        <Panel title={L('Messages automatiques', 'Automatic messages', 'الرسائل التلقائية')} sub={L('Cliquez un message pour le voir tel que le client le reçoit.', 'Click a message to see it as the customer gets it.', 'اضغط على رسالة لتراها كما يستقبلها الزبون.')}>
+          <div className="wa-list">
+            {TEMPLATES.map((t) => (
+              <div key={t.id} className={`wa-item${sel === t.id ? ' is-on' : ''}`}>
+                <button type="button" className="wa-item-main" onClick={() => setSel(t.id)}>
+                  <span className="wa-ic"><MessageCircle size={17} /></span>
+                  <span className="ui-cell"><b>{t.name[li]}</b><small>{t.when[li]} · <span dir="ltr">{fmt(t.rate * 100)} %</span> {L('de réponses', 'reply', 'ردود')}</small></span>
                 </button>
+                <Toggle checked={on[t.id]} onChange={(v) => setOn({ ...on, [t.id]: v })} label={<span className="ui-sr">{t.name[li]}</span>} />
               </div>
-            </form>
+            ))}
           </div>
-        </div>
+          <form className="wa-test" onSubmit={sendTest}>
+            <label className="ui-field">{L('Envoyer un test à', 'Send a test to', 'إرسال تجربة إلى')}<span className="ui-input"><input value={testNum} onChange={(e) => setTestNum(e.target.value)} dir="ltr" /></span></label>
+            <button type="submit" className="ui-btn ui-btn--primary">{sent ? <><Check size={15} />{L('Envoyé', 'Sent', 'أُرسلت')}</> : <><Send size={15} />{L('Envoyer', 'Send', 'إرسال')}</>}</button>
+          </form>
+        </Panel>
 
-        {/* Right: Phone Chat Simulator (5 cols) */}
-        <div className="lg:col-span-5 flex justify-center">
-          <div className="w-full max-w-sm rounded-[38px] bg-[#000] border-4 border-[#252525] p-3 shadow-2xl relative">
-            {/* Phone Speaker Notch */}
-            <div className="w-24 h-4 bg-[#252525] rounded-full mx-auto mb-2" />
-
-            {/* WhatsApp App Header */}
-            <div className="bg-[#1f2c34] rounded-t-2xl p-3 flex items-center justify-between text-white text-xs">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full ak-fill flex items-center justify-center font-bold text-xs">
-                  A
-                </div>
-                <div>
-                  <div className="font-bold">DzAir Tech Store</div>
-                  <div className="text-[10px] text-emerald-400">Compte Entreprise Officiel</div>
-                </div>
+        <Panel className="wa-preview-panel">
+          <div className="wa-phone" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+            <div className="wa-top"><span className="wa-avatar">D</span><span className="ui-cell"><b>DzAir Tech Store</b><small>{L('Compte professionnel', 'Business account', 'حساب تجاري')}</small></span></div>
+            <div className="wa-chat">
+              <div className="wa-day">{L('Aujourd\'hui', 'Today', 'اليوم')}</div>
+              <div className="wa-bubble">
+                <p>{fill(tpl.text[li], L)}</p>
+                <small dir="ltr">10:24 <CheckCheck size={14} /></small>
               </div>
-              <Phone className="w-4 h-4 text-[#aebac1]" />
-            </div>
-
-            {/* WhatsApp Chat Body */}
-            <div className="bg-[#0b141a] rounded-b-2xl p-4 min-h-[300px] flex flex-col justify-end space-y-3 text-xs">
-              
-              {/* Message Bubble */}
-              <div className="bg-[#005c4b] text-[#e9edef] rounded-2xl rounded-tr-none p-3.5 shadow-md space-y-2.5 self-end max-w-[90%]">
-                <p className="leading-relaxed text-[12px] whitespace-pre-wrap">
-                  {customText}
-                </p>
-                <div className="text-[10px] text-[#8696a0] text-right">
-                  14:32 ✓✓
-                </div>
-              </div>
-
-              {/* Interactive Confirmation Button */}
-              {selectedTemplateId === 'CONFIRM_COD' && (
-                <div className="space-y-1.5 self-end max-w-[90%] w-full">
-                  <button
-                    onClick={() => setSimulatedButtonState('confirmed')}
-                    className={`w-full py-2.5 rounded-xl font-bold text-xs transition shadow-md flex items-center justify-center gap-2 ${
-                      simulatedButtonState === 'confirmed'
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-[#1f2c34] text-emerald-400 hover:bg-[#2a3942] border border-emerald-500/30'
-                    }`}
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>{simulatedButtonState === 'confirmed' ? '✓ Confirmé par l\'acheteur !' : '👉 Confirmer la livraison'}</span>
-                  </button>
-
-                  <button
-                    onClick={() => setSimulatedButtonState('cancelled')}
-                    className="w-full py-1.5 rounded-xl text-[10px] text-[#aebac1] hover:text-rose-400 bg-[#1f2c34]/50 hover:bg-[#1f2c34] transition text-center"
-                  >
-                    Annuler la commande
-                  </button>
-                </div>
-              )}
-
+              <div className="wa-buttons">{tpl.buttons[li].map((b) => <span key={b}>{b}</span>)}</div>
             </div>
           </div>
-        </div>
-
+        </Panel>
       </div>
-
     </div>
   );
 }
