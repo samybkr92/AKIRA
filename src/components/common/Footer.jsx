@@ -53,7 +53,8 @@ export default function Footer() {
           ))}
         </div>
       </div>
-      <div className="sf-word" aria-hidden="true" dir="ltr">ak<span className="sf-word-i">ı<i /></span>ra</div>
+      {/* each letter group carries its own gradient: Safari does not paint a parent's clipped text into nested boxes */}
+      <div className="sf-word" aria-hidden="true" dir="ltr"><span className="sf-g">ak</span><span className="sf-word-i"><span className="sf-g">ı</span><i /></span><span className="sf-g">ra</span></div>
       <div className="sf-base">
         <span>© {new Date().getFullYear()} Akira Commerce Technologies</span>
         <span>{L('Carte : © contributeurs OpenStreetMap (ODbL)', 'Map: © OpenStreetMap contributors (ODbL)', 'الخريطة: © مساهمو OpenStreetMap (ODbL)')}</span>
