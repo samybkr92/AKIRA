@@ -70,7 +70,8 @@ export default function HomePage() {
     let alive = true;
     let scene;
     const reduced = prefersReducedMotion();
-    const light = window.matchMedia('(max-width: 760px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
+    // phones get lighter geometry and bloom, never lower-resolution pictures (Safari reports 4 cores everywhere)
+    const light = window.matchMedia('(max-width: 760px)').matches;
     const lenis = getLenis();
     if (lenis && !reduced) lenis.stop();
     window.scrollTo(0, 0);

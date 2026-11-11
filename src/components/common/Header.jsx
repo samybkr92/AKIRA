@@ -33,9 +33,9 @@ export default function Header() {
     { label: L('Fonctionnalités', 'Features', 'المزايا'), path: '/features' },
     { label: L('Tarifs', 'Pricing', 'الأسعار'), path: '/pricing' },
     { label: L('À propos', 'About', 'من نحن'), path: '/about' },
-    { label: 'Blog', path: '/blog' },
-    { label: 'FAQ', path: '/faq' },
-    { label: 'Contact', path: '/contact' },
+    { label: L('Blog', 'Blog', 'المدونة'), path: '/blog' },
+    { label: L('FAQ', 'FAQ', 'الأسئلة الشائعة'), path: '/faq' },
+    { label: L('Contact', 'Contact', 'اتصل بنا'), path: '/contact' },
   ];
   const login = user ? L('Tableau de bord', 'Dashboard', 'لوحة التحكم') : L('Connexion', 'Sign in', 'الدخول');
   const cta = L('Essayer gratuitement', 'Start free', 'جرّب مجاناً');

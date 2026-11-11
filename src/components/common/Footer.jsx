@@ -21,7 +21,7 @@ export default function Footer() {
     },
     {
       title: L('Ressources', 'Resources', 'الموارد'),
-      links: [['/blog', 'Blog'], ['/faq', 'FAQ'], ['/about', L('À propos', 'About', 'من نحن')], ['/contact', 'Contact']],
+      links: [['/blog', L('Blog', 'Blog', 'المدونة')], ['/faq', L('FAQ', 'FAQ', 'الأسئلة الشائعة')], ['/about', L('À propos', 'About', 'من نحن')], ['/contact', L('Contact', 'Contact', 'اتصل بنا')]],
     },
     {
       title: L('Légal', 'Legal', 'قانوني'),
