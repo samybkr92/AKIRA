@@ -1,257 +1,115 @@
 import React, { useState } from 'react';
 import { useSearchParams, useNavigate, useParams, Link } from 'react-router-dom';
+import { ArrowLeft, Minus, Plus, Banknote, Home, Store } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
 import { ALGERIA_WILAYAS } from '../../data/algeriaWilayas';
-import { ShoppingBag, Truck, ShieldCheck, ArrowLeft, Sparkles, CheckCircle2 } from 'lucide-react';
+import { fmt, pick } from '../../components/ui/kit';
+
+const PHONE = /^0[5-7]\d{8}$/;
 
 export default function StorefrontCheckout() {
-  const [searchParams] = useSearchParams();
+  const [params] = useSearchParams();
   const navigate = useNavigate();
   const { storeSlug } = useParams();
-  const { products, placeStorefrontOrder, recordCheckoutEvent, language } = useAkira();
-  const isAr = language === 'ar';
+  const { products, user, placeStorefrontOrder, recordCheckoutEvent, language } = useAkira();
+  const L = (fr, en, ar) => pick(language, fr, en, ar);
+  const slug = storeSlug || user.storeSlug || 'dzair-tech';
+  const product = products.find((p) => p.id === params.get('product')) || products[0];
 
-  const preselectedProductId = searchParams.get('product') || products[0]?.id;
-  const product = products.find(p => p.id === preselectedProductId) || products[0];
-
-  const [quantity, setQuantity] = useState(1);
-  const [customerName, setCustomerName] = useState(isAr ? 'محمد أمين' : 'Anis Mansouri');
-  const [phone, setPhone] = useState('0554192837');
-  const [wilayaCode, setWilayaCode] = useState('16'); // Alger
-  const [commune, setCommune] = useState('Bab Ezzouar');
-  const [address, setAddress] = useState('Cité 5 Juillet, Bâtiment C');
-  const [deliveryType, setDeliveryType] = useState('Home'); // 'Home' | 'Stop-Desk'
-  const [consentWhatsApp, setConsentWhatsApp] = useState(true);
-
-  const selectedWilaya = ALGERIA_WILAYAS.find(w => w.code === wilayaCode) || ALGERIA_WILAYAS[15];
-  const shippingCost = deliveryType === 'Stop-Desk' ? selectedWilaya.stopDeskCost : selectedWilaya.homeCost;
-  const subtotal = product ? product.price * quantity : 5000;
-  const total = subtotal + shippingCost;
-
-  // Track contact provided event on blur for Abandoned Order Recovery
-  const handlePhoneBlur = () => {
-    if (phone && phone.length >= 9 && consentWhatsApp && product) {
-      recordCheckoutEvent('contact_provided', {
-        name: customerName,
-        phone: phone,
-        wilayaCode: wilayaCode,
-        commune: commune,
-        items: [{ productId: product.id, name: product.name, qty: quantity, price: product.price }],
-        cartValue: subtotal,
-      });
-    }
-  };
-
-  const handleSubmitOrder = (e) => {
-    e.preventDefault();
-    if (!product) return;
-
-    const newOrder = placeStorefrontOrder({
-      customerName,
-      phone,
-      wilayaCode,
-      commune,
-      address,
-      deliveryType,
-      items: [{ productId: product.id, name: product.name, qty: quantity, price: product.price }],
-    });
-
-    navigate(`/store/${storeSlug || 'dzair-tech'}/order-success/${newOrder.id}`);
-  };
+  const [qty, setQty] = useState(1);
+  const [form, setForm] = useState({ name: '', phone: '', wilaya: '16', commune: '', address: '', type: 'Stop-Desk', consent: true });
+  const [touched, setTouched] = useState(false);
+  const w = ALGERIA_WILAYAS.find((x) => x.code === form.wilaya) || ALGERIA_WILAYAS[15];
+  const phone = form.phone.replace(/\s+/g, '');
+  const phoneOk = PHONE.test(phone);
+  const ship = form.type === 'Stop-Desk' ? w.stopDeskCost : w.homeCost;
+  const subtotal = product ? product.price * qty : 0;
+  const total = subtotal + ship;
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
 
   if (!product) {
-    return (
-      <div className="text-center py-16 space-y-4">
-        <p className="text-[#ccd0cd]">{isAr ? 'لا توجد منتجات محددة.' : 'Aucun produit sélectionné ou catalogue en cours de synchronisation.'}</p>
-        <Link to={`/store/${storeSlug || 'dzair-tech'}`} className="px-5 py-2.5 rounded-xl ak-fill text-[#f5f6f5] text-xs font-bold">
-          {isAr ? 'العودة للمتجر' : 'Retour à la boutique'}
-        </Link>
-      </div>
-    );
+    return <div className="sto-empty"><p>{L('Aucun produit disponible.', 'No product available.', 'لا يوجد منتج متاح.')}</p><Link to={`/store/${slug}`} className="sto-btn">{L('Retour à la boutique', 'Back to the store', 'العودة إلى المتجر')}</Link></div>;
   }
 
+  const items = [{ productId: product.id, name: product.name, qty, price: product.price }];
+  const onPhoneBlur = () => {
+    if (phoneOk && form.consent) recordCheckoutEvent('contact_provided', { name: form.name, phone, wilayaCode: form.wilaya, commune: form.commune, items, cartValue: subtotal });
+  };
+  const submit = (e) => {
+    e.preventDefault();
+    setTouched(true);
+    if (!phoneOk || !form.name.trim() || (form.type === 'Home' && form.address.trim().length < 6)) return;
+    const order = placeStorefrontOrder({
+      customerName: form.name.trim(), phone, wilayaCode: form.wilaya, commune: form.commune || w.name,
+      address: form.type === 'Home' ? form.address.trim() : L(`Stop-desk ${w.name}`, `Stop-desk ${w.name}`, `مكتب ${w.name}`),
+      deliveryType: form.type, items,
+    });
+    navigate(`/store/${slug}/order-success/${order.id}`);
+  };
+
   return (
-    <div className="max-w-4xl mx-auto space-y-8 font-sans">
-      
-      <div className="flex items-center justify-between">
-        <Link
-          to={`/store/${storeSlug || 'dzair-tech'}`}
-          className="text-xs text-[#8e9891] hover:text-[#f5f6f5] flex items-center gap-1.5 transition"
-        >
-          <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
-          <span>{isAr ? 'مواصلة التسوق' : 'Continuer mes achats'}</span>
-        </Link>
-        <span className="text-xs text-emerald-400 font-semibold flex items-center gap-1.5 bg-emerald-500/10 px-3.5 py-1.5 rounded-full border border-emerald-500/20">
-          <ShieldCheck className="w-4 h-4" />
-          <span>{isAr ? 'الدفع نقداً 100% عند الاستلام' : 'Paiement 100% Sécurisé à la Livraison'}</span>
-        </span>
-      </div>
+    <div className="sto-checkout">
+      <Link to={`/store/${slug}`} className="sto-back"><ArrowLeft size={15} />{L('Continuer mes achats', 'Keep shopping', 'متابعة التسوق')}</Link>
+      <div className="sto-co-grid">
+        <form className="sto-panel sto-form" onSubmit={submit} noValidate>
+          <h1>{L('Où livrer ?', 'Where should we deliver?', 'أين نوصل؟')}</h1>
+          <p className="sto-sub">{L('Pas de paiement maintenant : vous réglez en espèces à la réception.', 'Nothing to pay now: you pay in cash when you receive it.', 'لا دفع الآن: تدفع نقداً عند الاستلام.')}</p>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        {/* Left: Rapid Algerian COD Checkout Form */}
-        <form onSubmit={handleSubmitOrder} className="lg:col-span-7 bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
-          <h2 className="text-xl font-bold text-[#f5f6f5] tracking-tight">
-            {isAr ? 'استمارة تأكيد الطلبية (الدفع عند الاستلام)' : 'Formulaire de Livraison COD'}
-          </h2>
-
-          <div className="space-y-4 text-xs">
-            <div>
-              <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'الاسم واللقب *' : 'Nom et Prénom *'}</label>
-              <input
-                type="text"
-                required
-                value={customerName}
-                onChange={(e) => setCustomerName(e.target.value)}
-                placeholder="Ex. Mohamed Amine Benali"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.15)] text-[#f5f6f5] placeholder-[#8e9891] text-xs outline-none focus:border-[#d2ff3a] transition"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[#ccd0cd] mb-1.5 font-medium">
-                {isAr ? 'رقم الهاتف المحمول (الجزائر) *' : 'Numéro de Téléphone Mobile (Algérie) *'}
-              </label>
-              <input
-                type="tel"
-                required
-                value={phone}
-                onBlur={handlePhoneBlur}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="0550 12 34 89"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.15)] text-[#f5f6f5] font-mono text-xs outline-none focus:border-[#d2ff3a] transition"
-              />
-              <span className="text-[11px] text-[#8e9891] mt-1 block">
-                {isAr ? 'سيتصل بك موزع شركة التوصيل قبل الحضور لعنوانك.' : 'Le livreur vous appellera avant de se présenter à votre adresse.'}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'الولاية *' : 'Wilaya de Destination *'}</label>
-                <select
-                  value={wilayaCode}
-                  onChange={(e) => setWilayaCode(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.15)] text-[#f5f6f5] text-xs outline-none focus:border-[#d2ff3a] transition cursor-pointer"
-                >
-                  {ALGERIA_WILAYAS.map((w) => (
-                    <option key={w.code} value={w.code} className="bg-[#101312] text-[#f5f6f5]">
-                      {w.code} - {isAr ? w.ar : w.name} ({isAr ? w.name : w.ar})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'البلدية / المدينة *' : 'Commune / Ville *'}</label>
-                <input
-                  type="text"
-                  required
-                  value={commune}
-                  onChange={(e) => setCommune(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.15)] text-[#f5f6f5] text-xs outline-none focus:border-[#d2ff3a] transition"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'طريقة الاستلام' : 'Mode de Livraison'}</label>
-              <div className="grid grid-cols-2 gap-3">
-                <div
-                  onClick={() => setDeliveryType('Home')}
-                  className={`p-3.5 rounded-2xl border cursor-pointer transition-all duration-200 ${
-                    deliveryType === 'Home'
-                      ? 'bg-[#d2ff3a]/10 border-[#d2ff3a] text-[#f5f6f5] shadow-md shadow-[#d2ff3a]/10'
-                      : 'bg-[#101312] border-[rgba(226,240,232,0.1)] text-[#ccd0cd] hover:border-[#d2ff3a]/20'
-                  }`}
-                >
-                  <strong className="block text-xs font-semibold text-[#f5f6f5]">{isAr ? 'توصيل للمنزل' : 'À Domicile'}</strong>
-                  <span className="text-xs text-[#d2ff3a] font-mono mt-0.5 block">+{(selectedWilaya.homeCost || 0).toLocaleString()} DZD</span>
-                </div>
-
-                <div
-                  onClick={() => setDeliveryType('Stop-Desk')}
-                  className={`p-3.5 rounded-2xl border cursor-pointer transition-all duration-200 ${
-                    deliveryType === 'Stop-Desk'
-                      ? 'bg-[#d2ff3a]/10 border-[#d2ff3a] text-[#f5f6f5] shadow-md shadow-[#d2ff3a]/10'
-                      : 'bg-[#101312] border-[rgba(226,240,232,0.1)] text-[#ccd0cd] hover:border-[#d2ff3a]/20'
-                  }`}
-                >
-                  <strong className="block text-xs font-semibold text-[#f5f6f5]">{isAr ? 'استلام من المكتب (Stop-Desk)' : 'Stop-Desk (Agence)'}</strong>
-                  <span className="text-xs text-[#d2ff3a] font-mono mt-0.5 block">+{(selectedWilaya.stopDeskCost || 0).toLocaleString()} DZD</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'العنوان بالتفصيل' : 'Adresse Détaillée'}</label>
-              <input
-                type="text"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-                placeholder="Ex. Rue de la Liberté, Bâtiment 4"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.15)] text-[#f5f6f5] text-xs outline-none focus:border-[#d2ff3a] transition"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-4 rounded-2xl ak-grad hover:brightness-110 text-[#f5f6f5] font-bold text-sm shadow-xl shadow-[#d2ff3a]/15 border border-[#d2ff3a]/20 transition cursor-pointer"
-            >
-              {isAr ? 'تأكيد الطلبية والدفع عند الاستلام' : 'Confirmer la Commande & Payer à la Livraison'}
-            </button>
+          <label className="sto-field">{L('Nom et prénom', 'Full name', 'الاسم واللقب')}
+            <input value={form.name} onChange={set('name')} autoComplete="name" required />
+            {touched && !form.name.trim() && <em>{L('Indiquez votre nom.', 'Enter your name.', 'أدخل اسمك.')}</em>}
+          </label>
+          <label className="sto-field">{L('Téléphone', 'Phone', 'الهاتف')}
+            <input value={form.phone} onChange={set('phone')} onBlur={onPhoneBlur} inputMode="tel" autoComplete="tel" placeholder="05 / 06 / 07 …" dir="ltr" required />
+            {touched && !phoneOk ? <em>{L('Un numéro mobile algérien : 10 chiffres commençant par 05, 06 ou 07.', 'An Algerian mobile number: 10 digits starting with 05, 06 or 07.', 'رقم جوال جزائري: 10 أرقام تبدأ بـ 05 أو 06 أو 07.')}</em> : <small>{L('Le livreur vous appelle avant de passer.', 'The courier calls you before coming.', 'يتصل بك الموزع قبل الحضور.')}</small>}
+          </label>
+          <div className="sto-row">
+            <label className="sto-field">{L('Wilaya', 'Wilaya', 'الولاية')}
+              <select value={form.wilaya} onChange={set('wilaya')}>
+                {ALGERIA_WILAYAS.map((x) => <option key={x.code} value={x.code}>{x.code} · {language === 'ar' ? x.ar : x.name}</option>)}
+              </select>
+            </label>
+            <label className="sto-field">{L('Commune', 'Commune', 'البلدية')}<input value={form.commune} onChange={set('commune')} /></label>
           </div>
+
+          <div className="sto-field">{L('Livraison', 'Delivery', 'التوصيل')}
+            <div className="sto-types">
+              {[['Stop-Desk', Store, L('Au bureau du livreur', 'At the courier office', 'في مكتب شركة التوصيل'), w.stopDeskCost], ['Home', Home, L('À domicile', 'To your door', 'إلى المنزل'), w.homeCost]].map(([id, Icon, label, price]) => (
+                <button key={id} type="button" className={form.type === id ? 'is-on' : ''} onClick={() => setForm({ ...form, type: id })} aria-pressed={form.type === id}>
+                  <Icon size={18} />
+                  <span><b>{label}</b><small>{L(`environ ${Math.ceil(w.avgDays)} j`, `about ${Math.ceil(w.avgDays)} day${Math.ceil(w.avgDays) > 1 ? 's' : ''}`, `حوالي ${Math.ceil(w.avgDays)} ${Math.ceil(w.avgDays) > 2 ? 'أيام' : 'يوم'}`)}</small></span>
+                  <strong dir="ltr">{fmt(price)} DA</strong>
+                </button>
+              ))}
+            </div>
+          </div>
+          {form.type === 'Home' && (
+            <label className="sto-field">{L('Adresse', 'Address', 'العنوان')}
+              <input value={form.address} onChange={set('address')} autoComplete="street-address" />
+              {touched && form.address.trim().length < 6 && <em>{L('Ajoutez la rue ou le quartier.', 'Add the street or neighbourhood.', 'أضف الشارع أو الحي.')}</em>}
+            </label>
+          )}
+          <label className="sto-check"><input type="checkbox" checked={form.consent} onChange={set('consent')} /><span>{L('Recevoir la confirmation et le suivi sur WhatsApp', 'Get the confirmation and tracking on WhatsApp', 'استلام التأكيد والتتبع على واتساب')}</span></label>
+          <button type="submit" className="sto-btn sto-btn--big">{L(`Commander · ${fmt(total)} DA à la livraison`, `Order · ${fmt(total)} DA on delivery`, `اطلب · ${fmt(total)} دج عند الاستلام`)}</button>
         </form>
 
-        {/* Right: Order Summary */}
-        <div className="lg:col-span-5 bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl text-xs">
-          <h3 className="text-lg font-bold text-[#f5f6f5]">
-            {isAr ? 'ملخص الطلبية' : 'Récapitulatif de Commande'}
-          </h3>
-
-          <div className="p-4 rounded-2xl bg-[#101211] border border-[rgba(226,240,232,0.1)] space-y-3">
-            <div className="flex justify-between items-center text-[#f5f6f5]">
-              <span className="font-semibold">{product.name}</span>
-              <span className="font-mono font-bold text-[#d2ff3a]">{(product.price || 0).toLocaleString()} DZD</span>
-            </div>
-            <div className="flex justify-between items-center text-[#ccd0cd]">
-              <span>{isAr ? 'الكمية' : 'Quantité'}</span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="w-6 h-6 rounded bg-[#171b19] text-[#f5f6f5] font-bold"
-                >
-                  -
-                </button>
-                <span className="font-mono font-bold">{quantity}</span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity(quantity + 1)}
-                  className="w-6 h-6 rounded bg-[#171b19] text-[#f5f6f5] font-bold"
-                >
-                  +
-                </button>
-              </div>
-            </div>
+        <aside className="sto-panel sto-summary">
+          <h2>{L('Votre commande', 'Your order', 'طلبيتك')}</h2>
+          <div className="sto-line">
+            <span className="ui-cell"><b>{product.name}</b><small dir="ltr">{fmt(product.price)} DA</small></span>
+            <span className="sto-qty">
+              <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} aria-label="−"><Minus size={14} /></button>
+              <b>{qty}</b>
+              <button type="button" onClick={() => setQty(Math.min(product.availableStock || 9, qty + 1))} aria-label="+"><Plus size={14} /></button>
+            </span>
           </div>
-
-          <div className="space-y-2 border-t border-[rgba(226,240,232,0.1)] pt-4 text-[#ccd0cd]">
-            <div className="flex justify-between">
-              <span>{isAr ? 'المجموع الفرعي:' : 'Sous-total :'}</span>
-              <span className="font-mono font-semibold text-[#f5f6f5]">{subtotal.toLocaleString()} DZD</span>
-            </div>
-            <div className="flex justify-between">
-              <span>{isAr ? 'مصاريف التوصيل:' : 'Frais de port :'}</span>
-              <span className="font-mono font-semibold text-[#d2ff3a]">{shippingCost.toLocaleString()} DZD</span>
-            </div>
-            <div className="flex justify-between text-base font-bold text-[#f5f6f5] border-t border-[rgba(226,240,232,0.1)] pt-3">
-              <span>{isAr ? 'المجموع الإجمالي عند الاستلام:' : 'Total à Payer (COD) :'}</span>
-              <span className="font-mono text-[#d2ff3a]">{total.toLocaleString()} DZD</span>
-            </div>
+          <div className="sto-totals">
+            <div><span>{L('Produits', 'Products', 'المنتجات')}</span><b dir="ltr">{fmt(subtotal)} DA</b></div>
+            <div><span>{L('Livraison', 'Delivery', 'التوصيل')} · {language === 'ar' ? w.ar : w.name}</span><b dir="ltr">{fmt(ship)} DA</b></div>
+            <div className="is-total"><span>{L('À payer à la livraison', 'To pay on delivery', 'المبلغ عند الاستلام')}</span><b dir="ltr">{fmt(total)} DA</b></div>
           </div>
-        </div>
-
+          <p className="sto-note"><Banknote size={16} />{L('Vous pouvez ouvrir le colis et vérifier le produit avant de payer.', 'You can open the parcel and check the product before paying.', 'يمكنك فتح الطرد والتحقق من المنتج قبل الدفع.')}</p>
+        </aside>
       </div>
     </div>
   );

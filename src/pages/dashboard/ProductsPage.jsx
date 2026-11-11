@@ -1,281 +1,188 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Plus, Search, Trash2, Package, Boxes } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import { Package, Plus, Search, Trash2, X, Sparkles } from 'lucide-react';
+import { PageHeader, Panel, Drawer, Empty, fmt, fmtDZD, pick } from '../../components/ui/kit';
+
+const CATEGORIES = [
+  ['Electronics', 'Électronique', 'Electronics', 'إلكترونيات'],
+  ['Fashion', 'Mode', 'Fashion', 'أزياء'],
+  ['Cosmetics', 'Cosmétique', 'Cosmetics', 'تجميل'],
+  ['Home', 'Maison', 'Home', 'منزل'],
+  ['Automotive', 'Auto', 'Automotive', 'سيارات'],
+  ['Other', 'Autre', 'Other', 'أخرى'],
+];
+const BLANK = { name: '', sku: '', category: 'Electronics', price: 4500, costPrice: 2400, availableStock: 50, minThreshold: 10, description: '' };
+
+export const margin = (p) => (p.price ? (p.price - (p.costPrice || 0)) / p.price : 0);
+export const catLabel = (cat, li) => { const c = CATEGORIES.find((x) => x[0] === cat); return c ? c[li + 1] : cat; };
 
 export default function ProductsPage() {
   const { products, addProduct, deleteProduct, language } = useAkira();
-  const isAr = language === 'ar';
-  const [search, setSearch] = useState('');
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [newProd, setNewProd] = useState({
-    name: '',
-    sku: '',
-    category: 'High-Tech',
-    price: 4500,
-    costPrice: 2400,
-    availableStock: 50,
-    minThreshold: 10,
-    description: ''
-  });
+  const L = (fr, en, ar) => pick(language, fr, en, ar);
+  const li = language === 'ar' ? 2 : language === 'en' ? 1 : 0;
+  const [query, setQuery] = useState('');
+  const [openId, setOpenId] = useState(null);
+  const [adding, setAdding] = useState(false);
+  const [form, setForm] = useState(BLANK);
+  const [confirmDel, setConfirmDel] = useState(false);
 
-  const filtered = products.filter(p => 
-    p.name.toLowerCase().includes(search.toLowerCase()) || 
-    p.sku.toLowerCase().includes(search.toLowerCase())
-  );
+  const q = query.trim().toLowerCase();
+  const shown = products.filter((p) => !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q));
+  const open = products.find((p) => p.id === openId);
+  const sold = products.reduce((s, p) => s + (p.soldQuantity || 0), 0);
+  const returned = products.reduce((s, p) => s + (p.returnedQuantity || 0), 0);
+  const avgMargin = products.length ? products.reduce((s, p) => s + margin(p), 0) / products.length : 0;
+  const low = products.filter((p) => p.availableStock <= (p.minThreshold || 0));
 
-  const handleAddProduct = (e) => {
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const save = (e) => {
     e.preventDefault();
-    if (!newProd.name || !newProd.sku) return;
-    addProduct({
-      name: newProd.name,
-      sku: newProd.sku.toUpperCase(),
-      category: newProd.category,
-      price: Number(newProd.price),
-      costPrice: Number(newProd.costPrice),
-      availableStock: Number(newProd.availableStock),
-      minThreshold: Number(newProd.minThreshold),
-      description: newProd.description || (isAr ? 'منتج جديد تمت إضافته للمتجر.' : 'Produit ajouté manuellement au catalogue marchand.')
-    });
-    setIsModalOpen(false);
-    setNewProd({
-      name: '',
-      sku: '',
-      category: 'High-Tech',
-      price: 4500,
-      costPrice: 2400,
-      availableStock: 50,
-      minThreshold: 10,
-      description: ''
-    });
+    if (!form.name.trim()) return;
+    addProduct({ ...form, sku: (form.sku || '').toUpperCase() || undefined });
+    setForm(BLANK); setAdding(false);
   };
+  const formMargin = Number(form.price) ? (Number(form.price) - Number(form.costPrice)) / Number(form.price) : 0;
 
   return (
-    <div className="space-y-8 font-sans">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-3.5 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/20 text-xs font-semibold flex items-center gap-1.5">
-              <Package className="w-3.5 h-3.5" />
-              <span>{isAr ? 'مخزون وكتالوج المنتجات' : 'Catalogue Produits COD'}</span>
-            </span>
-            <span className="text-xs text-[#8e9891]">{products.length} {isAr ? 'منتج' : 'Références'}</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black text-[#f5f6f5] tracking-tight mt-2">
-            {isAr ? 'المنتجات والمخزون' : 'Catalogue Produits & Stock'}
-          </h1>
-          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
-            {isAr 
-              ? 'إدارة المنتجات، تسعير الدفع عند الاستلام، حساب هوامش الأرباح وتنبيهات نفاد المخزون.' 
-              : 'Gestion des articles, prix de vente COD, calcul de marge brute et seuils de réapprovisionnement.'}
-          </p>
+    <div className="ui-page">
+      <PageHeader
+        title={L('Produits', 'Products', 'المنتجات')}
+        sub={L('Votre catalogue : prix, marges et ce qui se vend.', 'Your catalogue: prices, margins and what sells.', 'كتالوجك: الأسعار، الهوامش وما يُباع.')}
+        actions={<button type="button" className="ui-btn ui-btn--primary" onClick={() => setAdding(true)}><Plus size={15} />{L('Ajouter un produit', 'Add a product', 'إضافة منتج')}</button>}
+      />
+
+      <section className="ui-kpis" aria-label={L('Indicateurs', 'Key figures', 'المؤشرات')}>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Produits', 'Products', 'المنتجات')}</span><span className="ui-kpi-value">{products.length}</span><span className="ui-kpi-note">{L('références actives', 'active references', 'مرجع نشط')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Marge moyenne', 'Average margin', 'متوسط الهامش')}</span><span className="ui-kpi-value"><span dir="ltr">{fmt(avgMargin * 100, 1)} %</span></span><span className="ui-kpi-note">{L('prix de vente moins coût', 'price minus cost', 'سعر البيع ناقص التكلفة')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Unités vendues', 'Units sold', 'الوحدات المباعة')}</span><span className="ui-kpi-value">{fmt(sold)}</span><span className="ui-kpi-note"><span dir="ltr">{fmt(sold ? (returned / sold) * 100 : 0, 1)} %</span> {L('reviennent', 'come back', 'تعود')}</span></div>
+        <div className="ui-kpi"><span className="ui-kpi-label">{L('Stock bas', 'Low stock', 'مخزون منخفض')}</span><span className={`ui-kpi-value${low.length ? ' pd-warn' : ''}`}>{low.length}</span><span className="ui-kpi-note">{L('sous le seuil d\'alerte', 'under the alert threshold', 'تحت حد التنبيه')}</span></div>
+      </section>
+
+      <Panel flush>
+        <div className="cu-bar pd-bar">
+          <span className="pd-count">{L(`${shown.length} produits`, `${shown.length} products`, `${shown.length} منتج`)}</span>
+          <label className="ui-input cu-search"><Search size={15} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={L('Nom ou référence', 'Name or SKU', 'الاسم أو المرجع')} aria-label={L('Rechercher un produit', 'Search products', 'ابحث عن منتج')} /></label>
         </div>
-
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#8e9891] absolute left-3.5 rtl:left-auto rtl:right-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={isAr ? 'ابحث عن منتج أو رمز...' : 'Rechercher SKU...'}
-              className="pl-9 pr-4 rtl:pr-9 rtl:pl-4 py-2.5 rounded-full bg-[#101312] border border-[#7fe7ff]/15 text-[#f5f6f5] text-xs placeholder-[#8e9891]/60 outline-none focus:border-[#d2ff3a] transition"
-            />
+        {shown.length === 0 ? (
+          <Empty icon={Package} title={L('Aucun produit.', 'No products.', 'لا توجد منتجات.')} text={L('Ajoutez votre premier produit pour commencer à vendre.', 'Add your first product to start selling.', 'أضف منتجك الأول لتبدأ البيع.')} />
+        ) : (
+          <div className="ui-table-wrap">
+            <table className="ui-table">
+              <thead>
+                <tr>
+                  <th>{L('Produit', 'Product', 'المنتج')}</th>
+                  <th className="is-num">{L('Prix', 'Price', 'السعر')}</th>
+                  <th className="is-num">{L('Coût', 'Cost', 'التكلفة')}</th>
+                  <th className="is-num">{L('Marge', 'Margin', 'الهامش')}</th>
+                  <th className="is-num">{L('Stock', 'Stock', 'المخزون')}</th>
+                  <th className="is-num">{L('Vendus', 'Sold', 'المباع')}</th>
+                  <th className="is-num">{L('Retours', 'Returns', 'المرتجعات')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((p) => {
+                  const isLow = p.availableStock <= (p.minThreshold || 0);
+                  const rr = p.soldQuantity ? (p.returnedQuantity || 0) / p.soldQuantity : 0;
+                  return (
+                    <tr key={p.id} onClick={() => { setOpenId(p.id); setConfirmDel(false); }} className={openId === p.id ? 'is-selected' : ''}>
+                      <td><span className="ui-cell"><b>{p.name}</b><small><span className="ui-mono">{p.sku}</span> · {catLabel(p.category, li)}</small></span></td>
+                      <td className="is-num"><span dir="ltr">{fmtDZD(p.price)}</span></td>
+                      <td className="is-num"><span dir="ltr">{fmtDZD(p.costPrice || 0)}</span></td>
+                      <td className="is-num"><b className="pd-good" dir="ltr">{fmt(margin(p) * 100, 1)} %</b></td>
+                      <td className="is-num"><span className={isLow ? 'pd-low' : ''}>{fmt(p.availableStock)}</span>{isLow && <small className="pd-tag">{L('bas', 'low', 'منخفض')}</small>}</td>
+                      <td className="is-num">{fmt(p.soldQuantity || 0)}</td>
+                      <td className="is-num"><span dir="ltr" className={rr > 0.08 ? 'cu-bad' : ''}>{fmt(rr * 100, 1)} %</span></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
+        )}
+      </Panel>
 
-          <button 
-            onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#f5f6f5] text-xs font-bold shadow-lg shadow-[#d2ff3a]/10 transition-all duration-200 shrink-0 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-            <span>{isAr ? 'إضافة منتج جديد' : 'Ajouter un Produit'}</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filtered.map((prod) => {
-          const margin = (((prod.price - prod.costPrice) / (prod.price || 1)) * 100).toFixed(1);
-          return (
-            <div 
-              key={prod.id} 
-              className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl relative overflow-hidden group hover:border-[#d2ff3a]/20 transition-all duration-300"
-            >
-              <div className="flex items-start justify-between">
-                <div>
-                  <span className="text-xs font-mono text-[#d2ff3a] font-bold bg-[#d2ff3a]/10 px-2.5 py-0.5 rounded-full border border-[#d2ff3a]/10">{prod.sku}</span>
-                  <h3 className="text-lg font-bold text-[#f5f6f5] tracking-tight mt-2">
-                    {prod.name}
-                  </h3>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full text-xs bg-[#101312] border border-[#7fe7ff]/15 text-[#ccd0cd] font-medium">
-                    {prod.category}
-                  </span>
-                  <button
-                    onClick={() => {
-                      if (window.confirm(isAr ? `حذف ${prod.name} من المتجر؟` : `Supprimer ${prod.name} du catalogue ?`)) {
-                        deleteProduct(prod.id);
-                      }
-                    }}
-                    title={isAr ? "حذف هذا المنتج" : "Supprimer ce produit"}
-                    className="p-1.5 rounded-lg text-[#8e9891] hover:text-rose-400 hover:bg-rose-500/10 transition"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+      {/* product details */}
+      <Drawer
+        open={!!open}
+        onClose={() => setOpenId(null)}
+        title={open ? open.name : ''}
+        sub={open ? `${open.sku} · ${catLabel(open.category, li)}` : ''}
+        footer={open && (
+          <>
+            <Link to="/dashboard/inventory" className="ui-btn ui-btn--primary"><Boxes size={15} />{L('Gérer le stock', 'Manage stock', 'إدارة المخزون')}</Link>
+            {confirmDel
+              ? <button type="button" className="ui-btn ui-btn--danger" onClick={() => { deleteProduct(open.id); setOpenId(null); }}><Trash2 size={15} />{L('Confirmer la suppression', 'Confirm delete', 'تأكيد الحذف')}</button>
+              : <button type="button" className="ui-btn ui-btn--quiet ui-btn--danger" onClick={() => setConfirmDel(true)}><Trash2 size={15} />{L('Supprimer', 'Delete', 'حذف')}</button>}
+          </>
+        )}
+      >
+        {open && (
+          <>
+            <section className="cu-stats">
+              <div><span>{L('Prix', 'Price', 'السعر')}</span><b dir="ltr">{fmtDZD(open.price)}</b></div>
+              <div><span>{L('Marge', 'Margin', 'الهامش')}</span><b className="pd-good" dir="ltr">{fmt(margin(open) * 100, 1)} %</b></div>
+              <div><span>{L('Vendus', 'Sold', 'المباع')}</span><b>{fmt(open.soldQuantity || 0)}</b></div>
+              <div><span>{L('Retours', 'Returns', 'المرتجعات')}</span><b>{fmt(open.returnedQuantity || 0)}</b></div>
+            </section>
+            {open.description && <p className="pd-desc">{open.description}</p>}
+            <section>
+              <h3 className="ui-sec-title">{L('Stock', 'Stock', 'المخزون')}</h3>
+              <dl className="ui-dl">
+                <dt>{L('Disponible', 'Available', 'المتوفر')}</dt><dd>{fmt(open.availableStock)}</dd>
+                <dt>{L('Réservé (COD)', 'Reserved (COD)', 'محجوز')}</dt><dd>{fmt(open.reservedStock || 0)}</dd>
+                <dt>{L('En arrivage', 'Incoming', 'قيد الوصول')}</dt><dd>{fmt(open.incomingStock || 0)}</dd>
+                <dt>{L('Seuil d\'alerte', 'Alert threshold', 'حد التنبيه')}</dt><dd>{fmt(open.minThreshold || 0)}</dd>
+                <dt>{L('Endommagés', 'Damaged', 'تالف')}</dt><dd>{fmt(open.damagedQuantity || 0)}</dd>
+              </dl>
+            </section>
+            <section>
+              <h3 className="ui-sec-title">{L('Prix', 'Pricing', 'التسعير')}</h3>
+              <div className="ui-lines">
+                <div><span>{L('Prix de vente', 'Selling price', 'سعر البيع')}</span><b dir="ltr">{fmtDZD(open.price)}</b></div>
+                <div><span>{L('Coût d\'achat', 'Unit cost', 'تكلفة الشراء')}</span><b dir="ltr">{fmtDZD(open.costPrice || 0)}</b></div>
+                <div className="is-total"><span>{L('Marge par unité', 'Margin per unit', 'الهامش للوحدة')}</span><b dir="ltr">{fmtDZD(open.price - (open.costPrice || 0))}</b></div>
               </div>
+            </section>
+            {open.supplierName && (
+              <section>
+                <h3 className="ui-sec-title">{L('Fournisseur', 'Supplier', 'المورّد')}</h3>
+                <dl className="ui-dl">
+                  <dt>{L('Nom', 'Name', 'الاسم')}</dt><dd>{open.supplierName}</dd>
+                  {open.leadTimeDays && (<><dt>{L('Délai', 'Lead time', 'مدة التوريد')}</dt><dd>{open.leadTimeDays} {L('jours', 'days', 'يوماً')}</dd></>)}
+                </dl>
+              </section>
+            )}
+          </>
+        )}
+      </Drawer>
 
-              <p className="text-xs text-[#ccd0cd]/80 line-clamp-2 leading-relaxed">
-                {prod.description}
-              </p>
-
-              <div className="p-4 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] grid grid-cols-2 gap-3 text-xs">
-                <div>
-                  <span className="text-[#8e9891] block text-[11px]">{isAr ? 'سعر البيع COD:' : 'Prix Public COD :'}</span>
-                  <div className="text-sm font-bold text-[#d2ff3a] font-mono mt-0.5">{(prod.price || 0).toLocaleString()} DZD</div>
-                </div>
-                <div>
-                  <span className="text-[#8e9891] block text-[11px]">{isAr ? 'سعر التكلفة:' : "Coût d'Achat :"}</span>
-                  <div className="text-sm font-bold text-[#ccd0cd] font-mono mt-0.5">{(prod.costPrice || 0).toLocaleString()} DZD</div>
-                </div>
-                <div>
-                  <span className="text-[#8e9891] block text-[11px]">{isAr ? 'المخزون المتوفر:' : 'Stock Vendable :'}</span>
-                  <div className={`font-mono font-bold mt-0.5 ${prod.availableStock <= prod.minThreshold ? 'text-rose-400' : 'text-[#d2ff3a]'}`}>
-                    {prod.availableStock} {isAr ? 'قطعة' : 'pièces'}
-                  </div>
-                </div>
-                <div>
-                  <span className="text-[#8e9891] block text-[11px]">{isAr ? 'هامش الربح:' : 'Marge Brute :'}</span>
-                  <div className="text-sm font-bold text-emerald-400 font-mono mt-0.5">+{margin}%</div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Add Product Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.2)] rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-[#f5f6f5]">
-            <button 
-              onClick={() => setIsModalOpen(false)}
-              className="absolute top-5 right-5 rtl:right-auto rtl:left-5 text-[#8e9891] hover:text-[#f5f6f5] cursor-pointer"
-            >
-              <X size={20} />
-            </button>
-            <div>
-              <span className="text-xs text-[#d2ff3a] font-bold uppercase tracking-wider">{isAr ? 'إضافة منتج' : 'Catalogue Marchand'}</span>
-              <h2 className="text-xl font-bold text-[#f5f6f5] mt-1">
-                {isAr ? 'إنشاء منتج جديد' : 'Créer un Nouveau Produit'}
-              </h2>
-            </div>
-
-            <form onSubmit={handleAddProduct} className="space-y-4 text-xs">
-              <div>
-                <label className="block text-[#ccd0cd] mb-1 font-semibold">{isAr ? 'اسم المنتج' : 'Nom du Produit'}</label>
-                <input 
-                  type="text" 
-                  required
-                  value={newProd.name}
-                  onChange={(e) => setNewProd({...newProd, name: e.target.value})}
-                  placeholder="Ex: Écouteurs Sans Fil Pro DZ"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] outline-none focus:border-[#d2ff3a]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[#ccd0cd] mb-1 font-semibold">{isAr ? 'رمز SKU' : 'Code SKU'}</label>
-                  <input 
-                    type="text" 
-                    required
-                    value={newProd.sku}
-                    onChange={(e) => setNewProd({...newProd, sku: e.target.value})}
-                    placeholder="DZ-TECH-09"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] outline-none focus:border-[#d2ff3a]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[#ccd0cd] mb-1 font-semibold">{isAr ? 'الفئة' : 'Catégorie'}</label>
-                  <select 
-                    value={newProd.category}
-                    onChange={(e) => setNewProd({...newProd, category: e.target.value})}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] outline-none focus:border-[#d2ff3a]"
-                  >
-                    <option value="High-Tech">High-Tech</option>
-                    <option value="Beauté & Soins">Beauté & Soins</option>
-                    <option value="Maison & Cuisine">Maison & Cuisine</option>
-                    <option value="Mode & Accessoires">Mode & Accessoires</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[#ccd0cd] mb-1 font-semibold">{isAr ? 'سعر البيع (DZD)' : 'Prix Public COD (DZD)'}</label>
-                  <input 
-                    type="number" 
-                    required
-                    value={newProd.price}
-                    onChange={(e) => setNewProd({...newProd, price: e.target.value})}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] outline-none focus:border-[#d2ff3a]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[#ccd0cd] mb-1 font-semibold">{isAr ? 'سعر التكلفة (DZD)' : "Coût d'Achat (DZD)"}</label>
-                  <input 
-                    type="number" 
-                    required
-                    value={newProd.costPrice}
-                    onChange={(e) => setNewProd({...newProd, costPrice: e.target.value})}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] outline-none focus:border-[#d2ff3a]"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[#ccd0cd] mb-1 font-semibold">{isAr ? 'المخزون المتوفر' : 'Stock Initial'}</label>
-                  <input 
-                    type="number" 
-                    required
-                    value={newProd.availableStock}
-                    onChange={(e) => setNewProd({...newProd, availableStock: e.target.value})}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] outline-none focus:border-[#d2ff3a]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[#ccd0cd] mb-1 font-semibold">{isAr ? 'حد التنبيه' : "Seuil d'Alerte"}</label>
-                  <input 
-                    type="number" 
-                    required
-                    value={newProd.minThreshold}
-                    onChange={(e) => setNewProd({...newProd, minThreshold: e.target.value})}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] outline-none focus:border-[#d2ff3a]"
-                  />
-                </div>
-              </div>
-
-              <div className="pt-2 flex justify-end gap-3">
-                <button 
-                  type="button" 
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2.5 rounded-full border border-[#7fe7ff]/20 text-[#ccd0cd] hover:bg-white/5"
-                >
-                  {isAr ? 'إلغاء' : 'Annuler'}
-                </button>
-                <button 
-                  type="submit" 
-                  className="px-6 py-2.5 rounded-full ak-grad text-[#f5f6f5] font-semibold hover:brightness-110 shadow-lg shadow-[#d2ff3a]/15"
-                >
-                  {isAr ? 'حفظ المنتج' : 'Enregistrer Produit'}
-                </button>
-              </div>
-            </form>
+      {/* new product */}
+      <Drawer
+        open={adding}
+        onClose={() => setAdding(false)}
+        title={L('Nouveau produit', 'New product', 'منتج جديد')}
+        sub={L('Il apparaît tout de suite dans votre boutique.', 'It shows up in your storefront right away.', 'يظهر في متجرك فوراً.')}
+        footer={<button type="submit" form="pd-form" className="ui-btn ui-btn--primary"><Plus size={15} />{L('Ajouter', 'Add', 'إضافة')}</button>}
+      >
+        <form id="pd-form" className="pd-form" onSubmit={save}>
+          <label className="ui-field">{L('Nom', 'Name', 'الاسم')}<span className="ui-input"><input value={form.name} onChange={set('name')} required /></span></label>
+          <div className="pd-row">
+            <label className="ui-field">{L('Référence (SKU)', 'SKU', 'المرجع')}<span className="ui-input"><input value={form.sku} onChange={set('sku')} placeholder="DZ-..." dir="ltr" /></span></label>
+            <label className="ui-field">{L('Catégorie', 'Category', 'الفئة')}<select className="ui-select" value={form.category} onChange={set('category')}>{CATEGORIES.map((c) => <option key={c[0]} value={c[0]}>{c[li + 1]}</option>)}</select></label>
           </div>
-        </div>
-      )}
+          <div className="pd-row">
+            <label className="ui-field">{L('Prix de vente (DZD)', 'Selling price (DZD)', 'سعر البيع (دج)')}<span className="ui-input"><input type="number" min="0" value={form.price} onChange={set('price')} dir="ltr" /></span></label>
+            <label className="ui-field">{L('Coût d\'achat (DZD)', 'Unit cost (DZD)', 'تكلفة الشراء (دج)')}<span className="ui-input"><input type="number" min="0" value={form.costPrice} onChange={set('costPrice')} dir="ltr" /></span></label>
+          </div>
+          <p className="pd-preview">{L('Marge', 'Margin', 'الهامش')} : <b dir="ltr">{fmtDZD(Number(form.price) - Number(form.costPrice))} · {fmt(formMargin * 100, 1)} %</b></p>
+          <div className="pd-row">
+            <label className="ui-field">{L('Stock de départ', 'Opening stock', 'المخزون الأولي')}<span className="ui-input"><input type="number" min="0" value={form.availableStock} onChange={set('availableStock')} dir="ltr" /></span></label>
+            <label className="ui-field">{L('Seuil d\'alerte', 'Alert threshold', 'حد التنبيه')}<span className="ui-input"><input type="number" min="0" value={form.minThreshold} onChange={set('minThreshold')} dir="ltr" /></span></label>
+          </div>
+          <label className="ui-field">{L('Description', 'Description', 'الوصف')}<textarea className="pd-text" rows={4} value={form.description} onChange={set('description')} /></label>
+        </form>
+      </Drawer>
     </div>
   );
 }

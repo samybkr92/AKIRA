@@ -1,354 +1,141 @@
 import React, { useState } from 'react';
+import { Check, FileText, ArrowUpRight } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import AkiraLogo from '../../components/common/AkiraLogo';
 import { SUBSCRIPTION_PLANS } from '../../data/mockData';
-import { 
-  CreditCard, 
-  Sparkles, 
-  Download, 
-  ShieldCheck, 
-  Printer,
-  CheckCircle2,
-  X
-} from 'lucide-react';
+import AkiraLogo from '../../components/common/AkiraLogo';
+import { PageHeader, Panel, Segmented, Drawer, fmt, fmtDZD, pick } from '../../components/ui/kit';
+
+const PLANS = ['starter', 'pro', 'business'];
 
 export default function BillingSubscriptionPage() {
-  const { user, currentPlan, usage, invoices, upgradePlan } = useAkira();
-  const [selectedCycle, setSelectedCycle] = useState(user.billingCycle || 'monthly');
-  const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
-  const [targetPlanId, setTargetPlanId] = useState('business');
-  const [invoiceModal, setInvoiceModal] = useState(null);
+  const { user, currentPlan, usage, invoices, upgradePlan, language } = useAkira();
+  const L = (fr, en, ar) => pick(language, fr, en, ar);
+  const [cycle, setCycle] = useState(user.billingCycle || 'monthly');
+  const [target, setTarget] = useState(null);
+  const [receipt, setReceipt] = useState(null);
 
-  const ordersPct = Math.min(100, Math.round((usage.ordersUsed / (currentPlan.orderLimit || 1)) * 100));
-  const whatsappPct = Math.min(100, Math.round((usage.whatsappUsed / (currentPlan.whatsappLimit || 1)) * 100));
-  const aiPct = Math.min(100, Math.round((usage.aiRequestsUsed / (currentPlan.aiRequestsLimit || 1)) * 100));
-
-  const handleUpgradeSubmit = () => {
-    upgradePlan(targetPlanId, selectedCycle);
-    setUpgradeModalOpen(false);
-  };
+  const monthly = (p) => (cycle === 'annual' ? Math.round(p.priceAnnual / 12) : p.priceMonthly);
+  const meters = [
+    { id: 'orders', label: L('Commandes COD', 'COD orders', 'طلبيات COD'), used: usage.ordersUsed, max: currentPlan.orderLimit },
+    { id: 'wa', label: L('Messages WhatsApp', 'WhatsApp messages', 'رسائل واتساب'), used: usage.whatsappUsed, max: currentPlan.whatsappLimit },
+    { id: 'ai', label: L('Questions à l\'assistant', 'Assistant questions', 'أسئلة المساعد'), used: usage.aiRequestsUsed, max: currentPlan.aiRequestsLimit },
+  ];
+  const plans = SUBSCRIPTION_PLANS.filter((p) => PLANS.includes(p.id));
+  const targetPlan = plans.find((p) => p.id === target);
+  const statusLabel = (s) => (s === 'Paid' ? L('Payée', 'Paid', 'مدفوعة') : s);
 
   return (
-    <div className="space-y-8 font-sans">
-      
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
-              <CreditCard className="w-3.5 h-3.5" />
-              Facturation Sécurisée
-            </span>
-            <span className="text-xs text-[#8e9891]">Chargily Pay • Edahabia / CIB</span>
+    <div className="ui-page">
+      <PageHeader
+        title={L('Abonnement', 'Billing', 'الاشتراك')}
+        sub={L('Votre forfait, ce que vous consommez ce mois-ci et vos factures.', 'Your plan, what you use this month and your invoices.', 'باقتك، استهلاكك هذا الشهر وفواتيرك.')}
+        actions={<Segmented label={L('Facturation', 'Billing cycle', 'دورة الفوترة')} value={cycle} onChange={setCycle} options={[{ id: 'monthly', label: L('Mensuel', 'Monthly', 'شهري') }, { id: 'annual', label: L('Annuel −20 %', 'Yearly −20%', 'سنوي −20٪') }]} />}
+      />
+
+      <div className="ui-grid-2b">
+        <Panel className="bi-plan">
+          <div className="bi-plan-top">
+            <div>
+              <span className="bi-kicker">{L('Forfait actuel', 'Current plan', 'الباقة الحالية')}</span>
+              <h2>{currentPlan.name}</h2>
+              {user.isTrialActive && <span className="bi-trial">{L(`Essai gratuit · ${user.trialDaysRemaining} jours restants`, `Free trial · ${user.trialDaysRemaining} days left`, `تجربة مجانية · ${user.trialDaysRemaining} يوماً متبقياً`)}</span>}
+            </div>
+            <div className="bi-price"><b dir="ltr">{fmt(monthly(currentPlan))}</b><span>DZD / {L('mois', 'month', 'شهر')}</span></div>
           </div>
-          <h1 
-            className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
-          >
-            Facturation &amp; Forfait d'Abonnement
-          </h1>
-          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
-            Suivi des consommations mensuelles, passerelle de paiement DZD et quittances fiscales conformes.
-          </p>
-        </div>
-
-        <button
-          onClick={() => setUpgradeModalOpen(true)}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-full ak-grad hover:from-[#b9e62f] hover:to-[#d2ff3a] text-[#f5f6f5] text-xs font-semibold shadow-lg shadow-[#d2ff3a]/10 transition-all duration-200 shrink-0 self-start sm:self-auto cursor-pointer"
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Changer de Forfait</span>
-        </button>
-      </div>
-
-      {/* Current Active Plan Banner */}
-      <div className="bg-[#0d100f] border border-[#d2ff3a]/25 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#d2ff3a]/10 rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/20 text-xs font-semibold">
-                Forfait Actif
-              </span>
-              {user.isTrialActive && (
-                <span className="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-semibold">
-                  Essai Gratuit : {user.trialDaysRemaining} jours restants
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-baseline gap-3">
-              <h2 
-                className="text-3xl sm:text-4xl font-bold text-[#f5f6f5] tracking-tight"
-              >
-                AKIRA {currentPlan.name}
-              </h2>
-              <span className="text-xs text-[#8e9891]">
-                ({selectedCycle === 'annual' ? 'Facturation Annuelle' : 'Facturation Mensuelle'})
-              </span>
-            </div>
-
-            <p className="text-xs sm:text-sm text-[#ccd0cd] max-w-xl leading-relaxed">
-              {currentPlan.tagline}. Règlements cryptés et automatisés par Chargily Pay (Edahabia et CIB).
-            </p>
-          </div>
-
-          <div className="text-left md:text-right space-y-1.5 border-t md:border-t-0 md:border-l border-[rgba(226,240,232,0.1)] pt-4 md:pt-0 md:pl-8">
-            <span className="text-xs text-[#8e9891] font-medium">Tarif Souscrit</span>
-            <div className="text-3xl sm:text-4xl font-black text-emerald-400 tabular-nums tracking-tight">
-              {((selectedCycle === 'annual' ? Math.round(currentPlan.priceAnnual / 12) : currentPlan.priceMonthly) || 0).toLocaleString()} <span className="text-sm font-normal text-emerald-400/70">DZD / mois</span>
-            </div>
-            <span className="text-xs text-[#8e9891] block">
-              Prochain renouvellement : 1er Décembre 2026
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Usage Metering Bars */}
-      <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-        <div className="border-b border-[rgba(226,240,232,0.1)] pb-4">
-          <h3 
-            className="text-base font-bold text-[#f5f6f5] tracking-tight"
-          >
-            Compteurs de Consommation Mensuelle
-          </h3>
-          <p className="text-xs text-[#8e9891] mt-0.5">Réinitialisation des quotas le 1er de chaque mois civil</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Orders Meter */}
-          <div className="p-5 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] space-y-3">
-            <div className="flex justify-between items-center text-xs">
-              <span className="text-[#f5f6f5] font-medium">Commandes COD</span>
-              <span className="font-mono text-[#ccd0cd]">{usage.ordersUsed} / {(currentPlan.orderLimit || 0).toLocaleString()}</span>
-            </div>
-            <div className="w-full h-2 rounded-full bg-[#070808] overflow-hidden">
-              <div 
-                className="h-full ak-grad rounded-full transition-all duration-500"
-                style={{ width: `${ordersPct}%` }}
-              />
-            </div>
-            <span className="text-[11px] text-[#8e9891] block">{ordersPct}% du plafond utilisé</span>
-          </div>
-
-          {/* WhatsApp Meter */}
-          <div className="p-5 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] space-y-3">
-            <div className="flex justify-between items-center text-xs">
-              <span className="text-[#f5f6f5] font-medium">Messages WhatsApp</span>
-              <span className="font-mono text-[#ccd0cd]">{usage.whatsappUsed} / {(currentPlan.whatsappLimit || 0).toLocaleString()}</span>
-            </div>
-            <div className="w-full h-2 rounded-full bg-[#070808] overflow-hidden">
-              <div 
-                className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full transition-all duration-500"
-                style={{ width: `${whatsappPct}%` }}
-              />
-            </div>
-            <span className="text-[11px] text-[#8e9891] block">{whatsappPct}% du quota consommé</span>
-          </div>
-
-          {/* AI Requests Meter */}
-          <div className="p-5 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] space-y-3">
-            <div className="flex justify-between items-center text-xs">
-              <span className="text-[#f5f6f5] font-medium">Requêtes IA Marchand</span>
-              <span className="font-mono text-[#ccd0cd]">{usage.aiRequestsUsed} / {(currentPlan.aiRequestsLimit || 0).toLocaleString()}</span>
-            </div>
-            <div className="w-full h-2 rounded-full bg-[#070808] overflow-hidden">
-              <div 
-                className="h-full bg-gradient-to-r from-[#b9e62f] to-[#7fe7ff] rounded-full transition-all duration-500"
-                style={{ width: `${aiPct}%` }}
-              />
-            </div>
-            <span className="text-[11px] text-[#8e9891] block">{aiPct}% de requêtes IA consommées</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Invoice History Table */}
-      <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl">
-        <div className="border-b border-[rgba(226,240,232,0.1)] pb-4">
-          <h3 
-            className="text-base font-bold text-[#f5f6f5] tracking-tight"
-          >
-            Historique des Factures Fiscales
-          </h3>
-          <p className="text-xs text-[#8e9891] mt-0.5">Téléchargez vos quittances officielles conformes aux exigences comptables</p>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead>
-              <tr className="border-b border-[rgba(226,240,232,0.1)] text-[#8e9891] text-xs font-semibold uppercase tracking-wider bg-[#101312]/60">
-                <th className="py-3 px-4">Référence</th>
-                <th className="py-3 px-4">Date</th>
-                <th className="py-3 px-4">Forfait</th>
-                <th className="py-3 px-4">Moyen de Paiement</th>
-                <th className="py-3 px-4">Montant Payé</th>
-                <th className="py-3 px-4">Statut</th>
-                <th className="py-3 px-4 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[rgba(226,240,232,0.06)]">
-              {invoices.map((inv) => (
-                <tr key={inv.id} className="hover:bg-[#101312]/40 transition-colors">
-                  <td className="py-3.5 px-4 font-mono text-[#f5f6f5] font-semibold">{inv.id}</td>
-                  <td className="py-3.5 px-4 text-[#ccd0cd]">{inv.date}</td>
-                  <td className="py-3.5 px-4 text-[#f5f6f5] font-medium">{inv.plan}</td>
-                  <td className="py-3.5 px-4 text-[#ccd0cd]">{inv.paymentMethod}</td>
-                  <td className="py-3.5 px-4 font-bold text-emerald-400 font-mono tabular-nums">
-                    {(inv.amountDZD || 0).toLocaleString()} DZD
-                  </td>
-                  <td className="py-3.5 px-4">
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 inline-flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                      Payé
-                    </span>
-                  </td>
-                  <td className="py-3.5 px-4 text-right">
-                    <button
-                      onClick={() => setInvoiceModal(inv)}
-                      className="px-4 py-1.5 rounded-full bg-[#101312] hover:bg-[#161a18] border border-[rgba(226,240,232,0.2)] text-[#f5f6f5] text-xs font-medium transition flex items-center gap-1.5 ml-auto cursor-pointer"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#d2ff3a]" />
-                      <span>Quittance</span>
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Invoice Receipt Modal */}
-      {invoiceModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.2)] rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl">
-            <div className="flex justify-between items-start border-b border-[rgba(226,240,232,0.1)] pb-4">
-              <div>
-                <span className="text-xs text-[#8e9891] block font-medium">Facture Numérique Officielle</span>
-                <div className="mt-2"><AkiraLogo size={24} /></div>
-              </div>
-              <div className="text-right">
-                <span className="text-xs text-[#8e9891] block">Numéro</span>
-                <span className="text-[#d2ff3a] font-mono font-bold block">{invoiceModal.id}</span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 text-xs">
-              <div className="p-3.5 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)]">
-                <span className="text-[#8e9891] block text-[11px] mb-1">Facturé à :</span>
-                <strong className="text-[#f5f6f5] block font-semibold">{user.businessName}</strong>
-                <span className="text-[#ccd0cd] block mt-0.5">{user.name}</span>
-                <span className="text-[#8e9891] font-mono text-[11px] block mt-0.5">{user.phone}</span>
-              </div>
-              <div className="p-3.5 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] text-right">
-                <span className="text-[#8e9891] block text-[11px] mb-1">Règlement :</span>
-                <span className="text-[#f5f6f5] block">{invoiceModal.paymentMethod}</span>
-                <span className="text-emerald-400 font-semibold block mt-0.5">Statut : PAYÉ</span>
-                <span className="text-[#8e9891] text-[11px] block mt-0.5">{invoiceModal.date}</span>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)] space-y-2 text-xs">
-              <div className="flex justify-between font-semibold text-[#f5f6f5]">
-                <span>{invoiceModal.plan}</span>
-                <span className="font-mono">{(invoiceModal.amountDZD || 0).toLocaleString()} DZD</span>
-              </div>
-              <div className="flex justify-between text-[11px] text-[#8e9891]">
-                <span>TVA (0% Export Numérique)</span>
-                <span className="font-mono">0.00 DZD</span>
-              </div>
-              <div className="border-t border-[rgba(226,240,232,0.1)] pt-2.5 flex justify-between font-bold text-emerald-400 text-sm">
-                <span>Total Encaissé :</span>
-                <span className="font-mono">{(invoiceModal.amountDZD || 0).toLocaleString()} DZD</span>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-2">
-              <button
-                onClick={() => setInvoiceModal(null)}
-                className="px-5 py-2.5 rounded-full bg-[#101312] hover:bg-[#161a18] text-[#ccd0cd] hover:text-[#f5f6f5] text-xs font-medium transition cursor-pointer"
-              >
-                Fermer
-              </button>
-              <button
-                onClick={() => { window.print(); }}
-                className="px-6 py-2.5 rounded-full ak-grad text-[#f5f6f5] font-semibold text-xs flex items-center gap-2 shadow-lg shadow-[#d2ff3a]/10 hover:from-[#b9e62f] hover:to-[#d2ff3a] transition cursor-pointer"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span>Imprimer la Quittance</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Plan Upgrade Modal */}
-      {upgradeModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.2)] rounded-3xl max-w-xl w-full p-6 sm:p-8 space-y-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[rgba(226,240,232,0.1)] pb-4">
-              <h3 
-                className="text-lg font-bold text-[#f5f6f5] tracking-tight"
-              >
-                Modifier votre Forfait d'Abonnement
-              </h3>
-              <button 
-                onClick={() => setUpgradeModalOpen(false)}
-                className="p-1 rounded-full text-[#8e9891] hover:text-[#f5f6f5] cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="space-y-3">
-              {SUBSCRIPTION_PLANS.filter(p => p.id !== 'enterprise').map((pl) => (
-                <div
-                  key={pl.id}
-                  onClick={() => setTargetPlanId(pl.id)}
-                  className={`p-4 rounded-2xl border cursor-pointer transition-all duration-200 flex items-center justify-between ${
-                    targetPlanId === pl.id
-                      ? 'bg-[#d2ff3a]/10 border-[#d2ff3a] text-[#f5f6f5] shadow-md shadow-[#d2ff3a]/10'
-                      : 'bg-[#101312] border-[rgba(226,240,232,0.1)] text-[#ccd0cd] hover:border-[rgba(226,240,232,0.3)]'
-                  }`}
-                >
-                  <div>
-                    <strong className="text-sm font-bold text-[#f5f6f5]">
-                      AKIRA {pl.name}
-                    </strong>
-                    <div className="text-xs text-[#8e9891] mt-1">
-                      {(pl.orderLimit || 0).toLocaleString()} commandes • {(pl.whatsappLimit || 0).toLocaleString()} WhatsApp
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-lg font-bold text-emerald-400 tabular-nums font-mono">
-                      {(pl.priceMonthly || 0).toLocaleString()} DZD
-                    </span>
-                    <span className="text-[11px] text-[#8e9891] block">/ mois</span>
-                  </div>
+          <div className="bi-meters">
+            {meters.map((m) => {
+              const k = Math.min(1, m.used / (m.max || 1));
+              return (
+                <div key={m.id} className={k > 0.85 ? 'is-hot' : ''}>
+                  <div><span>{m.label}</span><b dir="ltr">{fmt(m.used)} / {fmt(m.max)}</b></div>
+                  <i><em style={{ width: `${k * 100}%` }} /></i>
                 </div>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-3 pt-2">
-              <button
-                onClick={() => setUpgradeModalOpen(false)}
-                className="w-1/2 py-3 rounded-full bg-[#101312] hover:bg-[#161a18] text-[#ccd0cd] hover:text-[#f5f6f5] text-xs font-semibold transition cursor-pointer"
-              >
-                Annuler
-              </button>
-              <button
-                onClick={handleUpgradeSubmit}
-                className="w-1/2 py-3 rounded-full ak-grad hover:from-[#b9e62f] hover:to-[#d2ff3a] text-[#f5f6f5] font-semibold text-xs shadow-lg shadow-[#d2ff3a]/10 transition cursor-pointer"
-              >
-                Confirmer via Chargily Pay
-              </button>
-            </div>
+              );
+            })}
           </div>
-        </div>
-      )}
+          <p className="bi-pay">{L('Paiement par Edahabia ou CIB via Chargily Pay. Les compteurs repartent à zéro le 1er de chaque mois.', 'Paid by Edahabia or CIB through Chargily Pay. Counters reset on the 1st of each month.', 'الدفع بالذهبية أو CIB عبر Chargily Pay. تُصفّر العدادات في الأول من كل شهر.')}</p>
+        </Panel>
 
+        <Panel flush title={L('Factures', 'Invoices', 'الفواتير')}>
+          <div className="ui-table-wrap">
+            <table className="ui-table">
+              <thead><tr><th>{L('Facture', 'Invoice', 'الفاتورة')}</th><th className="is-num">{L('Montant', 'Amount', 'المبلغ')}</th><th>{L('Statut', 'Status', 'الحالة')}</th></tr></thead>
+              <tbody>
+                {invoices.map((inv) => (
+                  <tr key={inv.id} onClick={() => setReceipt(inv)}>
+                    <td><span className="ui-cell"><b className="ui-mono">{inv.id}</b><small>{inv.date} · {inv.plan.replace(' Plan', '')}</small></span></td>
+                    <td className="is-num"><span dir="ltr">{fmtDZD(inv.amountDZD)}</span></td>
+                    <td><span className="ui-status is-ok"><i />{statusLabel(inv.status)}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Panel>
+      </div>
+
+      <section className="bi-plans">
+        {plans.map((p) => {
+          const current = p.id === currentPlan.id;
+          return (
+            <Panel key={p.id} className={`bi-card${current ? ' is-current' : ''}`}>
+              <div className="bi-card-top">
+                <h3>{p.name}</h3>
+                {current && <span className="bi-badge">{L('Actuel', 'Current', 'الحالية')}</span>}
+              </div>
+              <div className="bi-price"><b dir="ltr">{fmt(monthly(p))}</b><span>DZD / {L('mois', 'month', 'شهر')}</span></div>
+              <ul>
+                <li><Check size={15} /><span dir="auto">{fmt(p.orderLimit)} {L('commandes / mois', 'orders / month', 'طلبية / شهر')}</span></li>
+                <li><Check size={15} /><span>{fmt(p.whatsappLimit)} {L('messages WhatsApp', 'WhatsApp messages', 'رسالة واتساب')}</span></li>
+                <li><Check size={15} /><span>{fmt(p.aiRequestsLimit)} {L('questions à l\'assistant', 'assistant questions', 'سؤال للمساعد')}</span></li>
+                <li><Check size={15} /><span>{p.teamMembersLimit} {p.teamMembersLimit > 1 ? L('membres d\'équipe', 'team members', 'أعضاء فريق') : L('utilisateur', 'user', 'مستخدم')}</span></li>
+                {p.id !== 'starter' && <li><Check size={15} /><span>{L('Score anti-retour et confirmation WhatsApp', 'Anti-return score and WhatsApp confirmation', 'تقييم المرتجعات وتأكيد واتساب')}</span></li>}
+              </ul>
+              <button type="button" className={`ui-btn${current || p.priceMonthly < currentPlan.priceMonthly ? '' : ' ui-btn--primary'}`} disabled={current} onClick={() => setTarget(p.id)}>
+                {current ? L('Forfait actuel', 'Current plan', 'الباقة الحالية') : <><ArrowUpRight size={15} />{L(`Passer à ${p.name}`, `Switch to ${p.name}`, `الانتقال إلى ${p.name}`)}</>}
+              </button>
+            </Panel>
+          );
+        })}
+      </section>
+
+      <Drawer
+        open={!!targetPlan}
+        onClose={() => setTarget(null)}
+        title={targetPlan ? L(`Passer à ${targetPlan.name}`, `Switch to ${targetPlan.name}`, `الانتقال إلى ${targetPlan.name}`) : ''}
+        sub={L('Le changement est immédiat, la facture arrive dans la liste.', 'The change is immediate; the invoice appears in your list.', 'التغيير فوري وتظهر الفاتورة في القائمة.')}
+        footer={targetPlan && <button type="button" className="ui-btn ui-btn--primary" onClick={() => { upgradePlan(targetPlan.id, cycle); setTarget(null); }}><Check size={15} />{L('Confirmer et payer', 'Confirm and pay', 'تأكيد والدفع')}</button>}
+      >
+        {targetPlan && (
+          <div className="ui-lines">
+            <div><span>{L('Forfait', 'Plan', 'الباقة')}</span><b>{targetPlan.name}</b></div>
+            <div><span>{L('Facturation', 'Billing', 'الفوترة')}</span><b>{cycle === 'annual' ? L('Annuelle', 'Yearly', 'سنوية') : L('Mensuelle', 'Monthly', 'شهرية')}</b></div>
+            <div><span>{L('Paiement', 'Payment', 'الدفع')}</span><b>Edahabia / CIB</b></div>
+            <div className="is-total"><span>{L('À payer aujourd\'hui', 'Due today', 'المستحق اليوم')}</span><b dir="ltr">{fmtDZD(cycle === 'annual' ? targetPlan.priceAnnual : targetPlan.priceMonthly)}</b></div>
+          </div>
+        )}
+      </Drawer>
+
+      <Drawer
+        open={!!receipt}
+        onClose={() => setReceipt(null)}
+        title={receipt ? receipt.id : ''}
+        sub={receipt ? receipt.date : ''}
+        footer={receipt && <button type="button" className="ui-btn" onClick={() => window.print()}><FileText size={15} />{L('Imprimer', 'Print', 'طباعة')}</button>}
+      >
+        {receipt && (
+          <div className="bi-receipt">
+            <AkiraLogo size={26} />
+            <div className="ui-lines">
+              <div><span>{L('Forfait', 'Plan', 'الباقة')}</span><b>{receipt.plan}</b></div>
+              <div><span>{L('Moyen de paiement', 'Payment method', 'وسيلة الدفع')}</span><b>{receipt.paymentMethod}</b></div>
+              <div><span>{L('Transaction', 'Transaction', 'المعاملة')}</span><b className="ui-mono">{receipt.transactionId}</b></div>
+              <div className="is-total"><span>{L('Montant payé', 'Amount paid', 'المبلغ المدفوع')}</span><b dir="ltr">{fmtDZD(receipt.amountDZD)}</b></div>
+            </div>
+            <p className="pd-preview">{L('Akira Commerce Technologies · Alger, Algérie', 'Akira Commerce Technologies · Algiers, Algeria', 'Akira Commerce Technologies · الجزائر العاصمة')}</p>
+          </div>
+        )}
+      </Drawer>
     </div>
   );
 }

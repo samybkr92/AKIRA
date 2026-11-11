@@ -1,164 +1,106 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { UserPlus, Check, Minus } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import { Users, UserPlus, Shield, CheckCircle2, Sparkles, X } from 'lucide-react';
+import { PageHeader, Panel, Drawer, pick } from '../../components/ui/kit';
+
+export const ROLES = [
+  { id: 'owner', name: ['Propriétaire', 'Owner', 'المالك'], match: /propri|owner/i },
+  { id: 'logistics', name: ['Logistique', 'Logistics', 'اللوجستيك'], match: /logist/i },
+  { id: 'confirm', name: ['Confirmation et WhatsApp', 'Confirmation and WhatsApp', 'التأكيد وواتساب'], match: /confirm|whatsapp/i },
+  { id: 'viewer', name: ['Lecture seule', 'Read only', 'قراءة فقط'], match: /lecture|read/i },
+];
+const AREAS = [
+  { id: 'orders', name: ['Commandes et appels', 'Orders and calls', 'الطلبيات والمكالمات'], roles: ['owner', 'confirm', 'viewer'] },
+  { id: 'ship', name: ['Expéditions et bordereaux', 'Shipments and labels', 'الشحن والبوالص'], roles: ['owner', 'logistics'] },
+  { id: 'stock', name: ['Stock et produits', 'Stock and products', 'المخزون والمنتجات'], roles: ['owner', 'logistics', 'viewer'] },
+  { id: 'wa', name: ['WhatsApp et relances', 'WhatsApp and follow-ups', 'واتساب والمتابعات'], roles: ['owner', 'confirm'] },
+  { id: 'money', name: ['Finances et abonnement', 'Finance and billing', 'المالية والاشتراك'], roles: ['owner'] },
+];
+export const roleOf = (r) => ROLES.find((x) => x.id === r || x.match.test(r || '')) || ROLES[3];
 
 export default function TeamPage() {
-  const { user, currentPlan, teamMembers, inviteTeamMember } = useAkira();
-  const [modalOpen, setModalOpen] = useState(false);
-  const [newMember, setNewMember] = useState({ name: '', email: '', role: 'Opérateur Confirmation COD' });
+  const { currentPlan, teamMembers, inviteTeamMember, language } = useAkira();
+  const L = (fr, en, ar) => pick(language, fr, en, ar);
+  const li = language === 'ar' ? 2 : language === 'en' ? 1 : 0;
+  const [inviting, setInviting] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', role: 'confirm' });
 
-  const handleAddMember = (e) => {
+  const limit = currentPlan.teamMembersLimit || 1;
+  const full = teamMembers.length >= limit;
+  const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+
+  const invite = (e) => {
     e.preventDefault();
-    if (!newMember.name || !newMember.email) return;
-    inviteTeamMember({
-      name: newMember.name,
-      email: newMember.email,
-      role: newMember.role,
-      permissions: newMember.role.includes('Logistique') ? 'Expéditions & Stocks' : 'Commandes & WhatsApp'
-    });
-    setModalOpen(false);
-    setNewMember({ name: '', email: '', role: 'Opérateur Confirmation COD' });
+    if (!form.email.trim() || full) return;
+    inviteTeamMember({ name: form.name || form.email.split('@')[0], email: form.email, role: form.role });
+    setForm({ name: '', email: '', role: 'confirm' });
+    setInviting(false);
   };
 
   return (
-    <div className="space-y-8 font-sans">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
-              <Users className="w-3.5 h-3.5" />
-              Collaborateurs &amp; Rôles
-            </span>
-            <span className="text-xs text-[#8e9891]">Multi-Utilisateurs</span>
+    <div className="ui-page">
+      <PageHeader
+        title={L('Équipe', 'Team', 'الفريق')}
+        sub={L('Qui a accès à la boutique, et à quoi.', 'Who can access the store, and to what.', 'من يمكنه الدخول إلى المتجر، وإلى ماذا.')}
+        actions={<button type="button" className="ui-btn ui-btn--primary" onClick={() => setInviting(true)}><UserPlus size={15} />{L('Inviter', 'Invite', 'دعوة')}</button>}
+      />
+
+      <div className="ui-grid-2b">
+        <Panel flush title={L('Membres', 'Members', 'الأعضاء')} sub={L(`${teamMembers.length} sur ${limit} places de votre forfait ${currentPlan.name}`, `${teamMembers.length} of ${limit} seats on your ${currentPlan.name} plan`, `${teamMembers.length} من ${limit} مقاعد في باقة ${currentPlan.name}`)}>
+          <div className="tm-seats"><i style={{ width: `${Math.min(1, teamMembers.length / limit) * 100}%` }} /></div>
+          <div className="tm-list">
+            {teamMembers.map((m) => {
+              const r = roleOf(m.role);
+              return (
+                <div key={m.id} className="tm-row">
+                  <span className="tm-av">{initials(m.name)}</span>
+                  <span className="ui-cell"><b>{m.name}</b><small dir="ltr" style={{ textAlign: 'start' }}>{m.email}</small></span>
+                  <span className={`tm-role is-${r.id}`}>{r.name[li]}</span>
+                  <span className="ui-status is-ok"><i />{L('Actif', 'Active', 'نشط')}</span>
+                </div>
+              );
+            })}
           </div>
-          <h1 
-            className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
-          >
-            Équipe Marchande &amp; Gestion des Accès
-          </h1>
-          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
-            Définition des privilèges pour vos préparateurs de commandes, télé-opérateurs et superviseurs logistiques.
-          </p>
-        </div>
-        
-        <div className="flex items-center gap-3">
-          <span className="px-4 py-2 rounded-full bg-[#101312] border border-[rgba(226,240,232,0.15)] text-xs text-[#ccd0cd]">
-            <strong className="text-[#d2ff3a] font-mono">{teamMembers.length}</strong> / {currentPlan.teamMembersLimit} membres inclus
-          </span>
-          <button
-            onClick={() => setModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full ak-grad hover:from-[#b9e62f] hover:to-[#d2ff3a] text-[#f5f6f5] text-xs font-semibold shadow-lg shadow-[#d2ff3a]/10 transition shrink-0 cursor-pointer"
-          >
-            <UserPlus className="w-3.5 h-3.5" />
-            <span>Inviter un Membre</span>
-          </button>
-        </div>
+        </Panel>
+
+        <Panel title={L('Ce que chaque rôle peut faire', 'What each role can do', 'ما يمكن لكل دور فعله')}>
+          <div className="ui-table-wrap">
+            <table className="ui-table tm-matrix">
+              <thead><tr><th />{ROLES.map((r) => <th key={r.id} className="is-num">{r.name[li]}</th>)}</tr></thead>
+              <tbody>
+                {AREAS.map((a) => (
+                  <tr key={a.id} style={{ cursor: 'default' }}>
+                    <td>{a.name[li]}</td>
+                    {ROLES.map((r) => <td key={r.id} className="is-num">{a.roles.includes(r.id) ? <Check size={16} className="tm-yes" /> : <Minus size={16} className="tm-no" />}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Panel>
       </div>
 
-      <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl overflow-hidden shadow-xl">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead>
-              <tr className="border-b border-[rgba(226,240,232,0.1)] text-[#8e9891] text-xs font-semibold uppercase tracking-wider bg-[#101312]/60">
-                <th className="py-3.5 px-5">Nom Collaborateur</th>
-                <th className="py-3.5 px-5">Email Professionnel</th>
-                <th className="py-3.5 px-5">Rôle &amp; Permissions</th>
-                <th className="py-3.5 px-5">Statut</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[rgba(226,240,232,0.06)]">
-              {teamMembers.map(m => (
-                <tr key={m.id} className="hover:bg-[#101312]/40 transition-colors">
-                  <td className="py-3.5 px-5 font-semibold text-[#f5f6f5]">{m.name}</td>
-                  <td className="py-3.5 px-5 text-[#ccd0cd] font-mono text-[11px]">{m.email}</td>
-                  <td className="py-3.5 px-5 text-[#d2ff3a] font-medium">{m.role}</td>
-                  <td className="py-3.5 px-5">
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 inline-flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                      {m.status}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.2)] rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl relative">
-            <button 
-              onClick={() => setModalOpen(false)}
-              className="absolute top-5 right-5 text-[#8e9891] hover:text-[#f5f6f5] cursor-pointer"
-            >
-              <X size={20} />
-            </button>
-            <div>
-              <span className="text-xs text-[#d2ff3a] font-bold uppercase tracking-wider">Équipe Marchande</span>
-              <h2 className="text-xl font-bold text-[#f5f6f5] mt-1">
-                Inviter un Nouveau Collaborateur
-              </h2>
-            </div>
-
-            <form onSubmit={handleAddMember} className="space-y-4 text-xs">
-              <div>
-                <label className="block text-[#ccd0cd] mb-1 font-semibold">Nom &amp; Prénom</label>
-                <input
-                  type="text"
-                  required
-                  value={newMember.name}
-                  onChange={(e) => setNewMember({ ...newMember, name: e.target.value })}
-                  placeholder="Ex: Bilal Cherif"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] outline-none focus:border-[#d2ff3a]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[#ccd0cd] mb-1 font-semibold">Email Professionnel</label>
-                <input
-                  type="email"
-                  required
-                  value={newMember.email}
-                  onChange={(e) => setNewMember({ ...newMember, email: e.target.value })}
-                  placeholder="bilal@dzairtech.dz"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] outline-none focus:border-[#d2ff3a]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[#ccd0cd] mb-1 font-semibold">Rôle &amp; Niveau d'Accès</label>
-                <select
-                  value={newMember.role}
-                  onChange={(e) => setNewMember({ ...newMember, role: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] outline-none focus:border-[#d2ff3a] cursor-pointer"
-                >
-                  <option value="Opérateur Confirmation COD">Opérateur Confirmation COD (Appels &amp; WhatsApp)</option>
-                  <option value="Préparateur de Colis">Préparateur de Colis (Bordereaux &amp; Stock)</option>
-                  <option value="Superviseur Logistique">Superviseur Logistique (Yalidine &amp; ZR Express)</option>
-                  <option value="Responsable Financier">Responsable Financier (Rapports &amp; Encaissements)</option>
-                </select>
-              </div>
-
-              <div className="flex items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(false)}
-                  className="w-1/2 py-2.5 rounded-full bg-[#101312] hover:bg-[#161a18] text-[#ccd0cd] text-xs font-semibold transition cursor-pointer"
-                >
-                  Annuler
-                </button>
-                <button
-                  type="submit"
-                  className="w-1/2 py-2.5 rounded-full ak-grad hover:from-[#b9e62f] hover:to-[#d2ff3a] text-[#f5f6f5] text-xs font-semibold shadow-lg shadow-[#d2ff3a]/10 transition cursor-pointer"
-                >
-                  Envoyer Invitation
-                </button>
-              </div>
-            </form>
+      <Drawer
+        open={inviting}
+        onClose={() => setInviting(false)}
+        title={L('Inviter un membre', 'Invite a member', 'دعوة عضو')}
+        sub={L('Il reçoit un lien par e-mail pour créer son accès.', 'They get an email link to set up their access.', 'يتلقى رابطاً بالبريد لإنشاء دخوله.')}
+        footer={!full && <button type="submit" form="tm-form" className="ui-btn ui-btn--primary"><UserPlus size={15} />{L('Envoyer l\'invitation', 'Send invitation', 'إرسال الدعوة')}</button>}
+      >
+        {full ? (
+          <div className="iv-note" style={{ gridTemplateColumns: '1fr' }}>
+            <span>{L(`Votre forfait ${currentPlan.name} inclut ${limit} place(s). Passez au forfait supérieur pour ajouter des membres.`, `Your ${currentPlan.name} plan includes ${limit} seat(s). Move to a bigger plan to add members.`, `باقة ${currentPlan.name} تتضمن ${limit} مقعد. انتقل إلى باقة أكبر لإضافة أعضاء.`)}</span>
+            <Link to="/dashboard/billing" className="ui-link">{L('Voir les forfaits', 'See plans', 'عرض الباقات')} →</Link>
           </div>
-        </div>
-      )}
+        ) : (
+          <form id="tm-form" className="pd-form" onSubmit={invite}>
+            <label className="ui-field">{L('Nom', 'Name', 'الاسم')}<span className="ui-input"><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></span></label>
+            <label className="ui-field">E-mail<span className="ui-input"><input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} dir="ltr" /></span></label>
+            <label className="ui-field">{L('Rôle', 'Role', 'الدور')}<select className="ui-select" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>{ROLES.filter((r) => r.id !== 'owner').map((r) => <option key={r.id} value={r.id}>{r.name[li]}</option>)}</select></label>
+          </form>
+        )}
+      </Drawer>
     </div>
   );
 }
