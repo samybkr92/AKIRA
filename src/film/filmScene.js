@@ -53,6 +53,31 @@ const KEYS = [
   [1.0, [-0.5, 12.6, 3.3], [0.15, 0, 0.1], 0],
 ];
 
+/** Rounded rectangle with circular corners, centred on the origin. */
+function roundedRectShape(w, h, r) {
+  const s = new THREE.Shape();
+  const x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y);
+  s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0, false);
+  s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2, false);
+  s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI, false);
+  s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false);
+  return s;
+}
+function arcPlane(w, h, r, seg = 16) {
+  const g = new THREE.ShapeGeometry(roundedRectShape(w, h, r), seg);
+  const uv = g.attributes.uv; const pos = g.attributes.position;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, (pos.getX(i) + w / 2) / w, (pos.getY(i) + h / 2) / h);
+  return g;
+}
+/** A slab with flat sides and softly rounded edges, like a phone frame. */
+function slab(w, h, d, r, edge, seg) {
+  const shape = roundedRectShape(w - edge * 2, h - edge * 2, Math.max(0.001, r - edge));
+  const g = new THREE.ExtrudeGeometry(shape, { depth: d - edge * 2, bevelEnabled: true, bevelThickness: edge, bevelSize: edge, bevelSegments: 5, curveSegments: seg });
+  g.translate(0, 0, -(d - edge * 2) / 2);
+  return g;
+}
+
 function roundedPlane(w, h, r) {
   const s = new THREE.Shape();
   const x = -w / 2, y = -h / 2;
@@ -89,24 +114,47 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   const key = new THREE.DirectionalLight('#f1fff4', 1.6); key.position.set(-4, 9, 6); scene.add(key);
   const rim = new THREE.DirectionalLight('#c8ff6a', 0.9); rim.position.set(5, 3, -6); scene.add(rim);
 
-  /* ---------------- phone ---------------- */
+  /* ---------------- phone ----------------
+     An iPhone-like slab: 19.5:9 glass front, a thin black border, titanium frame with softly
+     rounded edges, Action button and volume keys on the left, side button on the right.
+     The Dynamic Island and status bar are drawn in the screen texture (textures.js). */
   const Q = light ? 0.75 : 1;
+  const PW = 0.74, PHH = 1.53, PD = 0.082, PR = 0.112, BEZ = 0.019;
+  const SW = PW - BEZ * 2, SH = PHH - BEZ * 2;
   const phone = new THREE.Group();
   phone.position.copy(PH);
   scene.add(phone);
-  const bodyMat = new THREE.MeshPhysicalMaterial({ color: '#0d100f', metalness: 0.75, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15, envMap: envTex, envMapIntensity: 0.9, transparent: true });
-  const body = new THREE.Mesh(new RoundedBoxGeometry(0.78, 1.52, 0.085, 6, 0.1), bodyMat);
+  const frameMat = new THREE.MeshPhysicalMaterial({ color: '#2a2e2c', metalness: 1, roughness: 0.36, envMap: envTex, envMapIntensity: 0.85, clearcoat: 0.3, clearcoatRoughness: 0.3, transparent: true });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: '#030404', metalness: 0.1, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.04, envMap: envTex, envMapIntensity: 0.7, transparent: true });
+  const body = new THREE.Mesh(slab(PW, PHH, PD, PR, 0.011, light ? 18 : 30), [glassMat, frameMat]);
   phone.add(body);
-  const edgeMat = new THREE.MeshBasicMaterial({ color: '#d2ff3a', transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false });
-  const edge = new THREE.Mesh(new RoundedBoxGeometry(0.792, 1.532, 0.06, 6, 0.1), edgeMat);
-  edge.position.z = -0.012;
+  // the keys: Action button and volume up/down on the left, side button on the right (iPhone 15 Pro layout)
+  const keyGeo = (len) => new RoundedBoxGeometry(0.014, len, 0.03, 3, 0.006);
+  [[-1, 0.303, 0.07], [-1, 0.48, 0.12], [-1, 0.637, 0.12], [1, 0.522, 0.2]].forEach(([side, fromTop, len]) => {
+    const k = new THREE.Mesh(keyGeo(len), frameMat);
+    k.position.set(side * (PW / 2 + 0.002), PHH / 2 - fromTop, 0);
+    phone.add(k);
+  });
+  const edgeMat = new THREE.MeshBasicMaterial({ color: '#d2ff3a', transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false });
+  const edge = new THREE.Mesh(new THREE.ShapeGeometry(roundedRectShape(PW + 0.016, PHH + 0.016, PR + 0.008), 24), edgeMat);
+  edge.position.z = -PD / 2 - 0.004;
   phone.add(edge);
-  const [pc, pg] = canvas(Math.round(720 * Q), Math.round(1440 * Q));
+  const [pc, pg] = canvas(Math.round(720 * Q), Math.round(720 * Q * (SH / SW)));
   const phoneTex = toTexture(pc, renderer);
   const phoneState = { score: 0, drawn: -1 };
   const screenMat = new THREE.MeshBasicMaterial({ map: phoneTex, toneMapped: false, transparent: true });
-  const screen = new THREE.Mesh(roundedPlane(0.72, 1.44, 0.075), screenMat);
+  const screen = new THREE.Mesh(arcPlane(SW, SH, PR - BEZ, 18), screenMat);
   overlay.add(screen); // positioned each frame from the phone
+  // a soft diagonal reflection across the glass
+  const [gc, gg] = canvas(256, 512);
+  const sheen = gg.createLinearGradient(0, 0, 256, 512);
+  sheen.addColorStop(0, 'rgba(255,255,255,0)'); sheen.addColorStop(0.34, 'rgba(255,255,255,0)');
+  sheen.addColorStop(0.42, 'rgba(255,255,255,0.55)'); sheen.addColorStop(0.5, 'rgba(255,255,255,0.08)');
+  sheen.addColorStop(0.62, 'rgba(255,255,255,0)'); sheen.addColorStop(1, 'rgba(255,255,255,0)');
+  gg.fillStyle = sheen; gg.fillRect(0, 0, 256, 512);
+  const glareMat = new THREE.MeshBasicMaterial({ map: toTexture(gc, renderer), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const glare = new THREE.Mesh(arcPlane(SW, SH, PR - BEZ, 18), glareMat);
+  overlay.add(glare);
 
   /* ---------------- exploded UI layers ---------------- */
   function panel(w, h, cw, ch, draw) {
@@ -311,12 +359,19 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
     phone.position.set(PH.x, PH.y + bob + (1 - smooth(state.intro)) * -0.35, PH.z - dive * 1.4);
     e.set(-0.05 + state.my * 0.06, mix(-0.42, 0, sstep(p, 0.06, 0.2)) + state.mx * 0.12 + Math.sin(time * 0.5) * 0.04 * idle, mix(0.06, 0, sstep(p, 0.06, 0.2)));
     phone.quaternion.setFromEuler(e);
-    bodyMat.opacity = phoneOp;
-    edgeMat.opacity = 0.22 * phoneOp;
-    screen.position.copy(phone.position).add(tmp.set(0, 0, 0.0435).applyQuaternion(phone.quaternion));
+    frameMat.opacity = phoneOp;
+    glassMat.opacity = phoneOp;
+    edgeMat.opacity = 0.18 * phoneOp;
+    screen.position.copy(phone.position).add(tmp.set(0, 0, PD / 2 + 0.0008).applyQuaternion(phone.quaternion));
     screen.quaternion.copy(phone.quaternion);
     screenMat.opacity = phoneOp * smooth(clamp(state.intro * 2));
     screen.visible = phone.visible;
+    // the reflection slides across the glass as the phone turns
+    glare.position.copy(phone.position).add(tmp.set(0, 0, PD / 2 + 0.0016).applyQuaternion(phone.quaternion));
+    glare.quaternion.copy(phone.quaternion);
+    glareMat.map.offset.set(-e.y * 0.9 - state.mx * 0.08, 0);
+    glareMat.opacity = 0.075 * phoneOp * smooth(clamp(state.intro * 2));
+    glare.visible = phone.visible;
 
     // the layers leave the screen, hold for the confirmation, then make way for the parcel
     const out = sstep(p, 0.2, 0.3);

@@ -85,14 +85,14 @@ function wordmark(g, x, y, size) {
 /* ---------------------------------------------------------------- the phone screen */
 export function drawPhone(g, W, H, { score, s, rtl }) {
   const T = makeText(g, rtl);
-  const u = W / 100; // the screen is 100 x 200 u
+  const u = W / 100; // the screen is 100 u wide and about 212 u tall (19.5:9)
   g.clearRect(0, 0, W, H);
-  g.fillStyle = '#070908'; g.fillRect(0, 0, W, H);
-  // status bar
-  g.font = `600 ${3.6 * u}px ${SANS}`; g.fillStyle = INK.text; g.textAlign = 'left'; g.direction = 'ltr';
-  g.fillText('9:41', 9 * u, 7.4 * u);
-  rr(g, 81 * u, 4.6 * u, 7 * u, 3.2 * u, 0.8 * u); g.fill();
-  g.fillStyle = '#000'; rr(g, 38 * u, 3 * u, 24 * u, 6 * u, 3 * u); g.fill(); // camera island
+  const bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0b0f0d'); bg.addColorStop(0.3, '#070908'); bg.addColorStop(1, '#060807');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  statusBar(g, u, score);
+  // the app sits under the status bar
+  g.save(); g.translate(0, 8 * u);
   // header
   mark(g, 8 * u, 13 * u, 8 * u);
   wordmark(g, 17.5 * u, 19.6 * u, 5.4 * u);
@@ -144,8 +144,49 @@ export function drawPhone(g, W, H, { score, s, rtl }) {
   g.fillStyle = INK.lime; rr(g, 6 * u, 178 * u, 88 * u, 11 * u, 5.5 * u); g.fill();
   g.font = `600 ${3.7 * u}px ${SANS}`; g.fillStyle = '#0a0f05'; g.textAlign = 'center'; g.direction = rtl ? 'rtl' : 'ltr';
   g.fillText(s.confirm, 50 * u, 185 * u);
-  // home bar
-  g.fillStyle = 'rgba(238,242,239,0.4)'; rr(g, 36 * u, H - 3.8 * u, 28 * u, 1.1 * u, 0.6 * u); g.fill();
+  g.restore();
+  // home indicator
+  g.fillStyle = 'rgba(238,242,239,0.82)'; rr(g, 32.5 * u, H - 4.2 * u, 35 * u, 1.35 * u, 0.7 * u); g.fill();
+}
+
+/** iOS status bar: time, the Dynamic Island running Akira's live activity (its ring is the score), signal, Wi-Fi, battery. */
+function statusBar(g, u, score) {
+  // Dynamic Island, compact live activity: Akira on the leading side, the score ring trailing
+  const ix = 26 * u, iy = 2.8 * u, iw = 48 * u, ih = 9.4 * u;
+  g.fillStyle = '#000'; rr(g, ix, iy, iw, ih, ih / 2); g.fill();
+  const hl = g.createLinearGradient(0, iy, 0, iy + ih);
+  hl.addColorStop(0, 'rgba(255,255,255,0.07)'); hl.addColorStop(0.5, 'rgba(255,255,255,0)');
+  g.strokeStyle = hl; g.lineWidth = 0.25 * u; rr(g, ix + 0.15 * u, iy + 0.15 * u, iw - 0.3 * u, ih - 0.3 * u, ih / 2); g.stroke();
+  const cy = iy + ih / 2;
+  // front camera behind the glass, at the right of the hardware pill
+  const lens = g.createRadialGradient(59.2 * u, cy - 0.4 * u, 0.1 * u, 59.5 * u, cy, 1.7 * u);
+  lens.addColorStop(0, '#2a3346'); lens.addColorStop(0.35, '#0c1220'); lens.addColorStop(1, '#020305');
+  g.fillStyle = lens; g.beginPath(); g.arc(59.5 * u, cy, 1.6 * u, 0, Math.PI * 2); g.fill();
+  g.fillStyle = 'rgba(140,170,255,0.35)'; g.beginPath(); g.arc(59 * u, cy - 0.55 * u, 0.32 * u, 0, Math.PI * 2); g.fill();
+  mark(g, 28.6 * u, cy - 2.9 * u, 5.8 * u);
+  const k = Math.max(0.001, Math.min(1, score / 100));
+  g.lineCap = 'round'; g.lineWidth = 0.75 * u;
+  g.strokeStyle = 'rgba(210,255,58,0.18)'; g.beginPath(); g.arc(69.3 * u, cy, 2.4 * u, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = INK.lime; g.beginPath(); g.arc(69.3 * u, cy, 2.4 * u, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); g.stroke();
+  g.lineCap = 'butt';
+
+  // time, centred in the left ear
+  g.font = `600 ${4.3 * u}px ${SANS}`; g.fillStyle = INK.text; g.textAlign = 'center'; g.direction = 'ltr';
+  g.fillText('9:41', 13.2 * u, cy + 1.55 * u);
+
+  // signal, Wi-Fi, battery, centred in the right ear
+  const x0 = 77.6 * u, by = cy + 1.6 * u;
+  g.fillStyle = INK.text;
+  [1.3, 1.95, 2.6, 3.25].forEach((h, i) => { rr(g, x0 + i * 1.2 * u, by - h * u, 0.85 * u, h * u, 0.25 * u); g.fill(); });
+  const wx = x0 + 7.7 * u, wy = by - 0.1 * u;
+  g.strokeStyle = INK.text; g.lineWidth = 0.62 * u; g.lineCap = 'round';
+  [3.4, 2.2].forEach((r) => { g.beginPath(); g.arc(wx, wy, r * u, -Math.PI * 0.75, -Math.PI * 0.25); g.stroke(); });
+  g.beginPath(); g.arc(wx, wy - 0.3 * u, 0.55 * u, 0, Math.PI * 2); g.fill();
+  g.lineCap = 'butt';
+  const bx = x0 + 11.6 * u, bw = 6 * u, bh = 3 * u, bt = by - bh;
+  g.strokeStyle = 'rgba(238,242,239,0.45)'; g.lineWidth = 0.32 * u; rr(g, bx, bt, bw, bh, 0.9 * u); g.stroke();
+  g.fillStyle = INK.text; rr(g, bx + 0.55 * u, bt + 0.55 * u, (bw - 1.1 * u) * 0.8, bh - 1.1 * u, 0.45 * u); g.fill();
+  g.fillStyle = 'rgba(238,242,239,0.45)'; rr(g, bx + bw + 0.35 * u, bt + 0.95 * u, 0.5 * u, 1.1 * u, 0.25 * u); g.fill();
 }
 
 /* ---------------------------------------------------------------- the score card (exploded layer) */
