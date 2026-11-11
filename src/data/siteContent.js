@@ -12,7 +12,7 @@ export const FEATURES = {
   ),
   items: [
     {
-      id: 'score', img: '/film/antiretour.webp',
+      id: 'score', img: 'antiretour',
       title: L3('Score anti-retour', 'Anti-return score', 'تقييم المرتجعات'),
       line: L3('Une note sur 100 avant chaque expédition.', 'A score out of 100 before each shipment.', 'علامة من 100 قبل كل شحنة.'),
       points: L3(
@@ -22,7 +22,7 @@ export const FEATURES = {
       ),
     },
     {
-      id: 'calls', img: '/film/calls.webp',
+      id: 'calls', img: 'calls',
       title: L3("File d'appel et WhatsApp", 'Call queue and WhatsApp', 'قائمة الاتصال وواتساب'),
       line: L3('Les commandes à risque appelées en premier.', 'Risky orders called first.', 'الطلبيات الخطرة يُتصل بها أولاً.'),
       points: L3(
@@ -32,7 +32,7 @@ export const FEATURES = {
       ),
     },
     {
-      id: 'labels', img: '/film/orders.webp',
+      id: 'labels', img: 'orders',
       title: L3('Bordereaux et transporteurs', 'Labels and couriers', 'البوالص وشركات التوصيل'),
       line: L3('Yalidine, ZR Express ou Maystro, au tarif de la wilaya.', "Yalidine, ZR Express or Maystro, at the wilaya's rate.", 'يليدين أو ZR Express أو مايسترو، بسعر الولاية.'),
       points: L3(
@@ -42,7 +42,7 @@ export const FEATURES = {
       ),
     },
     {
-      id: 'wilayas', img: '/film/wilayas.webp',
+      id: 'wilayas', img: 'wilayas',
       title: L3('Les 69 wilayas', 'The 69 wilayas', 'الولايات الـ69'),
       line: L3('Où vous livrez bien, où les colis reviennent.', 'Where you deliver well, where parcels come back.', 'أين توصل جيداً، وأين ترجع الطرود.'),
       points: L3(
@@ -52,7 +52,7 @@ export const FEATURES = {
       ),
     },
     {
-      id: 'returns', img: '/film/returns.webp',
+      id: 'returns', img: 'returns',
       title: L3('Centre de retours et stock', 'Returns center and stock', 'مركز المرتجعات والمخزون'),
       line: L3('Chaque colis revenu, contrôlé et compté.', 'Every returned parcel, checked and counted.', 'كل طرد راجع، مفحوص ومحسوب.'),
       points: L3(
@@ -62,7 +62,7 @@ export const FEATURES = {
       ),
     },
     {
-      id: 'store', img: '/film/store.webp',
+      id: 'store', img: 'store',
       title: L3('Boutique COD et paniers', 'COD storefront and carts', 'متجر COD والسلات'),
       line: L3('Une boutique pensée pour le mobile algérien.', 'A store built for Algerian mobile shoppers.', 'متجر مصمم للهاتف في الجزائر.'),
       points: L3(

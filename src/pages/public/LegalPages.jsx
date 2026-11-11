@@ -1,19 +1,22 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PageHero } from '../../site/page';
+import { useAkira } from '../../context/AkiraContext';
 
 
-export function LegalLayout({ title, subtitle, lastUpdated = '4 Novembre 2026', children }) {
+export function LegalLayout({ title, subtitle, lastUpdated = '4 November 2026', children }) {
   const { pathname } = useLocation();
+  const { language } = useAkira();
   const docs = [['/terms', 'Terms of Service'], ['/privacy', 'Privacy Policy'], ['/cookies', 'Cookie Policy'], ['/acceptable-use', 'Acceptable Use'], ['/refund-policy', 'Subscriptions & Refunds']];
   return (
     <div className="pg-site">
-      <PageHero kicker="Legal" title={[title]} sub={`${subtitle}. Last revised: ${lastUpdated}.`} compact />
+      <PageHero kicker="Legal" title={[title]} lang="en" sub={`${subtitle}. Last revised: ${lastUpdated}.`} compact />
       <section className="sw lg">
         <nav className="lg-nav" aria-label="Legal documents">
           {docs.map(([to, label]) => <Link key={to} to={to} className={pathname === to ? 'is-on' : ''}>{label}</Link>)}
         </nav>
-        <div>
+        <div lang="en" dir="ltr">
+          {language !== 'en' && <p className="art-langnote" style={{ marginBottom: 20 }}>{language === 'ar' ? 'هذه الوثيقة متوفرة بالإنجليزية فقط حالياً.' : 'Ce document est disponible en anglais pour le moment.'}</p>}
           <div className="lg-note">
             <strong>Notice before commercial launch.</strong> This document is a standard SaaS and COD commerce framework for Algeria. It must be reviewed by an Algerian lawyer before the platform goes live.
           </div>

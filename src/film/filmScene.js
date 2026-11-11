@@ -320,7 +320,7 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
 
     // the layers leave the screen, hold for the confirmation, then make way for the parcel
     const out = sstep(p, 0.2, 0.3);
-    const gone = sstep(p, 0.39, 0.44);
+    const gone = sstep(p, 0.385, 0.425);
     const from = fromV.copy(phone.position).add(V(0, 0, 0.06));
     const drift = gone * 0.5;
     place(score, from.clone(), V(-0.95, 3.78 + drift, 1.62), out, { rotY0: 0, rotY1: 0.2, op: out * (1 - gone) });
@@ -328,8 +328,9 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
     redrawChat(Math.floor(seg(p, 0.29, 0.39) * 4.99), seg(p, 0.29, 0.39) % 0.25 > 0.15 && p < 0.39);
 
     // the label prints in its own chapter (rises into view), then flies onto the parcel's lid
-    const print = sstep(p, 0.37, 0.43);
-    const toBox = sstep(p, 0.43, 0.49);
+    // the label only appears once the chat and the score card have fully gone, so nothing overlaps
+    const print = sstep(p, 0.425, 0.46);
+    const toBox = sstep(p, 0.46, 0.49);
     const lp = V(0.5, mix(2.3, 2.98, print), 0.85).lerp(tmp.copy(PP).add(V(0, 0.22, 0)), toBox);
     place(label, lp, lp, 1, { rotY1: -0.14 * (1 - toBox), op: print * (1 - sstep(p, 0.485, 0.5)) });
     label.mesh.rotation.x = -Math.PI / 2 * toBox;

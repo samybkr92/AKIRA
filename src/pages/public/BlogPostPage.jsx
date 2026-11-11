@@ -49,14 +49,15 @@ export default function BlogPostPage() {
   return (
     <div className="pg-site art">
       <div className="art-progress"><i ref={bar} /></div>
-      <header className="art-head">
+      <header className="art-head" lang="fr">
         <Link to="/blog" className="slink art-back"><Arrow /> {L('Tous les articles', 'All articles', 'كل المقالات')}</Link>
         <span className="bl-meta">{post.category} · {post.date} · {post.readTime}</span>
-        <SplitText as="h1" lines={[post.title]} lang="fr" step={8} />
-        <p className="art-lead">{post.excerpt}</p>
+        {language !== 'fr' && <p className="art-langnote">{L('', 'This article is only available in French for now.', 'هذا المقال متوفر بالفرنسية فقط حالياً.')}</p>}
+        <div dir="ltr"><SplitText as="h1" lines={[post.title]} lang="fr" step={8} /></div>
+        <p className="art-lead" dir="ltr">{post.excerpt}</p>
         <span className="art-by">{post.author}</span>
       </header>
-      <article className="art-main" ref={art}><Body md={post.content} /></article>
+      <article className="art-main" ref={art} lang="fr" dir="ltr"><Body md={post.content} /></article>
       <section className="sw">
         <span className="sh-label">{L('À lire aussi', 'Read next', 'اقرأ أيضاً')}</span>
         <div className="grid2">
