@@ -133,40 +133,40 @@ export default function AdminMerchantsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5" />
               Répertoire National des Marchands
             </span>
-            <span className="text-xs text-[#a69580]">248 Comptes Actifs</span>
+            <span className="text-xs text-[#8e9891]">248 Comptes Actifs</span>
           </div>
           <h1 
-            className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
+            className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
           >
             Gestion du Cycle de Vie des Marchands
           </h1>
-          <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
+          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
             Suivi des 7 étapes du parcours d'activation, suspensions administratives et conformité légale.
           </p>
         </div>
 
         <div className="relative max-w-xs w-full">
-          <Search className="w-3.5 h-3.5 text-[#a69580] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-[#8e9891] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher boutique, gérant..."
-            className="w-full pl-9 pr-4 py-2.5 rounded-full bg-[#18130e] border border-[#d6b8a4]/20 text-[#fbf7f0] text-xs placeholder-[#a69580]/50 outline-none focus:border-[#6b3d24] transition"
+            className="w-full pl-9 pr-4 py-2.5 rounded-full bg-[#101312] border border-[#7fe7ff]/20 text-[#f5f6f5] text-xs placeholder-[#8e9891]/50 outline-none focus:border-[#d2ff3a] transition"
           />
         </div>
       </div>
 
       {/* Merchants Table */}
-      <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl overflow-hidden shadow-xl">
+      <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[rgba(230,185,141,0.1)] text-[#a69580] text-xs font-semibold uppercase tracking-wider bg-[#18130e]/60">
+              <tr className="border-b border-[rgba(226,240,232,0.1)] text-[#8e9891] text-xs font-semibold uppercase tracking-wider bg-[#101312]/60">
                 <th className="py-3.5 px-5">ID Marchand</th>
                 <th className="py-3.5 px-5">Boutique / Responsable</th>
                 <th className="py-3.5 px-5">Wilaya</th>
@@ -177,22 +177,22 @@ export default function AdminMerchantsPage() {
                 <th className="py-3.5 px-5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[rgba(230,185,141,0.06)]">
+            <tbody className="divide-y divide-[rgba(226,240,232,0.06)]">
               {filtered.map((m) => (
-                <tr key={m.id} className="hover:bg-[#18130e]/40 transition-colors">
-                  <td className="py-3.5 px-5 font-mono text-[#b08468] font-bold">{m.id}</td>
+                <tr key={m.id} className="hover:bg-[#101312]/40 transition-colors">
+                  <td className="py-3.5 px-5 font-mono text-[#d2ff3a] font-bold">{m.id}</td>
                   <td className="py-3.5 px-5">
-                    <div className="font-semibold text-[#fbf7f0]">{m.businessName}</div>
-                    <div className="text-[#a69580] text-[11px]">{m.ownerName} • {m.phone}</div>
+                    <div className="font-semibold text-[#f5f6f5]">{m.businessName}</div>
+                    <div className="text-[#8e9891] text-[11px]">{m.ownerName} • {m.phone}</div>
                   </td>
-                  <td className="py-3.5 px-5 text-[#ded2be]">{m.wilaya}</td>
-                  <td className="py-3.5 px-5 text-[#fbf7f0] font-medium">{m.plan}</td>
+                  <td className="py-3.5 px-5 text-[#ccd0cd]">{m.wilaya}</td>
+                  <td className="py-3.5 px-5 text-[#f5f6f5] font-medium">{m.plan}</td>
                   <td className="py-3.5 px-5">
-                    <span className="px-3 py-1 rounded-full text-[11px] font-medium bg-[#18130e] border border-[rgba(230,185,141,0.12)] text-[#ded2be]">
+                    <span className="px-3 py-1 rounded-full text-[11px] font-medium bg-[#101312] border border-[rgba(226,240,232,0.12)] text-[#ccd0cd]">
                       {m.stage}
                     </span>
                   </td>
-                  <td className="py-3.5 px-5 font-mono font-bold text-[#fbf7f0] tabular-nums">{m.ordersProcessed} cdes</td>
+                  <td className="py-3.5 px-5 font-mono font-bold text-[#f5f6f5] tabular-nums">{m.ordersProcessed} cdes</td>
                   <td className="py-3.5 px-5">
                     <span className={`px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 ${
                       m.status === 'Actif' 
@@ -206,7 +206,7 @@ export default function AdminMerchantsPage() {
                   <td className="py-3.5 px-5 text-right space-x-2">
                     <button
                       onClick={() => setSelectedMerchant(m)}
-                      className="p-1.5 rounded-full bg-[#18130e] hover:bg-[#221811] text-[#ded2be] hover:text-[#fbf7f0] transition inline-flex items-center justify-center cursor-pointer"
+                      className="p-1.5 rounded-full bg-[#101312] hover:bg-[#161a18] text-[#ccd0cd] hover:text-[#f5f6f5] transition inline-flex items-center justify-center cursor-pointer"
                       title="Voir le cycle de vie complet"
                     >
                       <Eye className="w-3.5 h-3.5" />
@@ -232,14 +232,14 @@ export default function AdminMerchantsPage() {
       {/* Lifecycle Modal */}
       {selectedMerchant && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.2)] rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl text-xs">
-            <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.1)] pb-4">
+          <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.2)] rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl text-xs">
+            <div className="flex items-center justify-between border-b border-[rgba(226,240,232,0.1)] pb-4">
               <h3 
-                className="text-base font-bold text-[#fbf7f0] tracking-tight"
+                className="text-base font-bold text-[#f5f6f5] tracking-tight"
               >
                 Cycle de Vie : {selectedMerchant.businessName}
               </h3>
-              <button onClick={() => setSelectedMerchant(null)} className="text-[#a69580] hover:text-[#fbf7f0] cursor-pointer">
+              <button onClick={() => setSelectedMerchant(null)} className="text-[#8e9891] hover:text-[#f5f6f5] cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -254,12 +254,12 @@ export default function AdminMerchantsPage() {
                 { label: "6. Premier Paiement d'Abonnement", done: selectedMerchant.lifecycle.firstPayment },
                 { label: "7. Usage Actif Régulier", done: selectedMerchant.lifecycle.activeUsage },
               ].map((step, idx) => (
-                <div key={idx} className="flex items-center justify-between p-3 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.1)]">
-                  <span className={step.done ? "text-[#fbf7f0] font-medium" : "text-[#a69580]"}>{step.label}</span>
+                <div key={idx} className="flex items-center justify-between p-3 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.1)]">
+                  <span className={step.done ? "text-[#f5f6f5] font-medium" : "text-[#8e9891]"}>{step.label}</span>
                   {step.done ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   ) : (
-                    <span className="w-2 h-2 rounded-full bg-[#a69580]/30" />
+                    <span className="w-2 h-2 rounded-full bg-[#8e9891]/30" />
                   )}
                 </div>
               ))}
@@ -267,7 +267,7 @@ export default function AdminMerchantsPage() {
 
             <button
               onClick={() => setSelectedMerchant(null)}
-              className="w-full py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] text-[#fbf7f0] font-semibold transition cursor-pointer"
+              className="w-full py-2.5 rounded-full bg-[#101312] hover:bg-[#161a18] text-[#f5f6f5] font-semibold transition cursor-pointer"
             >
               Fermer
             </button>

@@ -34,10 +34,10 @@ export default function OnboardingBar() {
   };
 
   return (
-    <div className="bg-[#120d09] border-b border-[#d6b8a4]/10 px-5 sm:px-8 py-2.5 flex items-center justify-between gap-4 font-sans text-xs">
+    <div className="bg-[#0c0e0d] border-b border-[#7fe7ff]/10 px-5 sm:px-8 py-2.5 flex items-center justify-between gap-4 font-sans text-xs">
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#6b3d24]/20 border border-[#6b3d24]/40 text-[#d6b8a4] font-bold text-[11px] uppercase tracking-wider">
-          <Sparkles className="w-3 h-3 text-[#b08468]" />
+        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#d2ff3a]/10 border border-[#d2ff3a]/20 text-[#7fe7ff] font-bold text-[11px] uppercase tracking-wider">
+          <Sparkles className="w-3 h-3 text-[#d2ff3a]" />
           <span>{isAr ? `إعداد المتجر: ${completedCount}/${steps.length}` : `Démarrage: ${completedCount}/${steps.length}`}</span>
         </div>
 
@@ -48,7 +48,7 @@ export default function OnboardingBar() {
               className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
                 st.done 
                   ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/20' 
-                  : 'text-[#a69580] bg-[#18120c]'
+                  : 'text-[#8e9891] bg-[#101211]'
               }`}
             >
               {st.done && <CheckCircle2 className="w-3 h-3" />}
@@ -62,14 +62,14 @@ export default function OnboardingBar() {
         <Link
           to="/store/dzair-tech"
           target="_blank"
-          className="text-xs font-semibold text-[#b08468] hover:text-[#fbf7f0] flex items-center gap-1 transition"
+          className="text-xs font-semibold text-[#d2ff3a] hover:text-[#f5f6f5] flex items-center gap-1 transition"
         >
           <span>{isAr ? 'معاينة المتجر' : 'Voir Storefront'}</span>
           <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
         </Link>
         <button
           onClick={handleDismiss}
-          className="p-1 rounded-full text-[#a69580] hover:text-[#fbf7f0] hover:bg-white/[0.05] transition"
+          className="p-1 rounded-full text-[#8e9891] hover:text-[#f5f6f5] hover:bg-white/[0.05] transition"
           title={isAr ? 'إخفاء' : 'Masquer'}
         >
           <X className="w-3.5 h-3.5" />

@@ -5,17 +5,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: { 0: '#0b0807', 1: '#110c0a', 2: '#18110e', 3: '#211813', 4: '#2d211a' },
+        ink: { 0: '#060807', 1: '#0b0e0d', 2: '#111514', 3: '#181d1b', 4: '#232a27' },
+        volt: '#d2ff3a',
+        cyanx: '#5fe3ff',
         choc: {
           700: '#3a2014', 600: '#54301d', 500: '#6b3d24', 400: '#86502f', 300: '#b08468', 200: '#d6b8a4',
         },
         cream: { DEFAULT: '#f3ece5', soft: '#cbbdb1', muted: '#93857a', dark: '#6b5e55' },
       },
       fontFamily: {
-        display: ['"Geist Variable"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
-        sans: ['"Geist Variable"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+        display: ['"Clash Display"', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+        sans: ['Satoshi', '"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
         arabic: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
-        mono: ['"Geist Mono Variable"', 'ui-monospace', 'monospace'],
+        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'monospace'],
       },
       borderRadius: { xl: '14px', '2xl': '18px', '3xl': '24px' },
       letterSpacing: { tighter: '-0.04em', tight: '-0.02em', widest: '0.14em', mega: '0.22em' },

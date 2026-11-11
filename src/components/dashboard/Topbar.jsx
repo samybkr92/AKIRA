@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, Bell, Search, Sun, Moon, Store, ShieldCheck, X } from 'lucide-react';
+import { Menu, Bell, Search, Store, ShieldCheck, X } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
 import { LangSwitch } from '../common/Header';
 import { getAppNav } from '../../data/appNav';
 
 export default function Topbar({ onToggleSidebar, onOpenPalette, scrolled }) {
-  const { user, notifications, isAdmin, setIsAdmin, theme, toggleTheme, language } = useAkira();
+  const { user, notifications, isAdmin, setIsAdmin, language } = useAkira();
   const L = (fr, en, ar) => (language === 'ar' ? ar : language === 'en' ? en : fr);
   const [open, setOpen] = useState(false);
   const box = useRef(null);
@@ -40,9 +40,6 @@ export default function Topbar({ onToggleSidebar, onOpenPalette, scrolled }) {
 
       <div className="app-top-actions">
         <LangSwitch className="app-hide-sm" />
-        <button type="button" className="ak-icon-btn" onClick={toggleTheme} aria-label="Theme">
-          {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-        </button>
         <Link to={`/store/${user.storeSlug}`} target="_blank" className="ak-icon-btn app-hide-sm" title={L('Voir ma boutique', 'View storefront', 'عرض المتجر')}><Store size={15} /></Link>
         <button
           type="button"

@@ -47,40 +47,40 @@ export default function AiAssistantPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               Intelligence Artificielle
             </span>
-            <span className="text-xs text-[#a69580]">Analyse Multi-Sources 58 Wilayas</span>
+            <span className="text-xs text-[#8e9891]">Analyse Multi-Sources 69 Wilayas</span>
           </div>
           <h1 
-            className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
+            className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
           >
             Assistant IA & Diagnostic Décisionnel
           </h1>
-          <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
+          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
             Analyste autonome connecté en continu à vos commandes, retours, stocks et flux transporteurs.
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <div className="px-4 py-2 rounded-full bg-[#18130e] border border-[rgba(230,185,141,0.15)] text-[#ded2be]">
+          <div className="px-4 py-2 rounded-full bg-[#101312] border border-[rgba(226,240,232,0.15)] text-[#ccd0cd]">
             <span>Requêtes IA : </span>
-            <strong className="text-[#b08468] font-mono tabular-nums">{usage.aiRequestsUsed} / {currentPlan.aiRequestsLimit}</strong>
+            <strong className="text-[#d2ff3a] font-mono tabular-nums">{usage.aiRequestsUsed} / {currentPlan.aiRequestsLimit}</strong>
           </div>
         </div>
       </div>
 
       {/* Main Terminal / Chat Container */}
-      <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl p-6 sm:p-8 flex flex-col h-[650px] shadow-xl relative overflow-hidden">
+      <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 flex flex-col h-[650px] shadow-xl relative overflow-hidden">
         
         {/* Chat Title Bar */}
-        <div className="flex justify-between items-center border-b border-[rgba(230,185,141,0.1)] pb-4 mb-4 text-xs text-[#a69580]">
+        <div className="flex justify-between items-center border-b border-[rgba(226,240,232,0.1)] pb-4 mb-4 text-xs text-[#8e9891]">
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[#fbf7f0] font-semibold">Session d'Analyse Sécurisée</span>
+            <span className="text-[#f5f6f5] font-semibold">Session d'Analyse Sécurisée</span>
           </div>
-          <div className="flex items-center gap-1.5 text-xs text-[#ded2be]/80">
+          <div className="flex items-center gap-1.5 text-xs text-[#ccd0cd]/80">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
             <span>Données Isolées & Chiffrées</span>
           </div>
@@ -103,22 +103,22 @@ export default function AiAssistantPage() {
 
                 <div className={`max-w-2xl p-5 text-xs space-y-3.5 rounded-2xl ${
                   isUser 
-                    ? 'ak-grad text-[#fbf7f0] shadow-lg shadow-[#6b3d24]/25' 
-                    : 'bg-[#18130e] border border-[rgba(230,185,141,0.12)] text-[#fbf7f0]'
+                    ? 'ak-grad text-[#f5f6f5] shadow-lg shadow-[#d2ff3a]/10' 
+                    : 'bg-[#101312] border border-[rgba(226,240,232,0.12)] text-[#f5f6f5]'
                 }`}>
-                  <p className="leading-relaxed whitespace-pre-line text-xs sm:text-sm text-[#fbf7f0]">
+                  <p className="leading-relaxed whitespace-pre-line text-xs sm:text-sm text-[#f5f6f5]">
                     {msg.text}
                   </p>
 
                   {/* Fact Classification */}
                   {msg.verifiedFacts && msg.verifiedFacts.length > 0 && (
-                    <div className="pt-3 border-t border-[rgba(230,185,141,0.15)] space-y-1.5">
-                      <span className="text-xs font-semibold text-[#b08468] flex items-center gap-1.5">
+                    <div className="pt-3 border-t border-[rgba(226,240,232,0.15)] space-y-1.5">
+                      <span className="text-xs font-semibold text-[#d2ff3a] flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Faits Vérifiés en Base Marchand
                       </span>
                       {msg.verifiedFacts.map((fact, idx) => (
-                        <div key={idx} className="p-2.5 rounded-xl bg-[#0a0806]/60 border border-[rgba(230,185,141,0.08)] text-[#ded2be] text-xs">
+                        <div key={idx} className="p-2.5 rounded-xl bg-[#070808]/60 border border-[rgba(226,240,232,0.08)] text-[#ccd0cd] text-xs">
                           • {fact}
                         </div>
                       ))}
@@ -127,7 +127,7 @@ export default function AiAssistantPage() {
 
                   {/* Operational Recommendations */}
                   {msg.recommendations && msg.recommendations.length > 0 && (
-                    <div className="pt-3 border-t border-[rgba(230,185,141,0.15)] space-y-1.5">
+                    <div className="pt-3 border-t border-[rgba(226,240,232,0.15)] space-y-1.5">
                       <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
                         <Lightbulb className="w-3.5 h-3.5" />
                         Recommandations Opérationnelles
@@ -140,13 +140,13 @@ export default function AiAssistantPage() {
                     </div>
                   )}
 
-                  <div className={`text-[10px] ${isUser ? 'text-[#fbf7f0]/80' : 'text-[#a69580]'} text-right font-mono`}>
+                  <div className={`text-[10px] ${isUser ? 'text-[#f5f6f5]/80' : 'text-[#8e9891]'} text-right font-mono`}>
                     {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </div>
                 </div>
 
                 {isUser && (
-                  <div className="w-8 h-8 rounded-full bg-[#18130e] text-[#fbf7f0] flex items-center justify-center shrink-0 font-bold text-xs border border-[rgba(230,185,141,0.25)]">
+                  <div className="w-8 h-8 rounded-full bg-[#101312] text-[#f5f6f5] flex items-center justify-center shrink-0 font-bold text-xs border border-[rgba(226,240,232,0.25)]">
                     M
                   </div>
                 )}
@@ -155,8 +155,8 @@ export default function AiAssistantPage() {
           })}
 
           {loading && (
-            <div className="flex gap-2.5 items-center text-xs text-[#b08468] p-3 rounded-xl bg-[#18130e]">
-              <span className="w-2 h-2 rounded-full bg-[#6b3d24] animate-ping" />
+            <div className="flex gap-2.5 items-center text-xs text-[#d2ff3a] p-3 rounded-xl bg-[#101312]">
+              <span className="w-2 h-2 rounded-full ak-fill animate-ping" />
               <span>Interrogation de la base de données et calcul du diagnostic en cours...</span>
             </div>
           )}
@@ -165,13 +165,13 @@ export default function AiAssistantPage() {
         </div>
 
         {/* Suggested Queries */}
-        <div className="pt-3 border-t border-[rgba(230,185,141,0.1)]">
+        <div className="pt-3 border-t border-[rgba(226,240,232,0.1)]">
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
             {suggestedQuestions.map((q, i) => (
               <button
                 key={i}
                 onClick={() => handleSend(q)}
-                className="px-3.5 py-1.5 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.12)] text-[#ded2be] hover:text-[#fbf7f0] text-xs whitespace-nowrap transition cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-[#101312] hover:bg-[#161a18] border border-[rgba(226,240,232,0.12)] text-[#ccd0cd] hover:text-[#f5f6f5] text-xs whitespace-nowrap transition cursor-pointer"
               >
                 {q}
               </button>
@@ -189,12 +189,12 @@ export default function AiAssistantPage() {
             value={inputPrompt}
             onChange={(e) => setInputPrompt(e.target.value)}
             placeholder="Posez une question sur vos livraisons, retours, marges ou stocks..."
-            className="flex-1 px-5 py-3 rounded-full bg-[#18130e] border border-[rgba(230,185,141,0.18)] text-[#fbf7f0] text-xs placeholder-[#a69580]/50 outline-none focus:border-[#6b3d24] transition"
+            className="flex-1 px-5 py-3 rounded-full bg-[#101312] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] text-xs placeholder-[#8e9891]/50 outline-none focus:border-[#d2ff3a] transition"
           />
           <button
             type="submit"
             disabled={!inputPrompt.trim() || loading}
-            className="px-6 py-3 rounded-full ak-grad hover:from-[#8a5a3c] hover:to-[#6b3d24] text-[#fbf7f0] font-semibold text-xs disabled:opacity-40 shadow-lg shadow-[#6b3d24]/25 transition-all duration-200 flex items-center gap-2 cursor-pointer"
+            className="px-6 py-3 rounded-full ak-grad hover:from-[#b9e62f] hover:to-[#d2ff3a] text-[#f5f6f5] font-semibold text-xs disabled:opacity-40 shadow-lg shadow-[#d2ff3a]/10 transition-all duration-200 flex items-center gap-2 cursor-pointer"
           >
             <span>Envoyer</span>
             <Send className="w-3.5 h-3.5" />

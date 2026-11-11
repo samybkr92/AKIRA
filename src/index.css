@@ -3,43 +3,50 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   AKIRA design system - off-black and chocolate brown.
-   One accent (chocolate), Geist for titles and interface, Geist Mono for data.
+   AKIRA design system. Dark only.
+   Graphite black with highlighter accents: volt lime (primary), electric cyan
+   (secondary), marker yellow (caution), coral (danger).
+   Type: Clash Display for titles, Satoshi for text, JetBrains Mono for data.
    Shape rule: interactive elements are pills, containers 20px, inputs 12px.
    ========================================================================== */
 :root {
-  --ink-0: #0b0807;
-  --ink-1: #110c0a;
-  --ink-2: #18110e;
-  --ink-3: #211813;
-  --ink-4: #2d211a;
-  --choc-700: #3a2014;
-  --choc-600: #54301d;
-  --choc-500: #6b3d24;
-  --choc-400: #86502f;
-  --choc-300: #b08468;
-  --choc-200: #d6b8a4;
-  --cream: #f3ece5;
-  --cream-2: #cbbdb1;
-  --muted: #93857a;
-  --on-choc: #f6eee6;
-  --line: rgba(243, 236, 229, 0.08);
-  --line-2: rgba(243, 236, 229, 0.16);
-  --ok: #7fbf9a;
-  --bad: #d9705a;
-  --grad: linear-gradient(180deg, #774428, #5f361f);
-  --grad-soft: linear-gradient(160deg, rgba(214, 184, 164, 0.06), rgba(107, 61, 36, 0.05) 55%, rgba(255, 255, 255, 0));
-  --glow: 0 0 0 1px rgba(214, 184, 164, 0.14), 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  --ink-0: #060807;
+  --ink-1: #0b0e0d;
+  --ink-2: #111514;
+  --ink-3: #181d1b;
+  --ink-4: #232a27;
+  --accent: #d2ff3a;
+  --accent-hi: #e4ff7d;
+  --accent-2: #5fe3ff;
+  --warn: #ffe45c;
+  --bad: #ff6b5e;
+  --ok: #d2ff3a;
+  --cream: #f1f5f2;
+  --cream-2: #b6bfba;
+  --muted: #7c8682;
+  --on-accent: #0a0f05;
+  --line: rgba(226, 240, 232, 0.08);
+  --line-2: rgba(226, 240, 232, 0.16);
+  --grad: linear-gradient(100deg, #d2ff3a 0%, #8dffb0 58%, #5fe3ff 100%);
+  --grad-soft: linear-gradient(160deg, rgba(210, 255, 58, 0.06), rgba(95, 227, 255, 0.03) 55%, rgba(255, 255, 255, 0));
+  --glow: 0 0 0 1px rgba(210, 255, 58, 0.4), 0 0 44px -8px rgba(210, 255, 58, 0.55);
 
-  --font-display: 'Geist Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --font-sans: 'Geist Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --font-display: 'Clash Display', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-sans: 'Satoshi', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --r-md: 12px;
   --r-lg: 20px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --nav-h: 72px;
 
-  /* legacy aliases still referenced by older page styles */
+  /* names kept from earlier versions so every page keeps working */
+  --choc-700: #141a0c;
+  --choc-600: #1c2410;
+  --choc-500: var(--accent);
+  --choc-400: var(--accent-hi);
+  --choc-300: var(--accent);
+  --choc-200: var(--accent-2);
+  --on-choc: var(--on-accent);
   --bg-dark: var(--ink-0);
   --bg-surface: var(--ink-1);
   --bg-card: var(--ink-2);
@@ -47,43 +54,24 @@
   --text-primary: var(--cream);
   --text-secondary: var(--cream-2);
   --text-muted: var(--muted);
-  --brown: var(--choc-500);
-  --brown-light: var(--choc-300);
-  --brown-dark: #1c120d;
-  --brown-glow: rgba(107, 61, 36, 0.2);
-  --brown-glow-soft: rgba(107, 61, 36, 0.12);
-  --lime: var(--choc-300);
+  --brown: var(--accent);
+  --brown-light: var(--accent);
+  --brown-dark: #10140e;
+  --brown-glow: rgba(210, 255, 58, 0.16);
+  --brown-glow-soft: rgba(210, 255, 58, 0.08);
+  --lime: var(--accent);
   --paper: var(--ink-0);
   --paper-light: var(--ink-2);
   --forest: var(--ink-1);
   --ink: var(--cream);
   --line-strong: var(--line-2);
-  --line-highlight: rgba(176, 132, 104, 0.35);
-}
-
-html.light {
-  --ink-0: #f3ede7;
-  --ink-1: #ece4dc;
-  --ink-2: #fbf8f5;
-  --ink-3: #efe7df;
-  --ink-4: #e2d6cb;
-  --cream: #1e130d;
-  --cream-2: #4b3a30;
-  --muted: #7c6a5e;
-  --line: rgba(58, 32, 20, 0.11);
-  --line-2: rgba(58, 32, 20, 0.2);
-  --choc-300: #6b3d24;
-  --choc-200: #54301d;
-  --ok: #24764a;
-  --bad: #b0432a;
-  --grad-soft: linear-gradient(160deg, rgba(107, 61, 36, 0.06), rgba(255, 255, 255, 0.5));
-  --glow: 0 0 0 1px rgba(58, 32, 20, 0.12), 0 24px 50px -30px rgba(58, 32, 20, 0.4);
+  --line-highlight: rgba(210, 255, 58, 0.35);
 }
 
 * { box-sizing: border-box; }
 *, ::before, ::after { border-color: var(--line-2); }
 
-html { background: var(--ink-0); -webkit-text-size-adjust: 100%; }
+html { background: var(--ink-0); color-scheme: dark; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -91,7 +79,9 @@ body {
   background: var(--ink-0);
   color: var(--cream);
   font-family: var(--font-sans);
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
   font-synthesis: none;
 }
@@ -99,15 +89,16 @@ body {
 h1, h2 {
   font-family: var(--font-display);
   font-weight: 600 !important;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1.02;
 }
-h3, h4, h5, h6 { font-family: var(--font-display); letter-spacing: -0.02em; }
+h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+.font-mono, code, kbd { font-family: var(--font-mono); }
 
 button, input, select, textarea { font: inherit; }
 a { text-decoration: none; color: inherit; }
-::selection { background: var(--choc-500); color: var(--on-choc); }
-:focus-visible { outline: 2px solid var(--choc-300); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 * { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -128,56 +119,53 @@ html.lenis, html.lenis body { height: auto; }
 
 /* film grain: fixed, never on a scrolling container */
 .ak-grain {
-  position: fixed; inset: 0; z-index: 9000; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+  position: fixed; inset: 0; z-index: 9000; pointer-events: none; opacity: .045; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-html.light .ak-grain { display: none; }
 
 /* logo */
 .ak-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--cream); }
-.ak-logo-word { font-family: 'Geist Variable', system-ui, sans-serif; font-weight: 700; line-height: 1; letter-spacing: -0.05em; }
-.ak-logo-word i { color: var(--choc-300); font-style: normal; }
-.ak-logo-tag { font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); padding: 2px 5px; border-radius: 99px; }
+.ak-logo-word { font-family: 'Clash Display', system-ui, sans-serif; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.ak-logo-tag { font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-accent); background: var(--accent); padding: 3px 6px; border-radius: 99px; font-weight: 700; }
 
 /* sigil (replaces the retired mascot) */
 .ak-sigil { position: relative; display: inline-block; flex: none; }
-.ak-sigil span { position: absolute; inset: 12%; border: 1px solid var(--choc-300); border-radius: 50%; clip-path: inset(0 0 50% 0); }
-.ak-sigil span + span { inset: 28%; border-color: var(--cream-2); transform: rotate(140deg); }
-.ak-sigil i { position: absolute; inset: 44%; border-radius: 50%; background: var(--choc-300); }
+.ak-sigil span { position: absolute; inset: 12%; border: 1.5px solid var(--accent); border-radius: 50%; clip-path: inset(0 0 50% 0); }
+.ak-sigil span + span { inset: 28%; border-color: var(--accent-2); transform: rotate(140deg); }
+.ak-sigil i { position: absolute; inset: 42%; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
 
-/* small label used above page titles in the app */
-.ak-kicker { font-size: 13px; font-weight: 500; color: var(--choc-300); display: block; }
+.ak-kicker { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); display: block; }
+[dir='rtl'] .ak-kicker { font-family: inherit; letter-spacing: 0; font-size: 13px; }
 
-/* primary action: chocolate pill. Ghost: hairline pill. */
+/* primary action: highlighter pill. Ghost: hairline pill. */
 .ak-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   height: 50px; padding: 0 24px; border-radius: 999px; border: 0;
-  background: var(--grad); color: var(--on-choc); font-family: var(--font-sans); font-size: 15px; font-weight: 550; letter-spacing: -0.01em;
+  background: var(--accent); color: var(--on-accent); font-family: var(--font-sans); font-size: 15px; font-weight: 700; letter-spacing: -0.005em;
   cursor: pointer; white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(214, 184, 164, 0.16);
-  transition: transform .5s var(--ease), filter .3s;
+  box-shadow: 0 0 0 0 rgba(210, 255, 58, 0);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), background .3s;
 }
-.ak-btn:hover { filter: brightness(1.14); transform: translateY(-1px); }
+.ak-btn:hover { background: var(--accent-hi); transform: translateY(-1px); box-shadow: 0 0 46px -6px rgba(210, 255, 58, 0.7); }
 .ak-btn:active { transform: scale(.98); }
 .ak-btn svg { transition: transform .45s var(--ease); }
 .ak-btn:hover svg { transform: translate(2px, -2px); }
-.ak-btn--choc { background: var(--grad); }
 .ak-btn--ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px var(--line-2); }
-.ak-btn--ghost:hover { filter: none; background: rgba(243, 236, 229, 0.06); box-shadow: inset 0 0 0 1px var(--choc-300); }
+.ak-btn--ghost:hover { background: rgba(210, 255, 58, 0.07); box-shadow: inset 0 0 0 1px var(--accent); }
 .ak-btn--sm { height: 40px; padding: 0 18px; font-size: 14px; }
 
-/* the same chocolate fill for every primary button inside the app */
-.ak-grad { background: var(--grad) !important; color: var(--on-choc) !important; border-color: rgba(214, 184, 164, 0.16) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important; transition: transform .4s var(--ease), filter .3s; }
-.ak-grad:hover { filter: brightness(1.14); }
-.ak-grad svg { color: inherit !important; }
+/* the same highlighter fill for every primary button, active tab and badge inside the app */
+.ak-grad, .ak-fill { background: var(--accent) !important; color: var(--on-accent) !important; border-color: transparent !important; font-weight: 700; transition: transform .4s var(--ease), background .3s, box-shadow .4s; }
+.ak-grad:hover { background: var(--accent-hi) !important; box-shadow: 0 0 34px -8px rgba(210, 255, 58, 0.7); }
+.ak-grad svg, .ak-fill svg, .ak-grad *, .ak-fill * { color: inherit !important; }
 
 .ak-glass {
-  position: relative; border-radius: var(--r-lg); background: var(--grad-soft), color-mix(in srgb, var(--ink-2) 86%, transparent);
-  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(243, 236, 229, 0.06);
-  backdrop-filter: blur(18px);
+  position: relative; border-radius: var(--r-lg); background: var(--grad-soft), color-mix(in srgb, var(--ink-2) 84%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line-2), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 30px 80px -40px #000;
+  backdrop-filter: blur(20px) saturate(1.3);
 }
 @media (prefers-reduced-transparency: reduce) { .ak-glass { backdrop-filter: none; background: var(--ink-2); } }
-.ak-gradtext { color: var(--choc-200); }
+.ak-gradtext { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* reveal on scroll: transform only, so nothing is ever hidden waiting for a trigger */
 .ak-rv { transform: translateY(18px); }

@@ -23,47 +23,47 @@ export default function BlogPage() {
   });
 
   return (
-    <div className="blog-page font-sans text-[#fbf7f0] min-h-dvh">
+    <div className="blog-page font-sans text-[#f5f6f5] min-h-dvh">
       
       {/* Hero Header */}
       <HalftoneWaveBackground
         className="pt-28 pb-16 px-6 sm:px-12 relative overflow-hidden"
-        bgColor="#0a0806"
+        bgColor="#070808"
         dotColor="245, 239, 230"
         accentColor="200, 134, 78"
       >
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center relative z-10">
           
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18130e]/90 border border-[#6b3d24]/40 text-[#b08468] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#101312]/90 border border-[#d2ff3a]/20 text-[#d2ff3a] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
             <BookOpen className="w-3.5 h-3.5" />
             <span>{isAr ? 'مدونة التجارة واللوجستيك' : 'Ressources & Guides de Terrain'}</span>
           </div>
 
           <h1 
-            className="text-4xl sm:text-6xl font-black text-[#fbf7f0] tracking-tight leading-[1.08] max-w-3xl"
+            className="text-4xl sm:text-6xl font-black text-[#f5f6f5] tracking-tight leading-[1.08] max-w-3xl"
           >
             {isAr ? (
-              <>أدلة عملية للتجار <span className="text-[#b08468]">الطموحين في الجزائر</span>.</>
+              <>أدلة عملية للتجار <span className="text-[#d2ff3a]">الطموحين في الجزائر</span>.</>
             ) : (
-              <>Analyses &amp; tactiques pour les <span className="text-[#b08468]">marchands algériens</span>.</>
+              <>Analyses &amp; tactiques pour les <span className="text-[#d2ff3a]">marchands algériens</span>.</>
             )}
           </h1>
 
-          <p className="mt-4 text-base sm:text-lg text-[#ded2be] max-w-2xl leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#ccd0cd] max-w-2xl leading-relaxed">
             {isAr
-              ? 'دراسات حالة ميدانية، استراتيجيات خفض الطرود الراجعة، ومقارنات أداء شركات الشحن عبر الـ 58 ولاية.'
+              ? 'دراسات حالة ميدانية، استراتيجيات خفض الطرود الراجعة، ومقارنات أداء شركات الشحن عبر الـ 69 ولاية.'
               : 'Guides pratiques, benchmarks des transporteurs, optimisation du Stop-Desk et méthodes pour maximiser votre rentabilité COD.'}
           </p>
 
           {/* Search Bar */}
           <div className="w-full max-w-md mt-8 relative">
-            <Search className="w-4 h-4 text-[#a69580] absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#8e9891] absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={isAr ? 'ابحث في المقالات...' : 'Rechercher un article ou un thème...'}
-              className="w-full pl-11 pr-4 py-3.5 rounded-full bg-[#140f0b]/90 border border-[rgba(230,185,141,0.25)] text-[#fbf7f0] text-xs placeholder-[#a69580] outline-none focus:border-[#6b3d24] shadow-xl backdrop-blur-md transition"
+              className="w-full pl-11 pr-4 py-3.5 rounded-full bg-[#0d100f]/90 border border-[rgba(226,240,232,0.25)] text-[#f5f6f5] text-xs placeholder-[#8e9891] outline-none focus:border-[#d2ff3a] shadow-xl backdrop-blur-md transition"
             />
           </div>
 
@@ -79,8 +79,8 @@ export default function BlogPage() {
               onClick={() => setSelectedTag(t)}
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
                 selectedTag === t
-                  ? 'ak-grad text-[#fbf7f0] shadow-md shadow-[#6b3d24]/30 border border-[#b08468]/30'
-                  : 'bg-[#18130e] hover:bg-[#221810] text-[#ded2be] border border-[rgba(230,185,141,0.15)]'
+                  ? 'ak-grad text-[#f5f6f5] shadow-md shadow-[#d2ff3a]/15 border border-[#d2ff3a]/15'
+                  : 'bg-[#101312] hover:bg-[#161917] text-[#ccd0cd] border border-[rgba(226,240,232,0.15)]'
               }`}
             >
               {t}
@@ -96,36 +96,36 @@ export default function BlogPage() {
             <Link 
               key={post.id} 
               to={`/blog/${post.slug}`} 
-              className="bg-[#140f0b] border border-[rgba(230,185,141,0.16)] hover:border-[#6b3d24]/50 rounded-3xl p-6 sm:p-7 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"
+              className="bg-[#0d100f] border border-[rgba(226,240,232,0.16)] hover:border-[#d2ff3a]/25 rounded-3xl p-6 sm:p-7 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 font-bold text-[10px] uppercase">
+                  <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 font-bold text-[10px] uppercase">
                     {post.category}
                   </span>
-                  <div className="flex items-center gap-1.5 text-[#a69580] text-[11px]">
+                  <div className="flex items-center gap-1.5 text-[#8e9891] text-[11px]">
                     <Clock className="w-3.5 h-3.5" />
                     <span>{post.readTime}</span>
                   </div>
                 </div>
 
                 <h3 
-                  className="text-xl font-bold text-[#fbf7f0] group-hover:text-[#b08468] transition-colors leading-snug"
+                  className="text-xl font-bold text-[#f5f6f5] group-hover:text-[#d2ff3a] transition-colors leading-snug"
                 >
                   {post.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[#ded2be]/80 leading-relaxed line-clamp-3">
+                <p className="text-xs sm:text-sm text-[#ccd0cd]/80 leading-relaxed line-clamp-3">
                   {post.excerpt}
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-[rgba(230,185,141,0.1)] flex items-center justify-between text-xs text-[#a69580] mt-4">
+              <div className="pt-6 border-t border-[rgba(226,240,232,0.1)] flex items-center justify-between text-xs text-[#8e9891] mt-4">
                 <div className="flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{post.date}</span>
                 </div>
-                <span className="text-[#b08468] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                <span className="text-[#d2ff3a] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                   <span>{isAr ? 'اقرأ المقال' : 'Lire le guide'}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
@@ -137,14 +137,14 @@ export default function BlogPage() {
 
       {/* Bottom CTA Banner */}
       <section className="max-w-4xl mx-auto px-6 pb-20">
-        <div className="bg-gradient-to-r from-[#24160f] to-[#140f0b] border border-[#6b3d24]/40 rounded-3xl p-8 sm:p-10 text-center space-y-4 shadow-2xl">
+        <div className="bg-gradient-to-r from-[#161a18] to-[#0d100f] border border-[#d2ff3a]/20 rounded-3xl p-8 sm:p-10 text-center space-y-4 shadow-2xl">
           <AkiraMascot size={70} mood="happy" showGlow={true} />
           <h3 
-            className="text-2xl sm:text-3xl font-black text-[#fbf7f0]"
+            className="text-2xl sm:text-3xl font-black text-[#f5f6f5]"
           >
             {isAr ? 'تريد تطبيق هذه الاستراتيجيات في متجرك؟' : 'Prêt à appliquer ces tactiques ?'}
           </h3>
-          <p className="text-xs sm:text-sm text-[#ded2be] max-w-lg mx-auto">
+          <p className="text-xs sm:text-sm text-[#ccd0cd] max-w-lg mx-auto">
             {isAr
               ? 'ابدأ مجاناً اليوم واستمتع بكل المزايا المتقدمة لتأمين وحماية طلباتك.'
               : 'Activez votre espace marchand Akira et sécurisez vos marges dès aujourd\'hui.'}
@@ -152,7 +152,7 @@ export default function BlogPage() {
           <div className="pt-2">
             <Link
               to="/register"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#fbf7f0] hover:bg-[#ded2be] text-[#0a0806] font-bold text-xs shadow-xl transition"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#f5f6f5] hover:bg-[#ccd0cd] text-[#070808] font-bold text-xs shadow-xl transition"
             >
               <span>{isAr ? 'إنشاء حساب مجاني' : 'Démarrer l\'essai gratuit'}</span>
               <ArrowUpRight className="w-4 h-4" />

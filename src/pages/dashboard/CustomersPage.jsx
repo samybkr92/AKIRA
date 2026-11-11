@@ -142,50 +142,50 @@ export default function CustomersPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
               <Users className="w-3.5 h-3.5" />
               Base Acheteurs Nationaux
             </span>
-            <span className="text-xs text-[#a69580]">{customers.length} Profils Actifs</span>
+            <span className="text-xs text-[#8e9891]">{customers.length} Profils Actifs</span>
           </div>
           <h1 
-            className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
+            className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
           >
             Répertoire des Acheteurs &amp; Profils COD
           </h1>
-          <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
-            Historique consolidé des achats, taux de réception effective et profil de solvabilité sur les 58 wilayas.
+          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
+            Historique consolidé des achats, taux de réception effective et profil de solvabilité sur les 69 wilayas.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#a69580] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[#8e9891] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Rechercher nom, tél, wilaya..."
-              className="pl-9 pr-4 py-2.5 rounded-full bg-[#18130e] border border-[#d6b8a4]/15 text-[#fbf7f0] text-xs placeholder-[#a69580]/60 outline-none focus:border-[#6b3d24] transition w-56 sm:w-64"
+              className="pl-9 pr-4 py-2.5 rounded-full bg-[#101312] border border-[#7fe7ff]/15 text-[#f5f6f5] text-xs placeholder-[#8e9891]/60 outline-none focus:border-[#d2ff3a] transition w-56 sm:w-64"
             />
           </div>
 
           <button
             onClick={handleExportCSV}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#18130e] hover:bg-[#221811] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] text-xs font-semibold transition shrink-0 cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#101312] hover:bg-[#161a18] border border-[rgba(226,240,232,0.2)] text-[#f5f6f5] text-xs font-semibold transition shrink-0 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-[#b08468]" />
+            <Download className="w-3.5 h-3.5 text-[#d2ff3a]" />
             <span className="hidden sm:inline">Exporter CSV</span>
           </button>
         </div>
       </div>
 
       {/* Table */}
-      <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl overflow-hidden shadow-xl">
+      <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[rgba(230,185,141,0.1)] text-[#a69580] text-xs font-semibold uppercase tracking-wider bg-[#18130e]/60">
+              <tr className="border-b border-[rgba(226,240,232,0.1)] text-[#8e9891] text-xs font-semibold uppercase tracking-wider bg-[#101312]/60">
                 <th className="py-3.5 px-5">Client</th>
                 <th className="py-3.5 px-5">Téléphone</th>
                 <th className="py-3.5 px-5">Wilaya</th>
@@ -196,35 +196,35 @@ export default function CustomersPage() {
                 <th className="py-3.5 px-5 text-right">Détails</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[rgba(230,185,141,0.06)]">
+            <tbody className="divide-y divide-[rgba(226,240,232,0.06)]">
               {filtered.map((c) => (
                 <tr 
                   key={c.id} 
                   onClick={() => setSelectedCustomer(c)}
-                  className="hover:bg-[#18130e]/70 transition-colors cursor-pointer"
+                  className="hover:bg-[#101312]/70 transition-colors cursor-pointer"
                 >
-                  <td className="py-3.5 px-5 font-semibold text-[#fbf7f0]">{c.name}</td>
-                  <td className="py-3.5 px-5 font-mono text-[#b08468]">{c.phone}</td>
-                  <td className="py-3.5 px-5 text-[#ded2be]">{c.wilaya}</td>
-                  <td className="py-3.5 px-5 font-mono font-bold text-[#fbf7f0]">{c.ordersCount}</td>
+                  <td className="py-3.5 px-5 font-semibold text-[#f5f6f5]">{c.name}</td>
+                  <td className="py-3.5 px-5 font-mono text-[#d2ff3a]">{c.phone}</td>
+                  <td className="py-3.5 px-5 text-[#ccd0cd]">{c.wilaya}</td>
+                  <td className="py-3.5 px-5 font-mono font-bold text-[#f5f6f5]">{c.ordersCount}</td>
                   <td className="py-3.5 px-5 font-mono font-bold text-emerald-400 tabular-nums">{(c.totalSpent || 0).toLocaleString()} DZD</td>
                   <td className="py-3.5 px-5">
                     <span className={`px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 ${
                       c.trustScore > 80 
                         ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-400' 
                         : c.trustScore > 50 
-                        ? 'bg-[#6b3d24]/20 border border-[#6b3d24]/35 text-[#b08468]' 
+                        ? 'bg-[#d2ff3a]/10 border border-[#d2ff3a]/20 text-[#d2ff3a]' 
                         : 'bg-rose-500/15 border border-rose-500/30 text-rose-400'
                     }`}>
                       <span className={`w-1.5 h-1.5 rounded-full ${
-                        c.trustScore > 80 ? 'bg-emerald-400' : c.trustScore > 50 ? 'bg-[#b08468]' : 'bg-rose-400'
+                        c.trustScore > 80 ? 'bg-emerald-400' : c.trustScore > 50 ? 'bg-[#d2ff3a]' : 'bg-rose-400'
                       }`} />
                       {c.trustScore} / 100
                     </span>
                   </td>
-                  <td className="py-3.5 px-5 text-[#a69580]">{c.status}</td>
+                  <td className="py-3.5 px-5 text-[#8e9891]">{c.status}</td>
                   <td className="py-3.5 px-5 text-right">
-                    <span className="text-[#b08468] font-bold text-xs hover:underline">Voir ↗</span>
+                    <span className="text-[#d2ff3a] font-bold text-xs hover:underline">Voir ↗</span>
                   </td>
                 </tr>
               ))}
@@ -236,35 +236,35 @@ export default function CustomersPage() {
       {/* Customer Detail Drawer / Modal */}
       {selectedCustomer && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-[#18120c] border border-[#b08468]/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-[#fbf7f0]">
+          <div className="bg-[#101211] border border-[#d2ff3a]/20 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl relative text-[#f5f6f5]">
             <button
               onClick={() => setSelectedCustomer(null)}
-              className="absolute top-5 right-5 text-[#a69580] hover:text-white"
+              className="absolute top-5 right-5 text-[#8e9891] hover:text-white"
             >
               <X size={20} />
             </button>
 
             <div className="space-y-1">
-              <span className="text-xs uppercase font-bold text-[#b08468]">Profil Acheteur Vérifié</span>
-              <h3 className="text-2xl font-bold text-[#fbf7f0]">
+              <span className="text-xs uppercase font-bold text-[#d2ff3a]">Profil Acheteur Vérifié</span>
+              <h3 className="text-2xl font-bold text-[#f5f6f5]">
                 {selectedCustomer.name}
               </h3>
-              <div className="flex items-center gap-3 text-xs text-[#ded2be] pt-1">
-                <span className="font-mono text-[#b08468]">{selectedCustomer.phone}</span>
+              <div className="flex items-center gap-3 text-xs text-[#ccd0cd] pt-1">
+                <span className="font-mono text-[#d2ff3a]">{selectedCustomer.phone}</span>
                 <span>•</span>
                 <span>{selectedCustomer.wilaya} ({selectedCustomer.commune})</span>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-2xl bg-[#140f0b] border border-white/10">
-                <span className="text-[#a69580] block text-[10px] uppercase">Total Dépensé</span>
+              <div className="p-3.5 rounded-2xl bg-[#0d100f] border border-white/10">
+                <span className="text-[#8e9891] block text-[10px] uppercase">Total Dépensé</span>
                 <strong className="text-lg font-mono text-emerald-400">
                   {selectedCustomer.totalSpent.toLocaleString()} DZD
                 </strong>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#140f0b] border border-white/10">
-                <span className="text-[#a69580] block text-[10px] uppercase">Score Anti-Retour</span>
+              <div className="p-3.5 rounded-2xl bg-[#0d100f] border border-white/10">
+                <span className="text-[#8e9891] block text-[10px] uppercase">Score Anti-Retour</span>
                 <strong className={`text-lg font-mono ${selectedCustomer.trustScore > 80 ? 'text-emerald-400' : 'text-rose-400'}`}>
                   {selectedCustomer.trustScore}/100
                 </strong>
@@ -273,15 +273,15 @@ export default function CustomersPage() {
 
             {/* Order History */}
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#a69580]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#8e9891]">
                 Historique des Commandes ({selectedCustomer.history.length})
               </span>
               <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
                 {selectedCustomer.history.map((h, i) => (
-                  <div key={i} className="p-3 rounded-xl bg-[#140f0b] border border-white/5 flex items-center justify-between text-xs">
+                  <div key={i} className="p-3 rounded-xl bg-[#0d100f] border border-white/5 flex items-center justify-between text-xs">
                     <div>
-                      <div className="font-mono font-bold text-[#fbf7f0]">{h.id}</div>
-                      <div className="text-[10px] text-[#a69580]">{h.date} • {h.courier}</div>
+                      <div className="font-mono font-bold text-[#f5f6f5]">{h.id}</div>
+                      <div className="text-[10px] text-[#8e9891]">{h.date} • {h.courier}</div>
                     </div>
                     <div className="text-right">
                       <div className="font-mono font-bold text-emerald-400">{h.amount.toLocaleString()} DZD</div>

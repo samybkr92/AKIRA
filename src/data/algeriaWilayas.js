@@ -1,5 +1,5 @@
 /**
- * Official 58 Wilayas of Algeria with geographical zone,
+ * Official 69 wilayas of Algeria (11 added by the 2026 territorial reform, codes 59 to 69) with geographical zone,
  * coordinates for interactive SVG map projection, average delivery rates,
  * and standard COD courier benchmarks.
  */
@@ -62,6 +62,17 @@ export const ALGERIA_WILAYAS = [
   { code: "56", name: "Djanet", ar: "جانت", zone: "Deep South", x: 620, y: 690, stopDeskCost: 1050, homeCost: 1600, avgDays: 6.8 },
   { code: "57", name: "El M'Ghair", ar: "المغير", zone: "South", x: 510, y: 280, stopDeskCost: 550, homeCost: 850, avgDays: 2.4 },
   { code: "58", name: "El Meniaa", ar: "المنيعة", zone: "South", x: 370, y: 410, stopDeskCost: 700, homeCost: 1050, avgDays: 3.8 },
+  { code: "59", name: "Aflou", ar: "آفلو", zone: "Highlands", x: 361, y: 244, stopDeskCost: 550, homeCost: 800, avgDays: 2.4 },
+  { code: "60", name: "Barika", ar: "بريكة", zone: "East", x: 483, y: 192, stopDeskCost: 500, homeCost: 750, avgDays: 2.1 },
+  { code: "61", name: "El Kantara", ar: "القنطرة", zone: "East", x: 495, y: 201, stopDeskCost: 550, homeCost: 800, avgDays: 2.3 },
+  { code: "62", name: "Bir El Ater", ar: "بئر العاتر", zone: "East", x: 579, y: 232, stopDeskCost: 600, homeCost: 850, avgDays: 2.6 },
+  { code: "63", name: "El Aricha", ar: "العريشة", zone: "West", x: 239, y: 228, stopDeskCost: 550, homeCost: 800, avgDays: 2.5 },
+  { code: "64", name: "Ksar Chellala", ar: "قصر الشلالة", zone: "Highlands", x: 371, y: 191, stopDeskCost: 550, homeCost: 800, avgDays: 2.3 },
+  { code: "65", name: "Aïn Ouessara", ar: "عين وسارة", zone: "Highlands", x: 393, y: 181, stopDeskCost: 500, homeCost: 750, avgDays: 2.0 },
+  { code: "66", name: "Messaad", ar: "مسعد", zone: "Highlands", x: 412, y: 246, stopDeskCost: 600, homeCost: 850, avgDays: 2.6 },
+  { code: "67", name: "Ksar El Boukhari", ar: "قصر البخاري", zone: "Highlands", x: 389, y: 160, stopDeskCost: 500, homeCost: 700, avgDays: 1.9 },
+  { code: "68", name: "Bou Saâda", ar: "بوسعادة", zone: "Highlands", x: 439, y: 197, stopDeskCost: 550, homeCost: 800, avgDays: 2.2 },
+  { code: "69", name: "El Abiodh Sidi Cheikh", ar: "الأبيض سيدي الشيخ", zone: "South", x: 301, y: 298, stopDeskCost: 700, homeCost: 1000, avgDays: 3.4 },
 ];
 
 export const SAMPLE_COMMUNES = {

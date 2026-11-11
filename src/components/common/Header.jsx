@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Sun, Moon } from 'lucide-react';
+import { } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
 import AkiraLogo from './AkiraLogo';
 import { ScrollTrigger } from '../../lib/motion';
@@ -22,7 +22,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [state, setState] = useState({ solid: false, hidden: false });
   const location = useLocation();
-  const { user, theme, toggleTheme, t } = useAkira();
+  const { user, t } = useAkira();
 
   const links = [
     { label: t('nav.features', 'Fonctionnalités'), path: '/features' },
@@ -71,9 +71,6 @@ export default function Header() {
 
         <div className="ak-nav-actions">
           <LangSwitch />
-          <button type="button" className="ak-icon-btn" onClick={toggleTheme} aria-label="Theme">
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-          </button>
           <Link to={user ? '/dashboard' : '/login'} className="ak-nav-login">
             {user ? t('nav.dashboard', 'Tableau de Bord') : t('nav.login', 'Connexion')}
           </Link>

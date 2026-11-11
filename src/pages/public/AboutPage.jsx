@@ -25,8 +25,8 @@ export default function AboutPage() {
       icon: Target,
       title: isAr ? 'دقة حسابية وخوارزمية' : 'Précision Algorithmique',
       description: isAr
-        ? 'لا مكان للتخمين أو النسب العشوائية. يستند تنقيط المخاطر وتوجيه الشحن على بيانات واقعية مجمعة من الـ 58 ولاية.'
-        : 'Pas d\'approximations ni de pourcentages vagues. Le scoring de risque et le routage des transporteurs s\'appuient sur des données de livraison réelles à travers 58 wilayas.'
+        ? 'لا مكان للتخمين أو النسب العشوائية. يستند تنقيط المخاطر وتوجيه الشحن على بيانات واقعية مجمعة من الـ 69 ولاية.'
+        : 'Pas d\'approximations ni de pourcentages vagues. Le scoring de risque et le routage des transporteurs s\'appuient sur des données de livraison réelles à travers 69 wilayas.'
     },
     {
       icon: Shield,
@@ -52,33 +52,33 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="about-page font-sans text-[#fbf7f0] min-h-dvh">
+    <div className="about-page font-sans text-[#f5f6f5] min-h-dvh">
       
       {/* Hero Section with Halftone Background */}
       <HalftoneWaveBackground
         className="pt-28 pb-20 px-6 sm:px-12 relative overflow-hidden"
-        bgColor="#0a0806"
+        bgColor="#070808"
         dotColor="245, 239, 230"
         accentColor="200, 134, 78"
       >
         <div className="max-w-5xl mx-auto flex flex-col items-center text-center relative z-10">
           
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18130e]/90 border border-[#6b3d24]/40 text-[#b08468] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#101312]/90 border border-[#d2ff3a]/20 text-[#d2ff3a] text-xs font-bold tracking-wider uppercase backdrop-blur-md shadow-lg shadow-black/40 mb-6">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{isAr ? 'مهمتنا ورؤيتنا' : 'Mission & Raison d\'Être'}</span>
           </div>
 
           <h1 
-            className="text-4xl sm:text-6xl md:text-7xl font-black text-[#fbf7f0] tracking-tight leading-[1.08] max-w-4xl"
+            className="text-4xl sm:text-6xl md:text-7xl font-black text-[#f5f6f5] tracking-tight leading-[1.08] max-w-4xl"
           >
             {isAr ? (
-              <>نبني البنية التحتية لتجارة <span className="text-[#b08468]">جزائرية جادة ومربحة</span>.</>
+              <>نبني البنية التحتية لتجارة <span className="text-[#d2ff3a]">جزائرية جادة ومربحة</span>.</>
             ) : (
-              <>Bâtir l'infrastructure du <span className="text-[#b08468]">commerce sérieux</span> en Algérie.</>
+              <>Bâtir l'infrastructure du <span className="text-[#d2ff3a]">commerce sérieux</span> en Algérie.</>
             )}
           </h1>
 
-          <p className="mt-6 text-base sm:text-xl text-[#ded2be] max-w-2xl leading-relaxed">
+          <p className="mt-6 text-base sm:text-xl text-[#ccd0cd] max-w-2xl leading-relaxed">
             {isAr
               ? 'الدفع عند الاستلام هو شريان التجارة في الجزائر، لكن نسبة الطرود الراجعة (25% إلى 35%) استنزفت أرباح التجار لسنوات. تأسست أكيرا لتمنحك الوضوح، الأتمتة، والتحكم المطلق.'
               : 'Le Cash-on-Delivery représente 95% des transactions en Algérie, mais les 25% à 35% de retours détruisent silencieusement la rentabilité des marchands. Akira existe pour transformer ce chaos en certitude.'}
@@ -96,22 +96,22 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           
           {/* Left: Our Story */}
-          <div className="lg:col-span-7 bg-[#140f0b] border border-[rgba(230,185,141,0.18)] rounded-3xl p-8 sm:p-12 shadow-2xl flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-7 bg-[#0d100f] border border-[rgba(226,240,232,0.18)] rounded-3xl p-8 sm:p-12 shadow-2xl flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#b08468]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#d2ff3a]">
                 {isAr ? 'قصتنا الميدانية' : 'Notre Histoire'}
               </span>
               <h2 
-                className="text-2xl sm:text-4xl font-black text-[#fbf7f0] tracking-tight"
+                className="text-2xl sm:text-4xl font-black text-[#f5f6f5] tracking-tight"
               >
                 {isAr ? 'وُلدنا من واقع المعاناة الحقيقية للتاجر الجزائري.' : 'Née des réalités et des luttes du terrain algérien.'}
               </h2>
-              <p className="text-sm sm:text-base text-[#ded2be] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#ccd0cd] leading-relaxed">
                 {isAr
                   ? 'شاهدنا تجاراً موهوبين في الجزائر العاصمة، وهران، قسنطينة، سطيف وغيرها ينفقون مئات آلاف الدنانير على إعلانات تيك توك وميتا، ليتفاجأوا بتبخر أرباحهم بسبب أرقام وهمية، زبائن لا يردون، وتأخير في تحصيل مستحقات الشحن.'
                   : 'Nous avons vu des marchands exceptionnels à Alger, Oran, Constantine et Sétif investir des millions de centimes dans des campagnes publicitaires, pour voir leurs marges anéanties par des faux numéros, des adresses imprécises et des litiges de transport.'}
               </p>
-              <p className="text-sm sm:text-base text-[#ded2be] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#ccd0cd] leading-relaxed">
                 {isAr
                   ? 'يستبدل أكيرا جداول الإكسيل الفوضوية ومكالمات الهاتف المجهدة بنظام تشغيل متكامل: مكان واحد لتأكيد الزبائن، طباعة البوردرو، استرجاع السلات المتروكة، وتتبع أرباحك الصافية.'
                   : 'Akira remplace les fichiers Excel éparpillés et les appels manuels par un système d\'exploitation unifié : un seul cockpit pour valider les acheteurs, générer les bordereaux, relancer sur WhatsApp et mesurer votre rentabilité réelle.'}
@@ -121,7 +121,7 @@ export default function AboutPage() {
             <div className="pt-4">
               <Link
                 to="/features"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#6b3d24]/30 transition"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full ak-grad hover:brightness-110 text-[#f5f6f5] font-bold text-xs shadow-lg shadow-[#d2ff3a]/15 transition"
               >
                 <span>{isAr ? 'استكشف مزايا أكيرا' : 'Découvrir nos fonctionnalités'}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -130,20 +130,20 @@ export default function AboutPage() {
           </div>
 
           {/* Right: The Akira Standard */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-[#1a120c] to-[#120e0a] border border-[#6b3d24]/40 rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-5 bg-gradient-to-br from-[#101312] to-[#0c0e0d] border border-[#d2ff3a]/20 rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between space-y-6">
             <div>
-              <div className="flex items-center justify-between border-b border-[rgba(230,185,141,0.15)] pb-4">
+              <div className="flex items-center justify-between border-b border-[rgba(226,240,232,0.15)] pb-4">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#b08468]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#d2ff3a]">
                     {isAr ? 'ميثاق الجودة' : 'Engagement Qualité'}
                   </span>
                   <h3 
-                    className="text-xl font-bold text-[#fbf7f0] mt-1"
+                    className="text-xl font-bold text-[#f5f6f5] mt-1"
                   >
                     {isAr ? 'معايير أكيرا الصارمة' : 'Le Standard Akira'}
                   </h3>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/40 text-[10px] font-bold font-mono">
+                <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/20 text-[10px] font-bold font-mono">
                   DZ // 2026
                 </span>
               </div>
@@ -152,20 +152,20 @@ export default function AboutPage() {
                 {[
                   isAr ? 'ربط رسمي ومباشر مع خوادم يليدين وزر إكسبريس' : 'Connexion API directe avec Yalidine Express & ZR Express',
                   isAr ? 'فوترة شفافة بالدينار الجزائري عبر بوابة شارجيلي باي' : 'Paiements 100% en DZD via Chargily Pay (Edahabia & CIB)',
-                  isAr ? 'تغطية شاملة لكل الـ 58 ولاية من اليوم الأول' : 'Prise en charge intégrale des 58 Wilayas sans exception',
+                  isAr ? 'تغطية شاملة لكل الـ 69 ولاية من اليوم الأول' : 'Prise en charge intégrale des 69 Wilayas sans exception',
                   isAr ? 'فريق دعم تقني محلي متواجد في الجزائر العاصمة' : 'Support client dédié et réactif basé à Alger (Cyberpark)'
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3">
                     <div className="w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </div>
-                    <span className="text-xs sm:text-sm text-[#ded2be]">{item}</span>
+                    <span className="text-xs sm:text-sm text-[#ccd0cd]">{item}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="pt-6 border-t border-[rgba(230,185,141,0.12)] flex items-center justify-between text-xs text-[#a69580]">
+            <div className="pt-6 border-t border-[rgba(226,240,232,0.12)] flex items-center justify-between text-xs text-[#8e9891]">
               <span className="font-mono text-[10px] uppercase tracking-wider">Algérie Commerce OS</span>
               <span className="text-emerald-400 font-bold flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -181,11 +181,11 @@ export default function AboutPage() {
       {/* 4 Pillars Grid */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#b08468]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#d2ff3a]">
             {isAr ? 'المبادئ التوجيهية' : 'Principes Directeurs'}
           </span>
           <h2 
-            className="text-3xl sm:text-4xl font-black text-[#fbf7f0] tracking-tight mt-2"
+            className="text-3xl sm:text-4xl font-black text-[#f5f6f5] tracking-tight mt-2"
           >
             {isAr ? 'ما يوجه كل سطر برمجي نكتبه.' : 'Ce qui guide chaque ligne de code.'}
           </h2>
@@ -197,18 +197,18 @@ export default function AboutPage() {
             return (
               <div 
                 key={idx}
-                className="bg-[#140f0b] border border-[rgba(230,185,141,0.15)] hover:border-[#6b3d24]/50 rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="bg-[#0d100f] border border-[rgba(226,240,232,0.15)] hover:border-[#d2ff3a]/25 rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#6b3d24]/20 border border-[#6b3d24]/30 text-[#b08468] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-[#d2ff3a]/10 border border-[#d2ff3a]/15 text-[#d2ff3a] flex items-center justify-center">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 
-                    className="text-lg font-bold text-[#fbf7f0] tracking-tight"
+                    className="text-lg font-bold text-[#f5f6f5] tracking-tight"
                   >
                     {val.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#ded2be]/80 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#ccd0cd]/80 leading-relaxed">
                     {val.description}
                   </p>
                 </div>

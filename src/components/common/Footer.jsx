@@ -53,10 +53,10 @@ export default function Footer() {
           </div>
         ))}
       </div>
-      <div className="ak-foot-word" aria-hidden="true" dir="ltr">Akira<i>.</i></div>
+      <div className="ak-foot-word" aria-hidden="true" dir="ltr">akira</div>
       <div className="ak-foot-base">
         <span>© {new Date().getFullYear()} Akira Commerce Technologies</span>
-        <span>{L('Paiement en DZD via Chargily Pay', 'DZD billing via Chargily Pay', 'الدفع بالدينار عبر شارجيلي')}</span>
+        <span>{L('Carte : © contributeurs OpenStreetMap (ODbL)', 'Map: © OpenStreetMap contributors (ODbL)', 'الخريطة: © مساهمو OpenStreetMap (ODbL)')}</span>
         <span>{L('Conçu à Alger', 'Made in Algiers', 'صُنع في الجزائر')}</span>
       </div>
     </footer>

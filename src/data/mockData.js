@@ -60,7 +60,7 @@ export const SUBSCRIPTION_PLANS = [
       "Anti-Retour Fraud & Risk Scoring",
       "WhatsApp Automated Confirmation",
       "Abandoned Order Recovery Engine",
-      "58-Wilaya Geographical Analytics",
+      "69-Wilaya Geographical Analytics",
       "Yalidine & ZR Express Auto-Dispatch",
       "Basic AI Merchant Assistant",
       "Smart Inventory Tracking & Quarantine",

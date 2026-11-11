@@ -33,12 +33,12 @@ export default function BlogPostPage() {
   };
 
   return (
-    <div className="blog-post-page font-sans text-[#fbf7f0] min-h-dvh">
+    <div className="blog-post-page font-sans text-[#f5f6f5] min-h-dvh">
       
       {/* Top Banner with Halftone Background */}
       <HalftoneWaveBackground
         className="pt-28 pb-16 px-6 sm:px-12 relative overflow-hidden"
-        bgColor="#0a0806"
+        bgColor="#070808"
         dotColor="245, 239, 230"
         accentColor="200, 134, 78"
       >
@@ -48,7 +48,7 @@ export default function BlogPostPage() {
           <div className="flex items-center justify-between gap-4 mb-8">
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#b08468] hover:text-[#fbf7f0] transition"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#d2ff3a] hover:text-[#f5f6f5] transition"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>{isAr ? 'العودة إلى جميع الأدلة' : 'Retour aux articles'}</span>
@@ -56,7 +56,7 @@ export default function BlogPostPage() {
 
             <button
               onClick={handleDownloadSitemap}
-              className="px-4 py-1.5 rounded-full bg-[#18130e] hover:bg-[#221810] border border-[rgba(230,185,141,0.2)] text-[11px] font-semibold text-[#ded2be] hover:text-[#fbf7f0] transition flex items-center gap-2 cursor-pointer"
+              className="px-4 py-1.5 rounded-full bg-[#101312] hover:bg-[#161917] border border-[rgba(226,240,232,0.2)] text-[11px] font-semibold text-[#ccd0cd] hover:text-[#f5f6f5] transition flex items-center gap-2 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>XML Sitemap</span>
@@ -65,15 +65,15 @@ export default function BlogPostPage() {
 
           {/* Meta & Category */}
           <div className="flex flex-wrap items-center gap-3 text-xs mb-4">
-            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/30 font-bold uppercase text-[10px]">
+            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 font-bold uppercase text-[10px]">
               {post.category}
             </span>
-            <span className="text-[#a69580] flex items-center gap-1">
+            <span className="text-[#8e9891] flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5" />
               {post.date}
             </span>
             <span className="text-white/20">•</span>
-            <span className="text-[#a69580] flex items-center gap-1">
+            <span className="text-[#8e9891] flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
               {post.readTime}
             </span>
@@ -81,12 +81,12 @@ export default function BlogPostPage() {
 
           {/* Post Title */}
           <h1 
-            className="text-3xl sm:text-5xl font-black text-[#fbf7f0] tracking-tight leading-tight"
+            className="text-3xl sm:text-5xl font-black text-[#f5f6f5] tracking-tight leading-tight"
           >
             {post.title}
           </h1>
 
-          <p className="mt-4 text-base sm:text-lg text-[#ded2be] leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#ccd0cd] leading-relaxed">
             {post.excerpt}
           </p>
 
@@ -95,13 +95,13 @@ export default function BlogPostPage() {
 
       {/* Main Post Content */}
       <section className="max-w-4xl mx-auto px-6 py-12">
-        <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.18)] rounded-3xl p-8 sm:p-12 shadow-2xl space-y-8 text-sm sm:text-base text-[#ded2be] leading-relaxed">
+        <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.18)] rounded-3xl p-8 sm:p-12 shadow-2xl space-y-8 text-sm sm:text-base text-[#ccd0cd] leading-relaxed">
           
-          <div className="p-5 rounded-2xl bg-[#18130e] border border-[rgba(230,185,141,0.12)] flex items-center gap-4">
+          <div className="p-5 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.12)] flex items-center gap-4">
             <AkiraMascot size={60} mood="happy" showGlow={true} />
             <div className="text-xs">
-              <strong className="text-[#fbf7f0] block font-bold">Note de recherche Akira</strong>
-              <span className="text-[#ded2be]/80">
+              <strong className="text-[#f5f6f5] block font-bold">Note de recherche Akira</strong>
+              <span className="text-[#ccd0cd]/80">
                 Ce guide est extrait de l'analyse opérationnelle de plus de 45 000 expéditions COD réelles traitées sur le réseau Akira en Algérie.
               </span>
             </div>
@@ -109,7 +109,7 @@ export default function BlogPostPage() {
 
           <div className="space-y-4">
             <h2 
-              className="text-2xl font-bold text-[#fbf7f0] tracking-tight"
+              className="text-2xl font-bold text-[#f5f6f5] tracking-tight"
             >
               1. Le coût réel d'un colis refusé pour un e-commerçant algérien
             </h2>
@@ -120,7 +120,7 @@ export default function BlogPostPage() {
 
           <div className="space-y-4">
             <h2 
-              className="text-2xl font-bold text-[#fbf7f0] tracking-tight"
+              className="text-2xl font-bold text-[#f5f6f5] tracking-tight"
             >
               2. La puissance du retrait en agence (Stop-Desk)
             </h2>
@@ -131,7 +131,7 @@ export default function BlogPostPage() {
 
           <div className="space-y-4">
             <h2 
-              className="text-2xl font-bold text-[#fbf7f0] tracking-tight"
+              className="text-2xl font-bold text-[#f5f6f5] tracking-tight"
             >
               3. Pourquoi la confirmation WhatsApp surpasse les appels vocaux
             </h2>
@@ -141,9 +141,9 @@ export default function BlogPostPage() {
           </div>
 
           {/* Share & Callout */}
-          <div className="pt-8 border-t border-[rgba(230,185,141,0.12)] flex flex-wrap items-center justify-between gap-4">
+          <div className="pt-8 border-t border-[rgba(226,240,232,0.12)] flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-semibold text-[#a69580]">Partager cet article :</span>
+              <span className="text-xs font-semibold text-[#8e9891]">Partager cet article :</span>
               <a 
                 href={`https://wa.me/?text=${encodeURIComponent(post.title + ' https://akira-snowy-delta.vercel.app/blog/' + post.slug)}`}
                 target="_blank"
@@ -156,7 +156,7 @@ export default function BlogPostPage() {
 
             <Link
               to="/register"
-              className="px-6 py-2.5 rounded-full ak-grad text-[#fbf7f0] font-bold text-xs shadow-lg shadow-[#6b3d24]/30 transition flex items-center gap-2"
+              className="px-6 py-2.5 rounded-full ak-grad text-[#f5f6f5] font-bold text-xs shadow-lg shadow-[#d2ff3a]/15 transition flex items-center gap-2"
             >
               <span>{isAr ? 'ابدأ مع أكيرا مجاناً' : 'Démarrer avec Akira'}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

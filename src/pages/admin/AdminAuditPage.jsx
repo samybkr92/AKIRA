@@ -41,49 +41,49 @@ export default function AdminAuditPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-[#6b3d24]/20 text-[#b08468] border border-[#6b3d24]/40 text-xs font-semibold flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/20 text-xs font-semibold flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
               Sécurité & Conformité
             </span>
-            <span className="text-xs text-[#a69580]">Registre Immuable SHA-256</span>
+            <span className="text-xs text-[#8e9891]">Registre Immuable SHA-256</span>
           </div>
           <h1 
-            className="text-2xl sm:text-3xl font-bold text-[#fbf7f0] tracking-tight mt-2"
+            className="text-2xl sm:text-3xl font-bold text-[#f5f6f5] tracking-tight mt-2"
           >
             Registre d'Audit & Journal des Événements
           </h1>
-          <p className="text-xs sm:text-sm text-[#ded2be] mt-1">
+          <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
             Historique chiffré de toutes les actions d'administration, élévations de privilèges et suspensions marchands.
           </p>
         </div>
 
         <button
           onClick={exportAuditCSV}
-          className="px-4 py-2.5 rounded-xl bg-[#18130e] hover:bg-[#24160f] border border-[rgba(230,185,141,0.2)] text-[#fbf7f0] text-xs font-semibold flex items-center gap-2 transition"
+          className="px-4 py-2.5 rounded-xl bg-[#101312] hover:bg-[#161a18] border border-[rgba(226,240,232,0.2)] text-[#f5f6f5] text-xs font-semibold flex items-center gap-2 transition"
         >
-          <Download className="w-4 h-4 text-[#b08468]" />
+          <Download className="w-4 h-4 text-[#d2ff3a]" />
           <span>Exporter CSV</span>
         </button>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center gap-4 bg-[#140f0b] border border-[rgba(230,185,141,0.14)] p-4 rounded-2xl">
+      <div className="flex flex-col sm:flex-row items-center gap-4 bg-[#0d100f] border border-[rgba(226,240,232,0.14)] p-4 rounded-2xl">
         <div className="relative flex-1 w-full">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#a69580]" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8e9891]" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Rechercher par action, cible, opérateur ou IP..."
-            className="w-full pl-10 pr-4 py-2 bg-[#18130e] border border-[rgba(230,185,141,0.15)] rounded-xl text-xs text-[#fbf7f0] placeholder-[#a69580] outline-none focus:border-[#b08468]"
+            className="w-full pl-10 pr-4 py-2 bg-[#101312] border border-[rgba(226,240,232,0.15)] rounded-xl text-xs text-[#f5f6f5] placeholder-[#8e9891] outline-none focus:border-[#d2ff3a]"
           />
         </div>
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Filter className="w-3.5 h-3.5 text-[#b08468]" />
+          <Filter className="w-3.5 h-3.5 text-[#d2ff3a]" />
           <select
             value={selectedAction}
             onChange={(e) => setSelectedAction(e.target.value)}
-            className="w-full sm:w-auto px-3 py-2 bg-[#18130e] border border-[rgba(230,185,141,0.15)] rounded-xl text-xs text-[#ded2be] outline-none focus:border-[#b08468]"
+            className="w-full sm:w-auto px-3 py-2 bg-[#101312] border border-[rgba(226,240,232,0.15)] rounded-xl text-xs text-[#ccd0cd] outline-none focus:border-[#d2ff3a]"
           >
             <option value="ALL">Toutes les actions</option>
             <option value="SUSPEND_MERCHANT">SUSPEND_MERCHANT</option>
@@ -94,11 +94,11 @@ export default function AdminAuditPage() {
         </div>
       </div>
 
-      <div className="bg-[#140f0b] border border-[rgba(230,185,141,0.14)] rounded-3xl overflow-hidden shadow-xl">
+      <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[rgba(230,185,141,0.1)] text-[#a69580] text-xs font-semibold uppercase tracking-wider bg-[#18130e]">
+              <tr className="border-b border-[rgba(226,240,232,0.1)] text-[#8e9891] text-xs font-semibold uppercase tracking-wider bg-[#101312]">
                 <th className="py-3.5 px-5">Horodatage</th>
                 <th className="py-3.5 px-5">Action d'Audit</th>
                 <th className="py-3.5 px-5">Entité Cible</th>
@@ -107,23 +107,23 @@ export default function AdminAuditPage() {
                 <th className="py-3.5 px-5">Sévérité</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[rgba(230,185,141,0.06)]">
+            <tbody className="divide-y divide-[rgba(226,240,232,0.06)]">
               {filteredLogs.map(l => (
-                <tr key={l.id} className="hover:bg-[rgba(230,185,141,0.03)] transition-colors">
-                  <td className="py-3.5 px-5 text-[#a69580] font-mono">{l.time}</td>
+                <tr key={l.id} className="hover:bg-[rgba(226,240,232,0.03)] transition-colors">
+                  <td className="py-3.5 px-5 text-[#8e9891] font-mono">{l.time}</td>
                   <td className="py-3.5 px-5">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#6b3d24]/20 border border-[#6b3d24]/40 text-[#b08468]">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#d2ff3a]/10 border border-[#d2ff3a]/20 text-[#d2ff3a]">
                       {l.action}
                     </span>
                   </td>
-                  <td className="py-3.5 px-5 font-semibold text-[#fbf7f0]">{l.target}</td>
-                  <td className="py-3.5 px-5 text-[#ded2be]">{l.operator}</td>
-                  <td className="py-3.5 px-5 text-[#a69580] font-mono text-[11px]">{l.ip}</td>
+                  <td className="py-3.5 px-5 font-semibold text-[#f5f6f5]">{l.target}</td>
+                  <td className="py-3.5 px-5 text-[#ccd0cd]">{l.operator}</td>
+                  <td className="py-3.5 px-5 text-[#8e9891] font-mono text-[11px]">{l.ip}</td>
                   <td className="py-3.5 px-5">
                     <span className={`px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase ${
                       l.severity === 'HIGH' ? 'bg-amber-950/40 text-amber-300 border border-amber-600/30' :
                       l.severity === 'SECURITY' ? 'bg-red-950/40 text-red-300 border border-red-600/30' :
-                      'bg-[#18130e] text-[#ded2be] border border-[rgba(230,185,141,0.2)]'
+                      'bg-[#101312] text-[#ccd0cd] border border-[rgba(226,240,232,0.2)]'
                     }`}>
                       {l.severity}
                     </span>
