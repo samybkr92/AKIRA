@@ -31,8 +31,9 @@
   --grad-soft: linear-gradient(160deg, rgba(210, 255, 58, 0.06), rgba(95, 227, 255, 0.03) 55%, rgba(255, 255, 255, 0));
   --glow: 0 0 0 1px rgba(210, 255, 58, 0.4), 0 0 44px -8px rgba(210, 255, 58, 0.55);
 
-  --font-display: 'Clash Display', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --font-sans: 'Satoshi', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-display: 'Panchang', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-sans: 'General Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-logo: 'Clash Display', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --r-md: 12px;
   --r-lg: 20px;
@@ -86,13 +87,9 @@ body {
   font-synthesis: none;
 }
 
-h1, h2 {
-  font-family: var(--font-display);
-  font-weight: 600 !important;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
-}
-h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.01em; }
+/* the public website sets its big titles in the wide display face */
+.ak-public :is(h1, h2) { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
 .font-mono, code, kbd { font-family: var(--font-mono); }
 
 button, input, select, textarea { font: inherit; }
