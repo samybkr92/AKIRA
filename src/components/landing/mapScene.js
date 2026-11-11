@@ -43,12 +43,12 @@ const COURIER = ['lime', 'cyan', 'yellow'];
 
 /** Camera keyframes: [progress, position, target, view offset x (fraction of width)] */
 const KEYS_WIDE = [
-  [0.0, [1.9, 6.4, 7.6], [0.15, 0, 0.25], -0.17],
-  [0.2, [1.3, 3.0, 0.9], [0.35, 0, -1.95], -0.2],
-  [0.42, [4.1, 2.5, -0.1], [1.35, 0, -2.05], -0.19],
-  [0.64, [0.35, 9.6, 3.4], [0.15, 0, 0.15], -0.18],
-  [0.86, [-5.2, 5.4, 6.6], [0.25, 0, 0.1], -0.16],
-  [1.0, [-6.4, 6.2, 5.4], [0.25, 0, 0.05], -0.15],
+  [0.0, [2.4, 7.9, 9.4], [0.1, 0, 0.35], -0.255],
+  [0.2, [2.0, 4.7, 2.6], [0.45, 0, -1.7], -0.23],
+  [0.42, [4.8, 3.6, 1.4], [1.2, 0, -1.7], -0.22],
+  [0.64, [0.4, 10.6, 4.4], [0.15, 0, 0.3], -0.22],
+  [0.86, [-5.8, 6.2, 7.6], [0.25, 0, 0.2], -0.21],
+  [1.0, [-7.0, 7.0, 6.2], [0.25, 0, 0.15], -0.2],
 ];
 const KEYS_TALL = [
   [0.0, [0.9, 9.6, 8.6], [0.15, 0, 0.8], 0],
@@ -207,7 +207,8 @@ export function createMapScene(canvas, { geo, meta, reduced = false, onHover } =
     });
     const eg = new THREE.BufferGeometry();
     eg.setAttribute('position', new THREE.Float32BufferAttribute(edgePts, 3));
-    const edges = new THREE.LineSegments(eg, lineMat);
+    const wLine = lineMat.clone();
+    const edges = new THREE.LineSegments(eg, wLine);
     holder.add(edges);
     group.add(holder);
 
@@ -221,7 +222,7 @@ export function createMapScene(canvas, { geo, meta, reduced = false, onHover } =
     const rate = clamp(0.97 - (days - 1.4) * 0.035 - jitter * 0.03, 0.74, 0.98);
     const courier = zone === 'South' ? 1 : zone === 'East' ? (w.c % 2 ? 1 : 0) : zone === 'Highlands' ? (w.c % 3 === 0 ? 2 : 0) : w.c % 4 === 0 ? 2 : 0;
     const dist = Math.hypot(cx - proj(3.06, 36.76)[0], cz - proj(3.06, 36.76)[1]);
-    wilayas.push({ code: w.c, name: w.n, ar: w.a, holder, capMat, sideMat, x: cx, z: cz, risk, rate, courier, dist, hover: 0 });
+    wilayas.push({ code: w.c, name: w.n, ar: w.a, holder, capMat, sideMat, lineMat: wLine, x: cx, z: cz, risk, rate, courier, dist, hover: 0 });
   });
   const maxDist = Math.max(...wilayas.map((w) => w.dist));
   const byCode = new Map(wilayas.map((w) => [w.code, w]));
@@ -318,7 +319,7 @@ export function createMapScene(canvas, { geo, meta, reduced = false, onHover } =
   // ---------- post ----------
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.85, 0.55, 0.12);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.6, 0.5, 0.2);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
@@ -327,6 +328,7 @@ export function createMapScene(canvas, { geo, meta, reduced = false, onHover } =
   let W = 1, H = 1, raf = 0, running = false, visible = true, last = performance.now(), time = 0;
   let tall = false;
   const tmpC = new THREE.Color();
+  const lineC = new THREE.Color();
   const v3 = new THREE.Vector3();
 
   function resize() {
@@ -364,13 +366,13 @@ export function createMapScene(canvas, { geo, meta, reduced = false, onHover } =
 
     // chapter weights
     const scanP = seg(p, 0.12, 0.36);
-    const riskOn = smooth(seg(p, 0.14, 0.3)) * (1 - smooth(seg(p, 0.5, 0.6)));
+    const riskOn = smooth(seg(p, 0.14, 0.3)) * (1 - smooth(seg(p, 0.36, 0.46)));
     const netDraw = seg(p, 0.3, 0.56);
     const courierOn = smooth(seg(p, 0.56, 0.68));
     const lift = smooth(seg(p, 0.58, 0.72)) * (1 - 0.55 * smooth(seg(p, 0.84, 1)));
     const finale = smooth(seg(p, 0.8, 0.95));
 
-    lineMat.opacity = 0.16 + 0.22 * smooth(intro) + 0.12 * courierOn;
+    const lineBase = 0.12 + 0.22 * smooth(intro);
 
     wilayas.forEach((w) => {
       // intro: rise in a wave from Algiers outward
@@ -380,19 +382,31 @@ export function createMapScene(canvas, { geo, meta, reduced = false, onHover } =
       w.holder.position.y = (1 - local) * -0.05;
 
       // cap color: neutral -> risk heat -> courier colour -> delivered glow
+      // surfaces stay dark; the state colour lives in the borders (highlighter on black)
       tmpC.copy(C.cap);
+      lineC.copy(C.lime);
+      let lineA = lineBase;
       if (riskOn > 0.001) {
-        const scanned = smooth(clamp((scanP * (zMax - zMin) + zMin - w.z) * 1.6 + 0.5));
+        const scanned = smooth(clamp((scanP * (zMax - zMin) + zMin - w.z) * 1.6 + 0.5)) * riskOn;
         const heat = w.risk < 0.38 ? C.lime : w.risk < 0.62 ? C.yellow : C.coral;
-        tmpC.lerp(heat, 0.32 * scanned * riskOn);
+        tmpC.lerp(heat, 0.09 * scanned);
+        lineC.lerp(heat, scanned);
+        lineA = mix(lineA, 0.85, scanned);
       }
-      if (courierOn > 0.001) tmpC.lerp(C[COURIER[w.courier]], 0.3 * courierOn * (1 - finale * 0.6));
-      if (finale > 0.001) tmpC.lerp(C.capHi, finale * 0.5);
+      if (courierOn > 0.001) {
+        const k = courierOn * (1 - finale * 0.7);
+        tmpC.lerp(C[COURIER[w.courier]], 0.08 * k);
+        lineC.lerp(C[COURIER[w.courier]], k);
+        lineA = mix(lineA, 0.8, k);
+      }
+      if (finale > 0.001) { tmpC.lerp(C.capHi, finale * 0.5); lineA = mix(lineA, 0.42, finale); }
       w.hover += ((state.hover === w.code ? 1 : 0) - w.hover) * Math.min(1, dt * 10);
-      if (w.hover > 0.01) tmpC.lerp(C.lime, 0.42 * w.hover);
+      if (w.hover > 0.01) { tmpC.lerp(C.lime, 0.22 * w.hover); lineC.lerp(C.lime, w.hover); lineA = mix(lineA, 1, w.hover); }
+      w.lineMat.color.copy(lineC);
+      w.lineMat.opacity = lineA;
       w.capMat.color.copy(tmpC);
-      w.capMat.emissive.copy(tmpC).multiplyScalar(0.18 + 0.4 * w.hover + finale * 0.08);
-      w.sideMat.emissive.copy(tmpC).multiplyScalar(0.1 + lift * 0.35);
+      w.capMat.emissive.copy(tmpC).multiplyScalar(0.04 + 0.3 * w.hover + finale * 0.05);
+      w.sideMat.emissive.copy(lineC).multiplyScalar(0.03 + lift * 0.12 * (courierOn > 0.5 ? 1 : 0));
 
       // pins
       const lit = w.code === 16 ? 1 : 0;
@@ -425,18 +439,18 @@ export function createMapScene(canvas, { geo, meta, reduced = false, onHover } =
     const sz = mix(zMin, zMax, scanP);
     scan.position.z = sz;
     scanLine.position.set(0, BASE_H + 0.01, sz);
-    scanMat.opacity = 0.35 * scanVis;
+    scanMat.opacity = 0.2 * scanVis;
     scanLine.material.opacity = 0.9 * scanVis;
 
     // Algiers rings
     rings.forEach((m) => {
       const k = (time * 0.35 + m.userData.phase) % 1;
-      const s = 0.08 + k * 0.9;
+      const s = 0.06 + k * 0.5;
       m.scale.set(s, 1, s);
       m.material.opacity = (1 - k) * 0.55 * smooth(intro);
     });
 
-    bloom.strength = 0.75 + finale * 0.25 + courierOn * 0.1;
+    bloom.strength = 0.58 + finale * 0.22 + courierOn * 0.1;
   }
 
   function frame(now) {
