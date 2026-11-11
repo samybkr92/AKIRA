@@ -21,7 +21,7 @@ export function canvas(w, h) {
 export function toTexture(c, renderer) {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   t.generateMipmaps = true;
   t.minFilter = THREE.LinearMipmapLinearFilter;
   return t;
@@ -149,7 +149,7 @@ export function drawPhone(g, W, H, { score, s, rtl }) {
   g.fillStyle = 'rgba(238,242,239,0.82)'; rr(g, 32.5 * u, H - 4.2 * u, 35 * u, 1.35 * u, 0.7 * u); g.fill();
 }
 
-/** iOS status bar: time, the Dynamic Island running Akira's live activity (its ring is the score), signal, Wi-Fi, battery. */
+/** The Dynamic Island, running Akira's live activity: the mark leading, the score ring trailing. */
 function statusBar(g, u, score) {
   // Dynamic Island, compact live activity: Akira on the leading side, the score ring trailing
   const ix = 26 * u, iy = 2.8 * u, iw = 48 * u, ih = 9.4 * u;
@@ -169,24 +169,6 @@ function statusBar(g, u, score) {
   g.strokeStyle = 'rgba(210,255,58,0.18)'; g.beginPath(); g.arc(69.3 * u, cy, 2.4 * u, 0, Math.PI * 2); g.stroke();
   g.strokeStyle = INK.lime; g.beginPath(); g.arc(69.3 * u, cy, 2.4 * u, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); g.stroke();
   g.lineCap = 'butt';
-
-  // time, centred in the left ear
-  g.font = `600 ${4.3 * u}px ${SANS}`; g.fillStyle = INK.text; g.textAlign = 'center'; g.direction = 'ltr';
-  g.fillText('9:41', 13.2 * u, cy + 1.55 * u);
-
-  // signal, Wi-Fi, battery, centred in the right ear
-  const x0 = 77.6 * u, by = cy + 1.6 * u;
-  g.fillStyle = INK.text;
-  [1.3, 1.95, 2.6, 3.25].forEach((h, i) => { rr(g, x0 + i * 1.2 * u, by - h * u, 0.85 * u, h * u, 0.25 * u); g.fill(); });
-  const wx = x0 + 7.7 * u, wy = by - 0.1 * u;
-  g.strokeStyle = INK.text; g.lineWidth = 0.62 * u; g.lineCap = 'round';
-  [3.4, 2.2].forEach((r) => { g.beginPath(); g.arc(wx, wy, r * u, -Math.PI * 0.75, -Math.PI * 0.25); g.stroke(); });
-  g.beginPath(); g.arc(wx, wy - 0.3 * u, 0.55 * u, 0, Math.PI * 2); g.fill();
-  g.lineCap = 'butt';
-  const bx = x0 + 11.6 * u, bw = 6 * u, bh = 3 * u, bt = by - bh;
-  g.strokeStyle = 'rgba(238,242,239,0.45)'; g.lineWidth = 0.32 * u; rr(g, bx, bt, bw, bh, 0.9 * u); g.stroke();
-  g.fillStyle = INK.text; rr(g, bx + 0.55 * u, bt + 0.55 * u, (bw - 1.1 * u) * 0.8, bh - 1.1 * u, 0.45 * u); g.fill();
-  g.fillStyle = 'rgba(238,242,239,0.45)'; rr(g, bx + bw + 0.35 * u, bt + 0.95 * u, 0.5 * u, 1.1 * u, 0.25 * u); g.fill();
 }
 
 /* ---------------------------------------------------------------- the score card (exploded layer) */

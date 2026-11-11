@@ -114,18 +114,62 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   const key = new THREE.DirectionalLight('#f1fff4', 1.6); key.position.set(-4, 9, 6); scene.add(key);
   const rim = new THREE.DirectionalLight('#c8ff6a', 0.9); rim.position.set(5, 3, -6); scene.add(rim);
 
+  /* ---------------- sky ----------------
+     A dome that follows the camera: deep graphite, a soft lime light behind whatever the camera looks at,
+     and faint topographic contours drifting slowly, the same language as the ground. */
+  const skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
+    defines: { OCT: light ? 3 : 4 },
+    uniforms: { uGlow: { value: new THREE.Vector3(0, 0, -1) }, uTime: { value: 0 } },
+    vertexShader: /* glsl */ `
+      varying vec3 vDir;
+      void main() { vDir = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uGlow; uniform float uTime;
+      varying vec3 vDir;
+      float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+      float noise(vec3 x) {
+        vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
+                   mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+      }
+      float fbm(vec3 p) { float a = 0.5, s = 0.0; for (int i = 0; i < OCT; i++) { s += a * noise(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
+      float iso(float c) { float w = fwidth(c); return 1.0 - smoothstep(0.0, w * 1.25, abs(fract(c + 0.5) - 0.5)); }
+      void main() {
+        vec3 d = normalize(vDir);
+        // graphite with a green undertone, a touch lighter at the horizon
+        vec3 col = mix(vec3(0.0021, 0.0026, 0.0024), vec3(0.0009, 0.0011, 0.0010), smoothstep(-0.05, 0.8, d.y));
+        col = mix(col, vec3(0.0006, 0.0007, 0.0007), smoothstep(-0.05, -0.6, d.y));
+        // soft key light behind the subject
+        float g = max(dot(d, normalize(uGlow)), 0.0);
+        col += vec3(0.010, 0.0145, 0.003) * pow(g, 14.0) + vec3(0.0018, 0.0026, 0.0022) * pow(g, 3.5);
+        // topographic contours, brighter near the light
+        vec3 q = d * 2.4 + vec3(0.0, uTime * 0.010, uTime * 0.006);
+        float h = fbm(q);
+        float c = h * 16.0;
+        float lines = iso(c) * 0.55 + iso(c / 4.0) * 0.45;
+        col += vec3(0.0055, 0.0080, 0.0024) * lines * (0.3 + 1.0 * pow(g, 3.0));
+        gl_FragColor = vec4(col, 1.0);
+      }`,
+  });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(50, 48, 24), skyMat);
+  sky.renderOrder = -10;
+  sky.frustumCulled = false;
+  scene.add(sky);
+
   /* ---------------- phone ----------------
      An iPhone-like slab: 19.5:9 glass front, a thin black border, titanium frame with softly
      rounded edges, Action button and volume keys on the left, side button on the right.
      The Dynamic Island and status bar are drawn in the screen texture (textures.js). */
-  const Q = light ? 0.75 : 1;
+  // canvases are drawn at about the size they reach on a retina screen in the close-ups
+  const Q = light ? 1.1 : 1.6;
   const PW = 0.74, PHH = 1.53, PD = 0.082, PR = 0.112, BEZ = 0.019;
   const SW = PW - BEZ * 2, SH = PHH - BEZ * 2;
   const phone = new THREE.Group();
   phone.position.copy(PH);
   scene.add(phone);
   const frameMat = new THREE.MeshPhysicalMaterial({ color: '#2a2e2c', metalness: 1, roughness: 0.36, envMap: envTex, envMapIntensity: 0.85, clearcoat: 0.3, clearcoatRoughness: 0.3, transparent: true });
-  const glassMat = new THREE.MeshPhysicalMaterial({ color: '#030404', metalness: 0.1, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.04, envMap: envTex, envMapIntensity: 0.7, transparent: true });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: '#020303', metalness: 0, roughness: 0.6, envMap: envTex, envMapIntensity: 0.05, transparent: true });
   const body = new THREE.Mesh(slab(PW, PHH, PD, PR, 0.011, light ? 18 : 30), [glassMat, frameMat]);
   phone.add(body);
   // the keys: Action button and volume up/down on the left, side button on the right (iPhone 15 Pro layout)
@@ -139,7 +183,7 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   const edge = new THREE.Mesh(new THREE.ShapeGeometry(roundedRectShape(PW + 0.016, PHH + 0.016, PR + 0.008), 24), edgeMat);
   edge.position.z = -PD / 2 - 0.004;
   phone.add(edge);
-  const [pc, pg] = canvas(Math.round(720 * Q), Math.round(720 * Q * (SH / SW)));
+  const [pc, pg] = canvas(Math.round(800 * Q), Math.round(800 * Q * (SH / SW)));
   const phoneTex = toTexture(pc, renderer);
   const phoneState = { score: 0, drawn: -1 };
   const screenMat = new THREE.MeshBasicMaterial({ map: phoneTex, toneMapped: false, transparent: true });
@@ -176,8 +220,9 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   onProgress(0.45);
 
   /* ---------------- parcel ---------------- */
-  const [bc, bg] = canvas(512, 512);
-  drawCardboard(bg, 512, 512);
+  const CB = light ? 512 : 1024;
+  const [bc, bg] = canvas(CB, CB);
+  drawCardboard(bg, CB, CB);
   const boxTex = toTexture(bc, renderer);
   const parcel = new THREE.Group();
   scene.add(parcel);
@@ -290,7 +335,7 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   function resize() {
     W = canvasEl.clientWidth || 1; H = canvasEl.clientHeight || 1;
     tall = W / H < 0.9;
-    const dpr = Math.min(window.devicePixelRatio || 1, light ? 1.3 : 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, light ? 1.6 : 2);
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     composer.setPixelRatio(dpr); composer.setSize(W, H);
     bloom.resolution.set(W * dpr * (light ? 0.35 : 0.5), H * dpr * (light ? 0.35 : 0.5));
@@ -299,9 +344,14 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
     camera.updateProjectionMatrix();
   }
 
+  let phoneDrawnAt = 0;
   function redrawPhone() {
     const v = Math.round(phoneState.score);
     if (v === phoneState.drawn) return;
+    // the screen is large: while the score counts, redraw about 25 times a second, then the final value
+    const now = performance.now();
+    if (v !== 88 && v !== 0 && now - phoneDrawnAt < 40) return;
+    phoneDrawnAt = now;
     phoneState.drawn = v;
     drawPhone(pg, pc.width, pc.height, { score: v, s: strings, rtl });
     phoneTex.needsUpdate = true;
@@ -344,6 +394,9 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
     }
     camera.position.set(pos.x + state.mx * 0.18 * idle, pos.y - state.my * 0.12 * idle, pos.z);
     camera.lookAt(tgt);
+    sky.position.copy(camera.position);
+    skyMat.uniforms.uGlow.value.subVectors(tgt, camera.position).normalize();
+    skyMat.uniforms.uTime.value = time;
     if (tall) camera.setViewOffset(W, H, 0, H * 0.13, W, H);
     else if (offX) camera.setViewOffset(W, H, offX * W, 0, W, H);
     else camera.clearViewOffset();
