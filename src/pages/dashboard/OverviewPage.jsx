@@ -1,313 +1,207 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { PhoneCall, RotateCcw, Boxes, ShoppingBag, ChevronRight, Download } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import AkiraMascot from '../../components/common/AkiraMascot';
-import { 
-  ShoppingCart, 
-  Truck, 
-  ShieldCheck, 
-  RotateCcw, 
-  ArrowUpRight, 
-  ExternalLink,
-  ChevronRight,
-  TrendingUp,
-  Sparkles,
-  Bot
-} from 'lucide-react';
+import { kpis, sliceDays, byWilaya, COURIERS } from '../../data/analytics';
+import {
+  PageHeader, Panel, Segmented, Status, Delta, Sparkline, StackedColumns, BarList, Legend,
+  CHART, fmt, fmtDZD, pct, compact, dateShort, dateTime, pick, downloadCSV,
+} from '../../components/ui/kit';
+
+const RANGES = [7, 30, 90];
 
 export default function OverviewPage() {
-  const { 
-    user, 
-    orders, 
-    recoveryCampaigns,
-    language
-  } = useAkira();
+  const { user, orders, products, abandonedCheckouts, language } = useAkira();
+  const L = (fr, en, ar) => pick(language, fr, en, ar);
+  const [range, setRange] = useState(30);
+  const navigate = useNavigate();
 
-  const isAr = language === 'ar';
+  const k = useMemo(() => kpis(range), [range]);
+  const days = useMemo(() => sliceDays(range), [range]);
+  const wilayas = useMemo(() => byWilaya(range).sort((a, b) => b.orders - a.orders).slice(0, 8), [range]);
 
-  const netRevenueDZD = (orders || [])
-    .filter(o => o.status === 'Delivered')
-    .reduce((sum, o) => sum + (o.total || o.subtotal || 0), 0);
-  const estimatedSavedByAntiRetour = 48500;
+  const tasks = [
+    {
+      to: '/dashboard/confirmation', icon: PhoneCall,
+      n: orders.filter((o) => o.status === 'Pending').length,
+      label: L('appels à passer', 'calls to make', 'مكالمات للتأكيد'),
+    },
+    {
+      to: '/dashboard/returns', icon: RotateCcw,
+      n: orders.filter((o) => o.status === 'Returned' && !o.returnClosed).length,
+      label: L('retours à contrôler', 'returns to inspect', 'مرتجعات للفحص'),
+    },
+    {
+      to: '/dashboard/inventory', icon: Boxes,
+      n: (products || []).filter((p) => p.availableStock <= (p.minThreshold || 0)).length,
+      label: L('produits sous le seuil', 'products below threshold', 'منتجات تحت الحد'),
+    },
+    {
+      to: '/dashboard/marketing/recovery', icon: ShoppingBag,
+      n: (abandonedCheckouts || []).filter((c) => c.status === 'pending_recovery' || c.status === 'uncontacted').length,
+      label: L('paniers à relancer', 'carts to follow up', 'سلات للمتابعة'),
+    },
+  ];
 
-  const totalDelivered = (orders || []).filter(o => o.status === 'Delivered').length;
-  const totalReturned = (orders || []).filter(o => o.status === 'Returned').length;
-  const deliveryRate = Math.round((totalDelivered / (totalDelivered + totalReturned || 1)) * 100);
-  const campaign = recoveryCampaigns?.[0];
+  const series = [
+    { key: 'delivered', label: L('Livrées', 'Delivered', 'مُسلّمة'), color: CHART.ok },
+    { key: 'transit', label: L('En transit', 'In transit', 'في الطريق'), color: CHART.info },
+    { key: 'returned', label: L('Retournées', 'Returned', 'مرتجعة'), color: CHART.bad },
+  ];
+
+  const recent = [...orders].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 6);
+  const first = days[0]?.date;
+  const last = days[days.length - 1]?.date;
+
+  const exportCsv = () => {
+    downloadCSV(`akira-activite-${range}j.csv`, [
+      ['date', 'commandes', 'livrees', 'en_transit', 'retournees', 'chiffre_affaires_dzd', 'cout_retours_dzd'],
+      ...days.map((d) => [d.date, d.orders, d.delivered, d.transit, d.returned, d.revenue, d.returnCost]),
+    ]);
+  };
+
+  const KPIS = [
+    { id: 'revenue', label: L('Chiffre encaissé', 'Cash collected', 'المبالغ المحصّلة'), value: compact(k.revenue.value), unit: 'DZD', delta: <Delta value={k.revenue.delta} />, series: k.revenue.series },
+    { id: 'orders', label: L('Commandes', 'Orders', 'الطلبيات'), value: fmt(k.orders.value), delta: <Delta value={k.orders.delta} />, series: k.orders.series },
+    { id: 'rate', label: L('Taux de livraison', 'Delivery rate', 'نسبة التسليم'), value: pct(k.rate.value), delta: <Delta value={k.rate.delta} kind="pts" />, series: k.rate.series },
+    { id: 'cost', label: L('Coût des retours', 'Cost of returns', 'تكلفة المرتجعات'), value: compact(k.returnCost.value), unit: 'DZD', delta: <Delta value={k.returnCost.delta} inverse />, series: k.returnCost.series },
+  ];
 
   return (
-    <div className="space-y-8 font-sans">
-      
-      {/* Top Status Bar Pill */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-[#0d100f] border border-[#7fe7ff]/12 text-xs shadow-lg">
-        <div className="flex items-center gap-3">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[#f5f6f5] font-bold tracking-wider uppercase text-[11px]">
-            {isAr ? 'النظام متصل وبكامل الجاهزية' : 'Système Opérationnel'}
-          </span>
-          <span className="text-[#7fe7ff]/20">•</span>
-          <span className="text-[#ccd0cd]/80">
-            {isAr ? 'الـ 69 ولاية متصلة مع يليدين وزر إكسبريس' : '69 Wilayas Connectées - Yalidine & ZR Express'}
-          </span>
-        </div>
-        <div className="flex items-center gap-3 text-xs text-[#8e9891]">
-          <span>{isAr ? 'المتجر:' : 'Marchand:'} <strong className="text-[#f5f6f5] font-semibold">{user.businessName}</strong></span>
-          <span>•</span>
-          <span className="text-[#d2ff3a] font-semibold">{isAr ? 'نسخة برو 4.0' : 'Édition Pro 4.0'}</span>
-        </div>
+    <div className="ui-page">
+      <PageHeader
+        title={L(`Bonjour ${user.name.split(' ')[0]}`, `Hello ${user.name.split(' ')[0]}`, `مرحباً ${user.name.split(' ')[0]}`)}
+        sub={L(
+          `${user.businessName} · du ${dateShort(first, language)} au ${dateShort(last, language)} · données de démonstration`,
+          `${user.businessName} · ${dateShort(first, language)} to ${dateShort(last, language)} · demo data`,
+          `${user.businessName} · من ${dateShort(first, language)} إلى ${dateShort(last, language)} · بيانات تجريبية`,
+        )}
+        actions={
+          <>
+            <Segmented
+              label={L('Période', 'Range', 'الفترة')}
+              value={range}
+              onChange={setRange}
+              options={RANGES.map((r) => ({ id: r, label: L(`${r} j`, `${r}d`, `${r} يوم`) }))}
+            />
+            <button type="button" className="ui-btn" onClick={exportCsv}><Download size={15} />{L('Exporter', 'Export', 'تصدير')}</button>
+          </>
+        }
+      />
+
+      <div className="ui-tasks">
+        {tasks.map((t) => {
+          const Icon = t.icon;
+          return (
+            <Link key={t.to} to={t.to} className={`ui-task${t.n > 0 ? ' is-hot' : ''}`}>
+              <span className="ui-task-ic"><Icon size={18} /></span>
+              <span><b>{t.n}</b><span>{t.label}</span></span>
+              <ChevronRight size={16} />
+            </Link>
+          );
+        })}
       </div>
 
-      {/* Hero Operational Banner with Akira Mascot */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#161917] via-[#0f1110] to-[#070808] border border-[#d2ff3a]/20 p-7 sm:p-10 shadow-2xl">
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="space-y-3.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#d2ff3a]/10 border border-[#d2ff3a]/20 text-[#7fe7ff] text-xs font-bold tracking-wider uppercase">
-              <Sparkles className="w-3.5 h-3.5 text-[#d2ff3a]" />
-              <span>{isAr ? 'ذكاء التجارة الإلكترونية الجزائري' : 'Commerce Intelligence V4.0'}</span>
+      <section className="ui-kpis" aria-label={L('Indicateurs', 'Key figures', 'المؤشرات')}>
+        {KPIS.map((x) => (
+          <div className="ui-kpi" key={x.id}>
+            <span className="ui-kpi-label">{x.label}</span>
+            <div className="ui-kpi-row">
+              <span className="ui-kpi-value">{x.value}{x.unit && <small>{x.unit}</small>}</span>
+              {x.delta}
             </div>
-            <h1 className="text-3xl sm:text-5xl font-black text-[#f5f6f5] tracking-tight leading-tight">
-              {isAr ? `مرحباً، ${user.name}` : `Salam, ${user.name}`}
-            </h1>
-            <p className="text-sm sm:text-base text-[#ccd0cd] leading-relaxed">
-              {isAr 
-                ? 'طلبياتك وأرباحك مؤمنة بالكامل. يقوم أكيرا بفحص أرقام الهواتف المشبوهة، تأكيد الطلبات عبر واتساب، وتجهيز بوالص الشحن لتفادي أي طرود راجعة.' 
-                : "Vos flux Cash On Delivery sont sous contrôle. L'intelligence anti-retour Akira sécurise vos commandes et le moteur WhatsApp relance vos paniers abandonnés."}
-            </p>
+            <span className="ui-kpi-note">{L(`vs ${range} jours précédents`, `vs previous ${range} days`, `مقارنة بـ ${range} يوماً السابقة`)}</span>
+            <Sparkline data={x.series} />
           </div>
+        ))}
+      </section>
 
-          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
-            <Link
-              to={`/store/${user.storeSlug}`}
-              target="_blank"
-              className="px-5 py-3 rounded-2xl bg-[#101211] hover:bg-[#171b19] text-[#f5f6f5] border border-[#7fe7ff]/16 transition-all font-semibold text-xs flex items-center gap-2 shadow-sm"
-            >
-              <span>{isAr ? 'زيارة المتجر' : 'Boutique Publique'}</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#d2ff3a]" />
-            </Link>
-            <Link
-              to="/dashboard/antiretour"
-              className="px-5 py-3 rounded-2xl ak-grad hover:brightness-110 text-[#f5f6f5] font-bold transition-all text-xs flex items-center gap-2 shadow-lg shadow-[#d2ff3a]/15 border border-[#d2ff3a]/20"
-            >
-              <ShieldCheck className="w-4 h-4" />
-              <span>{isAr ? 'كشف الاحتيال' : 'Anti-Retour IA'}</span>
-            </Link>
-          </div>
-        </div>
+      <div className="ui-grid-2">
+        <Panel
+          title={L('Commandes par jour', 'Orders per day', 'الطلبيات يومياً')}
+          sub={L('Selon leur statut de livraison', 'By delivery outcome', 'حسب حالة التوصيل')}
+          actions={<Legend series={series} />}
+        >
+          <StackedColumns data={days} series={series} lang={language} height={260} />
+        </Panel>
+
+        <Panel
+          title={L('Wilayas les plus actives', 'Top wilayas', 'الولايات الأكثر نشاطاً')}
+          sub={L('Commandes, et taux de livraison à droite', 'Orders, delivery rate on the right', 'الطلبيات، ونسبة التسليم على اليمين')}
+          actions={<Link to="/dashboard/analytics/locations" className="ui-link">{L('Les 69', 'All 69', 'كل الـ69')}<ChevronRight size={14} /></Link>}
+        >
+          <BarList
+            items={wilayas.map((w) => ({
+              key: w.code,
+              label: `${w.code} ${language === 'ar' ? w.ar : w.name}`,
+              value: w.orders,
+              aside: pct(w.rate, 0),
+              title: `${w.name}: ${w.orders} · ${pct(w.rate)}`,
+            }))}
+          />
+        </Panel>
       </div>
 
-      {/* Primary KPI Grid (Warm Coffee & Cream) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        
-        {/* KPI 1: Chiffre d'Affaires Livré */}
-        <div className="bg-[#0f1110] border border-[#7fe7ff]/12 hover:border-[#d2ff3a]/25 rounded-2xl p-6 space-y-3 transition-all duration-300 shadow-xl">
-          <div className="flex justify-between items-center text-xs font-semibold text-[#8e9891] uppercase tracking-wider">
-            <span>{isAr ? 'المبيعات المستلمة' : "Chiffre d'Affaires"}</span>
-            <div className="w-8 h-8 rounded-xl bg-white/[0.04] flex items-center justify-center text-[#d2ff3a]">
-              <ShoppingCart className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-3xl font-black text-[#f5f6f5] font-mono tabular-nums">
-            {(netRevenueDZD || 0).toLocaleString()} <span className="text-sm font-normal text-[#8e9891]">DZD</span>
-          </div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold">
-            <TrendingUp className="w-3 h-3" />
-            <span>{isAr ? '+18.4% هذا الشهر' : '+18.4% ce mois'}</span>
-          </div>
-        </div>
-
-        {/* KPI 2: Taux de Livraison COD */}
-        <div className="bg-[#0f1110] border border-[#7fe7ff]/12 hover:border-[#d2ff3a]/25 rounded-2xl p-6 space-y-3 transition-all duration-300 shadow-xl">
-          <div className="flex justify-between items-center text-xs font-semibold text-[#8e9891] uppercase tracking-wider">
-            <span>{isAr ? 'نسبة تسليم الطرود' : 'Taux de Livraison'}</span>
-            <div className="w-8 h-8 rounded-xl bg-white/[0.04] flex items-center justify-center text-emerald-400">
-              <Truck className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-3xl font-black text-[#f5f6f5] font-mono tabular-nums">
-            {deliveryRate}%
-          </div>
-          <div className="text-xs text-[#8e9891] font-medium">
-            {totalDelivered} {isAr ? 'مستلمة' : 'livrées'} / {totalReturned} {isAr ? 'مرتجعة' : 'retours'}
-          </div>
-        </div>
-
-        {/* KPI 3: Économies Anti-Retour */}
-        <div className="bg-[#161a18] border border-[#d2ff3a]/20 hover:border-[#d2ff3a]/35 rounded-2xl p-6 space-y-3 transition-all duration-300 shadow-xl">
-          <div className="flex justify-between items-center text-xs font-semibold text-[#7fe7ff] uppercase tracking-wider">
-            <span>{isAr ? 'وفرت عبر أكيرا' : 'Économisé Anti-Retour'}</span>
-            <div className="w-8 h-8 rounded-xl bg-[#d2ff3a]/10 flex items-center justify-center text-[#d2ff3a]">
-              <ShieldCheck className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-3xl font-black text-[#7fe7ff] font-mono tabular-nums">
-            {(estimatedSavedByAntiRetour || 0).toLocaleString()} <span className="text-sm font-normal text-[#ccd0cd]/60">DZD</span>
-          </div>
-          <div className="text-xs text-[#ccd0cd]/80">
-            {isAr ? 'تكاليف إرجاع تم تفاديها' : "Frais d'aller-retour évités"}
-          </div>
-        </div>
-
-        {/* KPI 4: Revenu Récupéré Paniers */}
-        <div className="bg-[#0f1110] border border-[#7fe7ff]/12 hover:border-[#d2ff3a]/25 rounded-2xl p-6 space-y-3 transition-all duration-300 shadow-xl">
-          <div className="flex justify-between items-center text-xs font-semibold text-[#8e9891] uppercase tracking-wider">
-            <span>{isAr ? 'استرجاع واتساب' : 'Paniers Récupérés'}</span>
-            <div className="w-8 h-8 rounded-xl bg-white/[0.04] flex items-center justify-center text-[#ccd0cd]">
-              <RotateCcw className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="text-3xl font-black text-[#f5f6f5] font-mono tabular-nums">
-            {campaign?.stats?.recoveredRevenueDZD ? campaign.stats.recoveredRevenueDZD.toLocaleString() : '489,600'} <span className="text-sm font-normal text-[#8e9891]">DZD</span>
-          </div>
-          <div className="text-xs text-emerald-400 font-semibold">
-            {isAr ? '43 طلب تم تأكيده بالواتساب' : '43 ventes sauvées via WhatsApp'}
-          </div>
-        </div>
-
-      </div>
-
-      {/* Main Content Split: Live Orders + Carrier Matrix */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        {/* Left 2 Cols: Live Scored Orders Table */}
-        <div className="lg:col-span-2 bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="text-xs uppercase font-bold tracking-wider text-[#d2ff3a]">
-                {isAr ? 'الطلبيات الحديثة' : 'Flux en Temps Réel'}
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#f5f6f5] mt-1">
-                {isAr ? 'آخر الشحنات والطلبيات' : 'Dernières Expéditions COD'}
-              </h2>
-            </div>
-            <Link
-              to="/dashboard/orders"
-              className="text-xs font-semibold text-[#d2ff3a] hover:text-[#f5f6f5] flex items-center gap-1 transition"
-            >
-              <span>{isAr ? `عرض الكل (${orders.length})` : `Voir tout (${orders.length})`}</span>
-              <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
-            </Link>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left rtl:text-right text-xs">
+      <div className="ui-grid-2b">
+        <Panel
+          flush
+          title={L('Dernières commandes', 'Latest orders', 'آخر الطلبيات')}
+          actions={<Link to="/dashboard/orders" className="ui-link">{L('Toutes', 'All orders', 'الكل')}<ChevronRight size={14} /></Link>}
+        >
+          <div className="ui-table-wrap">
+            <table className="ui-table">
               <thead>
-                <tr className="border-b border-[#7fe7ff]/10 text-[#8e9891] uppercase tracking-wider text-[10px]">
-                  <th className="py-3 px-3">{isAr ? 'الرقم' : 'Réf'}</th>
-                  <th className="py-3 px-3">{isAr ? 'الزبون' : 'Client'}</th>
-                  <th className="py-3 px-3">{isAr ? 'الوجهة' : 'Destination'}</th>
-                  <th className="py-3 px-3">{isAr ? 'المبلغ' : 'Montant'}</th>
-                  <th className="py-3 px-3">{isAr ? 'درجة الأمان' : 'Score Risque'}</th>
-                  <th className="py-3 px-3">{isAr ? 'الحالة' : 'Statut'}</th>
+                <tr>
+                  <th>{L('Commande', 'Order', 'الطلبية')}</th>
+                  <th>{L('Client', 'Customer', 'الزبون')}</th>
+                  <th className="is-num">{L('Montant', 'Amount', 'المبلغ')}</th>
+                  <th>{L('Statut', 'Status', 'الحالة')}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#7fe7ff]/08">
-                {orders.slice(0, 6).map((order) => {
-                  const isSafe = (order.antiRetourScore ?? 85) >= 70;
-                  return (
-                    <tr key={order.id} className="hover:bg-[#161917]/50 transition-colors">
-                      <td className="py-3.5 px-3 font-mono font-semibold text-[#d2ff3a]">{order.id}</td>
-                      <td className="py-3.5 px-3 font-medium text-[#f5f6f5]">{order.customerName}</td>
-                      <td className="py-3.5 px-3 text-[#ccd0cd]">
-                        <div>{isAr ? `ولاية ${order.wilayaCode}` : `Wilaya ${order.wilayaCode}`}</div>
-                        <div className="text-[10px] text-[#8e9891]">{order.deliveryType}</div>
-                      </td>
-                      <td className="py-3.5 px-3 font-mono font-semibold text-[#f5f6f5]">
-                        {(order.total || order.subtotal || 0).toLocaleString()} DZD
-                      </td>
-                      <td className="py-3.5 px-3">
-                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold font-mono ${
-                          isSafe 
-                            ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' 
-                            : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
-                        }`}>
-                          {order.antiRetourScore ?? 88}/100
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-3">
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                          order.status === 'Delivered' ? 'bg-emerald-500/15 text-emerald-400' :
-                          order.status === 'In Transit' ? 'bg-[#d2ff3a]/10 text-[#7fe7ff]' :
-                          order.status === 'Returned' ? 'bg-rose-500/15 text-rose-400' :
-                          'bg-[#161917] text-[#ccd0cd]'
-                        }`}>
-                          {isAr ? (
-                            order.status === 'Delivered' ? 'تم التسليم' :
-                            order.status === 'In Transit' ? 'في الطريق' :
-                            order.status === 'Returned' ? 'مرتجع' : 'قيد المعالجة'
-                          ) : order.status}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
+              <tbody>
+                {recent.map((o) => (
+                  <tr key={o.id} onClick={() => navigate(`/dashboard/orders?q=${o.id}`)}>
+                    <td><span className="ui-cell"><b className="ui-mono">{o.id}</b><small>{dateTime(o.createdAt, language)}</small></span></td>
+                    <td><span className="ui-cell"><b>{o.customerName}</b><small>{o.wilayaCode} {o.wilayaName}</small></span></td>
+                    <td className="is-num"><b style={{ color: 'var(--t1)', fontWeight: 600 }}>{fmtDZD(o.total)}</b></td>
+                    <td><Status status={o.status} lang={language} /></td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
-        </div>
+        </Panel>
 
-        {/* Right 1 Col: Carrier Routing Intelligence + Akira Card */}
-        <div className="bg-[#0f1110] border border-[#7fe7ff]/12 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl flex flex-col justify-between">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#d2ff3a]">
-                {isAr ? 'الربط المباشر' : 'Carrier Matrix'}
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                {isAr ? 'متصل ومحدث' : 'Direct Sync'}
-              </span>
-            </div>
-
-            <h3 className="text-xl font-bold text-[#f5f6f5]">
-              {isAr ? 'توزيع شركات التوصيل' : 'Routage Transporteurs'}
-            </h3>
-            <p className="text-xs text-[#ccd0cd] leading-relaxed">
-              {isAr 
-                ? 'يقوم أكيرا بتوجيه كل طرد إلى الناقل الأسرع والأعلى تسليماً في كل بلدية بين يليدين وزر إكسبريس.' 
-                : 'Akira répartit dynamiquement vos colis entre Yalidine Express et ZR Express selon les taux de livraison réels de chaque wilaya.'}
-            </p>
-
-            <div className="space-y-3 pt-2">
-              <div className="p-4 rounded-2xl bg-[#141716] border border-[#7fe7ff]/10 space-y-2">
-                <div className="flex justify-between items-center text-xs">
-                  <span className="font-bold text-[#f5f6f5]">Yalidine Express</span>
-                  <span className="text-[#d2ff3a] font-mono font-bold">94.2% {isAr ? 'نجاح' : 'succès'}</span>
-                </div>
-                <div className="w-full bg-[#171b19] rounded-full h-1.5 overflow-hidden">
-                  <div className="ak-fill h-full rounded-full" style={{ width: '94.2%' }} />
-                </div>
-                <div className="text-[10px] text-[#8e9891] flex justify-between">
-                  <span>{isAr ? 'الموصى بها: الجزائر، وهران، البليدة' : 'Recommandé: Alger, Oran, Blida'}</span>
-                  <span>Stop-Desk</span>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#141716] border border-[#7fe7ff]/10 space-y-2">
-                <div className="flex justify-between items-center text-xs">
-                  <span className="font-bold text-[#f5f6f5]">ZR Express</span>
-                  <span className="text-emerald-400 font-mono font-bold">89.8% {isAr ? 'نجاح' : 'succès'}</span>
-                </div>
-                <div className="w-full bg-[#171b19] rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-emerald-500 h-full rounded-full" style={{ width: '89.8%' }} />
-                </div>
-                <div className="text-[10px] text-[#8e9891] flex justify-between">
-                  <span>{isAr ? 'الموصى بها: الجنوب والهضاب العليا' : 'Recommandé: Sud & Hauts Plateaux'}</span>
-                  <span>{isAr ? 'توصيل للمنزل' : 'Domicile'}</span>
-                </div>
-              </div>
-            </div>
+        <Panel
+          flush
+          title={L('Transporteurs', 'Couriers', 'شركات التوصيل')}
+          sub={L('Sur les 69 wilayas', 'Across the 69 wilayas', 'على مستوى 69 ولاية')}
+          actions={<Link to="/dashboard/couriers" className="ui-link">{L('Gérer', 'Manage', 'إدارة')}<ChevronRight size={14} /></Link>}
+        >
+          <div className="ui-table-wrap">
+            <table className="ui-table">
+              <thead>
+                <tr>
+                  <th>{L('Transporteur', 'Courier', 'الناقل')}</th>
+                  <th className="is-num">{L('Livraison', 'Delivered', 'التسليم')}</th>
+                  <th className="is-num">{L('Délai', 'Lead time', 'المدة')}</th>
+                  <th className="is-num">{L('Part', 'Share', 'الحصة')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COURIERS.map((c) => (
+                  <tr key={c.id} style={{ cursor: 'default' }}>
+                    <td><span className="ui-cell"><b>{c.name}</b><small>{L(`${c.wilayas} wilayas attribuées`, `${c.wilayas} wilayas assigned`, `${c.wilayas} ولاية`)}</small></span></td>
+                    <td className="is-num">{pct(c.rate)}</td>
+                    <td className="is-num">{L(`${fmt(c.days, 1)} j`, `${fmt(c.days, 1)} d`, `${fmt(c.days, 1)} يوم`)}</td>
+                    <td className="is-num">{pct(c.share, 0)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-
-          <Link
-            to="/dashboard/couriers"
-            className="w-full py-3.5 rounded-2xl bg-[#101211] hover:bg-[#161917] text-[#f5f6f5] font-semibold text-xs transition text-center flex items-center justify-center gap-2 border border-[#7fe7ff]/16 shadow-sm"
-          >
-            <span>{isAr ? 'إدارة حسابات التوصيل' : 'Gérer les Comptes Transporteurs'}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#d2ff3a]" />
-          </Link>
-        </div>
-
+        </Panel>
       </div>
-
     </div>
   );
 }

@@ -160,24 +160,14 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 4px 8px; border-r
 .cmd-item.is-active .cmd-enter { opacity: .7; }
 .cmd-empty { padding: 30px; text-align: center; color: var(--muted); }
 
-/* ---------- page content: glass cards, pills and tables for every app page ---------- */
-.app-main [class*='rounded-3xl'][class*='border'], .app-main [class*='rounded-2xl'][class*='border'][class*='bg-[#1'],
-.adm-main [class*='rounded-3xl'][class*='border'], .adm-main [class*='rounded-2xl'][class*='border'][class*='bg-[#1'] {
-  background: var(--grad-soft), var(--ink-2);
-  border-color: var(--line);
-  box-shadow: inset 0 1px 0 rgba(232, 244, 238, 0.09);
-}
-.app-main [class*='rounded-3xl'][class*='border'] { transition: border-color .4s, transform .6s var(--ease); }
-.app-main [class*='rounded-3xl'][class*='border']:hover { border-color: rgba(210, 255, 58, 0.3); }
-.app-main h1 { font-size: clamp(2rem, 3.4vw, 3.1rem) !important; letter-spacing: -0.045em; line-height: 1 !important; }
-.app-main h2 { letter-spacing: -0.035em; }
-.app-main table th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.app-main table tbody tr { transition: background .25s; }
-.app-main table tbody tr:hover { background: rgba(210, 255, 58, 0.05); }
-.app-main input:not([type='checkbox']):not([type='radio']):not([type='range']), .app-main select, .app-main textarea { border-radius: 14px; transition: box-shadow .3s, border-color .3s; }
-.app-main input:focus, .app-main select:focus, .app-main textarea:focus { outline: none; border-color: var(--choc-300) !important; box-shadow: 0 0 0 4px rgba(210, 255, 58, 0.056); }
-.app-main button { transition: transform .35s var(--ease), background .25s, color .25s, border-color .25s, box-shadow .35s; }
-.app-main button:active { transform: scale(.97); }
+/* ---------- page content: shared defaults for older app pages (ui.css refines them) ---------- */
+.adm-main [class*='rounded-3xl'][class*='border'], .adm-main [class*='rounded-2xl'][class*='border'][class*='bg-[#1'] { background: var(--ink-2); border-color: var(--line); box-shadow: none; }
+.app-main table tbody tr { transition: background .15s; }
+.app-main table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+.app-main input:not([type='checkbox']):not([type='radio']):not([type='range']), .app-main select, .app-main textarea { border-radius: 9px; transition: box-shadow .2s, border-color .2s; }
+.app-main input:focus, .app-main select:focus, .app-main textarea:focus { outline: none; }
+.app-main :not(.ui-input) > input:focus, .app-main select:not(.ui-select):focus, .app-main textarea:focus { border-color: rgba(210, 255, 58, 0.6) !important; box-shadow: 0 0 0 3px rgba(210, 255, 58, 0.12); }
+.app-main button { transition: background .2s, color .2s, border-color .2s, box-shadow .2s; }
 
 /* ---------- new module pages (call queue, returns center) ---------- */
 .pg { display: grid; gap: 22px; }

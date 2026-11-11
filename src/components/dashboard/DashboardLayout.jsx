@@ -4,8 +4,7 @@ import Sidebar from './Sidebar';
 import Topbar from './Topbar';
 import OnboardingBar from './OnboardingBar';
 import CommandPalette from './CommandPalette';
-import { useReveal, ScrollTrigger } from '../../lib/motion';
-import { useAkira } from '../../context/AkiraContext';
+import { ScrollTrigger } from '../../lib/motion';
 
 export default function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -13,11 +12,7 @@ export default function DashboardLayout() {
   const [scrolled, setScrolled] = useState(false);
   const bar = useRef(null);
   const { pathname } = useLocation();
-  const { language } = useAkira();
   const main = useRef(null);
-
-  // Blocks of every page rise into place as they scroll into view.
-  useReveal(main, ':scope > * > *', [pathname, language]);
 
   useEffect(() => { window.scrollTo(0, 0); setSidebarOpen(false); ScrollTrigger.refresh(); }, [pathname]);
 
@@ -48,7 +43,7 @@ export default function DashboardLayout() {
       <div className="app-body">
         <Topbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} onOpenPalette={() => setPalette(true)} scrolled={scrolled} />
         <OnboardingBar />
-        <main className="app-main" ref={main}>
+        <main className="app-main" ref={main} key={pathname}>
           <Outlet />
         </main>
       </div>
