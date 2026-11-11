@@ -15,7 +15,7 @@ export default function PublicLayout() {
   useEffect(() => { scrollToTop(); }, [pathname]);
 
   // Inner pages: blocks rise into place as they scroll into view (the landing runs its own choreography).
-  useReveal(main, ':scope > :not(.fl) > *, :scope > :not(.fl) > * > section', [pathname, language]);
+  useReveal(main, ':scope > :not(.fl):not(.pg-site) > *, :scope > :not(.fl):not(.pg-site) > * > section', [pathname, language]);
 
   return (
     <div className="ak-public">

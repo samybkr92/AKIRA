@@ -24,3 +24,11 @@
 **CTA inventory.** Sign up: "Essayer gratuitement" (nav pill, hero pill with arrow disc, pricing links, closing pill). Demo: "Voir la démo" (underlined link). Plans: "Voir tous les tarifs".
 
 **Honesty.** No invented performance stats or testimonials. Facts strip uses real figures (69 wilayas, 1 541 communes, 3 couriers, 3 languages). Map delivery rates are labelled as demo data. Map attribution in the footer.
+
+## 2026-11 website rebuild (current)
+
+- **Type:** Panchang (display) + General Sans (text), JetBrains Mono for numbers, IBM Plex Sans Arabic for Arabic. Fontshare ITF Free Font License, self-hosted in `public/fonts`. Clash Display is kept only for the logo wordmark.
+- **Palette:** graphite `#050606`, volt lime `#d2ff3a`; courier states cyan `#5fe3ff` and yellow `#ffe45c`, risk coral `#ff6b5e`.
+- **Landing:** one long scroll film in real-time 3D (`src/film`): phone and score, UI layers, WhatsApp, label onto a parcel, flight over the 69 wilayas, risk shield, dashboard screens, night map. UI is drawn in code and rendered in a second pass without bloom, so text stays sharp. Phones get a lighter render path.
+- **Experience layer (`src/site/experience.jsx`):** preloader, custom cursor (fine pointers only), word-masked letter reveals (Arabic by word, never by letter), scramble labels, magnetic buttons. Everything rests under `prefers-reduced-motion`.
+- **Inner pages (`src/site/page.jsx`):** page hero with a living backdrop, section heads that reveal in view, spotlight cards, one marquee at most, closing band. Copy in `src/data/siteContent.js`, French, English and Arabic, with no invented results.

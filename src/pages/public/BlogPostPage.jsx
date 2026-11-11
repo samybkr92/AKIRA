@@ -1,171 +1,79 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { BLOG_POSTS } from '../../data/mockData';
-import { ArrowLeft, Clock, Calendar, Download, ArrowUpRight, Sparkles, Share2 } from 'lucide-react';
-import HalftoneWaveBackground from '../../components/common/HalftoneWaveBackground';
-import AkiraMascot from '../../components/common/AkiraMascot';
 import { useAkira } from '../../context/AkiraContext';
+import { SplitText } from '../../site/experience';
+import { Spot, Reveal, CtaBand } from '../../site/page';
+import { Magnetic } from '../../site/experience';
+import { Arrow } from '../../components/common/Header';
+import { ScrollTrigger } from '../../lib/motion';
+
+/** The posts are written in a light markdown: ### titles, - and 1. lists, **bold**. */
+function inline(text) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) => (part.startsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : part));
+}
+function Body({ md }) {
+  const lines = md.split('\n').map((l) => l.trim()).filter(Boolean);
+  const out = [];
+  let list = null;
+  const flush = () => { if (list) { out.push(list.ordered ? <ol key={out.length}>{list.items}</ol> : <ul key={out.length}>{list.items}</ul>); list = null; } };
+  lines.forEach((l, i) => {
+    if (l.startsWith('### ')) { flush(); out.push(<h2 key={i}>{l.slice(4)}</h2>); return; }
+    const ul = l.match(/^[-*]\s+(.*)/);
+    const ol = l.match(/^\d+\.\s+(.*)/);
+    if (ul || ol) {
+      const ordered = !!ol;
+      if (!list || list.ordered !== ordered) { flush(); list = { ordered, items: [] }; }
+      list.items.push(<li key={i}>{inline((ul || ol)[1])}</li>);
+      return;
+    }
+    flush();
+    out.push(<p key={i}>{inline(l)}</p>);
+  });
+  flush();
+  return <div className="art-body">{out}</div>;
+}
 
 export default function BlogPostPage() {
   const { slug } = useParams();
   const { language } = useAkira();
-  const isAr = language === 'ar';
-
-  const post = BLOG_POSTS.find(p => p.slug === slug) || BLOG_POSTS[0];
-
-  const handleDownloadSitemap = () => {
-    const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://akira.dz/</loc><priority>1.0</priority></url>
-  <url><loc>https://akira.dz/features</loc><priority>0.9</priority></url>
-  <url><loc>https://akira.dz/pricing</loc><priority>0.9</priority></url>
-  <url><loc>https://akira.dz/about</loc><priority>0.8</priority></url>
-  <url><loc>https://akira.dz/blog</loc><priority>0.8</priority></url>
-  <url><loc>https://akira.dz/blog/${post.slug}</loc><priority>0.7</priority></url>
-</urlset>`;
-    const blob = new Blob([sitemapContent], { type: 'application/xml' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `sitemap-${post.slug}.xml`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
+  const L = (fr, en, ar) => (language === 'ar' ? ar : language === 'en' ? en : fr);
+  const post = BLOG_POSTS.find((p) => p.slug === slug) || BLOG_POSTS[0];
+  const others = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const bar = useRef(null);
+  const art = useRef(null);
+  useEffect(() => {
+    const st = ScrollTrigger.create({ trigger: art.current, start: 'top 20%', end: 'bottom 80%', onUpdate: (s) => { if (bar.current) bar.current.style.transform = `scaleX(${s.progress})`; } });
+    return () => st.kill();
+  }, [slug]);
   return (
-    <div className="blog-post-page font-sans text-[#f5f6f5] min-h-dvh">
-      
-      {/* Top Banner with Halftone Background */}
-      <HalftoneWaveBackground
-        className="pt-28 pb-16 px-6 sm:px-12 relative overflow-hidden"
-        bgColor="#070808"
-        dotColor="245, 239, 230"
-        accentColor="200, 134, 78"
-      >
-        <div className="max-w-4xl mx-auto relative z-10">
-          
-          {/* Top Actions */}
-          <div className="flex items-center justify-between gap-4 mb-8">
-            <Link
-              to="/blog"
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#d2ff3a] hover:text-[#f5f6f5] transition"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>{isAr ? 'العودة إلى جميع الأدلة' : 'Retour aux articles'}</span>
-            </Link>
-
-            <button
-              onClick={handleDownloadSitemap}
-              className="px-4 py-1.5 rounded-full bg-[#101312] hover:bg-[#161917] border border-[rgba(226,240,232,0.2)] text-[11px] font-semibold text-[#ccd0cd] hover:text-[#f5f6f5] transition flex items-center gap-2 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>XML Sitemap</span>
-            </button>
-          </div>
-
-          {/* Meta & Category */}
-          <div className="flex flex-wrap items-center gap-3 text-xs mb-4">
-            <span className="px-3 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 font-bold uppercase text-[10px]">
-              {post.category}
-            </span>
-            <span className="text-[#8e9891] flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5" />
-              {post.date}
-            </span>
-            <span className="text-white/20">•</span>
-            <span className="text-[#8e9891] flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" />
-              {post.readTime}
-            </span>
-          </div>
-
-          {/* Post Title */}
-          <h1 
-            className="text-3xl sm:text-5xl font-black text-[#f5f6f5] tracking-tight leading-tight"
-          >
-            {post.title}
-          </h1>
-
-          <p className="mt-4 text-base sm:text-lg text-[#ccd0cd] leading-relaxed">
-            {post.excerpt}
-          </p>
-
-        </div>
-      </HalftoneWaveBackground>
-
-      {/* Main Post Content */}
-      <section className="max-w-4xl mx-auto px-6 py-12">
-        <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.18)] rounded-3xl p-8 sm:p-12 shadow-2xl space-y-8 text-sm sm:text-base text-[#ccd0cd] leading-relaxed">
-          
-          <div className="p-5 rounded-2xl bg-[#101312] border border-[rgba(226,240,232,0.12)] flex items-center gap-4">
-            <AkiraMascot size={60} mood="happy" showGlow={true} />
-            <div className="text-xs">
-              <strong className="text-[#f5f6f5] block font-bold">Note de recherche Akira</strong>
-              <span className="text-[#ccd0cd]/80">
-                Ce guide est extrait de l'analyse opérationnelle de plus de 45 000 expéditions COD réelles traitées sur le réseau Akira en Algérie.
-              </span>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <h2 
-              className="text-2xl font-bold text-[#f5f6f5] tracking-tight"
-            >
-              1. Le coût réel d'un colis refusé pour un e-commerçant algérien
-            </h2>
-            <p>
-              Contrairement à une idée reçue, un retour n'est pas une simple vente annulée : c'est une perte financière directe et sèche. Entre les frais d'aller (500 à 900 DZD), les frais de retour transporteur (300 à 600 DZD) et le coût d'acquisition média sur TikTok ou Meta (400 à 900 DZD par commande), chaque colis qui revient dans votre atelier vous coûte au bas mot entre 1 200 et 2 400 DZD.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <h2 
-              className="text-2xl font-bold text-[#f5f6f5] tracking-tight"
-            >
-              2. La puissance du retrait en agence (Stop-Desk)
-            </h2>
-            <p>
-              Nos données démontrent que le taux de livraison des colis retirés en bureau Stop-Desk dépasse systématiquement 92%, contre seulement 72% à 78% pour les livraisons à domicile dans certaines wilayas intérieures ou rurales. En incitant l'acheteur avec une réduction tarifaire de 200 à 300 DZD sur les frais de port, le marchand augmente son taux d'encaissement effectif de près de 18 points.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <h2 
-              className="text-2xl font-bold text-[#f5f6f5] tracking-tight"
-            >
-              3. Pourquoi la confirmation WhatsApp surpasse les appels vocaux
-            </h2>
-            <p>
-              Les appels téléphoniques manuels souffrent d'un taux de non-réponse de plus de 40% en journée (heures de bureau, prière, cours). Un message WhatsApp interactif avec un bouton [Confirmer la livraison] offre une friction minimale : le client clique en 2 secondes, et le statut est instantanément synchronisé dans Akira pour déclencher l'impression du bordereau.
-            </p>
-          </div>
-
-          {/* Share & Callout */}
-          <div className="pt-8 border-t border-[rgba(226,240,232,0.12)] flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-semibold text-[#8e9891]">Partager cet article :</span>
-              <a 
-                href={`https://wa.me/?text=${encodeURIComponent(post.title + ' https://akira-snowy-delta.vercel.app/blog/' + post.slug)}`}
-                target="_blank"
-                rel="noreferrer"
-                className="px-3.5 py-1.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-semibold hover:bg-emerald-500/25 transition"
-              >
-                WhatsApp
-              </a>
-            </div>
-
-            <Link
-              to="/register"
-              className="px-6 py-2.5 rounded-full ak-grad text-[#f5f6f5] font-bold text-xs shadow-lg shadow-[#d2ff3a]/15 transition flex items-center gap-2"
-            >
-              <span>{isAr ? 'ابدأ مع أكيرا مجاناً' : 'Démarrer avec Akira'}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
+    <div className="pg-site art">
+      <div className="art-progress"><i ref={bar} /></div>
+      <header className="art-head">
+        <Link to="/blog" className="slink art-back"><Arrow /> {L('Tous les articles', 'All articles', 'كل المقالات')}</Link>
+        <span className="bl-meta">{post.category} · {post.date} · {post.readTime}</span>
+        <SplitText as="h1" lines={[post.title]} lang="fr" step={8} />
+        <p className="art-lead">{post.excerpt}</p>
+        <span className="art-by">{post.author}</span>
+      </header>
+      <article className="art-main" ref={art}><Body md={post.content} /></article>
+      <section className="sw">
+        <span className="sh-label">{L('À lire aussi', 'Read next', 'اقرأ أيضاً')}</span>
+        <div className="grid2">
+          {others.map((p, i) => (
+            <Reveal key={p.id} delay={i * 80}>
+              <Spot as={Link} to={`/blog/${p.slug}`} className="bl-card" data-cursor="view" data-cursor-label={L('Lire', 'Read', 'اقرأ')}>
+                <span className="bl-meta">{p.category} · {p.date}</span>
+                <h3>{p.title}</h3>
+                <p>{p.excerpt}</p>
+              </Spot>
+            </Reveal>
+          ))}
         </div>
       </section>
-
+      <CtaBand title={L(['Passez de la lecture', 'à la pratique.'], ['From reading', 'to doing.'], ['من القراءة', 'إلى التطبيق.'])} lang={language}>
+        <Magnetic><Link to="/register" className="sbtn" data-cursor="link"><span>{L('Essayer gratuitement', 'Start free', 'جرّب مجاناً')}</span><i><Arrow /></i></Link></Magnetic>
+      </CtaBand>
     </div>
   );
 }
