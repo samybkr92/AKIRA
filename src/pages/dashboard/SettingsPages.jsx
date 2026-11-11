@@ -1,313 +1,117 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { Check, Copy, Save, Eye, EyeOff } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import { 
-  Settings, 
-  Shield, 
-  Bell, 
-  Key, 
-  Save, 
-  Check,
-  Building2,
-  Copy
-} from 'lucide-react';
+import { PageHeader, Panel, Tabs, Toggle, pick } from '../../components/ui/kit';
+
+const SECTIONS = ['business', 'notifications', 'api', 'security'];
 
 export default function SettingsPages() {
   const { user, setUser, language } = useAkira();
-  const isAr = language === 'ar';
-  const [activeTab, setActiveTab] = useState('profile');
+  const L = (fr, en, ar) => pick(language, fr, en, ar);
+  const { section } = useParams();
+  const navigate = useNavigate();
+  const tab = SECTIONS.includes(section) ? section : 'business';
+  const go = (id) => navigate(id === 'business' ? '/dashboard/settings' : `/dashboard/settings/${id}`);
 
-  // Tab 1: Profile & Company
-  const [bName, setBName] = useState(user.businessName);
-  const [uName, setUName] = useState(user.name);
-  const [uEmail, setUEmail] = useState(user.email);
-  const [uPhone, setUPhone] = useState(user.phone);
-  const [rcNumber, setRcNumber] = useState('16/00-1928491B24');
-  const [nifNumber, setNifNumber] = useState('002416091823901');
+  const [biz, setBiz] = useState({ businessName: user.businessName, name: user.name, email: user.email, phone: user.phone || '', rc: '16/00-1928491B24', nif: '002416091823901', address: 'Cité 8 Mai 1945, Bab Ezzouar, Alger' });
+  const [notif, setNotif] = useState({ risky: true, returns: true, digest: true, stock: true, wa: false });
+  const [sec, setSec] = useState({ twofa: true, alerts: true });
+  const [hook, setHook] = useState('https://mon-serveur.dz/api/akira-webhook');
+  const [showKey, setShowKey] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [saved, setSaved] = useState(false);
+  useEffect(() => { setSaved(false); }, [tab]);
 
-  // Tab 2: WhatsApp & Notifications
-  const [notifyOnHighRisk, setNotifyOnHighRisk] = useState(true);
-  const [notifyOnReturn, setNotifyOnReturn] = useState(true);
-  const [dailyDigest, setDailyDigest] = useState(true);
-
-  // Tab 3: API & Webhooks
-  const [merchantApiKey] = useState('akira_live_sec_8921098492019482');
-  const [webhookUrl, setWebhookUrl] = useState('https://mon-serveur.dz/api/akira-webhook');
-  const [copiedKey, setCopiedKey] = useState(false);
-
-  const [savedToast, setSavedToast] = useState(false);
-
-  const handleSave = (e) => {
+  const key = 'akira_live_sec_8921098492019482';
+  const set = (k) => (e) => setBiz({ ...biz, [k]: e.target.value });
+  const saveBiz = (e) => {
     e.preventDefault();
-    if (setUser) {
-      setUser(prev => ({
-        ...prev,
-        businessName: bName,
-        name: uName,
-        email: uEmail,
-        phone: uPhone
-      }));
-    }
-    setSavedToast(true);
-    setTimeout(() => setSavedToast(false), 3000);
+    setUser((prev) => ({ ...prev, businessName: biz.businessName, name: biz.name, email: biz.email, phone: biz.phone }));
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2500);
   };
-
-  const handleCopyKey = () => {
-    navigator.clipboard.writeText(merchantApiKey);
-    setCopiedKey(true);
-    setTimeout(() => setCopiedKey(false), 2500);
-  };
-
-  const tabs = [
-    { id: 'profile', label: isAr ? 'بيانات المتجر والشركة' : 'Établissement & RC', icon: Building2 },
-    { id: 'notifications', label: isAr ? 'تأكيدات واتساب والتنبيهات' : 'WhatsApp & Alertes', icon: Bell },
-    { id: 'api', label: isAr ? 'مفاتيح الربط API' : 'Clés API & Webhooks', icon: Key },
-    { id: 'security', label: isAr ? 'الأمان وحماية الحساب' : 'Sécurité & 2FA', icon: Shield }
-  ];
+  const copy = () => { navigator.clipboard?.writeText(key).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 2000); };
 
   return (
-    <div className="space-y-8 max-w-5xl font-sans">
-      
-      {/* Page Header */}
-      <div>
-        <div className="flex items-center gap-2">
-          <span className="px-3.5 py-1 rounded-full bg-[#d2ff3a]/10 text-[#d2ff3a] border border-[#d2ff3a]/15 text-xs font-semibold flex items-center gap-1.5">
-            <Settings className="w-3.5 h-3.5" />
-            <span>{isAr ? 'الإعدادات والملف التعريفي' : 'Configuration & Sécurité'}</span>
-          </span>
-          <span className="text-xs text-[#8e9891]">{isAr ? 'حساب التاجر المعتمد' : 'Profil Établissement'}</span>
-        </div>
-        <h1 className="text-2xl sm:text-4xl font-black text-[#f5f6f5] tracking-tight mt-2">
-          {isAr ? 'إعدادات حساب المتجر' : 'Paramètres du Compte Marchand'}
-        </h1>
-        <p className="text-xs sm:text-sm text-[#ccd0cd] mt-1">
-          {isAr 
-            ? 'البيانات التجارية، إعدادات الفوترة، معلومات السجل التجاري وخيارات الأمان.' 
-            : "Coordonnées de facturation, informations légales de votre société et préférences d'automatisation."}
-        </p>
-      </div>
+    <div className="ui-page">
+      <PageHeader title={L('Paramètres', 'Settings', 'الإعدادات')} sub={L('Votre entreprise, vos alertes, vos accès techniques.', 'Your business, your alerts, your technical access.', 'مؤسستك، تنبيهاتك، ووصولك التقني.')}>
+        <Tabs value={tab} onChange={go} items={[
+          { id: 'business', label: L('Entreprise', 'Business', 'المؤسسة') },
+          { id: 'notifications', label: L('Notifications', 'Notifications', 'الإشعارات') },
+          { id: 'api', label: L('API et webhooks', 'API and webhooks', 'API والويب هوك') },
+          { id: 'security', label: L('Sécurité', 'Security', 'الأمان') },
+        ]} />
+      </PageHeader>
 
-      {savedToast && (
-        <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2 shadow-lg">
-          <Check size={18} />
-          <span>{isAr ? 'تم حفظ التعديلات ومزامنتها بنجاح.' : 'Paramètres enregistrés et synchronisés avec succès.'}</span>
-        </div>
-      )}
-
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[rgba(226,240,232,0.12)] pb-3">
-        {tabs.map(tab => {
-          const Icon = tab.icon;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
-                activeTab === tab.id
-                  ? 'ak-grad text-[#f5f6f5] shadow-md shadow-[#d2ff3a]/15 border border-[#d2ff3a]/15'
-                  : 'bg-[#101211] hover:bg-[#161917] text-[#ccd0cd] border border-[rgba(226,240,232,0.1)]'
-              }`}
-            >
-              <Icon className="w-4 h-4" />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Tab 1: Profile & Company */}
-      {activeTab === 'profile' && (
-        <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
-          <h3 className="text-lg font-bold text-[#f5f6f5]">
-            {isAr ? 'المعلومات القانونية والتجارية' : "Informations Légales de l'Établissement"}
-          </h3>
-
-          <form onSubmit={handleSave} className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">
-              <div>
-                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'اسم المتجر أو العلامة التجارية' : 'Raison Sociale / Marque Commerciale'}</label>
-                <input 
-                  type="text" 
-                  value={bName} 
-                  onChange={(e) => setBName(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] outline-none focus:border-[#d2ff3a] transition" 
-                />
-              </div>
-
-              <div>
-                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'اسم ولقب المسير' : 'Nom & Prénom du Gérant'}</label>
-                <input 
-                  type="text" 
-                  value={uName} 
-                  onChange={(e) => setUName(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] outline-none focus:border-[#d2ff3a] transition" 
-                />
-              </div>
-
-              <div>
-                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'رقم السجل التجاري (RC)' : 'Numéro de Registre de Commerce (RC)'}</label>
-                <input 
-                  type="text" 
-                  value={rcNumber} 
-                  onChange={(e) => setRcNumber(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] font-mono outline-none focus:border-[#d2ff3a] transition" 
-                />
-              </div>
-
-              <div>
-                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'الرقم التعريفي الجبائي (NIF)' : "Numéro d'Identification Fiscale (NIF)"}</label>
-                <input 
-                  type="text" 
-                  value={nifNumber} 
-                  onChange={(e) => setNifNumber(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] font-mono outline-none focus:border-[#d2ff3a] transition" 
-                />
-              </div>
-
-              <div>
-                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'البريد الإلكتروني المهني' : 'Email Professionnel Déclaré'}</label>
-                <input 
-                  type="email" 
-                  value={uEmail} 
-                  onChange={(e) => setUEmail(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] outline-none focus:border-[#d2ff3a] transition" 
-                />
-              </div>
-
-              <div>
-                <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'رقم الهاتف الرئيسي' : 'Numéro de Téléphone Principal (DZ)'}</label>
-                <input 
-                  type="tel" 
-                  value={uPhone} 
-                  onChange={(e) => setUPhone(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] font-mono outline-none focus:border-[#d2ff3a] transition" 
-                />
-              </div>
+      {tab === 'business' && (
+        <Panel title={L('Informations de l\'entreprise', 'Business details', 'معلومات المؤسسة')} sub={L('Elles apparaissent sur vos bordereaux et vos factures.', 'They appear on your labels and invoices.', 'تظهر على البوالص والفواتير.')}>
+          <form className="st-form" onSubmit={saveBiz}>
+            <div className="pd-row">
+              <label className="ui-field">{L('Nom de la boutique', 'Store name', 'اسم المتجر')}<span className="ui-input"><input value={biz.businessName} onChange={set('businessName')} required /></span></label>
+              <label className="ui-field">{L('Responsable', 'Owner', 'المسؤول')}<span className="ui-input"><input value={biz.name} onChange={set('name')} /></span></label>
             </div>
-
-            <div className="pt-2 flex justify-end">
-              <button 
-                type="submit" 
-                className="flex items-center gap-2 px-6 py-2.5 rounded-full ak-grad hover:brightness-110 text-[#f5f6f5] text-xs font-semibold shadow-md shadow-[#d2ff3a]/15 transition cursor-pointer"
-              >
-                <Save className="w-3.5 h-3.5" />
-                <span>{isAr ? 'حفظ البيانات' : 'Enregistrer les Modifications'}</span>
-              </button>
+            <div className="pd-row">
+              <label className="ui-field">E-mail<span className="ui-input"><input type="email" value={biz.email} onChange={set('email')} dir="ltr" /></span></label>
+              <label className="ui-field">{L('Téléphone', 'Phone', 'الهاتف')}<span className="ui-input"><input value={biz.phone} onChange={set('phone')} dir="ltr" /></span></label>
             </div>
+            <label className="ui-field">{L('Adresse d\'expédition', 'Shipping address', 'عنوان الشحن')}<span className="ui-input"><input value={biz.address} onChange={set('address')} /></span></label>
+            <div className="pd-row">
+              <label className="ui-field">{L('Registre du commerce (RC)', 'Trade register (RC)', 'السجل التجاري')}<span className="ui-input"><input value={biz.rc} onChange={set('rc')} dir="ltr" /></span></label>
+              <label className="ui-field">NIF<span className="ui-input"><input value={biz.nif} onChange={set('nif')} dir="ltr" /></span></label>
+            </div>
+            <div><button type="submit" className="ui-btn ui-btn--primary">{saved ? <><Check size={15} />{L('Enregistré', 'Saved', 'تم الحفظ')}</> : <><Save size={15} />{L('Enregistrer', 'Save', 'حفظ')}</>}</button></div>
           </form>
-        </div>
+        </Panel>
       )}
 
-      {/* Tab 2: WhatsApp & Notifications */}
-      {activeTab === 'notifications' && (
-        <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl text-xs">
-          <h3 className="text-lg font-bold text-[#f5f6f5]">
-            {isAr ? 'إشعارات وتأكيدات واتساب' : 'Automatisations WhatsApp & Notifications'}
-          </h3>
-
-          <div className="space-y-4">
-            <label className="flex items-center justify-between p-4 rounded-2xl bg-[#101211] border border-[rgba(226,240,232,0.1)] cursor-pointer">
-              <div>
-                <div className="font-semibold text-[#f5f6f5]">{isAr ? 'تنبيه فوري عند اكتشاف طلب مشبوه' : 'Alerte immédiate en cas de score anti-retour critique (< 50)'}</div>
-                <div className="text-[#8e9891] text-[11px] mt-0.5">{isAr ? 'إرسال إشعار لك قبل إخراج الطرد' : 'Notification push et WhatsApp avant expédition'}</div>
-              </div>
-              <input 
-                type="checkbox" 
-                checked={notifyOnHighRisk} 
-                onChange={(e) => setNotifyOnHighRisk(e.target.checked)} 
-                className="w-4 h-4 accent-[#d2ff3a]"
-              />
-            </label>
-
-            <label className="flex items-center justify-between p-4 rounded-2xl bg-[#101211] border border-[rgba(226,240,232,0.1)] cursor-pointer">
-              <div>
-                <div className="font-semibold text-[#f5f6f5]">{isAr ? 'إشعار فوري عند إرجاع أي طرد من شركة التوصيل' : 'Notification en cas de retour (RTS) déclaré par le transporteur'}</div>
-                <div className="text-[#8e9891] text-[11px] mt-0.5">{isAr ? 'لتحديد سبب الرفض وإعادة محاولة التسليم' : 'Déclenche immédiatement une tentative de réconciliation WhatsApp'}</div>
-              </div>
-              <input 
-                type="checkbox" 
-                checked={notifyOnReturn} 
-                onChange={(e) => setNotifyOnReturn(e.target.checked)} 
-                className="w-4 h-4 accent-[#d2ff3a]"
-              />
-            </label>
-
-            <label className="flex items-center justify-between p-4 rounded-2xl bg-[#101211] border border-[rgba(226,240,232,0.1)] cursor-pointer">
-              <div>
-                <div className="font-semibold text-[#f5f6f5]">{isAr ? 'الملخص اليومي للمبيعات والأرباح' : 'Résumé quotidien par WhatsApp chaque soir'}</div>
-                <div className="text-[#8e9891] text-[11px] mt-0.5">{isAr ? 'تقرير بأهم الأرقام في الساعة 20:00' : 'Bilan des commandes livrées, encaissées et du chiffre net'}</div>
-              </div>
-              <input 
-                type="checkbox" 
-                checked={dailyDigest} 
-                onChange={(e) => setDailyDigest(e.target.checked)} 
-                className="w-4 h-4 accent-[#d2ff3a]"
-              />
-            </label>
-          </div>
-        </div>
+      {tab === 'notifications' && (
+        <Panel title={L('Ce qui vous est signalé', 'What you are told about', 'ما يتم إبلاغك به')}>
+          <Toggle checked={notif.risky} onChange={(v) => setNotif({ ...notif, risky: v })} label={L('Commande à risque', 'Risky order', 'طلبية خطرة')} hint={L('Score anti-retour sous 50 ou numéro déjà retourné.', 'Anti-return score under 50 or a number that returned before.', 'تقييم أقل من 50 أو رقم أرجع سابقاً.')} />
+          <Toggle checked={notif.returns} onChange={(v) => setNotif({ ...notif, returns: v })} label={L('Colis retourné', 'Parcel returned', 'طرد مرتجع')} hint={L('Dès que le transporteur déclare un retour.', 'As soon as the courier reports a return.', 'فور إبلاغ شركة التوصيل بمرتجع.')} />
+          <Toggle checked={notif.stock} onChange={(v) => setNotif({ ...notif, stock: v })} label={L('Stock bas', 'Low stock', 'مخزون منخفض')} hint={L('Quand un produit passe sous son seuil.', 'When a product goes below its threshold.', 'عندما ينزل منتج تحت حدّه.')} />
+          <Toggle checked={notif.digest} onChange={(v) => setNotif({ ...notif, digest: v })} label={L('Résumé du matin', 'Morning summary', 'ملخص الصباح')} hint={L('Chaque jour à 8 h : commandes, appels à passer, encaissements.', 'Every day at 8 am: orders, calls to make, cash collected.', 'كل يوم على 8 صباحاً: الطلبيات، المكالمات، التحصيل.')} />
+          <Toggle checked={notif.wa} onChange={(v) => setNotif({ ...notif, wa: v })} label={L('Aussi sur WhatsApp', 'Also on WhatsApp', 'أيضاً على واتساب')} hint={L('Recevez ces alertes sur votre numéro.', 'Get these alerts on your number.', 'استقبل هذه التنبيهات على رقمك.')} />
+        </Panel>
       )}
 
-      {/* Tab 3: API & Webhooks */}
-      {activeTab === 'api' && (
-        <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl text-xs">
-          <h3 className="text-lg font-bold text-[#f5f6f5]">
-            {isAr ? 'مفاتيح الربط والـ Webhooks' : 'Intégration API & Webhooks'}
-          </h3>
-
-          <div className="space-y-4">
-            <div>
-              <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'مفتاح الربط الخاص بمتجرك (API Key)' : 'Clé API Marchand Secrète'}</label>
-              <div className="flex gap-2">
-                <input 
-                  type="text" 
-                  readOnly 
-                  value={merchantApiKey} 
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.18)] text-[#d2ff3a] font-mono"
-                />
-                <button 
-                  onClick={handleCopyKey}
-                  className="px-4 py-2.5 rounded-xl bg-[#d2ff3a]/10 hover:bg-[#d2ff3a]/20 text-[#f5f6f5] border border-[#d2ff3a]/20 font-semibold flex items-center gap-1.5 shrink-0"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>{copiedKey ? (isAr ? 'تم النسخ!' : 'Copié !') : (isAr ? 'نسخ' : 'Copier')}</span>
-                </button>
-              </div>
+      {tab === 'api' && (
+        <div className="ui-grid-2b">
+          <Panel title={L('Clé API', 'API key', 'مفتاح API')} sub={L('Pour connecter votre site, votre ERP ou Zapier. Ne la partagez pas.', 'To connect your site, your ERP or Zapier. Do not share it.', 'لربط موقعك أو نظامك أو Zapier. لا تشاركه.')}>
+            <div className="st-key">
+              <span className="ui-mono" dir="ltr">{showKey ? key : `${key.slice(0, 14)}••••••••••••${key.slice(-4)}`}</span>
+              <button type="button" className="ui-icon-btn" onClick={() => setShowKey(!showKey)} aria-label={showKey ? L('Masquer', 'Hide', 'إخفاء') : L('Afficher', 'Show', 'إظهار')}>{showKey ? <EyeOff size={15} /> : <Eye size={15} />}</button>
+              <button type="button" className="ui-btn" onClick={copy}>{copied ? <><Check size={15} />{L('Copiée', 'Copied', 'نُسخ')}</> : <><Copy size={15} />{L('Copier', 'Copy', 'نسخ')}</>}</button>
             </div>
-
-            <div>
-              <label className="block text-[#ccd0cd] mb-1.5 font-medium">{isAr ? 'رابط الـ Webhook لتلقي تحديثات الطلبيات' : 'URL du Webhook de Réception'}</label>
-              <input 
-                type="url" 
-                value={webhookUrl} 
-                onChange={(e) => setWebhookUrl(e.target.value)} 
-                className="w-full px-4 py-2.5 rounded-xl bg-[#101312] border border-[rgba(226,240,232,0.18)] text-[#f5f6f5] font-mono"
-              />
+          </Panel>
+          <Panel title="Webhook" sub={L('Akira appelle cette adresse à chaque changement de statut.', 'Akira calls this address on every status change.', 'يستدعي أكيرا هذا العنوان عند كل تغيير حالة.')}>
+            <label className="ui-field">URL<span className="ui-input"><input value={hook} onChange={(e) => setHook(e.target.value)} dir="ltr" /></span></label>
+            <div className="st-events">
+              {['order.created', 'order.confirmed', 'order.shipped', 'order.delivered', 'order.returned'].map((ev) => <span key={ev} className="ui-mono">{ev}</span>)}
             </div>
-          </div>
+          </Panel>
         </div>
       )}
 
-      {/* Tab 4: Security */}
-      {activeTab === 'security' && (
-        <div className="bg-[#0d100f] border border-[rgba(226,240,232,0.14)] rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl text-xs">
-          <h3 className="text-lg font-bold text-[#f5f6f5]">
-            {isAr ? 'أمان الحساب والمصادقة الثنائية' : 'Sécurité du Compte & 2FA'}
-          </h3>
-
-          <div className="p-5 rounded-2xl bg-[#101211] border border-[rgba(226,240,232,0.1)] space-y-3">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="font-bold text-sm text-[#f5f6f5]">{isAr ? 'المصادقة الثنائية عبر الرسائل القصيرة (2FA)' : 'Double Authentification (2FA)'}</div>
-                <div className="text-[#ccd0cd]/80 text-xs mt-0.5">{isAr ? 'حماية الحساب برمز تحقق عند كل تسجيل دخول' : 'Sécurise votre compte lors de chaque nouvelle connexion'}</div>
-              </div>
-              <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold border border-emerald-500/30">
-                {isAr ? 'مفعلة ونشطة' : 'Activée'}
-              </span>
+      {tab === 'security' && (
+        <div className="ui-grid-2b">
+          <Panel title={L('Connexion', 'Sign-in', 'تسجيل الدخول')}>
+            <Toggle checked={sec.twofa} onChange={(v) => setSec({ ...sec, twofa: v })} label={L('Double authentification', 'Two-step sign-in', 'التحقق بخطوتين')} hint={L('Un code par SMS à chaque nouvel appareil.', 'A code by SMS on every new device.', 'رمز عبر SMS عند كل جهاز جديد.')} />
+            <Toggle checked={sec.alerts} onChange={(v) => setSec({ ...sec, alerts: v })} label={L('Alerte de connexion', 'Sign-in alert', 'تنبيه الدخول')} hint={L('Un e-mail quand quelqu\'un se connecte depuis un nouvel endroit.', 'An email when someone signs in from a new place.', 'بريد عند الدخول من مكان جديد.')} />
+            <div style={{ marginTop: 14 }}><button type="button" className="ui-btn">{L('Changer le mot de passe', 'Change password', 'تغيير كلمة المرور')}</button></div>
+          </Panel>
+          <Panel flush title={L('Appareils connectés', 'Signed-in devices', 'الأجهزة المتصلة')}>
+            <div className="tm-list">
+              {[['MacBook · Chrome', L('Alger', 'Algiers', 'الجزائر'), L('maintenant', 'now', 'الآن'), true], ['iPhone · Safari', L('Alger', 'Algiers', 'الجزائر'), L('il y a 2 h', '2 h ago', 'قبل ساعتين'), false], ['Windows · Edge', 'Blida', L('hier', 'yesterday', 'أمس'), false]].map(([d, where, when, cur]) => (
+                <div key={d} className="tm-row st-dev">
+                  <span className="ui-cell"><b>{d}</b><small>{where} · {when}</small></span>
+                  {cur ? <span className="ui-status is-ok"><i />{L('Cet appareil', 'This device', 'هذا الجهاز')}</span> : <button type="button" className="ui-btn ui-btn--quiet ui-btn--danger">{L('Déconnecter', 'Sign out', 'خروج')}</button>}
+                </div>
+              ))}
             </div>
-          </div>
+          </Panel>
         </div>
       )}
-
     </div>
   );
 }
