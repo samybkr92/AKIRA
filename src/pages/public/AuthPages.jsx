@@ -131,13 +131,13 @@ export function LoginPage() {
             onClick={handleDemoMerchant}
             className="p-2.5 rounded-xl bg-[#101211] hover:bg-[#161917] border border-[rgba(226,240,232,0.14)] text-[11px] font-semibold text-[#ccd0cd] hover:text-[#f5f6f5] transition text-center"
           >
-            {isAr ? 'تجربة تاجر ⚡' : 'Démo Marchand ⚡'}
+            {isAr ? 'تجربة تاجر' : 'Démo Marchand'}
           </button>
           <button
             onClick={handleDemoAdmin}
             className="p-2.5 rounded-xl bg-[#101211] hover:bg-[#161917] border border-[rgba(226,240,232,0.14)] text-[11px] font-semibold text-[#ccd0cd] hover:text-[#f5f6f5] transition text-center"
           >
-            {isAr ? 'تجربة مدير 🛡️' : 'Démo Admin 🛡️'}
+            {isAr ? 'تجربة مدير' : 'Démo Admin'}
           </button>
         </div>
 

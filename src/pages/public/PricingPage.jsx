@@ -125,8 +125,8 @@ export default function PricingPage() {
                     </h3>
                     <p className="text-xs text-[#ccd0cd] mt-1">{plan.tagline}</p>
                   </div>
-                  <div className="w-10 h-10 rounded-2xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-lg">
-                    {isFeatured ? '🦊' : '📦'}
+                  <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${isFeatured ? 'ak-fill' : 'bg-white/[0.04] border border-white/[0.08] text-[#d2ff3a]'}`}>
+                    {isFeatured ? <Sparkles className="w-4 h-4" /> : <ShieldCheck className="w-4 h-4" />}
                   </div>
                 </div>
 
