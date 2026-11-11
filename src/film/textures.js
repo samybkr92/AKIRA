@@ -46,7 +46,8 @@ function makeText(g, rtl) {
     g.textBaseline = 'alphabetic';
     const atStart = (side === 'start') !== rtl;
     g.textAlign = atStart ? 'left' : 'right';
-    g.direction = rtl ? 'rtl' : 'ltr';
+    // numbers, codes and Latin words keep their order inside an Arabic layout ("7 250 DA", "ORD-9849")
+    g.direction = rtl && /[\u0600-\u06FF]/.test(str) ? 'rtl' : 'ltr';
     g.fillText(str, atStart ? x0 : x1, y);
   };
 }

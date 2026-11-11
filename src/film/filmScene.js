@@ -96,7 +96,7 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   await Promise.all(fonts.map((f) => document.fonts.load(f).catch(() => {})));
   onProgress(0.25);
 
-  const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: !light, alpha: false, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.setClearColor('#050606', 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -162,7 +162,7 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
      rounded edges, Action button and volume keys on the left, side button on the right.
      The Dynamic Island and status bar are drawn in the screen texture (textures.js). */
   // canvases are drawn at about the size they reach on a retina screen in the close-ups
-  const Q = light ? 1.1 : 1.6;
+  const Q = 1.6; // same on every device: phones show the screen as large as desktops do
   const PW = 0.74, PHH = 1.53, PD = 0.082, PR = 0.112, BEZ = 0.019;
   const SW = PW - BEZ * 2, SH = PHH - BEZ * 2;
   const phone = new THREE.Group();
@@ -309,7 +309,9 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   scene.add(dust);
 
   /* ---------------- post ---------------- */
-  const composer = new EffectComposer(renderer);
+  // the composer renders off-screen, where the canvas antialias does not apply: give its target MSAA
+  const msaa = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: renderer.capabilities.isWebGL2 ? 4 : 0 });
+  const composer = new EffectComposer(renderer, msaa);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.5, 0.2);
   composer.addPass(bloom);
@@ -318,6 +320,9 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   /* ---------------- state ---------------- */
   const state = { p: 0, pt: 0, intro: reduced ? 1 : 0, mx: 0, my: 0, hover: null };
   let W = 1, H = 1, raf = 0, running = false, visible = true, last = performance.now(), time = 0, tall = false;
+  // full pixel density (2.5 on phones, 2 elsewhere); lowered a step at a time only if frames run slow
+  let maxDpr = light ? 2.5 : 2;
+  let fpsT = 0, fpsN = 0;
   const pos = new THREE.Vector3(), tgt = new THREE.Vector3(), tmp = new THREE.Vector3();
   const posCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => V(...k[1])), false, 'centripetal');
   const tgtCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => V(...k[2])), false, 'centripetal');
@@ -335,7 +340,7 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   function resize() {
     W = canvasEl.clientWidth || 1; H = canvasEl.clientHeight || 1;
     tall = W / H < 0.9;
-    const dpr = Math.min(window.devicePixelRatio || 1, light ? 1.6 : 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     composer.setPixelRatio(dpr); composer.setSize(W, H);
     bloom.resolution.set(W * dpr * (light ? 0.35 : 0.5), H * dpr * (light ? 0.35 : 0.5));
@@ -387,9 +392,10 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
     const p = reduced ? 0.68 : state.p;
 
     // camera: one curve through the keys, eased per chapter so it settles where the words are read
-    const offX = camAt(p);
+    const offX = camAt(p) * (rtl ? -1 : 1); // in Arabic the words are on the right, so the subject moves left
     if (tall) {
-      tmp.subVectors(pos, tgt).multiplyScalar(1.55);
+      // pull back enough to fit a portrait screen: a lot on phones, less on upright tablets
+      tmp.subVectors(pos, tgt).multiplyScalar(1 + clamp((0.9 - W / H) / 0.44) * 0.55);
       pos.copy(tgt).add(tmp);
     }
     camera.position.set(pos.x + state.mx * 0.18 * idle, pos.y - state.my * 0.12 * idle, pos.z);
@@ -431,8 +437,9 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
     const gone = sstep(p, 0.385, 0.425);
     const from = fromV.copy(phone.position).add(V(0, 0, 0.06));
     const drift = gone * 0.5;
-    place(score, from.clone(), V(-0.95, 3.78 + drift, 1.62), out, { rotY0: 0, rotY1: 0.2, op: out * (1 - gone) });
-    place(chat, from.clone(), V(0.45, 3.35 + drift * 0.6, 1.92), out, { rotY0: 0, rotY1: -0.06, op: out * (1 - gone) });
+    const mx = (x) => (rtl ? 2 * PH.x - x : x); // the layers mirror around the phone in Arabic
+    place(score, from.clone(), V(mx(-0.95), 3.78 + drift, 1.62), out, { rotY0: 0, rotY1: rtl ? -0.2 : 0.2, op: out * (1 - gone) });
+    place(chat, from.clone(), V(mx(0.45), 3.35 + drift * 0.6, 1.92), out, { rotY0: 0, rotY1: rtl ? 0.06 : -0.06, op: out * (1 - gone) });
     redrawChat(Math.floor(seg(p, 0.29, 0.39) * 4.99), seg(p, 0.29, 0.39) % 0.25 > 0.15 && p < 0.39);
 
     // the label prints in its own chapter (rises into view), then flies onto the parcel's lid
@@ -508,8 +515,17 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
 
   function frame(now) {
     if (!running) return;
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const raw = (now - last) / 1000;
+    const dt = Math.min(0.05, raw);
     last = now;
+    // adaptive quality: after warm-up, if the average frame is slower than ~40 fps, lower the density
+    if (raw < 0.25) { fpsT += raw; fpsN += 1; }
+    if (fpsT > 2) {
+      const fps = fpsN / fpsT;
+      fpsT = 0; fpsN = 0;
+      const cur = Math.min(window.devicePixelRatio || 1, maxDpr);
+      if (time > 3 && fps < 40 && cur > 1.25) { maxDpr = Math.max(1.25, cur - 0.35); resize(); }
+    }
     update(dt);
     render();
     raf = requestAnimationFrame(frame);

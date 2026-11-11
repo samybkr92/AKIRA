@@ -280,6 +280,12 @@ html.sn-locked { overflow: hidden; }
   .fl-player { bottom: auto; top: 76px; }
   .fl-grain { display: none; }
 }
+/* upright tablets: the phone layout, the subject on top and the words along the bottom */
+@media (min-width: 761px) and (max-width: 1180px) and (orientation: portrait) {
+  .fl-shade, [dir='rtl'] .fl-shade { background: linear-gradient(180deg, rgba(5, 6, 6, .2) 0%, rgba(5, 6, 6, 0) 34%, rgba(5, 6, 6, .6) 58%, rgba(5, 6, 6, .95) 84%); }
+  .fl-hero, .fl-ch { width: auto; max-width: 820px; inset-inline: 48px; bottom: 72px; top: auto; transform: none; }
+  .fl-rail, .fl-scroll { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .st-ch, .rise { transition: none !important; transform: none !important; opacity: 1 !important; }
   .fl-grain, .fl-scroll i, .fl-kicker i, .pl-mark, .pl-mark path { animation: none; }
@@ -581,3 +587,5 @@ a.spc:hover, .spc.is-lift:hover { transform: translateY(-6px); }
 /* Arabic letters join: in RTL the tracked mono labels drop their letter-spacing, which would pull the letters apart */
 [dir='rtl'] :is(.cur-ring span, .pl-num, .sn-menu nav small, .sf-kicker, .sf-col > span:first-child, .sf-base, .fl-kicker, .fl-ch-n, .fl-stats span, .fl-rail button, .fl-scroll, .fl-player-meta span, .fl-tip span, .fl-label, .fl-plan em, .ph-kicker, .sh-label, .sfield label, .fx-n, .fx-count, .fx-also .spc span, .bill-save, .bill-switch button em, .pr-top em, .pr-note, .smodal-label, .ab-facts span, .ct-side span, .faq-cat, .bl-meta, .art-by, .au-sep) { letter-spacing: 0; }
 [dir='rtl'] .fl-player-meta span { font-size: 11.5px; }
+/* mono spaces are a full em wide; Arabic labels take the Arabic sans so words sit at normal distance */
+[dir='rtl'] :is(.fl-kicker, .fl-ch-n, .fl-stats span, .fl-rail button, .fl-scroll, .fl-player-meta span, .fl-tip span, .fl-label, .ph-kicker, .sh-label, .sf-kicker, .sf-col > span:first-child, .sf-base, .faq-cat, .bl-meta, .au-sep, .sfield label) { font-family: var(--font-sans); }
