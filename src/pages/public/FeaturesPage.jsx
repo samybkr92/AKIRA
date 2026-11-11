@@ -5,6 +5,7 @@ import { FEATURES as F, pick } from '../../data/siteContent';
 import { PageHero, SectionHead, Spot, Reveal, CtaBand } from '../../site/page';
 import { Magnetic } from '../../site/experience';
 import { Arrow } from '../../components/common/Header';
+import { shot } from '../../site/shots';
 
 export default function FeaturesPage() {
   const { language: lang } = useAkira();
@@ -48,13 +49,13 @@ export default function FeaturesPage() {
                 <h2>{t(it.title)}</h2>
                 <p>{t(it.line)}</p>
                 <ul className="dot-list">{t(it.points).map((p) => <li key={p}>{p}</li>)}</ul>
-                <img className="fx-mob" src={it.img} alt={t(it.title)} loading="lazy" />
+                <img className="fx-mob" src={shot(it.img, lang)} alt={t(it.title)} loading="lazy" />
               </article>
             ))}
           </div>
           <div className="fx-media" aria-hidden="true">
             <div className="fx-frame" ref={frame}>
-              {F.items.map((it, i) => <img key={it.id} src={it.img} alt="" className={active === i ? 'is-on' : ''} loading={i < 2 ? 'eager' : 'lazy'} />)}
+              {F.items.map((it, i) => <img key={it.id} src={shot(it.img, lang)} alt="" className={active === i ? 'is-on' : ''} loading={i < 2 ? 'eager' : 'lazy'} />)}
             </div>
             <span className="fx-count"><b>{String(active + 1).padStart(2, '0')}</b> / {String(F.items.length).padStart(2, '0')}</span>
           </div>

@@ -4,8 +4,9 @@ import { BLOG_POSTS } from '../../data/mockData';
 import { useAkira } from '../../context/AkiraContext';
 import { PageHero, Spot, Reveal } from '../../site/page';
 import { Arrow } from '../../components/common/Header';
+import { shot } from '../../site/shots';
 
-const COVERS = ['/film/antiretour.webp', '/film/wilayas.webp', '/film/overview.webp'];
+const COVERS = ['antiretour', 'calls', 'orders'];
 
 export default function BlogPage() {
   const { language } = useAkira();
@@ -25,11 +26,11 @@ export default function BlogPage() {
         {first && (
           <Reveal>
             <Spot as={Link} to={`/blog/${first.slug}`} className="bl-feat" data-cursor="view" data-cursor-label={L('Lire', 'Read', 'اقرأ')}>
-              <div className="bl-img"><img src={COVERS[BLOG_POSTS.indexOf(first) % 3]} alt="" /></div>
+              <div className="bl-img"><img src={shot(COVERS[BLOG_POSTS.indexOf(first) % 3], language)} alt="" /></div>
               <div className="bl-txt">
-                <span className="bl-meta">{first.category} · {first.date} · {first.readTime}</span>
-                <h2>{first.title}</h2>
-                <p>{first.excerpt}</p>
+                <span className="bl-meta">{first.category} · {first.date} · {first.readTime}{language !== 'fr' && <em className="bl-lang">{L('', 'In French', 'بالفرنسية')}</em>}</span>
+                <h2 lang="fr" dir="ltr">{first.title}</h2>
+                <p lang="fr" dir="ltr">{first.excerpt}</p>
                 <span className="slink">{L("Lire l'article", 'Read the article', 'اقرأ المقال')} <Arrow /></span>
               </div>
             </Spot>
@@ -39,10 +40,10 @@ export default function BlogPage() {
           {rest.map((p, i) => (
             <Reveal key={p.id} delay={i * 80}>
               <Spot as={Link} to={`/blog/${p.slug}`} className="bl-card" data-cursor="view" data-cursor-label={L('Lire', 'Read', 'اقرأ')}>
-                <div className="bl-img"><img src={COVERS[BLOG_POSTS.indexOf(p) % 3]} alt="" loading="lazy" /></div>
-                <span className="bl-meta">{p.category} · {p.date}</span>
-                <h3>{p.title}</h3>
-                <p>{p.excerpt}</p>
+                <div className="bl-img"><img src={shot(COVERS[BLOG_POSTS.indexOf(p) % 3], language)} alt="" loading="lazy" /></div>
+                <span className="bl-meta">{p.category} · {p.date}{language !== 'fr' && <em className="bl-lang">{L('', 'In French', 'بالفرنسية')}</em>}</span>
+                <h3 lang="fr" dir="ltr">{p.title}</h3>
+                <p lang="fr" dir="ltr">{p.excerpt}</p>
               </Spot>
             </Reveal>
           ))}

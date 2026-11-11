@@ -4,6 +4,7 @@ import { useAkira } from '../../context/AkiraContext';
 import AkiraLogo from '../../components/common/AkiraLogo';
 import { LangSwitch, Arrow } from '../../components/common/Header';
 import { SplitText, Cursor } from '../../site/experience';
+import { shot as shotOf } from '../../site/shots';
 
 const DEMO_USER = {
   id: 'usr-8819', name: 'Mohamed Amine', role: 'merchant_owner', businessName: 'DzAir Tech Store', phone: '0550123489',
@@ -17,7 +18,7 @@ const useL = () => {
 };
 
 /** Split screen: the form, and the product on a tilted screen. */
-function AuthShell({ title, sub, children, foot, visualTitle, shot = '/film/overview.webp' }) {
+function AuthShell({ title, sub, children, foot, visualTitle, shot = 'overview' }) {
   const [L, lang] = useL();
   const [on, setOn] = useState(false);
   useEffect(() => { const t = setTimeout(() => setOn(true), 80); return () => clearTimeout(t); }, []);
@@ -25,8 +26,8 @@ function AuthShell({ title, sub, children, foot, visualTitle, shot = '/film/over
     const el = e.currentTarget.querySelector('.au-shot');
     if (!el) return;
     const r = e.currentTarget.getBoundingClientRect();
-    el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * -12 - 10}deg`);
-    el.style.setProperty('--rx', `${((e.clientY - r.top) / r.height - 0.5) * 8 + 6}deg`);
+    el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * -8 - 6}deg`);
+    el.style.setProperty('--rx', `${((e.clientY - r.top) / r.height - 0.5) * 6 + 4}deg`);
   };
   return (
     <div className={`au${on ? ' is-in' : ''}`}>
@@ -47,9 +48,11 @@ function AuthShell({ title, sub, children, foot, visualTitle, shot = '/film/over
         <i className="au-glow" />
         <i className="au-grid" />
         <p className="au-quote">{visualTitle || L('Moins de colis qui reviennent.', 'Fewer parcels coming back.', 'طرود أقل تعود إليك.')}</p>
-        <div className="au-shot"><img src={shot} alt="" /></div>
-        <div className="au-chip au-chip--a"><b>88</b><span>{L('Score anti-retour', 'Anti-return score', 'تقييم المرتجعات')}</span></div>
-        <div className="au-chip au-chip--b"><i />{L('Commande confirmée sur WhatsApp', 'Order confirmed on WhatsApp', 'تأكيد الطلبية على واتساب')}</div>
+        <div className="au-shot"><img src={shotOf(shot, lang)} alt="" /></div>
+        <div className="au-chips">
+          <div className="au-chip au-chip--a"><b>88</b><span>{L('Score anti-retour', 'Anti-return score', 'تقييم المرتجعات')}</span></div>
+          <div className="au-chip au-chip--b"><i />{L('Commande confirmée sur WhatsApp', 'Order confirmed on WhatsApp', 'تأكيد الطلبية على واتساب')}</div>
+        </div>
       </div>
     </div>
   );
@@ -124,7 +127,7 @@ export function RegisterPage() {
     <AuthShell
       title={L(['14 jours', 'pour essayer.'], ['14 days', 'to try it.'], ['14 يوماً', 'للتجربة.'])}
       sub={L('Sans carte bancaire. Votre boutique est prête en quelques minutes.', 'No credit card. Your store is ready in minutes.', 'بدون بطاقة بنكية. متجرك جاهز في دقائق.')}
-      shot="/film/antiretour.webp"
+      shot="antiretour"
       visualTitle={L('Chaque commande notée avant le départ.', 'Every order scored before it leaves.', 'كل طلبية مقيّمة قبل انطلاقها.')}
       foot={<>{L('Déjà un compte ?', 'Already have an account?', 'لديك حساب؟')} <Link to="/login" className="slink">{L('Se connecter', 'Sign in', 'تسجيل الدخول')}</Link></>}
     >
@@ -153,7 +156,7 @@ export function ForgotPasswordPage() {
     <AuthShell
       title={L(['Mot de passe', 'oublié ?'], ['Forgot your', 'password?'], ['نسيت', 'كلمة المرور؟'])}
       sub={sent ? null : L('Entrez votre e-mail, nous vous envoyons un lien.', 'Enter your email and we send you a link.', 'أدخل بريدك ونرسل لك رابطاً.')}
-      shot="/film/calls.webp"
+      shot="calls"
       foot={<Link to="/login" className="slink">{L('Retour à la connexion', 'Back to sign in', 'العودة لتسجيل الدخول')}</Link>}
     >
       {sent ? (

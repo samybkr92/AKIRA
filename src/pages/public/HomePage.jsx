@@ -8,6 +8,7 @@ import { ALGERIA_WILAYAS } from '../../data/algeriaWilayas';
 import { ScrollTrigger, getLenis, prefersReducedMotion } from '../../lib/motion';
 import { SplitText, Scramble, Magnetic, Preloader } from '../../site/experience';
 import { Arrow } from '../../components/common/Header';
+import { shot } from '../../site/shots';
 
 /* where each chapter's words are on screen, in film progress (matches src/film/filmScene.js) */
 const WINDOWS = [
@@ -76,7 +77,7 @@ export default function HomePage() {
         if (!alive) return;
         scene = await createFilmScene(canvasRef.current, {
           geo: geoMod.default, meta: ALGERIA_WILAYAS, strings: f.tex, rtl: isAr, light, reduced,
-          shots: ['/film/overview.webp', '/film/orders.webp', '/film/antiretour.webp', '/film/calls.webp'],
+          shots: ['overview', 'orders', 'antiretour', 'calls'].map((n) => shot(n, language)),
           onHover: setTip,
           onProgress: (k) => alive && setProgress(0.1 + k * 0.9),
         });
