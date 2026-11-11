@@ -106,7 +106,7 @@
 .app-body { position: relative; z-index: 1; padding-inline-start: var(--side); min-height: 100vh; display: flex; flex-direction: column; }
 .app-top { position: sticky; top: 0; z-index: 30; height: 72px; padding: 0 clamp(16px, 2.4vw, 36px); display: flex; align-items: center; gap: 16px; transition: background .4s, box-shadow .4s, height .5s var(--ease); }
 .app-top.is-scrolled { height: 60px; background: color-mix(in srgb, var(--ink-0) 74%, transparent); backdrop-filter: blur(20px) saturate(1.4); box-shadow: 0 1px 0 var(--line); }
-.app-top-menu { display: none; }
+.app-top-menu, .app-top-mark { display: none; }
 .app-crumb { display: grid; line-height: 1.15; min-width: 0; }
 .app-crumb span { font-size: 11.5px; color: var(--muted); }
 .app-crumb b { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: -0.02em; white-space: nowrap; }
@@ -138,6 +138,7 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 4px 8px; border-r
   .app-side.is-open { transform: none; }
   .app-scrim.is-on { opacity: 1; pointer-events: auto; }
   .app-top-menu { display: grid; }
+  .app-top-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; flex: none; }
   .app-search { width: 42px; padding: 0; justify-content: center; margin-inline: auto 0; }
   .app-search span, .app-search kbd { display: none; }
 }

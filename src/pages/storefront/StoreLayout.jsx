@@ -1,6 +1,7 @@
 import React from 'react';
 import { Outlet, Link, useParams } from 'react-router-dom';
 import { useAkira } from '../../context/AkiraContext';
+import AkiraLogo from '../../components/common/AkiraLogo';
 import { ShoppingBag, ShieldCheck, Truck, Phone, ArrowLeft, Sparkles, Globe } from 'lucide-react';
 
 export default function StoreLayout() {
@@ -23,7 +24,7 @@ export default function StoreLayout() {
               <button
                 key={l}
                 onClick={() => setLanguage(l)}
-                className={`px-1.5 py-0.2 rounded-full uppercase font-bold ${language === l ? 'bg-[#d2ff3a] text-white' : 'text-white/60 hover:text-white'}`}
+                className={`px-1.5 py-0.2 rounded-full uppercase font-bold ${language === l ? 'bg-[#d2ff3a] text-[#060807]' : 'text-white/60 hover:text-white'}`}
               >
                 {l}
               </button>
@@ -77,7 +78,11 @@ export default function StoreLayout() {
 
       {/* Storefront Footer */}
       <footer className="border-t border-[rgba(226,240,232,0.14)] bg-[#0d100f] py-8 text-center text-xs text-[#8e9891] space-y-2">
-        <p className="text-[#ccd0cd]">© {new Date().getFullYear()} {user.businessName} • Propulsé par la plateforme AKIRA Commerce Cloud</p>
+        <p className="text-[#ccd0cd]">© {new Date().getFullYear()} {user.businessName}</p>
+        <Link to="/" className="inline-flex items-center gap-2 text-[#8e9891] hover:text-[#f5f6f5] transition">
+          <span>{language === 'ar' ? 'مدعوم من' : language === 'en' ? 'Powered by' : 'Propulsé par'}</span>
+          <AkiraLogo size={16} />
+        </Link>
         <p className="text-[11px] text-[#8e9891]">Livraisons sécurisées assurées par Yalidine Express & ZR Express sur les 69 wilayas d'Algérie.</p>
       </footer>
 
