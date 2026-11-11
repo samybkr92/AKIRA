@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, ArrowLeft } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import AkiraLogo from '../common/AkiraLogo';
+import AkiraLogo, { AkiraMark } from '../common/AkiraLogo';
 import { getAppNav } from '../../data/appNav';
 
 export default function Sidebar({ isOpen, onClose }) {
@@ -58,6 +58,12 @@ export default function Sidebar({ isOpen, onClose }) {
           <div className="app-usage-bar"><i style={{ width: `${pct}%` }} /></div>
           <Link to="/dashboard/billing">{L('Gérer mon abonnement', 'Manage plan', 'إدارة الاشتراك')} →</Link>
         </div>
+
+        <Link to="/" className="app-back" onClick={onClose}>
+          <span className="app-back-ic"><ArrowLeft size={17} strokeWidth={2} /></span>
+          <span>{L('Retour au site', 'Back to website', 'العودة إلى الموقع')}</span>
+          <AkiraMark size={18} />
+        </Link>
       </aside>
     </>
   );

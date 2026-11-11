@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, Bell, Search, Store, ShieldCheck, X } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
 import { LangSwitch } from '../common/Header';
+import { AkiraMark } from '../common/AkiraLogo';
 import { getAppNav } from '../../data/appNav';
 
 export default function Topbar({ onToggleSidebar, onOpenPalette, scrolled }) {
@@ -26,6 +27,7 @@ export default function Topbar({ onToggleSidebar, onOpenPalette, scrolled }) {
   return (
     <header className={`app-top${scrolled ? ' is-scrolled' : ''}`}>
       <button type="button" className="ak-icon-btn app-top-menu" onClick={onToggleSidebar} aria-label="Menu"><Menu size={17} /></button>
+      <Link to="/dashboard" className="app-top-mark" aria-label="Akira"><AkiraMark size={22} /></Link>
 
       <div className="app-crumb">
         <span>{current?.section || user.businessName}</span>

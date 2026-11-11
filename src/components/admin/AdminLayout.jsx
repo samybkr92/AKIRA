@@ -17,6 +17,7 @@ import {
   LogOut, 
   Store, 
   Sparkles,
+  ArrowLeft,
   } from 'lucide-react';
 
 export default function AdminLayout() {
@@ -74,6 +75,14 @@ export default function AdminLayout() {
               EN
             </button>
           </div>
+
+          <Link
+            to="/"
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#101312] hover:bg-[#161a18] border border-[rgba(226,240,232,0.2)] text-[#f5f6f5] text-xs font-medium transition"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-[#d2ff3a] rtl:-scale-x-100" />
+            <span className="hidden sm:inline">{language === 'ar' ? 'العودة إلى الموقع' : language === 'en' ? 'Back to website' : 'Retour au site'}</span>
+          </Link>
 
           <Link
             to="/dashboard"

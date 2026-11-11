@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAkira } from '../../context/AkiraContext';
+import AkiraLogo from '../../components/common/AkiraLogo';
 import { SUBSCRIPTION_PLANS } from '../../data/mockData';
 import { 
   CreditCard, 
@@ -226,11 +227,7 @@ export default function BillingSubscriptionPage() {
             <div className="flex justify-between items-start border-b border-[rgba(226,240,232,0.1)] pb-4">
               <div>
                 <span className="text-xs text-[#8e9891] block font-medium">Facture Numérique Officielle</span>
-                <h3 
-                  className="text-xl font-bold text-[#f5f6f5] tracking-tight mt-1"
-                >
-                  AKIRA Commerce Cloud
-                </h3>
+                <div className="mt-2"><AkiraLogo size={24} /></div>
               </div>
               <div className="text-right">
                 <span className="text-xs text-[#8e9891] block">Numéro</span>
