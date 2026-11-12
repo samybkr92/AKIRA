@@ -25,6 +25,38 @@ const db = () => {
   return sqlFn;
 };
 
+// The tables from db/schema.sql, created on first use if this database does not have them yet
+// (additive only: CREATE ... IF NOT EXISTS). One cheap check per warm instance.
+const SCHEMA = [
+  `create table if not exists stores (id uuid primary key default gen_random_uuid(), owner_id text not null unique, slug text not null unique, name text not null, phone text, plan_id text not null default 'pro', billing_cycle text not null default 'monthly', trial_ends_at timestamptz not null default now() + interval '14 days', plan_paid_until timestamptz, profile jsonb not null default '{}'::jsonb, created_at timestamptz not null default now(), updated_at timestamptz not null default now())`,
+  `create table if not exists products (store_id uuid not null references stores(id) on delete cascade, id text not null, data jsonb not null, updated_at timestamptz not null default now(), primary key (store_id, id))`,
+  `create index if not exists products_store_updated on products (store_id, updated_at)`,
+  `create table if not exists orders (store_id uuid not null references stores(id) on delete cascade, id text not null, status text, phone text, total integer, data jsonb not null, created_at timestamptz not null default now(), updated_at timestamptz not null default now(), primary key (store_id, id))`,
+  `create index if not exists orders_store_updated on orders (store_id, updated_at)`,
+  `create index if not exists orders_store_created on orders (store_id, created_at desc)`,
+  `create index if not exists orders_store_phone on orders (store_id, phone)`,
+  `create table if not exists abandoned_checkouts (store_id uuid not null references stores(id) on delete cascade, id text not null, status text, phone text, data jsonb not null, created_at timestamptz not null default now(), updated_at timestamptz not null default now(), primary key (store_id, id))`,
+  `create index if not exists carts_store_updated on abandoned_checkouts (store_id, updated_at)`,
+  `create index if not exists carts_store_phone on abandoned_checkouts (store_id, phone)`,
+  `create table if not exists blacklist (store_id uuid not null references stores(id) on delete cascade, id text not null, phone text, data jsonb not null, updated_at timestamptz not null default now(), primary key (store_id, id))`,
+  `create index if not exists blacklist_store_phone on blacklist (store_id, phone)`,
+  `create table if not exists workspace_docs (store_id uuid not null references stores(id) on delete cascade, kind text not null, data jsonb not null, updated_at timestamptz not null default now(), primary key (store_id, kind))`,
+  `create table if not exists payments (id uuid primary key default gen_random_uuid(), store_id uuid not null references stores(id) on delete cascade, provider text not null default 'chargily', checkout_id text unique, plan_id text not null, billing_cycle text not null, amount integer not null, currency text not null default 'dzd', method text not null, status text not null default 'pending', checkout_url text, invoice_number text unique, livemode boolean not null default false, paid_at timestamptz, raw jsonb, created_at timestamptz not null default now(), updated_at timestamptz not null default now())`,
+  `create index if not exists payments_store_created on payments (store_id, created_at desc)`,
+];
+let schemaReady = null;
+function ensureSchema() {
+  if (!schemaReady) {
+    schemaReady = (async () => {
+      const sql = db();
+      const [row] = await sql`select to_regclass('public.payments') is not null as ok`;
+      if (!row.ok) await sql.transaction(SCHEMA.map((q) => sql.query(q)));
+    })().catch((e) => { schemaReady = null; throw e; });
+  }
+  return schemaReady;
+}
+const dbEndpoint = () => { try { return new URL(process.env.DATABASE_URL).hostname.split('.')[0].replace(/-pooler$/, ''); } catch { return null; } };
+
 let jwks = null;
 let jwksFor = '';
 
@@ -595,7 +627,12 @@ export async function handle(request) {
   const m = request.method.toUpperCase();
   try {
     if (m === 'OPTIONS') return new Response(null, { status: 204 });
-    if (parts[0] === 'health') return json({ ok: true, db: !!process.env.DATABASE_URL, payments: chargilyReady(), livePayments: chargilyLive() });
+    if (parts[0] === 'health') {
+      let schema = false;
+      try { if (process.env.DATABASE_URL) { await ensureSchema(); schema = true; } } catch { schema = false; }
+      return json({ ok: true, db: !!process.env.DATABASE_URL, dbEndpoint: dbEndpoint(), authHost: (() => { try { return new URL(AUTH_URL()).hostname.split('.')[0]; } catch { return null; } })(), schema, payments: chargilyReady(), livePayments: chargilyLive() });
+    }
+    if (process.env.DATABASE_URL) await ensureSchema();
     if (parts[0] === 'me' && m === 'GET') return await me(request);
     if (parts[0] === 'stores' && parts.length === 1 && m === 'POST') return await createStore(request);
     if (parts[0] === 'workspace' && m === 'GET') return await workspace(request);
@@ -615,6 +652,8 @@ export async function handle(request) {
   } catch (e) {
     const status = e.status || 500;
     if (status >= 500) console.error('[api]', path, e);
-    return json({ error: e.code || 'server_error', message: status >= 500 && !e.code ? 'Something went wrong' : e.message }, status);
+    // Only our own errors carry a status; database and network errors stay generic for the client.
+    const ours = Boolean(e.status);
+    return json({ error: ours ? (e.code || 'error') : 'server_error', message: ours ? e.message : 'Something went wrong' }, status);
   }
 }
