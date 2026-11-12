@@ -323,10 +323,15 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   /* ---------------- state ---------------- */
   const state = { p: 0, pt: 0, intro: reduced ? 1 : 0, mx: 0, my: 0, hover: null };
   let W = 1, H = 1, raf = 0, running = false, visible = true, last = performance.now(), time = 0, tall = false;
-  // Quality = a pixel budget, not a raw density: big screens at 2x would push 8 million pixels through
-  // the bloom every frame. The budget only goes down, a step at a time, when frames are measured slow.
+  // Two resolutions. Every layer with text (the phone screen and the floating panels, drawn in the
+  // overlay pass) is always rendered at the screen's full density, so it is sharp on every device.
+  // Only the 3D world under it (sky, map, bloom) follows a pixel budget, because that is where the
+  // GPU time goes. When frames are measured slow, the glow fades out first, then the 3D resolution
+  // steps down to a floor. The text never gets softer.
   let budget = light ? 2.7e6 : 4.2e6;
-  const maxDpr = light ? 2.5 : 2;
+  const maxDpr = 2;
+  let sceneDpr = 1;
+  let bloomMix = 1, bloomTarget = 1;
   let fpsT = 0, fpsN = 0, slow = 0;
   const pos = new THREE.Vector3(), tgt = new THREE.Vector3(), tmp = new THREE.Vector3();
   const posCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => V(...k[1])), false, 'centripetal');
@@ -345,13 +350,19 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   function resize() {
     W = canvasEl.clientWidth || 1; H = canvasEl.clientHeight || 1;
     tall = W / H < 0.9;
-    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, maxDpr, Math.sqrt(budget / (W * H))));
-    const samples = canMsaa && dpr < 1.5 ? 4 : 0;
+    const dev = window.devicePixelRatio || 1;
+    const uiDpr = Math.min(dev, 3);
+    const floor = Math.min(dev, light ? 1.5 : 1);
+    const dpr = Math.max(floor, Math.min(dev, maxDpr, Math.sqrt(budget / (W * H))));
+    sceneDpr = dpr;
+    const samples = canMsaa && dpr < 1.9 ? 4 : 0;
     if (composer.renderTarget1.samples !== samples) {
       composer.renderTarget1.samples = samples; composer.renderTarget2.samples = samples;
       composer.renderTarget1.dispose(); composer.renderTarget2.dispose();
     }
-    renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
+    // the canvas (and so the UI pass) at full density; the composer renders the 3D world at its own
+    // density and its last pass scales it up onto the canvas
+    renderer.setPixelRatio(uiDpr); renderer.setSize(W, H, false);
     composer.setPixelRatio(dpr); composer.setSize(W, H);
     bloom.resolution.set(W * dpr * (light ? 0.35 : 0.5), H * dpr * (light ? 0.35 : 0.5));
     camera.aspect = W / H;
@@ -512,7 +523,9 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
 
     dust.rotation.y = time * 0.01;
     dust.material.opacity = 0.3 * (1 - finale * 0.4);
-    bloom.strength = (light ? 0.45 : 0.58) + finale * 0.2 + courier * 0.08;
+    bloomMix += (bloomTarget - bloomMix) * Math.min(1, dt * 2.5);
+    bloom.strength = ((light ? 0.45 : 0.58) + finale * 0.2 + courier * 0.08) * bloomMix;
+    bloom.enabled = bloomMix > 0.02;
   }
 
   function render() {
@@ -528,13 +541,18 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
     const raw = (now - last) / 1000;
     const dt = Math.min(0.05, raw);
     last = now;
-    // adaptive quality: after warm-up, two slow windows in a row (under 48 fps) shrink the pixel budget by a quarter
+    // adaptive quality: after warm-up, two slow windows in a row (under 48 fps) first fade the glow out,
+    // then shrink the 3D world's pixel budget by a quarter at a time, down to its floor
     if (raw < 0.25) { fpsT += raw; fpsN += 1; }
     if (fpsT > 1.5) {
       const fps = fpsN / fpsT;
       fpsT = 0; fpsN = 0;
       slow = time > 2.5 && fps < 48 ? slow + 1 : 0;
-      if (slow >= 2 && budget > 0.6e6) { budget *= 0.75; slow = 0; resize(); }
+      if (slow >= 2) {
+        slow = 0;
+        if (bloomTarget > 0) bloomTarget = 0;
+        else if (budget > 0.5e6) { const before = sceneDpr; budget *= 0.75; resize(); if (sceneDpr === before) budget = 0.5e6; }
+      }
     }
     update(dt);
     render();
