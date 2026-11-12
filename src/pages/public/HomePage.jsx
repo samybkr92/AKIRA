@@ -6,9 +6,22 @@ import { getFilm } from '../../data/filmContent';
 import { getFaqs } from '../../data/homeData';
 import { ALGERIA_WILAYAS } from '../../data/algeriaWilayas';
 import { ScrollTrigger, getLenis, prefersReducedMotion } from '../../lib/motion';
-import { SplitText, Scramble, Magnetic, Preloader } from '../../site/experience';
+import { SplitText, Scramble, Magnetic } from '../../site/experience';
 import { Arrow } from '../../components/common/Header';
 import { shot } from '../../site/shots';
+
+/** The film eases in from black once it is built (it used to wait behind a loading screen). */
+function fadeIn(scene) {
+  const s = scene.state;
+  if (s.intro >= 1) return;
+  const t0 = performance.now();
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / 1600);
+    s.intro = 1 - Math.pow(1 - k, 3);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
 /* where each chapter's words are on screen, in film progress (matches src/film/filmScene.js) */
 const WINDOWS = [
@@ -52,8 +65,8 @@ export default function HomePage() {
   const trackRef = useRef(null);
   const barRef = useRef(null);
   const sceneRef = useRef(null);
-  const [progress, setProgress] = useState(0);
-  const [ready, setReady] = useState(false);
+  // No loading screen: the page is usable at once and the film fades in behind it when it is built.
+  const ready = true;
   const [failed, setFailed] = useState(false);
   const [active, setActive] = useState('hero');
   const [tip, setTip] = useState(null);
@@ -72,19 +85,15 @@ export default function HomePage() {
     const reduced = prefersReducedMotion();
     // phones get lighter geometry and bloom, never lower-resolution pictures (Safari reports 4 cores everywhere)
     const light = window.matchMedia('(max-width: 760px)').matches;
-    const lenis = getLenis();
-    if (lenis && !reduced) lenis.stop();
     window.scrollTo(0, 0);
     (async () => {
       try {
-        setProgress(0.1);
         const [{ createFilmScene }, geoMod] = await Promise.all([import('../../film/filmScene.js'), import('../../data/algeriaGeo.json')]);
         if (!alive) return;
         scene = await createFilmScene(canvasRef.current, {
           geo: geoMod.default, meta: ALGERIA_WILAYAS, strings: f.tex, rtl: isAr, light, reduced,
           shots: ['overview', 'orders', 'antiretour', 'calls'].map((n) => shot(n, language)),
           onHover: setTip,
-          onProgress: (k) => alive && setProgress(0.1 + k * 0.9),
         });
         if (!alive) { scene.dispose(); return; }
         sceneRef.current = scene;
@@ -94,9 +103,10 @@ export default function HomePage() {
         document.addEventListener('visibilitychange', onVis);
         scene.cleanup = () => { window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); };
         scene.start();
+        fadeIn(scene);
       } catch (err) {
         console.warn('Film unavailable, showing the still', err);
-        if (alive) { setFailed(true); setProgress(1); }
+        if (alive) setFailed(true);
       }
     })();
     return () => {
@@ -149,21 +159,6 @@ export default function HomePage() {
     return () => io.disconnect();
   }, []);
 
-  const onIntroDone = () => {
-    setReady(true);
-    const l = getLenis();
-    if (l) l.start();
-    if (sceneRef.current) {
-      const s = sceneRef.current.state;
-      const t0 = performance.now();
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / 1600);
-        s.intro = 1 - Math.pow(1 - k, 3);
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-  };
 
   const yOf = (p) => {
     const el = trackRef.current;
@@ -248,7 +243,6 @@ export default function HomePage() {
 
   return (
     <div className="fl">
-      <Preloader progress={progress} onDone={onIntroDone} label="Akira" />
       <canvas ref={canvasRef} className="fl-canvas" aria-hidden="true" />
       {failed && <img className="fl-still" src="/hero-still.webp" alt="" />}
       <div className="fl-shade" />
