@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import { api, clearToken, hasLiveHint, setLiveHint } from '../lib/api';
 import { TRANSLATIONS } from '../data/translations';
 import { 
   SUBSCRIPTION_PLANS, 
@@ -205,8 +206,16 @@ export function AkiraProvider({ children }) {
     ];
   });
 
-  // Sync to local storage
+  // ==========================================
+  // LIVE MODE: a signed-in merchant's workspace in Neon
+  // ==========================================
+  // 'demo' = the sample shop kept in this browser; 'loading' | 'live' | 'error' = a real account.
+  const [session, setSession] = useState(() => ({ status: hasLiveHint() ? 'loading' : 'demo', error: null }));
+  const liveRef = useRef(false);
+
+  // Sync to local storage (demo only: a real account's data lives in the database)
   useEffect(() => {
+    if (liveRef.current) return;
     localStorage.setItem('akira_user', JSON.stringify(user));
     localStorage.setItem('akira_admin', isAdmin ? 'true' : 'false');
     localStorage.setItem('akira_products', JSON.stringify(products));
@@ -496,6 +505,8 @@ export function AkiraProvider({ children }) {
     };
 
     setOrders(prev => [newOrder, ...prev]);
+    // The customer finished: the cart they started is no longer abandoned.
+    setAbandonedCheckouts(prev => prev.filter(c => !(c.phone === orderData.phone && c.status === 'pending_recovery')));
 
     // Reserve inventory
     orderData.items.forEach(item => {
@@ -519,7 +530,7 @@ export function AkiraProvider({ children }) {
       const existing = abandonedCheckouts.find(c => c.phone === payload.phone && c.status === 'pending_recovery');
       if (!existing) {
         const newAbandoned = {
-          id: `AB-${Math.floor(700 + Math.random() * 300)}`,
+          id: `AB-${Date.now().toString(36).toUpperCase()}`,
           customerName: payload.name || "Client Storefront",
           phone: payload.phone,
           wilayaCode: payload.wilayaCode || "16",
@@ -601,6 +612,8 @@ export function AkiraProvider({ children }) {
   // SUBSCRIPTION & CHARGILY PAY (Feature 4)
   // ==========================================
   const upgradePlan = (newPlanId, cycle = 'monthly') => {
+    // A real account changes plan only when Chargily confirms the payment (see /api/pay).
+    if (liveRef.current) return;
     const targetPlan = SUBSCRIPTION_PLANS.find(p => p.id === newPlanId);
     if (!targetPlan) return;
 
@@ -746,7 +759,8 @@ Le Sérum Anti-Taches risque une rupture totale d'ici 48h au rythme de vente act
 
   // Add Product Helper
   const addProduct = (productData) => {
-    const newId = `prod-${String(products.length + 1).padStart(3, '0')}`;
+    // Time-based id: a count-based one could repeat after a delete and overwrite another product.
+    const newId = `prod-${Date.now().toString(36)}`;
     const newSku = productData.sku || `DZ-SKU-${Math.floor(100 + Math.random() * 900)}`;
     const newProd = {
       id: newId,
@@ -827,8 +841,283 @@ Le Sérum Anti-Taches risque une rupture totale d'ici 48h au rythme de vente act
     return newMember;
   };
 
+  // ---------- live mode: load, save, poll ----------
+  const snap = useRef(null);         // what the database holds, as JSON per row, so only changes are sent
+  const cursorRef = useRef(null);    // server time of the last read, for "what changed since"
+  const timerRef = useRef(null);
+  const flushing = useRef(false);
+  const flushAgain = useRef(false);
+  const syncWarned = useRef(false);
+  const stateRef = useRef({});
+  stateRef.current = { products, orders, abandonedCheckouts, blacklist, suppliers, purchaseOrders, stockHistory, teamMembers, recoveryCampaigns, usage, aiChat, onboardingSteps, user };
+
+  const LIST_KEYS = [['products', 'products'], ['orders', 'orders'], ['carts', 'abandonedCheckouts'], ['blacklist', 'blacklist']];
+  const DOC_KEYS = ['suppliers', 'purchaseOrders', 'stockHistory', 'teamMembers', 'recoveryCampaigns', 'usage', 'aiChat', 'onboardingSteps'];
+  const profileOf = (u) => ({ name: u.name || '', businessName: u.businessName || '', phone: u.phone || '', storeSlug: u.storeSlug || '', legal: u.legal || {} });
+  const PLAN_FIELDS = ['planId', 'billingCycle', 'isTrialActive', 'trialDaysRemaining', 'trialEndsAt', 'planPaidUntil', 'planActive'];
+  const planOf = (u) => Object.fromEntries(PLAN_FIELDS.map((k) => [k, u[k]]));
+
+  const applyWorkspace = useCallback((ws) => {
+    liveRef.current = true;
+    const d = ws.docs || {};
+    const u = ws.user;
+    const values = {
+      suppliers: d.suppliers || [],
+      purchaseOrders: d.purchaseOrders || [],
+      stockHistory: d.stockHistory || [],
+      teamMembers: d.teamMembers || [{ id: 'tm-owner', name: u.name, email: u.email, role: 'Propriétaire', permissions: 'Accès Total', status: 'Actif' }],
+      recoveryCampaigns: d.recoveryCampaigns || INITIAL_RECOVERY_CAMPAIGNS.map((c) => ({
+        ...c, stats: { checkouts: 0, messagesSent: 0, messagesDelivered: 0, recoveredOrders: 0, conversionRate: 0, recoveredRevenueDZD: 0 },
+      })),
+      usage: { whatsappUsed: 0, aiRequestsUsed: 0, storefrontsCreated: 1, teamMembersCount: 1, ...(d.usage || {}), ordersUsed: ws.ordersThisMonth || 0 },
+      aiChat: d.aiChat || [{
+        id: 'msg-welcome', sender: 'assistant', timestamp: new Date().toISOString(),
+        text: `Salam ${(u.name || '').split(' ')[0]} ! Je lis vos commandes, vos stocks et vos livraisons pour répondre avec vos vrais chiffres. Ajoutez un produit et partagez votre boutique pour commencer.`,
+        verifiedFacts: [`Boutique : ${u.businessName}`],
+      }],
+      onboardingSteps: d.onboardingSteps || {
+        accountCreated: true, businessProfile: !!u.phone, firstProduct: ws.products.length > 0, courierConfigured: false,
+        whatsappConfigured: false, storefrontPublished: ws.products.length > 0, firstOrderReceived: ws.orders.length > 0,
+      },
+    };
+    snap.current = {
+      products: new Map(ws.products.map((r) => [r.id, JSON.stringify(r)])),
+      orders: new Map(ws.orders.map((r) => [r.id, JSON.stringify(r)])),
+      carts: new Map(ws.carts.map((r) => [r.id, JSON.stringify(r)])),
+      blacklist: new Map(ws.blacklist.map((r) => [r.id, JSON.stringify(r)])),
+      // Docs that are not stored yet keep no snapshot, so their defaults get saved on the first sync.
+      docs: new Map(Object.entries(d).map(([k, v]) => [k, JSON.stringify(k === 'usage' ? values.usage : v)])),
+      profile: JSON.stringify(profileOf(u)),
+    };
+    cursorRef.current = ws.cursor;
+    setProducts(ws.products);
+    setOrders(ws.orders);
+    setAbandonedCheckouts(ws.carts);
+    setBlacklist(ws.blacklist);
+    setSuppliers(values.suppliers);
+    setPurchaseOrders(values.purchaseOrders);
+    setStockHistory(values.stockHistory);
+    setTeamMembers(values.teamMembers);
+    setRecoveryCampaigns(values.recoveryCampaigns);
+    setUsage(values.usage);
+    setAiChat(values.aiChat);
+    setOnboardingSteps(values.onboardingSteps);
+    setInvoices(ws.invoices || []);
+    setNotifications([]);
+    setIsAdmin(false);
+    setUser(u);
+    setSession({ status: 'live', error: null });
+  }, []);
+
+  const connectLive = useCallback(async (newStore) => {
+    setSession((s) => ({ ...s, status: 'loading', error: null }));
+    try {
+      let ws = await api('workspace');
+      if (!ws.store) {
+        await api('stores', { method: 'POST', body: newStore || {} });
+        ws = await api('workspace');
+      }
+      setLiveHint(true);
+      applyWorkspace(ws);
+      return ws.user;
+    } catch (e) {
+      if (e.status === 401) {
+        setLiveHint(false);
+        clearToken();
+        setSession({ status: 'demo', error: null });
+        return null;
+      }
+      setSession({ status: 'error', error: e.message });
+      throw e;
+    }
+  }, [applyWorkspace]);
+
+  useEffect(() => { if (hasLiveHint()) connectLive().catch(() => {}); }, [connectLive]);
+
+  const flush = useCallback(async ({ keepalive = false } = {}) => {
+    if (!liveRef.current || !snap.current) return;
+    if (flushing.current) { flushAgain.current = true; return; }
+    const s = stateRef.current;
+    const sn = snap.current;
+    const payload = {};
+    const sent = {};
+    let more = false;
+    for (const [key, field] of LIST_KEYS) {
+      const map = sn[key];
+      const seen = new Set();
+      const upsert = [];
+      for (const item of s[field] || []) {
+        if (!item || typeof item.id !== 'string') continue;
+        seen.add(item.id);
+        const j = JSON.stringify(item);
+        if (map.get(item.id) !== j) upsert.push([item, j]);
+      }
+      const del = [...map.keys()].filter((id) => !seen.has(id));
+      if (upsert.length > 400 || del.length > 400) more = true;
+      if (upsert.length || del.length) {
+        sent[key] = { upsert: upsert.slice(0, 400), delete: del.slice(0, 400) };
+        payload[key] = { upsert: sent[key].upsert.map(([item]) => item), delete: sent[key].delete };
+      }
+    }
+    const docs = {};
+    for (const k of DOC_KEYS) {
+      const j = JSON.stringify(s[k]);
+      if (sn.docs.get(k) !== j) { docs[k] = s[k]; sent[`doc:${k}`] = j; }
+    }
+    if (Object.keys(docs).length) payload.docs = docs;
+    const prof = profileOf(s.user);
+    const pj = JSON.stringify(prof);
+    if (pj !== sn.profile) payload.profile = prof;
+    if (!Object.keys(payload).length) return;
+
+    flushing.current = true;
+    try {
+      const res = await api('sync', { method: 'POST', body: payload, keepalive });
+      for (const [key] of LIST_KEYS) {
+        if (!sent[key]) continue;
+        sent[key].upsert.forEach(([item, j]) => sn[key].set(item.id, j));
+        sent[key].delete.forEach((id) => sn[key].delete(id));
+      }
+      Object.keys(docs).forEach((k) => sn.docs.set(k, sent[`doc:${k}`]));
+      if (res?.user) {
+        // The server may have tidied the store address; take its version so the two stay equal.
+        setUser((prev) => {
+          const next = { ...prev, ...planOf(res.user), businessName: res.user.businessName, phone: res.user.phone, storeSlug: res.user.storeSlug, legal: res.user.legal };
+          sn.profile = JSON.stringify(profileOf(next));
+          return next;
+        });
+        if (res.slugTaken) addNotification('Adresse déjà prise', 'Cette adresse de boutique est utilisée par un autre marchand. L\'ancienne est conservée.', 'warning');
+      }
+      if (res?.cursor && !cursorRef.current) cursorRef.current = res.cursor;
+      syncWarned.current = false;
+    } catch (e) {
+      more = false;
+      flushAgain.current = false;
+      if (e.status === 401) {
+        setSession({ status: 'expired', error: null });
+      } else {
+        if (!syncWarned.current) {
+          syncWarned.current = true;
+          addNotification('Enregistrement en attente', 'Connexion perdue : vos changements seront envoyés dès que possible.', 'warning');
+        }
+        clearTimeout(timerRef.current);
+        timerRef.current = setTimeout(() => { timerRef.current = null; flush(); }, 8000);
+      }
+    } finally {
+      flushing.current = false;
+      if (flushAgain.current || more) { flushAgain.current = false; flush(); }
+    }
+  }, []);
+
+  // Save shortly after any change.
+  useEffect(() => {
+    if (session.status !== 'live') return undefined;
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => { timerRef.current = null; flush(); }, 700);
+    return undefined;
+  }, [session.status, products, orders, abandonedCheckouts, blacklist, suppliers, purchaseOrders, stockHistory, teamMembers, recoveryCampaigns, usage, aiChat, onboardingSteps, user, flush]);
+
+  // Send what is left when the tab is hidden or closed.
+  useEffect(() => {
+    if (session.status !== 'live') return undefined;
+    const onHide = () => { if (document.visibilityState === 'hidden') { clearTimeout(timerRef.current); timerRef.current = null; flush({ keepalive: true }); } };
+    document.addEventListener('visibilitychange', onHide);
+    return () => document.removeEventListener('visibilitychange', onHide);
+  }, [session.status, flush]);
+
+  // New storefront orders, carts and stock changes made elsewhere arrive here.
+  const pullChanges = useCallback(async () => {
+    if (!liveRef.current || !snap.current || document.hidden || flushing.current || timerRef.current) return;
+    try {
+      const r = await api(`changes?since=${encodeURIComponent(cursorRef.current || '')}`);
+      cursorRef.current = r.cursor;
+      const sn = snap.current;
+      const merge = (key, rows, setter, onNew) => {
+        const fresh = rows.filter((row) => sn[key].get(row.id) !== JSON.stringify(row));
+        if (!fresh.length) return;
+        fresh.forEach((row) => sn[key].set(row.id, JSON.stringify(row)));
+        setter((prev) => {
+          const byId = new Map(fresh.map((row) => [row.id, row]));
+          const kept = prev.map((x) => (byId.has(x.id) ? byId.get(x.id) : x));
+          const added = fresh.filter((row) => !prev.some((x) => x.id === row.id));
+          if (added.length && onNew) onNew(added);
+          return [...added, ...kept];
+        });
+      };
+      merge('orders', r.orders, setOrders, (added) => added.forEach((o) => addNotification('Nouvelle commande', `${o.customerName} (${o.wilayaName}) · ${Number(o.total).toLocaleString('fr-FR')} DZD`, 'success')));
+      merge('products', r.products, setProducts);
+      merge('carts', r.carts, setAbandonedCheckouts);
+      setInvoices((prev) => (JSON.stringify(prev) === JSON.stringify(r.invoices) ? prev : r.invoices));
+      setUsage((prev) => (prev.ordersUsed === r.ordersThisMonth ? prev : { ...prev, ordersUsed: r.ordersThisMonth }));
+      setUser((prev) => (JSON.stringify(planOf(prev)) === JSON.stringify(planOf(r.user)) ? prev : { ...prev, ...planOf(r.user) }));
+    } catch (e) {
+      if (e.status === 401) setSession({ status: 'expired', error: null });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (session.status !== 'live') return undefined;
+    const id = setInterval(pullChanges, 15000);
+    const onVis = () => { if (!document.hidden) pullChanges(); };
+    document.addEventListener('visibilitychange', onVis);
+    return () => { clearInterval(id); document.removeEventListener('visibilitychange', onVis); };
+  }, [session.status, pullChanges]);
+
+  // Setup steps tick themselves off from what the real account actually has.
+  useEffect(() => {
+    if (session.status !== 'live') return;
+    const facts = {
+      businessProfile: !!user.phone,
+      firstProduct: products.length > 0,
+      storefrontPublished: products.some((p) => p.availableStock > 0),
+      firstOrderReceived: orders.length > 0,
+    };
+    setOnboardingSteps((prev) => (Object.entries(facts).some(([k, v]) => v && !prev[k]) ? { ...prev, ...Object.fromEntries(Object.entries(facts).filter(([, v]) => v)) } : prev));
+  }, [session.status, user.phone, products, orders]);
+
+  // ---------- account actions ----------
+  const signInLive = async ({ email, password }) => {
+    const auth = await import('../lib/auth');
+    await auth.signIn({ email, password });
+    clearToken();
+    return connectLive();
+  };
+  const signUpLive = async ({ name, businessName, email, phone, password }) => {
+    const auth = await import('../lib/auth');
+    await auth.signUp({ name, email, password });
+    clearToken();
+    return connectLive({ name, businessName, phone });
+  };
+  const signInWithGoogle = async () => {
+    setLiveHint(true);
+    const auth = await import('../lib/auth');
+    await auth.signInGoogle(`${window.location.origin}/dashboard`);
+  };
+  const signOutLive = async () => {
+    clearTimeout(timerRef.current);
+    timerRef.current = null;
+    try { await flush(); } catch { /* keep going */ }
+    const auth = await import('../lib/auth');
+    await auth.signOut();
+    setLiveHint(false);
+    clearToken();
+    // A full reload brings the demo shop back from this browser, untouched.
+    window.location.assign('/login');
+  };
+  const refreshLive = () => pullChanges();
+  const isLive = session.status === 'live';
+
   return (
     <AkiraContext.Provider value={{
+      session,
+      isLive,
+      connectLive,
+      signInLive,
+      signUpLive,
+      signInWithGoogle,
+      signOutLive,
+      refreshLive,
+      setInvoices,
       theme,
       setTheme,
       toggleTheme,

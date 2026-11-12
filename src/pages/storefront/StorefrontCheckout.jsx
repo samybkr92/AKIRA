@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useSearchParams, useNavigate, useParams, Link } from 'react-router-dom';
+import { useSearchParams, useNavigate, useOutletContext, Link } from 'react-router-dom';
 import { ArrowLeft, Minus, Plus, Banknote, Home, Store } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
 import { ALGERIA_WILAYAS } from '../../data/algeriaWilayas';
@@ -10,11 +10,12 @@ const PHONE = /^0[5-7]\d{8}$/;
 export default function StorefrontCheckout() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
-  const { storeSlug } = useParams();
-  const { products, user, placeStorefrontOrder, recordCheckoutEvent, language } = useAkira();
+  const { language } = useAkira();
+  const { products, slug, placeOrder, saveCart } = useOutletContext();
   const L = (fr, en, ar) => pick(language, fr, en, ar);
-  const slug = storeSlug || user.storeSlug || 'dzair-tech';
-  const product = products.find((p) => p.id === params.get('product')) || products[0];
+  const product = products.find((p) => p.id === params.get('product')) || products.find((p) => p.availableStock > 0);
+  const [sending, setSending] = useState(false);
+  const [fail, setFail] = useState('');
 
   const [qty, setQty] = useState(1);
   const [form, setForm] = useState({ name: '', phone: '', wilaya: '16', commune: '', address: '', type: 'Stop-Desk', consent: true });
@@ -33,18 +34,29 @@ export default function StorefrontCheckout() {
 
   const items = [{ productId: product.id, name: product.name, qty, price: product.price }];
   const onPhoneBlur = () => {
-    if (phoneOk && form.consent) recordCheckoutEvent('contact_provided', { name: form.name, phone, wilayaCode: form.wilaya, commune: form.commune, items, cartValue: subtotal });
+    if (phoneOk && form.consent) saveCart({ name: form.name, phone, wilayaCode: form.wilaya, commune: form.commune, items, cartValue: subtotal, consent: true });
   };
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     setTouched(true);
-    if (!phoneOk || !form.name.trim() || (form.type === 'Home' && form.address.trim().length < 6)) return;
-    const order = placeStorefrontOrder({
-      customerName: form.name.trim(), phone, wilayaCode: form.wilaya, commune: form.commune || w.name,
-      address: form.type === 'Home' ? form.address.trim() : L(`Stop-desk ${w.name}`, `Stop-desk ${w.name}`, `مكتب ${w.name}`),
-      deliveryType: form.type, items,
-    });
-    navigate(`/store/${slug}/order-success/${order.id}`);
+    setFail('');
+    if (sending || !phoneOk || !form.name.trim() || (form.type === 'Home' && form.address.trim().length < 6)) return;
+    setSending(true);
+    try {
+      const order = await placeOrder({
+        customerName: form.name.trim(), phone, wilayaCode: form.wilaya, commune: form.commune || w.name,
+        address: form.type === 'Home' ? form.address.trim() : L(`Stop-desk ${w.name}`, `Stop-desk ${w.name}`, `مكتب ${w.name}`),
+        deliveryType: form.type, items,
+      });
+      navigate(`/store/${slug}/order-success/${order.id}`, { state: { order } });
+    } catch (err) {
+      setSending(false);
+      setFail(err.code === 'out_of_stock'
+        ? L('Ce produit vient d\'être épuisé. Réduisez la quantité ou revenez plus tard.', 'This product just sold out. Lower the quantity or come back later.', 'نفد هذا المنتج للتو. قلّل الكمية أو عد لاحقاً.')
+        : err.code === 'too_many_orders'
+          ? L('Plusieurs commandes viennent d\'être passées avec ce numéro. Le vendeur vous rappelle.', 'Several orders were just placed with this number. The seller will call you.', 'تم تسجيل عدة طلبيات بهذا الرقم. سيتصل بك البائع.')
+          : L('La commande n\'est pas passée. Vérifiez la connexion et réessayez.', 'The order did not go through. Check the connection and try again.', 'لم تُسجّل الطلبية. تحقق من الاتصال وأعد المحاولة.'));
+    }
   };
 
   return (
@@ -90,7 +102,8 @@ export default function StorefrontCheckout() {
             </label>
           )}
           <label className="sto-check"><input type="checkbox" checked={form.consent} onChange={set('consent')} /><span>{L('Recevoir la confirmation et le suivi sur WhatsApp', 'Get the confirmation and tracking on WhatsApp', 'استلام التأكيد والتتبع على واتساب')}</span></label>
-          <button type="submit" className="sto-btn sto-btn--big">{L(`Commander · ${fmt(total)} DA à la livraison`, `Order · ${fmt(total)} DA on delivery`, `اطلب · ${fmt(total)} دج عند الاستلام`)}</button>
+          {fail && <p className="sto-fail" role="alert">{fail}</p>}
+          <button type="submit" className="sto-btn sto-btn--big" disabled={sending} aria-busy={sending}>{sending ? L('Envoi…', 'Sending…', 'جارٍ الإرسال…') : L(`Commander · ${fmt(total)} DA à la livraison`, `Order · ${fmt(total)} DA on delivery`, `اطلب · ${fmt(total)} دج عند الاستلام`)}</button>
         </form>
 
         <aside className="sto-panel sto-summary">

@@ -5,7 +5,7 @@ import { useAkira } from '../../context/AkiraContext';
 import { ALGERIA_WILAYAS } from '../../data/algeriaWilayas';
 import { getLanding } from '../../data/landingContent';
 import { scorePhone } from '../../components/landing/Simulator';
-import { kpis } from '../../data/analytics';
+import { kpis, dailyFromOrders } from '../../data/analytics';
 import {
   PageHeader, Panel, Segmented, Status, Risk, Toggle, BarList, Empty,
   CHART, fmt, pct, dateShort, pick, riskTier,
@@ -18,7 +18,7 @@ function loadSettings() {
 }
 
 export default function AntiRetourPage() {
-  const { orders, blacklist, addBlacklistPhone, removeBlacklistPhone, language } = useAkira();
+  const { orders, blacklist, addBlacklistPhone, removeBlacklistPhone, language, isLive } = useAkira();
   const L = (fr, en, ar) => pick(language, fr, en, ar);
   const [cfg, setCfg] = useState(loadSettings);
   const set = (patch) => setCfg((prev) => {
@@ -36,7 +36,7 @@ export default function AntiRetourPage() {
     { key: 'warn', label: L('À vérifier (50+)', 'Check (50+)', 'للتحقق (50+)'), value: scored.filter((o) => riskTier(o.antiRetourScore) === 'warn').length },
     { key: 'bad', label: L('Risqué (< 50)', 'Risky (< 50)', 'خطر (< 50)'), value: scored.filter((o) => riskTier(o.antiRetourScore) === 'bad').length },
   ];
-  const k30 = useMemo(() => kpis(30), []);
+  const k30 = useMemo(() => (isLive ? kpis(30, dailyFromOrders(orders, 60)) : kpis(30)), [isLive, orders]);
 
   /* blacklist form */
   const [phone, setPhone] = useState('');
@@ -85,7 +85,7 @@ export default function AntiRetourPage() {
         <div className="ui-kpi">
           <span className="ui-kpi-label">{L('Taux de retour, 30 j', 'Return rate, 30d', 'نسبة الإرجاع، 30 يوماً')}</span>
           <span className="ui-kpi-value">{pct(1 - k30.rate.value)}</span>
-          <span className="ui-kpi-note">{L('données de démonstration', 'demo data', 'بيانات تجريبية')}</span>
+          <span className="ui-kpi-note">{isLive ? L('30 derniers jours', 'last 30 days', 'آخر 30 يوماً') : L('données de démonstration', 'demo data', 'بيانات تجريبية')}</span>
         </div>
         <div className="ui-kpi">
           <span className="ui-kpi-label">{L('Numéros bloqués', 'Blocked numbers', 'أرقام محظورة')}</span>

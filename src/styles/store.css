@@ -115,3 +115,6 @@
   .sto-owner { padding: 7px; }
   .sto-foot { justify-content: center; text-align: center; }
 }
+
+.sto-fail { margin: 0; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(255, 107, 94, .45); background: rgba(255, 107, 94, .08); color: #ffb4ab; font-size: 14px; line-height: 1.45; }
+.sto-btn[disabled] { opacity: .65; cursor: progress; }

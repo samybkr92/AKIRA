@@ -49,15 +49,37 @@ function buildDaily() {
 
 export const DAILY = buildDaily();
 
-export function sliceDays(n) {
-  return DAILY.slice(-n);
+/** The same daily rows, computed from a real account's orders (last `days` days, today included). */
+export function dailyFromOrders(orders, days = 180) {
+  const end = Date.now();
+  const out = [];
+  const idx = new Map();
+  for (let i = days - 1; i >= 0; i -= 1) {
+    const date = new Date(end - i * 86400000).toISOString().slice(0, 10);
+    idx.set(date, out.length);
+    out.push({ date, orders: 0, delivered: 0, transit: 0, returned: 0, revenue: 0, returnCost: 0 });
+  }
+  for (const o of orders || []) {
+    const k = idx.get(String(o.createdAt || '').slice(0, 10));
+    if (k === undefined || o.status === 'Cancelled') continue;
+    const r = out[k];
+    r.orders += 1;
+    if (o.status === 'Delivered') { r.delivered += 1; r.revenue += Number(o.subtotal ?? (o.total - (o.shippingCost || 0))) || 0; }
+    else if (o.status === 'Returned') { r.returned += 1; r.returnCost += Number(o.returnCost ?? o.shippingCost ?? 0) || 0; }
+    else if (o.status === 'Shipped' || o.status === 'In Transit') r.transit += 1;
+  }
+  return out;
+}
+
+export function sliceDays(n, daily = DAILY) {
+  return daily.slice(-n);
 }
 
 const sum = (rows, k) => rows.reduce((s, r) => s + r[k], 0);
 
-export function kpis(n) {
-  const cur = DAILY.slice(-n);
-  const prev = DAILY.slice(-2 * n, -n);
+export function kpis(n, daily = DAILY) {
+  const cur = daily.slice(-n);
+  const prev = daily.slice(-2 * n, -n);
   const rate = (rows) => {
     const del = sum(rows, 'delivered');
     const ret = sum(rows, 'returned');
@@ -73,7 +95,27 @@ export function kpis(n) {
 }
 
 /** Orders and delivery rate per wilaya over the selected range (demo split of the daily totals). */
-export function byWilaya(n) {
+export function byWilaya(n, orders) {
+  if (orders) {
+    // Real account: count its orders per wilaya; the rate is its own once parcels have settled,
+    // otherwise the network benchmark for that wilaya.
+    const since = Date.now() - n * 86400000;
+    const acc = new Map();
+    for (const o of orders) {
+      if (Date.parse(o.createdAt) < since || o.status === 'Cancelled') continue;
+      const a = acc.get(o.wilayaCode) || { orders: 0, delivered: 0, returned: 0 };
+      a.orders += 1;
+      if (o.status === 'Delivered') a.delivered += 1;
+      if (o.status === 'Returned') a.returned += 1;
+      acc.set(o.wilayaCode, a);
+    }
+    return ALGERIA_WILAYAS.map((w) => {
+      const a = acc.get(w.code) || { orders: 0, delivered: 0, returned: 0 };
+      const settled = a.delivered + a.returned;
+      const bench = Math.min(0.98, Math.max(0.74, 0.97 - (w.avgDays - 1.4) * 0.035));
+      return { code: w.code, name: w.name, ar: w.ar, zone: w.zone, orders: a.orders, rate: settled ? a.delivered / settled : bench };
+    });
+  }
   const total = sum(DAILY.slice(-n), 'orders');
   const weights = ALGERIA_WILAYAS.map((w) => {
     const c = Number(w.code);

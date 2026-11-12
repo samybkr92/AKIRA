@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import { Banknote, PackageOpen, RefreshCw, Headphones, Watch, Shirt, Sparkles, Car, Package } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
 import { fmt, pick } from '../../components/ui/kit';
@@ -9,17 +9,16 @@ const ICON = { Electronics: Headphones, Fashion: Shirt, Cosmetics: Sparkles, Aut
 const iconOf = (p) => (/watch|montre/i.test(p.name) ? Watch : ICON[p.category] || Package);
 
 export default function StorefrontHome() {
-  const { products, user, language } = useAkira();
-  const { storeSlug } = useParams();
+  const { language } = useAkira();
+  const { products, name, slug } = useOutletContext();
   const L = (fr, en, ar) => pick(language, fr, en, ar);
   const li = language === 'ar' ? 2 : language === 'en' ? 1 : 0;
-  const slug = storeSlug || user.storeSlug || 'dzair-tech';
   const inStock = products.filter((p) => p.availableStock > 0);
 
   return (
     <>
       <section className="sto-hero">
-        <h1>{user.businessName}</h1>
+        <h1>{name}</h1>
         <p>{L('Commandez sans carte bancaire. Vous payez en espèces quand le colis arrive.', 'Order without a bank card. You pay in cash when the parcel arrives.', 'اطلب دون بطاقة بنكية. تدفع نقداً عند وصول الطرد.')}</p>
         <ul className="sto-trust">
           <li><Banknote size={18} /><span>{L('Paiement à la livraison', 'Pay on delivery', 'الدفع عند الاستلام')}</span></li>
@@ -28,6 +27,7 @@ export default function StorefrontHome() {
         </ul>
       </section>
 
+      {inStock.length === 0 && <div className="sto-empty"><p>{L('Aucun produit en vente pour le moment. Revenez bientôt.', 'Nothing on sale right now. Come back soon.', 'لا توجد منتجات للبيع حالياً. عد قريباً.')}</p></div>}
       <section className="sto-grid" aria-label={L('Produits', 'Products', 'المنتجات')}>
         {inStock.map((p) => {
           const Icon = iconOf(p);

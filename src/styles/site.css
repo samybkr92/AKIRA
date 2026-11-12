@@ -554,6 +554,13 @@ a.spc:hover, .spc.is-lift:hover { transform: translateY(-6px); }
 .au-demos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .au-demos .sbtn { justify-content: center; padding: 0 16px; }
 .au-legal { margin: 0; font-size: 13px; color: var(--s-text-3); }
+.au-error { margin: 0; padding: 11px 14px; border: 1px solid rgba(255,107,94,.4); border-radius: 12px; background: rgba(255,107,94,.08); color: #ffb4ab; font-size: 14px; line-height: 1.45; }
+.au-note { margin: 0 0 18px; padding: 11px 14px; border: 1px solid var(--s-line); border-radius: 12px; color: var(--s-text-2); font-size: 14px; }
+.au-google { justify-content: center; gap: 10px; }
+.au-google svg { flex: none; }
+.au-session { display: grid; gap: 14px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--s-line); }
+.au-session > span { font-size: 14px; color: var(--s-text-2); overflow-wrap: anywhere; }
+.au-fields .sbtn[disabled] { opacity: .6; cursor: progress; }
 .au-foot { font-size: 14.5px; color: var(--s-text-2); }
 .au-visual { position: relative; overflow: hidden; margin: 12px; border-radius: 32px; background: var(--s-ink-2); box-shadow: inset 0 0 0 1px var(--s-line); isolation: isolate; perspective: 1400px; display: grid; align-content: space-between; padding: clamp(28px, 4vw, 60px); }
 .au-glow { position: absolute; inset: 30% -20% -40% -20%; z-index: -1; background: radial-gradient(50% 50% at 50% 50%, rgba(210, 255, 58, .22), transparent 70%); animation: ph-breathe 9s ease-in-out infinite; }

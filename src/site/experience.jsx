@@ -112,6 +112,7 @@ export function Cursor() {
         if (t.matches('input, textarea, select')) m = 'hide';
         else { m = t.getAttribute('data-cursor') || 'link'; text = t.getAttribute('data-cursor-label') || ''; }
       }
+      if (!ring.current || !dot.current) return;
       if (m !== mode || (label.current && label.current.textContent !== text)) {
         mode = m;
         ring.current.dataset.mode = m;
@@ -119,10 +120,11 @@ export function Cursor() {
         if (label.current) label.current.textContent = text;
       }
     };
-    const down = () => ring.current.classList.add('is-down');
-    const up = () => ring.current.classList.remove('is-down');
-    const out = (e) => { if (!e.relatedTarget) { ring.current.classList.add('is-out'); dot.current.classList.add('is-out'); } };
-    const over = () => { ring.current.classList.remove('is-out'); dot.current.classList.remove('is-out'); };
+    // React clears the refs before this effect's cleanup runs, so a late event can find them empty.
+    const down = () => ring.current?.classList.add('is-down');
+    const up = () => ring.current?.classList.remove('is-down');
+    const out = (e) => { if (!e.relatedTarget) { ring.current?.classList.add('is-out'); dot.current?.classList.add('is-out'); } };
+    const over = () => { ring.current?.classList.remove('is-out'); dot.current?.classList.remove('is-out'); };
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerdown', down);
     window.addEventListener('pointerup', up);
