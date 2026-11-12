@@ -3,14 +3,11 @@ import { ExternalLink, Save, Check, ShoppingBag, ShieldCheck } from 'lucide-reac
 import { useAkira } from '../../context/AkiraContext';
 import { PageHeader, Panel, Toggle, fmt, pick } from '../../components/ui/kit';
 
-const ACCENTS = ['#d2ff3a', '#5fe3ff', '#ffb86b', '#ff6b9a', '#b28dff', '#f1f5f2'];
-
 export default function StorefrontManagePage() {
   const { user, setUser, products, language } = useAkira();
   const L = (fr, en, ar) => pick(language, fr, en, ar);
   const [name, setName] = useState(user.businessName);
   const [slogan, setSlogan] = useState(L('Produits high-tech livrés dans les 69 wilayas', 'High-tech products delivered to all 69 wilayas', 'منتجات تقنية تُوصل إلى 69 ولاية'));
-  const [accent, setAccent] = useState('#d2ff3a');
   const [opts, setOpts] = useState({ home: true, desk: true, confirm: true, upsell: false });
   const [saved, setSaved] = useState(false);
   const slug = name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || user.storeSlug;
@@ -36,9 +33,6 @@ export default function StorefrontManagePage() {
             <label className="ui-field">{L('Nom affiché', 'Display name', 'الاسم المعروض')}<span className="ui-input"><input value={name} onChange={(e) => setName(e.target.value)} required /></span></label>
             <p className="pd-preview" dir="ltr" style={{ textAlign: 'start' }}>akira.dz/<b>{slug}</b></p>
             <label className="ui-field">{L('Phrase d\'accroche', 'Tagline', 'العبارة التعريفية')}<span className="ui-input"><input value={slogan} onChange={(e) => setSlogan(e.target.value)} /></span></label>
-            <div className="ui-field">{L('Couleur principale', 'Main colour', 'اللون الرئيسي')}
-              <div className="sm-swatches">{ACCENTS.map((c) => <button type="button" key={c} className={accent === c ? 'is-on' : ''} style={{ background: c }} onClick={() => setAccent(c)} aria-label={c} />)}</div>
-            </div>
             <div className="sm-opts">
               <Toggle checked={opts.home} onChange={(v) => setOpts({ ...opts, home: v })} label={L('Livraison à domicile', 'Home delivery', 'التوصيل للمنزل')} />
               <Toggle checked={opts.desk} onChange={(v) => setOpts({ ...opts, desk: v })} label={L('Retrait en stop-desk', 'Stop-desk pickup', 'الاستلام من المكتب')} hint={L('Moins cher, et 2 fois moins de retours.', 'Cheaper, and half the returns.', 'أرخص، والمرتجعات أقل بالنصف.')} />
@@ -50,7 +44,7 @@ export default function StorefrontManagePage() {
         </Panel>
 
         <Panel title={L('Aperçu', 'Preview', 'معاينة')}>
-          <div className="sm-preview" style={{ '--acc': accent }}>
+          <div className="sm-preview" style={{ '--acc': '#d2ff3a' }}>
             <div className="sm-head">
               <span className="sm-logo">{name.slice(0, 1).toUpperCase()}</span>
               <span className="ui-cell"><b>{name}</b><small>{slogan}</small></span>
