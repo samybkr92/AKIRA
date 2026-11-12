@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PhoneCall, RotateCcw, Boxes, ShoppingBag, ChevronRight, Download } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
-import { kpis, sliceDays, byWilaya, COURIERS } from '../../data/analytics';
+import { kpis, sliceDays, byWilaya, dailyFromOrders, DAILY, COURIERS } from '../../data/analytics';
 import {
   PageHeader, Panel, Segmented, Status, Delta, Sparkline, StackedColumns, BarList, Legend,
   CHART, fmt, fmtDZD, pct, compact, dateShort, dateTime, pick, downloadCSV,
@@ -11,14 +11,15 @@ import {
 const RANGES = [7, 30, 90];
 
 export default function OverviewPage() {
-  const { user, orders, products, abandonedCheckouts, language } = useAkira();
+  const { user, orders, products, abandonedCheckouts, language, isLive } = useAkira();
   const L = (fr, en, ar) => pick(language, fr, en, ar);
   const [range, setRange] = useState(30);
   const navigate = useNavigate();
 
-  const k = useMemo(() => kpis(range), [range]);
-  const days = useMemo(() => sliceDays(range), [range]);
-  const wilayas = useMemo(() => byWilaya(range).sort((a, b) => b.orders - a.orders).slice(0, 8), [range]);
+  const daily = useMemo(() => (isLive ? dailyFromOrders(orders) : DAILY), [isLive, orders]);
+  const k = useMemo(() => kpis(range, daily), [range, daily]);
+  const days = useMemo(() => sliceDays(range, daily), [range, daily]);
+  const wilayas = useMemo(() => byWilaya(range, isLive ? orders : undefined).filter((w) => !isLive || w.orders > 0).sort((a, b) => b.orders - a.orders).slice(0, 8), [range, isLive, orders]);
 
   const tasks = [
     {
@@ -72,9 +73,9 @@ export default function OverviewPage() {
       <PageHeader
         title={L(`Bonjour ${user.name.split(' ')[0]}`, `Hello ${user.name.split(' ')[0]}`, `مرحباً ${user.name.split(' ')[0]}`)}
         sub={L(
-          `${user.businessName} · du ${dateShort(first, language)} au ${dateShort(last, language)} · données de démonstration`,
-          `${user.businessName} · ${dateShort(first, language)} to ${dateShort(last, language)} · demo data`,
-          `${user.businessName} · من ${dateShort(first, language)} إلى ${dateShort(last, language)} · بيانات تجريبية`,
+          `${user.businessName} · du ${dateShort(first, language)} au ${dateShort(last, language)}${isLive ? '' : ' · données de démonstration'}`,
+          `${user.businessName} · ${dateShort(first, language)} to ${dateShort(last, language)}${isLive ? '' : ' · demo data'}`,
+          `${user.businessName} · من ${dateShort(first, language)} إلى ${dateShort(last, language)}${isLive ? '' : ' · بيانات تجريبية'}`,
         )}
         actions={
           <>

@@ -7,14 +7,16 @@ import { PageHeader, Panel, Tabs, Toggle, pick } from '../../components/ui/kit';
 const SECTIONS = ['business', 'notifications', 'api', 'security'];
 
 export default function SettingsPages() {
-  const { user, setUser, language } = useAkira();
+  const { user, setUser, language, isLive } = useAkira();
   const L = (fr, en, ar) => pick(language, fr, en, ar);
   const { section } = useParams();
   const navigate = useNavigate();
   const tab = SECTIONS.includes(section) ? section : 'business';
   const go = (id) => navigate(id === 'business' ? '/dashboard/settings' : `/dashboard/settings/${id}`);
 
-  const [biz, setBiz] = useState({ businessName: user.businessName, name: user.name, email: user.email, phone: user.phone || '', rc: '16/00-1928491B24', nif: '002416091823901', address: 'Cité 8 Mai 1945, Bab Ezzouar, Alger' });
+  // A real account starts blank; the demo keeps its sample company details.
+  const legal = user.legal || (isLive ? {} : { rc: '16/00-1928491B24', nif: '002416091823901', address: 'Cité 8 Mai 1945, Bab Ezzouar, Alger' });
+  const [biz, setBiz] = useState({ businessName: user.businessName, name: user.name, email: user.email, phone: user.phone || '', rc: legal.rc || '', nif: legal.nif || '', address: legal.address || '' });
   const [notif, setNotif] = useState({ risky: true, returns: true, digest: true, stock: true, wa: false });
   const [sec, setSec] = useState({ twofa: true, alerts: true });
   const [hook, setHook] = useState('https://mon-serveur.dz/api/akira-webhook');
@@ -27,7 +29,11 @@ export default function SettingsPages() {
   const set = (k) => (e) => setBiz({ ...biz, [k]: e.target.value });
   const saveBiz = (e) => {
     e.preventDefault();
-    setUser((prev) => ({ ...prev, businessName: biz.businessName, name: biz.name, email: biz.email, phone: biz.phone }));
+    setUser((prev) => ({
+      ...prev, businessName: biz.businessName, name: biz.name, phone: biz.phone.replace(/\s+/g, ''),
+      ...(isLive ? {} : { email: biz.email }), // a real account's e-mail is its sign-in, changed elsewhere
+      legal: { rc: biz.rc.trim(), nif: biz.nif.trim(), address: biz.address.trim() },
+    }));
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   };
@@ -52,7 +58,7 @@ export default function SettingsPages() {
               <label className="ui-field">{L('Responsable', 'Owner', 'المسؤول')}<span className="ui-input"><input value={biz.name} onChange={set('name')} /></span></label>
             </div>
             <div className="pd-row">
-              <label className="ui-field">E-mail<span className="ui-input"><input type="email" value={biz.email} onChange={set('email')} dir="ltr" /></span></label>
+              <label className="ui-field">E-mail<span className="ui-input"><input type="email" value={biz.email} onChange={set('email')} dir="ltr" readOnly={isLive} title={isLive ? L('C\'est votre identifiant de connexion.', 'This is your sign-in.', 'هذا معرّف دخولك.') : undefined} /></span></label>
               <label className="ui-field">{L('Téléphone', 'Phone', 'الهاتف')}<span className="ui-input"><input value={biz.phone} onChange={set('phone')} dir="ltr" /></span></label>
             </div>
             <label className="ui-field">{L('Adresse d\'expédition', 'Shipping address', 'عنوان الشحن')}<span className="ui-input"><input value={biz.address} onChange={set('address')} /></span></label>
@@ -78,11 +84,15 @@ export default function SettingsPages() {
       {tab === 'api' && (
         <div className="ui-grid-2b">
           <Panel title={L('Clé API', 'API key', 'مفتاح API')} sub={L('Pour connecter votre site, votre ERP ou Zapier. Ne la partagez pas.', 'To connect your site, your ERP or Zapier. Do not share it.', 'لربط موقعك أو نظامك أو Zapier. لا تشاركه.')}>
+            {isLive ? (
+              <p className="fi-note">{L('Les clés API arrivent bientôt. Écrivez-nous si vous avez besoin de connecter un outil dès maintenant.', 'API keys are coming soon. Write to us if you need to connect a tool now.', 'مفاتيح API قادمة قريباً. راسلنا إذا احتجت ربط أداة الآن.')}</p>
+            ) : (
             <div className="st-key">
               <span className="ui-mono" dir="ltr">{showKey ? key : `${key.slice(0, 14)}••••••••••••${key.slice(-4)}`}</span>
               <button type="button" className="ui-icon-btn" onClick={() => setShowKey(!showKey)} aria-label={showKey ? L('Masquer', 'Hide', 'إخفاء') : L('Afficher', 'Show', 'إظهار')}>{showKey ? <EyeOff size={15} /> : <Eye size={15} />}</button>
               <button type="button" className="ui-btn" onClick={copy}>{copied ? <><Check size={15} />{L('Copiée', 'Copied', 'نُسخ')}</> : <><Copy size={15} />{L('Copier', 'Copy', 'نسخ')}</>}</button>
             </div>
+            )}
           </Panel>
           <Panel title="Webhook" sub={L('Akira appelle cette adresse à chaque changement de statut.', 'Akira calls this address on every status change.', 'يستدعي أكيرا هذا العنوان عند كل تغيير حالة.')}>
             <label className="ui-field">URL<span className="ui-input"><input value={hook} onChange={(e) => setHook(e.target.value)} dir="ltr" /></span></label>

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { X } from 'lucide-react';
+import { createPortal } from 'react-dom';
 
 /* ==========================================================================
    Akira app kit: the small set of primitives every app screen is built from.
@@ -288,13 +289,17 @@ export function Empty({ icon: Icon, title, text, action }) {
 }
 
 export function Drawer({ open, onClose, title, sub, children, footer }) {
+  // Rendered at the app root: the page's entrance animation leaves a transform on <main>, which would
+  // make `position: fixed` relative to the page instead of the screen (the drawer vanished when scrolled).
+  const [host, setHost] = useState(null);
+  useEffect(() => { setHost(document.querySelector('.app') || document.body); }, []);
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
-  return (
+  const node = (
     <div className={`ui-drawer${open ? ' is-open' : ''}`} aria-hidden={!open}>
       <div className="ui-drawer-scrim" onClick={onClose} />
       <aside className="ui-drawer-panel" role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined}>
@@ -307,4 +312,5 @@ export function Drawer({ open, onClose, title, sub, children, footer }) {
       </aside>
     </div>
   );
+  return host ? createPortal(node, host) : node;
 }

@@ -1,16 +1,18 @@
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useLocation, useOutletContext } from 'react-router-dom';
 import { Check, MessageCircle, Truck, Banknote } from 'lucide-react';
 import { useAkira } from '../../context/AkiraContext';
 import { ALGERIA_WILAYAS } from '../../data/algeriaWilayas';
 import { fmt, pick } from '../../components/ui/kit';
 
 export default function StorefrontSuccess() {
-  const { orders, user, language } = useAkira();
-  const { storeSlug, orderId } = useParams();
+  const { orders, language } = useAkira();
+  const { orderId } = useParams();
+  const { state } = useLocation();
+  const { slug, status } = useOutletContext();
   const L = (fr, en, ar) => pick(language, fr, en, ar);
-  const slug = storeSlug || user.storeSlug || 'dzair-tech';
-  const o = orders.find((x) => x.id === orderId);
+  // Real shops pass the order along; customers never read other orders back from the server.
+  const o = state?.order?.id === orderId ? state.order : status === 'demo' ? orders.find((x) => x.id === orderId) : null;
   const w = o && ALGERIA_WILAYAS.find((x) => x.code === o.wilayaCode);
   const days = w ? Math.ceil(w.avgDays) : 2;
 

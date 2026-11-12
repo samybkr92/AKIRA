@@ -44,8 +44,8 @@ const METRICS = {
 /* ---------------------------------------------------------------- data */
 const code2 = (c) => String(Number(c)).padStart(2, '0');
 
-function buildRows(range) {
-  const base = Object.fromEntries(byWilaya(range).map((x) => [x.code, x]));
+function buildRows(range, orders) {
+  const base = Object.fromEntries(byWilaya(range, orders || undefined).map((x) => [x.code, x]));
   return ALGERIA_WILAYAS.map((w) => {
     const c = Number(w.code);
     const b = base[w.code] || { orders: 0, rate: 0.9 };
@@ -427,7 +427,7 @@ const WilayaMap = memo(function WilayaMap({ shapes, rows, metric, cls, selected,
 
 /* ---------------------------------------------------------------- page */
 export default function WilayaIntelligencePage() {
-  const { language } = useAkira();
+  const { language, isLive, orders } = useAkira();
   const lang = language;
   const li = lang === 'ar' ? 2 : lang === 'en' ? 1 : 0;
   const L = (fr, en, ar) => pick(lang, fr, en, ar);
@@ -447,7 +447,7 @@ export default function WilayaIntelligencePage() {
     return () => { live = false; };
   }, []);
 
-  const rows = useMemo(() => buildRows(range), [range]);
+  const rows = useMemo(() => buildRows(range, isLive ? orders : null), [range, isLive, orders]);
   const m = METRICS[metric];
   const cls = useMemo(() => classify(rows.map(m.get)), [rows, m]);
 
@@ -510,9 +510,9 @@ export default function WilayaIntelligencePage() {
       <PageHeader
         title={L('Wilayas', 'Wilayas', 'الولايات')}
         sub={L(
-          `Livraison, retours et frais de port sur les 69 wilayas · ${range} derniers jours · données de démonstration`,
-          `Delivery, returns and shipping fees across the 69 wilayas · last ${range} days · demo data`,
-          `التسليم والمرتجعات ورسوم الشحن في 69 ولاية · آخر ${range} يوماً · بيانات تجريبية`,
+          `Livraison, retours et frais de port sur les 69 wilayas · ${range} derniers jours${isLive ? '' : ' · données de démonstration'}`,
+          `Delivery, returns and shipping fees across the 69 wilayas · last ${range} days${isLive ? '' : ' · demo data'}`,
+          `التسليم والمرتجعات ورسوم الشحن في 69 ولاية · آخر ${range} يوماً${isLive ? '' : ' · بيانات تجريبية'}`,
         )}
         actions={(
           <>

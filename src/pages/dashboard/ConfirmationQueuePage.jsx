@@ -5,7 +5,7 @@ import { useAkira } from '../../context/AkiraContext';
 const MAX_ATTEMPTS = 3;
 
 export default function ConfirmationQueuePage() {
-  const { orders, updateOrder, addNotification, addBlacklistPhone, language } = useAkira();
+  const { user, orders, updateOrder, addNotification, addBlacklistPhone, language } = useAkira();
   const L = (fr, en, ar) => (language === 'ar' ? ar : language === 'en' ? en : fr);
   const queue = useMemo(
     () => orders.filter((o) => o.status === 'Pending').sort((a, b) => a.antiRetourScore - b.antiRetourScore),
@@ -21,9 +21,9 @@ export default function ConfirmationQueuePage() {
 
   const script = current
     ? L(
-        `Salam ${current.customerName.split(' ')[0]}, m3ak ${'Akira'} men DzAir Tech. Commande ta3ek « ${current.items[0].name} » b ${current.total.toLocaleString('fr-FR')} DA, livraison ${current.deliveryType === 'Home' ? 'l dar' : 'stop-desk'} f ${current.commune}. Nconfirmiw ?`,
-        `Hello ${current.customerName.split(' ')[0]}, this is DzAir Tech. Your order "${current.items[0].name}" for ${current.total.toLocaleString()} DZD, ${current.deliveryType === 'Home' ? 'home delivery' : 'stop-desk pickup'} in ${current.commune}. Shall we confirm?`,
-        `سلام ${current.customerName.split(' ')[0]}، معاك DzAir Tech. طلبيتك « ${current.items[0].name} » بـ ${current.total.toLocaleString('fr-FR')} دج، التوصيل ${current.deliveryType === 'Home' ? 'للدار' : 'للمكتب'} في ${current.commune}. نأكدو؟`
+        `Salam ${current.customerName.split(' ')[0]}, m3ak ${user.businessName}. Commande ta3ek « ${current.items[0].name} » b ${current.total.toLocaleString('fr-FR')} DA, livraison ${current.deliveryType === 'Home' ? 'l dar' : 'stop-desk'} f ${current.commune}. Nconfirmiw ?`,
+        `Hello ${current.customerName.split(' ')[0]}, this is ${user.businessName}. Your order "${current.items[0].name}" for ${current.total.toLocaleString()} DZD, ${current.deliveryType === 'Home' ? 'home delivery' : 'stop-desk pickup'} in ${current.commune}. Shall we confirm?`,
+        `سلام ${current.customerName.split(' ')[0]}، معاك ${user.businessName}. طلبيتك « ${current.items[0].name} » بـ ${current.total.toLocaleString('fr-FR')} دج، التوصيل ${current.deliveryType === 'Home' ? 'للدار' : 'للمكتب'} في ${current.commune}. نأكدو؟`
       )
     : '';
 

@@ -42,17 +42,17 @@ const TEMPLATES = [
     rate: 0.71,
   },
 ];
-const fill = (t, L) => t
+const fill = (t, L, store = 'DzAir Tech') => t
   .replace('{name}', 'Mohamed')
   .replace('{order}', 'ORD-9849')
-  .replace('{store}', 'DzAir Tech')
+  .replace('{store}', store)
   .replace(/\{amount\}/g, '7 250 DA')
   .replace(/\{courier\}/g, 'Yalidine')
   .replace('{tracking}', 'YAL-DZ-991823')
   .replace('{wilaya}', L('Alger', 'Algiers', 'الجزائر'));
 
 export default function WhatsAppPage() {
-  const { usage, currentPlan, addNotification, language } = useAkira();
+  const { user, usage, currentPlan, addNotification, language } = useAkira();
   const L = (fr, en, ar) => pick(language, fr, en, ar);
   const li = language === 'ar' ? 2 : language === 'en' ? 1 : 0;
   const [sel, setSel] = useState('confirm');
@@ -103,11 +103,11 @@ export default function WhatsAppPage() {
 
         <Panel className="wa-preview-panel">
           <div className="wa-phone" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-            <div className="wa-top"><span className="wa-avatar">D</span><span className="ui-cell"><b>DzAir Tech Store</b><small>{L('Compte professionnel', 'Business account', 'حساب تجاري')}</small></span></div>
+            <div className="wa-top"><span className="wa-avatar">{(user.businessName || 'S').slice(0, 1).toUpperCase()}</span><span className="ui-cell"><b>{user.businessName}</b><small>{L('Compte professionnel', 'Business account', 'حساب تجاري')}</small></span></div>
             <div className="wa-chat">
               <div className="wa-day">{L('Aujourd\'hui', 'Today', 'اليوم')}</div>
               <div className="wa-bubble">
-                <p>{fill(tpl.text[li], L)}</p>
+                <p>{fill(tpl.text[li], L, user.businessName)}</p>
                 <small dir="ltr">10:24 <CheckCheck size={14} /></small>
               </div>
               <div className="wa-buttons">{tpl.buttons[li].map((b) => <span key={b}>{b}</span>)}</div>
