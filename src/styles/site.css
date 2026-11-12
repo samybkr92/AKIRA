@@ -87,7 +87,7 @@ html.has-cursor :is(input, textarea, select, [contenteditable]) { cursor: text !
 /* ---------------------------------------------------------------- nav */
 .sn { position: fixed; z-index: 800; top: 0; left: 0; right: 0; height: 84px; padding: 0 var(--s-pad); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; transition: transform .8s var(--s-ease), background-color .5s, height .6s var(--s-ease), box-shadow .5s; }
 .sn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5, 6, 6, .85), rgba(5, 6, 6, 0)); opacity: 1; transition: opacity .5s; pointer-events: none; }
-.sn.is-solid { height: 68px; background: rgba(8, 10, 9, 0.72); backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 1px 0 var(--s-line); }
+.sn.is-solid { height: 68px; background: rgba(8, 10, 9, 0.94); box-shadow: 0 1px 0 var(--s-line); }
 .sn.is-solid::before { opacity: 0; }
 .sn.is-hidden { transform: translateY(-110%); }
 .sn.is-open { background: transparent; backdrop-filter: none; box-shadow: none; }
@@ -153,7 +153,7 @@ html.sn-locked { overflow: hidden; }
   linear-gradient(90deg, rgba(5, 6, 6, .78) 0%, rgba(5, 6, 6, .35) 34%, rgba(5, 6, 6, 0) 55%),
   radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(5, 6, 6, .7) 100%); transition: opacity .8s; }
 [dir='rtl'] .fl-shade { background: linear-gradient(270deg, rgba(5, 6, 6, .78) 0%, rgba(5, 6, 6, .35) 34%, rgba(5, 6, 6, 0) 55%), radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(5, 6, 6, .7) 100%); }
-.fl-grain { position: fixed; inset: -50%; z-index: 1; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: fl-grain 1.2s steps(6) infinite; }
+.fl-grain { position: fixed; inset: -50%; z-index: 1; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 @keyframes fl-grain { 0% { transform: translate(0, 0); } 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } 100% { transform: translate(0, 0); } }
 .fl-track { position: relative; z-index: 2; height: 1250vh; }
 .fl-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; pointer-events: none; }
@@ -202,7 +202,7 @@ html.sn-locked { overflow: hidden; }
 .fl-progress i { display: block; height: 100%; background: var(--s-lime); transform-origin: left; transform: scaleX(0); box-shadow: 0 0 12px var(--s-lime); }
 [dir='rtl'] .fl-progress i { transform-origin: right; }
 /* the film player, shown while "watch the film" plays */
-.fl-player { position: absolute; left: 50%; bottom: 26px; z-index: 6; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; width: min(400px, calc(100vw - 40px)); padding: 8px 10px 8px 8px; border-radius: 99px; background: rgba(12, 15, 14, .72); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 20px 50px -20px #000; opacity: 0; transform: translate(-50%, 16px); transition: opacity .5s, transform .7s var(--s-ease); pointer-events: none; }
+.fl-player { position: absolute; left: 50%; bottom: 26px; z-index: 6; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; width: min(400px, calc(100vw - 40px)); padding: 8px 10px 8px 8px; border-radius: 99px; background: rgba(12, 15, 14, .95); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 20px 50px -20px #000; opacity: 0; transform: translate(-50%, 16px); transition: opacity .5s, transform .7s var(--s-ease); pointer-events: none; }
 .fl-player.is-on { opacity: 1; transform: translate(-50%, 0); }
 .fl-stage .fl-player:not(.is-on) :is(a, button) { pointer-events: none; }
 .fl-player-pp { width: 42px; height: 42px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--s-lime); color: #0a0f05; cursor: pointer; transition: transform .3s var(--s-ease); }
@@ -217,7 +217,7 @@ html.sn-locked { overflow: hidden; }
 .fl-player-x { width: 34px; height: 34px; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: var(--s-text-2); cursor: pointer; transition: background-color .2s, color .2s; }
 .fl-player-x:hover { background: rgba(255, 255, 255, .08); color: var(--s-text); }
 .fl-player button:focus-visible { outline: 2px solid var(--s-lime); outline-offset: 2px; }
-.fl-tip { position: absolute; inset-inline-end: var(--s-pad); bottom: 40px; padding: 12px 16px; border-radius: 14px; background: rgba(11, 14, 13, .82); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--s-line-2); display: grid; gap: 4px; min-width: 210px; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .6s var(--s-ease); }
+.fl-tip { position: absolute; inset-inline-end: var(--s-pad); bottom: 40px; padding: 12px 16px; border-radius: 14px; background: rgba(11, 14, 13, .95); box-shadow: inset 0 0 0 1px var(--s-line-2); display: grid; gap: 4px; min-width: 210px; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .6s var(--s-ease); }
 .fl-tip.is-on { opacity: 1; transform: none; }
 .fl-tip b { font: 600 15px var(--font-sans); }
 .fl-tip span { font: 500 12px var(--font-mono); color: var(--s-text-2); letter-spacing: .02em; }
@@ -233,7 +233,7 @@ html.sn-locked { overflow: hidden; }
 .fl-label { font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--s-lime); }
 
 .fl-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.fl-plan { position: relative; display: grid; gap: 22px; align-content: start; padding: 32px; border-radius: 26px; background: rgba(13, 17, 15, 0.86); box-shadow: inset 0 0 0 1px var(--s-line); backdrop-filter: blur(6px); transition: transform .8s var(--s-ease), box-shadow .5s; overflow: hidden; }
+.fl-plan { position: relative; display: grid; gap: 22px; align-content: start; padding: 32px; border-radius: 26px; background: rgba(13, 17, 15, 0.95); box-shadow: inset 0 0 0 1px var(--s-line); transition: transform .8s var(--s-ease), box-shadow .5s; overflow: hidden; }
 .fl-plan::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(210, 255, 58, .1), transparent 60%); opacity: 0; transition: opacity .5s; pointer-events: none; }
 .fl-plan:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px var(--s-line-2); }
 .fl-plan:hover::after { opacity: 1; }

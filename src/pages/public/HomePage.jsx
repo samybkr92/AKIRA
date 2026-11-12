@@ -90,7 +90,7 @@ export default function HomePage() {
         sceneRef.current = scene;
         const onResize = () => scene.resize();
         window.addEventListener('resize', onResize);
-        const onVis = () => scene.setVisible(!document.hidden);
+        const onVis = () => { const after = document.querySelector('.fl-after'); const parked = after && after.getBoundingClientRect().top < window.innerHeight * 0.45; scene.setVisible(!document.hidden && !parked); };
         document.addEventListener('visibilitychange', onVis);
         scene.cleanup = () => { window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); };
         scene.start();
@@ -125,6 +125,19 @@ export default function HomePage() {
         const id = hit ? hit[0] : '';
         if (id !== current) { current = id; setActive(id); }
       },
+    });
+    return () => st.kill();
+  }, []);
+
+  // once the sections after the film cover the screen, the 3D scene stops: its last frame stays behind them
+  useEffect(() => {
+    const after = document.querySelector('.fl-after');
+    if (!after) return undefined;
+    const st = ScrollTrigger.create({
+      trigger: after,
+      start: 'top 45%',
+      onEnter: () => { const s = sceneRef.current; if (s) { s.state.pt = 1; s.state.p = 1; s.renderOnce(); s.setVisible(false); } },
+      onLeaveBack: () => { const s = sceneRef.current; if (s && !document.hidden) s.setVisible(true); },
     });
     return () => st.kill();
   }, []);

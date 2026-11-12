@@ -162,7 +162,8 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
      rounded edges, Action button and volume keys on the left, side button on the right.
      The Dynamic Island and status bar are drawn in the screen texture (textures.js). */
   // canvases are drawn at about the size they reach on a retina screen in the close-ups
-  const Q = 1.6; // same on every device: phones show the screen as large as desktops do
+  const Q = 1.6; // the phone screen: same on every device, phones show it as large as desktops do
+  const PQ = 1.3; // floating panels redraw while scrolling: a little lighter keeps the uploads short
   const PW = 0.74, PHH = 1.53, PD = 0.082, PR = 0.112, BEZ = 0.019;
   const SW = PW - BEZ * 2, SH = PHH - BEZ * 2;
   const phone = new THREE.Group();
@@ -202,7 +203,7 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
 
   /* ---------------- exploded UI layers ---------------- */
   function panel(w, h, cw, ch, draw) {
-    const [c, g] = canvas(Math.round(cw * Q), Math.round(ch * Q));
+    const [c, g] = canvas(Math.round(cw * PQ), Math.round(ch * PQ));
     const tex = toTexture(c, renderer);
     const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true, opacity: 0, depthWrite: false });
     const mesh = new THREE.Mesh(roundedPlane(w, h, 0.05), mat);
@@ -310,7 +311,9 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
 
   /* ---------------- post ---------------- */
   // the composer renders off-screen, where the canvas antialias does not apply: give its target MSAA
-  const msaa = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: renderer.capabilities.isWebGL2 ? 4 : 0 });
+  // MSAA on the off-screen target only when the pixel density is low; at high density it costs more than it gives
+  const canMsaa = renderer.capabilities.isWebGL2;
+  const msaa = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: canMsaa ? 4 : 0 });
   const composer = new EffectComposer(renderer, msaa);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.5, 0.2);
@@ -320,9 +323,11 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   /* ---------------- state ---------------- */
   const state = { p: 0, pt: 0, intro: reduced ? 1 : 0, mx: 0, my: 0, hover: null };
   let W = 1, H = 1, raf = 0, running = false, visible = true, last = performance.now(), time = 0, tall = false;
-  // full pixel density (2.5 on phones, 2 elsewhere); lowered a step at a time only if frames run slow
-  let maxDpr = light ? 2.5 : 2;
-  let fpsT = 0, fpsN = 0;
+  // Quality = a pixel budget, not a raw density: big screens at 2x would push 8 million pixels through
+  // the bloom every frame. The budget only goes down, a step at a time, when frames are measured slow.
+  let budget = light ? 2.7e6 : 4.2e6;
+  const maxDpr = light ? 2.5 : 2;
+  let fpsT = 0, fpsN = 0, slow = 0;
   const pos = new THREE.Vector3(), tgt = new THREE.Vector3(), tmp = new THREE.Vector3();
   const posCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => V(...k[1])), false, 'centripetal');
   const tgtCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => V(...k[2])), false, 'centripetal');
@@ -340,7 +345,12 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
   function resize() {
     W = canvasEl.clientWidth || 1; H = canvasEl.clientHeight || 1;
     tall = W / H < 0.9;
-    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, maxDpr, Math.sqrt(budget / (W * H))));
+    const samples = canMsaa && dpr < 1.5 ? 4 : 0;
+    if (composer.renderTarget1.samples !== samples) {
+      composer.renderTarget1.samples = samples; composer.renderTarget2.samples = samples;
+      composer.renderTarget1.dispose(); composer.renderTarget2.dispose();
+    }
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     composer.setPixelRatio(dpr); composer.setSize(W, H);
     bloom.resolution.set(W * dpr * (light ? 0.35 : 0.5), H * dpr * (light ? 0.35 : 0.5));
@@ -518,13 +528,13 @@ export async function createFilmScene(canvasEl, { geo, meta, strings, rtl = fals
     const raw = (now - last) / 1000;
     const dt = Math.min(0.05, raw);
     last = now;
-    // adaptive quality: after warm-up, if the average frame is slower than ~40 fps, lower the density
+    // adaptive quality: after warm-up, two slow windows in a row (under 48 fps) shrink the pixel budget by a quarter
     if (raw < 0.25) { fpsT += raw; fpsN += 1; }
-    if (fpsT > 2) {
+    if (fpsT > 1.5) {
       const fps = fpsN / fpsT;
       fpsT = 0; fpsN = 0;
-      const cur = Math.min(window.devicePixelRatio || 1, maxDpr);
-      if (time > 3 && fps < 40 && cur > 1.25) { maxDpr = Math.max(1.25, cur - 0.35); resize(); }
+      slow = time > 2.5 && fps < 48 ? slow + 1 : 0;
+      if (slow >= 2 && budget > 0.6e6) { budget *= 0.75; slow = 0; resize(); }
     }
     update(dt);
     render();

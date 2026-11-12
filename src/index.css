@@ -174,3 +174,6 @@ html.lenis, html.lenis body { height: auto; }
   .ak-rv.is-in { animation: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* route chunks load in a few ms; the placeholder only keeps the background steady */
+.route-wait { min-height: 100dvh; background: #060807; }

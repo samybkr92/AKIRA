@@ -1,62 +1,72 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AkiraProvider } from './context/AkiraContext';
 
 // Public Layout & Pages
 import PublicLayout from './components/common/PublicLayout';
 import HomePage from './pages/public/HomePage';
-import FeaturesPage from './pages/public/FeaturesPage';
-import PricingPage from './pages/public/PricingPage';
-import AboutPage from './pages/public/AboutPage';
-import ContactPage from './pages/public/ContactPage';
-import FaqPage from './pages/public/FaqPage';
-import BlogPage from './pages/public/BlogPage';
-import BlogPostPage from './pages/public/BlogPostPage';
-import { LoginPage, RegisterPage, ForgotPasswordPage } from './pages/public/AuthPages';
-import { TermsPage, PrivacyPage, CookiesPage, AcceptableUsePage, RefundPolicyPage } from './pages/public/LegalPages';
+const FeaturesPage = lazy(() => import('./pages/public/FeaturesPage'));
+const PricingPage = lazy(() => import('./pages/public/PricingPage'));
+const AboutPage = lazy(() => import('./pages/public/AboutPage'));
+const ContactPage = lazy(() => import('./pages/public/ContactPage'));
+const FaqPage = lazy(() => import('./pages/public/FaqPage'));
+const BlogPage = lazy(() => import('./pages/public/BlogPage'));
+const BlogPostPage = lazy(() => import('./pages/public/BlogPostPage'));
+const LoginPage = lazy(() => import('./pages/public/AuthPages').then((m) => ({ default: m.LoginPage })));
+const RegisterPage = lazy(() => import('./pages/public/AuthPages').then((m) => ({ default: m.RegisterPage })));
+const ForgotPasswordPage = lazy(() => import('./pages/public/AuthPages').then((m) => ({ default: m.ForgotPasswordPage })));
+const TermsPage = lazy(() => import('./pages/public/LegalPages').then((m) => ({ default: m.TermsPage })));
+const PrivacyPage = lazy(() => import('./pages/public/LegalPages').then((m) => ({ default: m.PrivacyPage })));
+const CookiesPage = lazy(() => import('./pages/public/LegalPages').then((m) => ({ default: m.CookiesPage })));
+const AcceptableUsePage = lazy(() => import('./pages/public/LegalPages').then((m) => ({ default: m.AcceptableUsePage })));
+const RefundPolicyPage = lazy(() => import('./pages/public/LegalPages').then((m) => ({ default: m.RefundPolicyPage })));
 
 // Dashboard Layout & Pages
-import DashboardLayout from './components/dashboard/DashboardLayout';
-import OverviewPage from './pages/dashboard/OverviewPage';
-import OrdersPage from './pages/dashboard/OrdersPage';
-import ProductsPage from './pages/dashboard/ProductsPage';
-import CustomersPage from './pages/dashboard/CustomersPage';
-import StorefrontManagePage from './pages/dashboard/StorefrontManagePage';
-import AntiRetourPage from './pages/dashboard/AntiRetourPage';
-import WhatsAppPage from './pages/dashboard/WhatsAppPage';
-import CouriersLogisticsPage from './pages/dashboard/CouriersLogisticsPage';
-import { ShipmentsPage, ShippingLabelsPage, TrackingPage, CampaignsPage } from './pages/dashboard/LogisticsPages';
-import FinancePage from './pages/dashboard/FinancePage';
-import TeamPage from './pages/dashboard/TeamPage';
-import SettingsPages from './pages/dashboard/SettingsPages';
+const DashboardLayout = lazy(() => import('./components/dashboard/DashboardLayout'));
+const OverviewPage = lazy(() => import('./pages/dashboard/OverviewPage'));
+const OrdersPage = lazy(() => import('./pages/dashboard/OrdersPage'));
+const ProductsPage = lazy(() => import('./pages/dashboard/ProductsPage'));
+const CustomersPage = lazy(() => import('./pages/dashboard/CustomersPage'));
+const StorefrontManagePage = lazy(() => import('./pages/dashboard/StorefrontManagePage'));
+const AntiRetourPage = lazy(() => import('./pages/dashboard/AntiRetourPage'));
+const WhatsAppPage = lazy(() => import('./pages/dashboard/WhatsAppPage'));
+const CouriersLogisticsPage = lazy(() => import('./pages/dashboard/CouriersLogisticsPage'));
+const ShipmentsPage = lazy(() => import('./pages/dashboard/LogisticsPages').then((m) => ({ default: m.ShipmentsPage })));
+const ShippingLabelsPage = lazy(() => import('./pages/dashboard/LogisticsPages').then((m) => ({ default: m.ShippingLabelsPage })));
+const TrackingPage = lazy(() => import('./pages/dashboard/LogisticsPages').then((m) => ({ default: m.TrackingPage })));
+const CampaignsPage = lazy(() => import('./pages/dashboard/LogisticsPages').then((m) => ({ default: m.CampaignsPage })));
+const FinancePage = lazy(() => import('./pages/dashboard/FinancePage'));
+const TeamPage = lazy(() => import('./pages/dashboard/TeamPage'));
+const SettingsPages = lazy(() => import('./pages/dashboard/SettingsPages'));
 
 // 5 Mandatory Core Features (Sections 26 to 30)
-import AbandonedRecoveryPage from './pages/dashboard/AbandonedRecoveryPage'; // Feature 1
-import WilayaIntelligencePage from './pages/dashboard/WilayaIntelligencePage'; // Feature 2
-import InventoryPage from './pages/dashboard/InventoryPage'; // Feature 3
-import BillingSubscriptionPage from './pages/dashboard/BillingSubscriptionPage'; // Feature 4
-import AiAssistantPage from './pages/dashboard/AiAssistantPage'; // Feature 5
-import ReturnsCenterPage from './pages/dashboard/ReturnsCenterPage';
-import ConfirmationQueuePage from './pages/dashboard/ConfirmationQueuePage';
+const AbandonedRecoveryPage = lazy(() => import('./pages/dashboard/AbandonedRecoveryPage'));
+const WilayaIntelligencePage = lazy(() => import('./pages/dashboard/WilayaIntelligencePage'));
+const InventoryPage = lazy(() => import('./pages/dashboard/InventoryPage'));
+const BillingSubscriptionPage = lazy(() => import('./pages/dashboard/BillingSubscriptionPage'));
+const AiAssistantPage = lazy(() => import('./pages/dashboard/AiAssistantPage'));
+const ReturnsCenterPage = lazy(() => import('./pages/dashboard/ReturnsCenterPage'));
+const ConfirmationQueuePage = lazy(() => import('./pages/dashboard/ConfirmationQueuePage'));
 
 // Platform Owner Control Center Layout & Pages (Section 32 & 34)
-import AdminLayout from './components/admin/AdminLayout';
-import AdminOverviewPage from './pages/admin/AdminOverviewPage';
-import AdminMerchantsPage from './pages/admin/AdminMerchantsPage';
-import AdminIntegrationsPage from './pages/admin/AdminIntegrationsPage';
-import AdminAiCostsPage from './pages/admin/AdminAiCostsPage';
-import AdminAuditPage from './pages/admin/AdminAuditPage';
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
+const AdminOverviewPage = lazy(() => import('./pages/admin/AdminOverviewPage'));
+const AdminMerchantsPage = lazy(() => import('./pages/admin/AdminMerchantsPage'));
+const AdminIntegrationsPage = lazy(() => import('./pages/admin/AdminIntegrationsPage'));
+const AdminAiCostsPage = lazy(() => import('./pages/admin/AdminAiCostsPage'));
+const AdminAuditPage = lazy(() => import('./pages/admin/AdminAuditPage'));
 
 // Customer-Facing Storefront Engine
-import StoreLayout from './pages/storefront/StoreLayout';
-import StorefrontHome from './pages/storefront/StorefrontHome';
-import StorefrontCheckout from './pages/storefront/StorefrontCheckout';
-import StorefrontSuccess from './pages/storefront/StorefrontSuccess';
+const StoreLayout = lazy(() => import('./pages/storefront/StoreLayout'));
+const StorefrontHome = lazy(() => import('./pages/storefront/StorefrontHome'));
+const StorefrontCheckout = lazy(() => import('./pages/storefront/StorefrontCheckout'));
+const StorefrontSuccess = lazy(() => import('./pages/storefront/StorefrontSuccess'));
 
 export default function App() {
   return (
     <AkiraProvider>
       <BrowserRouter>
+        <Suspense fallback={<div className="route-wait" aria-busy="true" />}>
         <Routes>
           
           {/* ========================================================
@@ -152,6 +162,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
 
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </AkiraProvider>
   );
